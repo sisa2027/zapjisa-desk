@@ -238,6 +238,9 @@ class QuotaExceededError(RuntimeError):
     pass
 
 
+COMPETITOR_HOST_BLOCKLIST = {"오승훈"}  # 경쟁 프로그램 진행자: 게스트/패널 후보에서 제외
+
+
 def log(msg):
     print(f"[zapzisa] {msg}", flush=True)
 
@@ -1190,7 +1193,7 @@ def build_analytics(
     comp_month = [r for r in comp_recs if (r.get("publishedDate") or "") >= d_month]
     comp_quarter = [r for r in comp_recs if (r.get("publishedDate") or "") >= d_quarter]
 
-    # 4) Guest Radar: 잡지사 아카이브(600편) + zapzisa_guests.json 합쳐서 기출연 정확 판별!
+    # 4) Guest Radar: 수집된 잡지사 아카이브 + zapzisa_guests.json을 합쳐 기출연 판별!
     own_guests_set = set(known_own_guests or set())
     for r in own_recs:
         for g in (r.get("guests") or []):
@@ -1207,6 +1210,8 @@ def build_analytics(
         cname = r.get("channelName") or ""
         cat = r.get("category") or "talk"
         for g in (r.get("guests") or []):
+            if g in COMPETITOR_HOST_BLOCKLIST:
+                continue
             b = guest_buckets.setdefault(g, {
                 "name": g,
                 "channels": set(),
@@ -1258,6 +1263,7 @@ def build_analytics(
             "latestDate": b["latestDate"],
             "inJabjisa": in_own,
             "bestVideo": best_vid,
+            "evidenceVideos": sorted(b["videos"], key=lambda x: (x["viewCount"], x["publishedDate"]), reverse=True)[:3],
         })
 
     untapped_guests = sorted(

@@ -165,13 +165,13 @@
           <div id="kpiBreakoutSub" class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 truncate">구독자·영상 형식 보정 1위</div>
         </a>
 
-        <a href="#sec-guests" class="group p-3.5 rounded-2xl bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 hover:border-teal-400 transition shadow-sm">
+        <a href="#sec-repackage" class="group p-3.5 rounded-2xl bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 hover:border-teal-400 transition shadow-sm">
           <div class="flex items-center justify-between text-[11px] font-semibold text-teal-700 dark:text-teal-400 mb-1">
-            <span>🎤 미출연 검증 게스트</span>
-            <span id="kpiOwnGuestCount" class="font-mono font-bold"></span>
+            <span>🎬 기존 촬영분 아카이브</span>
+            <span id="kpiArchiveCount" class="font-mono font-bold"></span>
           </div>
-          <div id="kpiGuestVal" class="text-sm font-bold text-zinc-950 dark:text-white truncate">--</div>
-          <div id="kpiGuestSub" class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 truncate">잡지사 기출연 제외 추천</div>
+          <div id="kpiArchiveVal" class="text-sm font-bold text-zinc-950 dark:text-white truncate">--</div>
+          <div id="kpiArchiveSub" class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 truncate">기존 본편에서 쇼츠 구간 재발굴</div>
         </a>
 
         <a href="#sec-calendar" class="group p-3.5 rounded-2xl bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-400 transition shadow-sm">
@@ -184,23 +184,76 @@
         </a>
       </div>
 
-      <!-- Quick Jump Pills (Synced with New Top-Priority Order) -->
+      <!-- Quick Jump Pills: requested editorial priority -->
       <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
-        <a href="#sec-top10" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-orange-500 hover:text-orange-600 font-semibold transition">🏆 조회수 TOP 10</a>
-        <a href="#sec-guests" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-teal-500 hover:text-teal-700 font-semibold transition">🎤 게스트·시청자 질문</a>
-        <a href="#sec-radar" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-teal-500 hover:text-teal-700 font-semibold transition">💡 신선한 주제·중복체크</a>
-        <a href="#sec-calendar" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-teal-500 hover:text-teal-700 font-semibold transition">📅 1주+ 기획 달력·구작</a>
-        <a href="#sec-board" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-teal-500 hover:text-teal-700 font-semibold transition">📺 분야별 채널(41)</a>
-        <a href="#sec-trends" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-teal-500 hover:text-teal-700 font-semibold transition">📈 트렌드·뜨는 채널</a>
+        <a href="#sec-topic-planner" class="shrink-0 px-3 py-1.5 rounded-full bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300 font-bold">① 주제·맞춤 기획</a>
+        <a href="#sec-top10" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-semibold">② 타 채널 조회수</a>
+        <a href="#sec-repackage" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-semibold">③ 구작·기존 쇼츠</a>
+        <a href="#sec-trends" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-semibold">④ 뜨는 채널</a>
+        <a href="#sec-calendar" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-semibold">⑤ 시의성 달력</a>
+        <a href="#sec-radar" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-semibold">중복 확인</a>
+        <a href="#sec-board" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-semibold">채널 아카이브</a>
+        <a href="#sec-guests" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-semibold">게스트·시청자 질문</a>
       </nav>
     </section>
 
-    <!-- ==================== (1) 조회수 TOP 10 (상단 배치!) ==================== -->
+    <!-- ==================== (1) 주제 발굴 & 맞춤 기획안 ==================== -->
+    <section id="sec-topic-planner" class="scroll-anchor bg-white dark:bg-[#13181F] border border-teal-200/80 dark:border-teal-900/50 rounded-2xl overflow-hidden editorial-section">
+      <div class="px-5 py-4 bg-teal-50/70 dark:bg-teal-950/20 border-b border-teal-200/70 dark:border-teal-900/50">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold tracking-[.14em] text-teal-700 dark:text-teal-400 mb-1">EDITORIAL DESK · PRIORITY 01</div>
+            <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-zinc-950 dark:text-white">주제부터 정하고, 그 주제에 맞는 기획을 찾기</h2>
+            <p class="text-xs text-zinc-600 dark:text-zinc-300 mt-1">트렌드는 참고 자료일 뿐이야. 입력한 주제와 직접 관련이 있을 때만 반영하고, 게스트와 구작도 주제 적합성을 먼저 따져.</p>
+          </div>
+          <span class="text-[11px] font-semibold text-teal-700 dark:text-teal-300">① 주제 → ② 근거 → ③ 기획</span>
+        </div>
+      </div>
+      <div class="p-5 space-y-5">
+        <div class="grid grid-cols-1 xl:grid-cols-[minmax(280px,0.85fr)_minmax(0,1.15fr)] gap-4 items-start">
+          <div class="p-4 rounded-xl bg-zinc-50 dark:bg-[#0D1117] border border-zinc-200 dark:border-zinc-800 space-y-3">
+            <div>
+              <h3 class="text-sm font-extrabold text-zinc-950 dark:text-white">맞춤 기획안 만들기</h3>
+              <p class="text-[11px] text-zinc-500 mt-1">다루고 싶은 주제나 질문을 적으면, 주제에 맞는 앵글·전문가·기존 촬영분을 찾아.</p>
+            </div>
+            <input id="topPlanningTopic" type="text" onkeydown="if(event.key==='Enter') submitTopPlan()" placeholder="기획할 주제 또는 질문 입력" class="w-full px-3.5 py-3 rounded-xl bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-700 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600" />
+            <button type="button" onclick="submitTopPlan()" class="w-full px-4 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-sm font-extrabold transition">✨ 이 주제로 맞춤 기획안 작성</button>
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <div class="p-2.5 rounded-lg bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800"><strong class="block text-zinc-800 dark:text-zinc-100">전문가 매칭</strong><span class="text-zinc-500">주제 적합성 우선</span></div>
+              <div class="p-2.5 rounded-lg bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800"><strong class="block text-zinc-800 dark:text-zinc-100">기존 영상 활용</strong><span class="text-zinc-500">촬영 완료 구작만 탐색</span></div>
+            </div>
+          </div>
+          <div class="p-4 rounded-xl bg-orange-50/50 dark:bg-orange-950/15 border border-orange-200/70 dark:border-orange-900/40 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100">🔥 최근 반응이 좋은 구체적 주제</h3>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] text-zinc-400">주제 순위</span>
+                <div class="flex items-center bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-700 rounded-lg p-0.5 text-[10px]">
+                  <button id="btnTrendWeekly" type="button" onclick="setTrendPeriod('weekly')" class="px-2 py-1 rounded-md font-bold">7일</button>
+                  <button id="btnTrendMonthly" type="button" onclick="setTrendPeriod('monthly')" class="px-2 py-1 rounded-md font-semibold">30일</button>
+                </div>
+              </div>
+            </div>
+            <div class="text-[10px] text-zinc-500 -mt-1">제목 조각은 제외하고, 조회 규모·동종 포맷 대비 성과·여러 영상과 채널에서 반복된 정도를 함께 반영해.</div>
+            <div id="trendHighTopics" class="space-y-2.5 max-h-[560px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-extrabold text-teal-800 dark:text-teal-300">✨ 지금 잡지사가 선점하기 좋은 신선한 주제 (잡지사 미방송 · 1~2곳만 급상승)</h3>
+            <span id="freshTopicsCount" class="text-[11px] font-mono text-zinc-400"></span>
+          </div>
+          <div id="freshTopicsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (2) 타 채널 조회수 TOP 10 ==================== -->
     <section id="sec-top10" class="scroll-anchor bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl overflow-hidden editorial-section">
       <div onclick="togglePanel('top10')" class="w-full flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 bg-zinc-50/80 dark:bg-[#171D25] border-b border-zinc-200/80 dark:border-zinc-800 cursor-pointer hover:bg-zinc-100/70 dark:hover:bg-[#1C232D] transition">
         <div class="flex flex-wrap items-center gap-2.5 min-w-0">
           <span class="text-base">🏆</span>
-          <h2 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-zinc-950 dark:text-white">조회수 TOP 10</h2>
+          <h2 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-zinc-950 dark:text-white">타 채널 조회수 TOP 10</h2>
           <div class="flex items-center bg-zinc-200/80 dark:bg-zinc-800 rounded-lg p-0.5 text-[11px]" onclick="event.stopPropagation()">
             <button type="button" id="btnTop10Weekly" onclick="setTop10Period('weekly')" class="px-2.5 py-0.5 rounded-md font-semibold transition">주간</button>
             <button type="button" id="btnTop10Monthly" onclick="setTop10Period('monthly')" class="px-2.5 py-0.5 rounded-md font-medium transition">월간</button>
@@ -217,147 +270,84 @@
       </div>
     </section>
 
-    <!-- ==================== (2) 게스트 레이더 & 시청자 질문 (상단 배치 + 대폭 강화!) ==================== -->
-    <section id="sec-guests" class="scroll-anchor bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl overflow-hidden editorial-section">
-      <div onclick="togglePanel('guests')" class="w-full flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 bg-zinc-50/80 dark:bg-[#171D25] border-b border-zinc-200/80 dark:border-zinc-800 cursor-pointer hover:bg-zinc-100/70 dark:hover:bg-[#1C232D] transition">
-        <div class="flex flex-wrap items-center gap-2 min-w-0">
-          <span class="text-base">🎤</span>
-          <h2 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-zinc-950 dark:text-white">게스트 레이더 & 시청자 질문 · 소재 요청</h2>
-          <span id="guestPreview" class="text-xs font-semibold text-teal-700 dark:text-teal-400 truncate"></span>
-        </div>
-        <div class="flex items-center gap-2 shrink-0" onclick="event.stopPropagation()">
-          <button data-admin-only type="button" onclick="openGuestsRegistryModal()" class="px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300 text-[11px] font-bold hover:bg-teal-100 transition">
-            📋 기출연 명단 (<span id="ownGuestBadgeCount">0</span>명)
-          </button>
-          <span id="guestsChevron" onclick="togglePanel('guests')" class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 select-none cursor-pointer px-1">접기 ▲</span>
+    <!-- ==================== (3) 잡지사 구작 & 기존 촬영분 쇼츠 재발굴 ==================== -->
+    <section id="sec-repackage" class="scroll-anchor bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl overflow-hidden editorial-section">
+      <div class="px-5 py-3.5 bg-zinc-50/80 dark:bg-[#171D25] border-b border-zinc-200/80 dark:border-zinc-800">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] font-bold tracking-[.14em] text-teal-700 dark:text-teal-400 mb-1">PRIORITY 03 · OWN ARCHIVE</div>
+            <h2 class="text-sm sm:text-[15px] font-extrabold text-zinc-950 dark:text-white">잡지사 구작 · 이미 촬영한 영상에서 쇼츠 후보 찾기</h2>
+            <p class="text-[11px] text-zinc-500 mt-1">새로 촬영할 아이디어가 아니라, 기존 본편의 설명·타임코드에서 다시 쓸 만한 구간을 발굴해.</p>
+          </div>
+          <span class="text-[11px] text-zinc-500">촬영 완료 아카이브 기준</span>
         </div>
       </div>
-
-      <div id="guestsBody" class="p-5 space-y-5">
-        <!-- Guest Category Filter -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-1.5 text-xs" id="guestCatFilterBar"></div>
-          <span class="text-[11px] text-zinc-500">이미 잡지사에 출연했던 분은 관리자 모드에서 <strong>[✓ 출연함]</strong>을 누르면 즉시 제외됩니다</span>
+      <div class="p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="archiveSearchInput" type="text" onkeydown="if(event.key==='Enter') searchOwnArchiveForTopic(this.value)" placeholder="주제나 키워드를 입력해 기존 영상 찾기" class="flex-1 px-3 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#0C1015] border border-zinc-200 dark:border-zinc-700 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-teal-600" />
+          <button type="button" onclick="searchOwnArchiveForTopic(document.getElementById('archiveSearchInput').value)" class="px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-teal-700 text-white text-xs font-bold">기존 영상 검색</button>
+          <button type="button" onclick="searchOwnArchiveForTopic('')" class="px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 text-xs font-semibold">전체 구작</button>
         </div>
+        <div id="archiveReuseList" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
+        <details class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50/60 dark:bg-[#0D1117] p-3">
+          <summary class="cursor-pointer text-xs font-bold text-zinc-600 dark:text-zinc-300">자동 엄선된 구작 추천 보기</summary>
+          <div id="repackageList" class="space-y-2.5 max-h-[390px] overflow-y-auto pr-1 pt-3"></div>
+          <span id="repackageCountBadge" class="hidden"></span>
+        </details>
+      </div>
+    </section>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl bg-teal-50/50 dark:bg-teal-950/20 border border-teal-200/70 dark:border-teal-900/50 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs font-extrabold text-teal-900 dark:text-teal-300">✨ 잡지사 미출연 · 타 채널 검증 게스트</h3>
-              <span class="text-[11px] text-zinc-500">기출연 명단 + 600편 아카이브 자동 대조</span>
-            </div>
-            <div id="untappedGuestsList" class="space-y-2.5"></div>
-          </div>
+    <!-- ==================== (4) 최근 성과 영상 & 뜨는 채널 ==================== -->
+    <section id="sec-trends" class="scroll-anchor bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl overflow-hidden editorial-section">
+      <div onclick="togglePanel('trends')" class="w-full flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 bg-zinc-50/80 dark:bg-[#171D25] border-b border-zinc-200/80 dark:border-zinc-800 cursor-pointer hover:bg-zinc-100/70 dark:hover:bg-[#1C232D] transition">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <span class="text-base">📈</span>
+          <h2 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-zinc-950 dark:text-white">최근 성과 영상 · 뜨는 채널</h2>
+          <span id="trendsPreview" class="text-xs font-semibold text-orange-600 dark:text-orange-400 truncate max-w-lg hidden md:inline"></span>
+        </div>
+        <span id="trendsChevron" class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 select-none shrink-0">접기 ▲</span>
+      </div>
+      <div id="trendsBody" class="p-5 space-y-4">
+        <div class="grid grid-cols-1 gap-4">
+          
 
           <div class="p-4 rounded-xl bg-zinc-50 dark:bg-[#0D1117] border border-zinc-200/80 dark:border-zinc-800 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100">🔥 최근 다채널 섭외 대세 게스트</h3>
-              <span class="text-[11px] text-zinc-500">최근 3개월 2곳 이상 출연</span>
-            </div>
-            <div id="trendingGuestsList" class="space-y-2.5"></div>
+            <h3 class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100">최근 성과를 만든 영상</h3>
+            <p class="text-[11px] text-zinc-500">최근 7일 조회수와 주제 반응을 함께 확인해.</p>
+            <div id="trendRecentVideos" class="space-y-2.5"></div>
           </div>
         </div>
 
-        <!-- Viewer Questions & Topic Requests (Categorized + One-Click Action!) -->
+        <details class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0D1117] p-3">
+          <summary class="cursor-pointer text-xs font-bold text-zinc-600 dark:text-zinc-300">검색 메타데이터 보기 · 인기 해시태그 / 유튜브 태그</summary>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3">
+            <div class="space-y-2"><h4 class="text-[11px] font-bold text-zinc-500">인기 해시태그</h4><div id="trendHashtags" class="flex flex-wrap gap-1.5"></div></div>
+            <div class="space-y-2"><h4 class="text-[11px] font-bold text-zinc-500">유튜브 영상 태그</h4><div id="trendYtTags" class="flex flex-wrap gap-1.5"></div></div>
+          </div>
+        </details>
+
         <div class="p-4 rounded-xl bg-zinc-50 dark:bg-[#0D1117] border border-zinc-200/80 dark:border-zinc-800 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <h3 class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100">🙋 시청자 후속 질문 · 소재/게스트 요청</h3>
-              <span id="questionCountBadge" class="text-[11px] font-mono text-zinc-400"></span>
-            </div>
-            <div class="flex items-center bg-zinc-200/70 dark:bg-zinc-800 rounded-lg p-0.5 text-[11px]">
-              <button type="button" id="qTabAll" onclick="setQuestionFilter('all')" class="px-2.5 py-0.5 rounded-md font-semibold transition">전체</button>
-              <button type="button" id="qTabRequest" onclick="setQuestionFilter('request')" class="px-2.5 py-0.5 rounded-md font-medium transition">🙋 주제 요청</button>
-              <button type="button" id="qTabGuest" onclick="setQuestionFilter('guest_req')" class="px-2.5 py-0.5 rounded-md font-medium transition">🎤 게스트 요청</button>
-              <button type="button" id="qTabCuriosity" onclick="setQuestionFilter('curiosity')" class="px-2.5 py-0.5 rounded-md font-medium transition">❓ 호기심 질문</button>
-            </div>
-          </div>
-          <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mb-2">물음표·좋아요 수만으로 고르지 않고, 실제로 원리·배경·차이를 묻거나 후속 소재를 요청한 댓글을 우선 추렸어.</p>
-          <div id="viewerQuestionsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== (3) 신선한 주제 발굴 & 소재·게스트 중복 체크 ==================== -->
-    <section id="sec-radar" class="scroll-anchor bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl overflow-hidden editorial-section">
-      <div onclick="togglePanel('radar')" class="w-full flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 bg-zinc-50/80 dark:bg-[#171D25] border-b border-zinc-200/80 dark:border-zinc-800 cursor-pointer hover:bg-zinc-100/70 dark:hover:bg-[#1C232D] transition">
-        <div class="flex flex-wrap items-center gap-2 min-w-0">
-          <span class="text-base">💡</span>
-          <h2 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-zinc-950 dark:text-white">신선한 주제 발굴 & 소재 · 게스트 중복 체크</h2>
-          <span id="radarStatusHint" class="text-xs text-zinc-500 dark:text-zinc-400 truncate">타 채널 1~2곳에서만 터진 잡지사 미방송 블루오션 소재 + 실시간 중복 검색</span>
-        </div>
-        <span id="radarChevron" class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 select-none shrink-0">접기 ▲</span>
-      </div>
-
-      <div id="radarBody" class="p-5 space-y-5">
-        <!-- Fresh Blue-Ocean Topics Deck -->
-        <div class="space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xs font-extrabold text-teal-800 dark:text-teal-300">✨ 지금 잡지사가 선점하기 좋은 신선한 주제 (잡지사 미방송 · 1~2곳만 급상승)</h3>
-            <span id="freshTopicsCount" class="text-[11px] font-mono text-zinc-400"></span>
+            <h3 class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100">🚀 놓친 채널 · 요즘 뜨는 지식·교양 채널</h3>
+            <span class="text-[11px] text-zinc-500">최근 30일 대표 영상 · 주간 고조회수 영상은 위 목록</span>
           </div>
-          <div id="freshTopicsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
-        </div>
-
-        <!-- Duplicate & Blue Ocean Search -->
-        <div class="pt-4 border-t border-zinc-200/80 dark:border-zinc-800 space-y-3.5">
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <div class="relative flex-1">
-              <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
-              </svg>
-              <input
-                type="text"
-                id="radarInput"
-                oninput="runDuplicateRadar(this.value)"
-                placeholder="기획 중인 주제나 게스트 이름을 입력하세요 (경쟁 채널 40곳 + 잡지사 600편 동시 대조)"
-                class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#0C1015] border border-zinc-200 dark:border-zinc-700 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 transition"
-              />
-              <button id="clearRadarBtn" onclick="clearRadarInput()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-white text-xs">✕</button>
-            </div>
-            <button type="button" onclick="openAiPitchForRadar()" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-white text-xs font-bold shrink-0 transition shadow-sm">
-              ✨ 이 소재로 잡지사 기획안 뽑기
-            </button>
-          </div>
-
-          <div id="radarQuickChips" class="flex flex-wrap items-center gap-1.5 text-xs"></div>
-
-          <div id="radarResultWrap" class="hidden space-y-3.5 pt-1">
-            <div id="radarVerdictBanner" class="p-4 rounded-xl border text-[13px] leading-relaxed"></div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div class="p-4 rounded-xl bg-zinc-50 dark:bg-[#0D1117] border border-zinc-200/80 dark:border-zinc-800 space-y-2.5">
-                <div class="flex items-center justify-between">
-                  <h3 class="text-xs font-bold text-zinc-900 dark:text-zinc-100">경쟁 채널 최근 영상</h3>
-                  <span id="radarCompCount" class="font-mono text-xs font-semibold text-zinc-500"></span>
-                </div>
-                <div id="radarCompList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
-              </div>
-              <div class="p-4 rounded-xl bg-teal-50/50 dark:bg-teal-950/20 border border-teal-200/70 dark:border-teal-900/50 space-y-2.5">
-                <div class="flex items-center justify-between">
-                  <h3 class="text-xs font-bold text-teal-900 dark:text-teal-300">📚 이강민의 잡지사 기존 아카이브</h3>
-                  <span id="radarOwnCount" class="font-mono text-xs font-semibold text-teal-700 dark:text-teal-400"></span>
-                </div>
-                <div id="radarOwnList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
-              </div>
-            </div>
-          </div>
+          <div id="trendRisingChannels" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
         </div>
       </div>
     </section>
-
-    <!-- ==================== (4) 시의성 기획 달력 (D+7 이후) & 잡지사 구작 재가공 ==================== -->
+    <!-- ==================== (5) 시의성 기획 달력 ==================== -->
     <section id="sec-calendar" class="scroll-anchor bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl overflow-hidden editorial-section">
       <div onclick="togglePanel('calendar')" class="w-full flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 bg-zinc-50/80 dark:bg-[#171D25] border-b border-zinc-200/80 dark:border-zinc-800 cursor-pointer hover:bg-zinc-100/70 dark:hover:bg-[#1C232D] transition">
         <div class="flex flex-wrap items-center gap-2 min-w-0">
           <span class="text-base">📅</span>
-          <h2 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-zinc-950 dark:text-white">시의성 기획 달력 (최소 1주 뒤) & 잡지사 구작 재가공</h2>
+          <h2 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-zinc-950 dark:text-white">시의성 기획 달력 · 제작 리드타임 1~8주</h2>
           <span id="calendarPreview" class="text-xs font-semibold text-orange-600 dark:text-orange-400 truncate"></span>
         </div>
         <span id="calendarChevron" class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 select-none shrink-0">접기 ▲</span>
       </div>
 
-      <div id="calendarBody" class="p-5 grid grid-cols-1 xl:grid-cols-12 gap-5">
-        <div class="xl:col-span-7 space-y-3">
+      <div id="calendarBody" class="p-5 grid grid-cols-1 gap-5">
+        <div class="xl:col-span-12 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <h3 class="text-xs font-bold text-zinc-700 dark:text-zinc-300">제작 리드타임 반영 일정 · 1~8주 뒤</h3>
@@ -390,17 +380,11 @@
           </div>
         </div>
 
-        <div class="xl:col-span-5 space-y-3 xl:border-l xl:border-zinc-200 dark:xl:border-zinc-800 xl:pl-5">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xs font-bold text-teal-800 dark:text-teal-300">♻️ 엄선된 잡지사 구작 재가공 (제목 직접 일치)</h3>
-            <span id="repackageCountBadge" class="text-[11px] font-mono text-zinc-400"></span>
-          </div>
-          <div id="repackageList" class="space-y-2.5 max-h-[390px] overflow-y-auto pr-1"></div>
-        </div>
+        
       </div>
     </section>
 
-    <!-- ==================== (5) 분야별 채널 보드 (카테고리별 10개) ==================== -->
+    <!-- ==================== 기타: 분야별 채널 보드 ==================== -->
     <section id="sec-board" class="scroll-anchor bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl p-3.5 shadow-sm">
       <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
         <div id="categoryTabs" class="flex flex-wrap items-center gap-1"></div>
@@ -447,62 +431,129 @@
       </div>
     </section>
 
-    <!-- ==================== (6) 트렌드 & 요즘 뜨는 채널 ==================== -->
-    <section id="sec-trends" class="scroll-anchor bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl overflow-hidden editorial-section">
-      <div onclick="togglePanel('trends')" class="w-full flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 bg-zinc-50/80 dark:bg-[#171D25] border-b border-zinc-200/80 dark:border-zinc-800 cursor-pointer hover:bg-zinc-100/70 dark:hover:bg-[#1C232D] transition">
+    <section id="sec-radar" class="scroll-anchor bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl overflow-hidden editorial-section">
+      <div onclick="togglePanel('radar')" class="w-full flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 bg-zinc-50/80 dark:bg-[#171D25] border-b border-zinc-200/80 dark:border-zinc-800 cursor-pointer hover:bg-zinc-100/70 dark:hover:bg-[#1C232D] transition">
         <div class="flex flex-wrap items-center gap-2 min-w-0">
-          <span class="text-base">📈</span>
-          <h2 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-zinc-950 dark:text-white">트렌드</h2>
-          <span id="trendsPreview" class="text-xs font-semibold text-orange-600 dark:text-orange-400 truncate max-w-lg hidden md:inline"></span>
+          <span class="text-base">💡</span>
+          <h2 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-zinc-950 dark:text-white">주제 중복 확인 · 경쟁작/잡지사 아카이브 검색</h2>
+          <span id="radarStatusHint" class="text-xs text-zinc-500 dark:text-zinc-400 truncate">주제와 게스트가 최근 경쟁작·기존 방송과 얼마나 겹치는지 확인</span>
         </div>
-        <span id="trendsChevron" class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 select-none shrink-0">접기 ▲</span>
+        <span id="radarChevron" class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 select-none shrink-0">접기 ▲</span>
       </div>
-      <div id="trendsBody" class="p-5 space-y-4">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="p-4 rounded-xl bg-orange-50/50 dark:bg-orange-950/15 border border-orange-200/70 dark:border-orange-900/40 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100">🔥 최근 반응이 좋은 구체적 주제</h3>
-              <div class="flex items-center gap-1.5">
-                <span class="text-[10px] text-zinc-400">주제 순위</span>
-                <div class="flex items-center bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-700 rounded-lg p-0.5 text-[10px]">
-                  <button id="btnTrendWeekly" type="button" onclick="setTrendPeriod('weekly')" class="px-2 py-1 rounded-md font-bold">7일</button>
-                  <button id="btnTrendMonthly" type="button" onclick="setTrendPeriod('monthly')" class="px-2 py-1 rounded-md font-semibold">30일</button>
+
+      <div id="radarBody" class="p-5 space-y-5">
+        <div class="space-y-3.5">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+              <input
+                type="text"
+                id="radarInput"
+                oninput="runDuplicateRadar(this.value)"
+                placeholder="기획 주제나 게스트 이름 입력 (경쟁 채널 + 잡지사 기존 아카이브 대조)"
+                class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#0C1015] border border-zinc-200 dark:border-zinc-700 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 transition"
+              />
+              <button id="clearRadarBtn" onclick="clearRadarInput()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-white text-xs">✕</button>
+            </div>
+            <button type="button" onclick="openAiPitchForRadar()" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-white text-xs font-bold shrink-0 transition shadow-sm">
+              ✨ 이 소재로 잡지사 기획안 뽑기
+            </button>
+          </div>
+
+          <div id="radarQuickChips" class="flex flex-wrap items-center gap-1.5 text-xs"></div>
+
+          <div id="radarResultWrap" class="hidden space-y-3.5 pt-1">
+            <div id="radarVerdictBanner" class="p-4 rounded-xl border text-[13px] leading-relaxed"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-zinc-50 dark:bg-[#0D1117] border border-zinc-200/80 dark:border-zinc-800 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xs font-bold text-zinc-900 dark:text-zinc-100">경쟁 채널 최근 영상</h3>
+                  <span id="radarCompCount" class="font-mono text-xs font-semibold text-zinc-500"></span>
                 </div>
+                <div id="radarCompList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+              </div>
+              <div class="p-4 rounded-xl bg-teal-50/50 dark:bg-teal-950/20 border border-teal-200/70 dark:border-teal-900/50 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h3 class="text-xs font-bold text-teal-900 dark:text-teal-300">📚 이강민의 잡지사 기존 아카이브</h3>
+                  <span id="radarOwnCount" class="font-mono text-xs font-semibold text-teal-700 dark:text-teal-400"></span>
+                </div>
+                <div id="radarOwnList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
               </div>
             </div>
-            <div class="text-[10px] text-zinc-500 -mt-1">제목 조각은 제외하고, 조회 규모·동종 포맷 대비 성과·여러 영상과 채널에서 반복된 정도를 함께 반영해.</div>
-            <div id="trendHighTopics" class="space-y-2.5 max-h-[560px] overflow-y-auto pr-1"></div>
           </div>
-
-          <div class="p-4 rounded-xl bg-zinc-50 dark:bg-[#0D1117] border border-zinc-200/80 dark:border-zinc-800 space-y-3">
-            <h3 class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100">최근 성과를 만든 영상</h3>
-            <p class="text-[11px] text-zinc-500">최근 7일 조회수와 주제 반응을 함께 확인해.</p>
-            <div id="trendRecentVideos" class="space-y-2.5"></div>
-          </div>
-        </div>
-
-        <details class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#0D1117] p-3">
-          <summary class="cursor-pointer text-xs font-bold text-zinc-600 dark:text-zinc-300">검색 메타데이터 보기 · 인기 해시태그 / 유튜브 태그</summary>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3">
-            <div class="space-y-2"><h4 class="text-[11px] font-bold text-zinc-500">인기 해시태그</h4><div id="trendHashtags" class="flex flex-wrap gap-1.5"></div></div>
-            <div class="space-y-2"><h4 class="text-[11px] font-bold text-zinc-500">유튜브 영상 태그</h4><div id="trendYtTags" class="flex flex-wrap gap-1.5"></div></div>
-          </div>
-        </details>
-
-        <div class="p-4 rounded-xl bg-zinc-50 dark:bg-[#0D1117] border border-zinc-200/80 dark:border-zinc-800 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100">🚀 놓친 채널 · 요즘 뜨는 지식·교양 채널</h3>
-            <span class="text-[11px] text-zinc-500">최근 30일 대표 영상 · 주간 고조회수 영상은 위 목록</span>
-          </div>
-          <div id="trendRisingChannels" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
         </div>
       </div>
     </section>
+
+    <!-- ==================== (8) 게스트 레이더 & 시청자 질문 (하단 배치 · 기본 접힘) ==================== -->
+    <section id="sec-guests" class="scroll-anchor bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl overflow-hidden editorial-section">
+      <div onclick="togglePanel('guests')" class="w-full flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 bg-zinc-50/80 dark:bg-[#171D25] border-b border-zinc-200/80 dark:border-zinc-800 cursor-pointer hover:bg-zinc-100/70 dark:hover:bg-[#1C232D] transition">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <span class="text-base">🎤</span>
+          <h2 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-zinc-950 dark:text-white">게스트 레이더 & 시청자 질문 · 소재 요청</h2>
+          <span id="guestPreview" class="text-xs font-semibold text-teal-700 dark:text-teal-400 truncate"></span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0" onclick="event.stopPropagation()">
+          <button data-admin-only type="button" onclick="openGuestsRegistryModal()" class="px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300 text-[11px] font-bold hover:bg-teal-100 transition">
+            📋 기출연 명단 (<span id="ownGuestBadgeCount">0</span>명)
+          </button>
+          <span id="guestsChevron" onclick="togglePanel('guests')" class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 select-none cursor-pointer px-1">접기 ▲</span>
+        </div>
+      </div>
+
+      <div id="guestsBody" class="p-5 space-y-5">
+        <!-- Guest Category Filter -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs" id="guestCatFilterBar"></div>
+          <span class="text-[11px] text-zinc-500">이미 잡지사에 출연했던 분은 관리자 모드에서 <strong>[✓ 출연함]</strong>을 누르면 즉시 제외됩니다</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-teal-50/50 dark:bg-teal-950/20 border border-teal-200/70 dark:border-teal-900/50 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-extrabold text-teal-900 dark:text-teal-300">✨ 잡지사 미출연 · 타 채널 검증 게스트</h3>
+              <span class="text-[11px] text-zinc-500">기출연 명단 + 확보된 잡지사 아카이브 자동 대조</span>
+            </div>
+            <div id="untappedGuestsList" class="space-y-2.5"></div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-zinc-50 dark:bg-[#0D1117] border border-zinc-200/80 dark:border-zinc-800 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100">🔥 최근 다채널 섭외 대세 게스트</h3>
+              <span class="text-[11px] text-zinc-500">최근 3개월 2곳 이상 출연</span>
+            </div>
+            <div id="trendingGuestsList" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Viewer Questions & Topic Requests (Categorized + One-Click Action!) -->
+        <div class="p-4 rounded-xl bg-zinc-50 dark:bg-[#0D1117] border border-zinc-200/80 dark:border-zinc-800 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <h3 class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100">🙋 시청자 후속 질문 · 소재/게스트 요청</h3>
+              <span id="questionCountBadge" class="text-[11px] font-mono text-zinc-400"></span>
+            </div>
+            <div class="flex items-center bg-zinc-200/70 dark:bg-zinc-800 rounded-lg p-0.5 text-[11px]">
+              <button type="button" id="qTabAll" onclick="setQuestionFilter('all')" class="px-2.5 py-0.5 rounded-md font-semibold transition">전체</button>
+              <button type="button" id="qTabRequest" onclick="setQuestionFilter('request')" class="px-2.5 py-0.5 rounded-md font-medium transition">🙋 주제 요청</button>
+              <button type="button" id="qTabGuest" onclick="setQuestionFilter('guest_req')" class="px-2.5 py-0.5 rounded-md font-medium transition">🎤 게스트 요청</button>
+              <button type="button" id="qTabCuriosity" onclick="setQuestionFilter('curiosity')" class="px-2.5 py-0.5 rounded-md font-medium transition">❓ 호기심 질문</button>
+            </div>
+          </div>
+          <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mb-2">물음표·좋아요 수만으로 고르지 않고, 실제로 원리·배경·차이를 묻거나 후속 소재를 요청한 댓글을 우선 추렸어.</p>
+          <div id="viewerQuestionsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== (3) 신선한 주제 발굴 & 소재·게스트 중복 체크 ==================== -->
   </main>
 
   <!-- Footer -->
   <footer class="max-w-[1520px] mx-auto px-4 sm:px-7 py-6 mt-4 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400">
-    <p>잡지사 편집국 · 41개 지식·교양 경쟁 분석 · 게스트·시청자 질문·신선한 주제·구작 재가공</p>
+    <p>잡지사 편집국 · 41개 지식·교양 경쟁 분석 · 주제 기획·타 채널 성과·기존 촬영분 재발굴·게스트 검증</p>
     <p class="tabular-nums text-[11px] text-zinc-400/80 dark:text-zinc-500">개선 의견 · 이예찬 <a href="sms:010-4918-5181" class="hover:underline">010-4918-5181</a></p>
   </footer>
 
@@ -698,7 +749,7 @@
       <div class="p-5">
         <div id="aiLoading" class="py-10 text-center space-y-2">
           <div class="inline-block w-6 h-6 border-2 border-teal-600 dark:border-teal-300 border-t-transparent rounded-full animate-spin"></div>
-          <p class="text-xs font-medium text-zinc-600 dark:text-zinc-300">경쟁 채널 데이터와 달력 시의성을 분석하고 있습니다...</p>
+          <p class="text-xs font-medium text-zinc-600 dark:text-zinc-300">입력한 주제와 직접 관련된 자료·전문가·기존 촬영분을 찾고 있습니다...</p>
         </div>
         <div id="aiContent" class="hidden space-y-3 text-sm leading-relaxed text-zinc-800 dark:text-zinc-200"></div>
         <div class="mt-5 pt-3.5 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
@@ -788,7 +839,7 @@
       hiddenCal: 'zapzisa_desk_v2_hidden_cal',
       pins: 'zapzisa_desk_v1_pins',
       collapsedCats: 'zapzisa_desk_v1_collapsed_cats',
-      panelCollapse: 'zapzisa_desk_v2_panels',
+      panelCollapse: 'zapzisa_desk_v3_panels',
       theme: 'zapzisa_desk_v1_theme',
       ytKey: 'zapzisa_desk_ytkey_v1',
       geminiKey: 'zapzisa_desk_geminikey_v1',
@@ -826,7 +877,7 @@
     let hiddenCalIds = new Set();
     let pinnedIds = new Set();
     let collapsedCats = new Set();
-    let panelCollapsed = { top10: false, guests: false, radar: true, calendar: false, trends: false };
+    let panelCollapsed = { top10: false, guests: true, radar: true, calendar: false, trends: false };
 
     let activeCategory = 'all';
     let viewMode = 'categories';
@@ -844,6 +895,7 @@
     let currentDetailVideoId = '';
     let currentDetailObj = null;
     let currentAiTopic = '';
+    const COMPETITOR_HOST_BLOCKLIST = new Set(['오승훈']); // 사용자가 지정한 경쟁 프로그램 진행자 제외
     let cachedAiPitchText = '';
     let lastRemoved = null;
     let showHiddenFakeResults = false;
@@ -1134,6 +1186,7 @@
       if (radarQuery) runDuplicateRadar(radarQuery);
       renderEditorialCalendar();
       renderRepackageList();
+      searchOwnArchiveForTopic(document.getElementById('archiveSearchInput')?.value || '');
       renderCategoryTabs();
       renderViewButtons();
       renderActiveFilters();
@@ -1161,15 +1214,14 @@
         document.getElementById('kpiBreakoutSub').textContent = '구독자·영상 형식 보정 1위';
       }
 
-      const ownGuestSet = getAllKnownOwnGuestsSet();
-      const untapped = (analyticsData?.guestRadar?.untapped || []).filter(g => !ownGuestSet.has(g.name));
-      document.getElementById('kpiOwnGuestCount').textContent = `기출연 ${ownGuestSet.size}명`;
-      document.getElementById('kpiGuestVal').textContent = untapped.length
-        ? `${untapped.slice(0, 3).map(g => g.name).join(', ')}`
-        : '싱크 후 미출연 추천';
-      document.getElementById('kpiGuestSub').textContent = untapped.length
-        ? `미출연 추천 ${untapped.length}명 · 질문 ${(analyticsData?.viewerQuestions || []).length}건`
-        : '기출연 명단 자동 제외';
+      const ownArchiveCount = Object.values(analyticsData?.ownArchive || {}).filter(r => r?.videoId).length;
+      const reusableCount = getOwnArchiveCandidates('', 999).length;
+      const archiveCountEl = document.getElementById('kpiArchiveCount');
+      const archiveValEl = document.getElementById('kpiArchiveVal');
+      const archiveSubEl = document.getElementById('kpiArchiveSub');
+      if (archiveCountEl) archiveCountEl.textContent = `${reusableCount}편 탐색 가능`;
+      if (archiveValEl) archiveValEl.textContent = ownArchiveCount ? `${ownArchiveCount}편 보관` : '아카이브 싱크 대기';
+      if (archiveSubEl) archiveSubEl.textContent = '이미 촬영한 본편에서 쇼츠 후보 재발굴';
 
       const upEv = getCalendarEventsWithDays().filter(e => e.daysUntil >= 7 && !hiddenCalIds.has(e.id)).sort((a, b) => a.daysUntil - b.daysUntil)[0];
       if (upEv) {
@@ -1335,8 +1387,8 @@
       const filterByCat = (arr) => guestCategoryFilter === 'all' ? arr : arr.filter(g => g.category === guestCategoryFilter);
 
       // Exclude any guest in manualOwnGuests immediately!
-      const untapped = filterByCat((analyticsData?.guestRadar?.untapped || []).filter(g => !ownGuestSet.has(g.name)));
-      const trending = filterByCat(analyticsData?.guestRadar?.trending || []);
+      const untapped = filterByCat((analyticsData?.guestRadar?.untapped || []).filter(g => !ownGuestSet.has(g.name) && !COMPETITOR_HOST_BLOCKLIST.has(g.name)));
+      const trending = filterByCat((analyticsData?.guestRadar?.trending || []).filter(g => !COMPETITOR_HOST_BLOCKLIST.has(g.name)));
 
       const prevEl = document.getElementById('guestPreview');
       if (prevEl) {
@@ -1703,6 +1755,95 @@
       }
     }
 
+    const ARCHIVE_TOPIC_STOPWORDS = new Set(['왜', '어떻게', '무엇', '무슨', '어떤', '정말', '진짜', '이유', '비밀', '역사', '이야기', '알아보자', '알아보는', '그리고', '대한', '대해', '관한', '관련', '하는', '했던', '에서', '에게', '으로', '부터', '까지', '그것', '이것', '추천', '추천해줘', '추천해주세요', '해줘', '해주세요', '해줄래', '해줄래요', '기획', '기획안', '주제', '방송', '프로그램', '패널', '게스트', '출연자', '전문가', '섭외', '누가', '사람', '인터뷰']);
+
+    function getPlanningTopicTerms(topic) {
+      const raw = String(topic || '').trim().toLowerCase();
+      if (!raw) return [];
+      const compact = raw.replace(/\s+/g, ' ');
+      const parts = compact.split(/[^\p{L}\p{N}]+/u).map(x => x.trim()).filter(x => x.length >= 2 && !ARCHIVE_TOPIC_STOPWORDS.has(x));
+      const terms = [...new Set([compact, ...parts])].filter(x => x.length >= 2 && !ARCHIVE_TOPIC_STOPWORDS.has(x));
+      return terms.slice(0, 12);
+    }
+
+    function getArchiveTimecodes(rawDescription) {
+      const lines = String(rawDescription || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+      const out = [];
+      for (const line of lines) {
+        const m = line.match(/^(\d{1,2}:\d{2}(?::\d{2})?)\s+(.+)$/);
+        if (!m) continue;
+        const p = m[1].split(':').map(Number);
+        const seconds = p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1];
+        out.push({ time: m[1], seconds, label: m[2].slice(0, 140) });
+      }
+      return out;
+    }
+
+    function getOwnArchiveCandidates(topic = '', limit = 10) {
+      const terms = getPlanningTopicTerms(topic);
+      const archive = Object.values(analyticsData?.ownArchive || {});
+      const todayMs = Date.now();
+      const rows = [];
+      for (const r of archive) {
+        if (!r?.videoId || !r?.publishedDate) continue;
+        const publishedMs = Date.parse(`${r.publishedDate}T00:00:00Z`);
+        const ageDays = Number.isFinite(publishedMs) ? Math.floor((todayMs - publishedMs) / 86400000) : 0;
+        if (ageDays < 14) continue; // 이미 공개된 영상 중 최소 2주 지난 구작 위주
+        const hay = [r.title, r.rawDescription, ...(r.keywords || []), ...(r.hashtags || []), ...(r.ytTags || []), ...(r.guests || [])].join(' ').toLowerCase();
+        const hits = terms.filter(t => hay.includes(t));
+        if (terms.length && !hits.length) continue;
+        const chapters = getArchiveTimecodes(r.rawDescription);
+        const matchedChapters = terms.length ? chapters.filter(c => terms.some(t => c.label.toLowerCase().includes(t))) : [];
+        const titleHits = terms.filter(t => String(r.title || '').toLowerCase().includes(t)).length;
+        const score = terms.length
+          ? (titleHits * 10) + (hits.length * 3) + (matchedChapters.length * 4) + Math.log10(Math.max(Number(r.viewCount || 0), 1))
+          : Math.log10(Math.max(Number(r.viewCount || 0), 1)) * 10 + Math.min(ageDays / 60, 10);
+        rows.push({
+          videoId: r.videoId, title: r.title || '', publishedDate: r.publishedDate, ageDays,
+          viewCount: Number(r.viewCount || 0), duration: r.duration || '', guests: r.guests || [],
+          topicMatchTerms: hits, topicMatchScore: Number(score.toFixed(2)),
+          timecodes: (terms.length ? matchedChapters : chapters).slice(0, 8),
+          matchedTimecodes: matchedChapters.length
+        });
+      }
+      rows.sort((a, b) => b.topicMatchScore - a.topicMatchScore || b.viewCount - a.viewCount);
+      return rows.slice(0, limit);
+    }
+
+    function searchOwnArchiveForTopic(topic = '') {
+      const query = String(topic || '').trim();
+      const input = document.getElementById('archiveSearchInput');
+      if (input && input.value !== query) input.value = query;
+      const listEl = document.getElementById('archiveReuseList');
+      if (!listEl) return [];
+      const rows = getOwnArchiveCandidates(query, 10);
+      if (!rows.length) {
+        listEl.innerHTML = `<div class="col-span-full p-4 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 text-xs text-zinc-500">${query ? `‘${escapeHtml(query)}’와 직접 연결되는 기존 촬영 영상이나 타임코드를 찾지 못했어. 관련 없는 구작은 추천하지 않을게.` : '아카이브에 공개된 지 2주 이상 지난 영상이 없습니다.'}</div>`;
+        return rows;
+      }
+      listEl.innerHTML = rows.map(r => `
+        <article class="p-3 rounded-xl bg-zinc-50 dark:bg-[#0D1117] border border-zinc-200 dark:border-zinc-800 flex gap-3 min-w-0">
+          <a href="https://www.youtube.com/watch?v=${escapeHtml(r.videoId)}" target="_blank" rel="noopener noreferrer" class="w-28 shrink-0">
+            <img src="https://i.ytimg.com/vi/${escapeHtml(r.videoId)}/mqdefault.jpg" alt="" loading="lazy" class="w-full aspect-video rounded-lg object-cover bg-zinc-800" />
+          </a>
+          <div class="min-w-0 flex-1">
+            <a href="https://www.youtube.com/watch?v=${escapeHtml(r.videoId)}" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100 hover:underline line-clamp-2">${escapeHtml(r.title)}</a>
+            <div class="text-[10px] text-zinc-500 mt-1">${escapeHtml(formatShortDate(r.publishedDate))} · ${escapeHtml(formatViewCount(r.viewCount))} · ${(r.guests || []).length ? `출연 ${escapeHtml(r.guests.join(', '))}` : '출연자 미기록'}</div>
+            ${r.timecodes.length ? `<div class="mt-2 flex flex-wrap gap-1">${r.timecodes.slice(0, 5).map(c => `<a href="https://www.youtube.com/watch?v=${escapeHtml(r.videoId)}&t=${c.seconds}s" target="_blank" rel="noopener noreferrer" class="px-1.5 py-1 rounded bg-white dark:bg-[#171D25] border border-zinc-200 dark:border-zinc-700 text-[10px] text-zinc-600 dark:text-zinc-300 hover:border-teal-500">${escapeHtml(c.time)} ${escapeHtml(c.label.slice(0, 32))}</a>`).join('')}</div>` : `<div class="text-[10px] text-zinc-400 mt-2">${query ? '영상 메타데이터는 일치하지만 주제와 직접 맞는 챕터 타임코드는 확인되지 않음' : '설명란에 챕터 타임코드 없음'}</div>`}
+            <div class="mt-2 flex items-center justify-between gap-2"><span class="text-[10px] text-teal-700 dark:text-teal-400">${query ? `주제 일치 ${r.topicMatchTerms.length}개` : '기존 영상 인기순 후보'}</span><button type="button" onclick="openAiPitchModal('${escapeJsSingle(query || r.title)}')" class="text-[10px] font-bold text-teal-700 dark:text-teal-400 hover:underline">이 소재로 기획안</button></div>
+          </div>
+        </article>
+      `).join('');
+      return rows;
+    }
+
+    function submitTopPlan() {
+      const topic = (document.getElementById('topPlanningTopic')?.value || '').trim();
+      if (!topic) { showToast('먼저 기획할 주제를 입력해 주세요.'); return; }
+      searchOwnArchiveForTopic(topic);
+      openAiPitchModal(topic);
+    }
+
     function renderRepackageList() {
       const listEl = document.getElementById('repackageList');
       const cntEl = document.getElementById('repackageCountBadge');
@@ -1711,7 +1852,7 @@
 
       if (!items.length) {
         listEl.innerHTML = `<div class="p-4 rounded-xl bg-teal-50/50 dark:bg-teal-950/20 border border-dashed border-teal-300 dark:border-teal-800 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
-          억지 매칭을 막기 위해 <strong>최소 1주 뒤(D+7~56) 시의성 일정</strong> 또는 <strong>경쟁작 급상승 핵심 소재</strong>가 <strong>잡지사 구작 제목에 직접 일치</strong>할 때만 추천합니다. 현재 해당되는 구작이 없거나 싱크 대기 중입니다.
+          주제와 직접 연결되는 잡지사 기존 영상만 추천합니다. 관련 구작이 없으면 억지로 비슷한 영상을 끼워 넣지 않습니다.
         </div>`;
         return;
       }
@@ -1986,16 +2127,16 @@
       const rising = tr.risingChannels || [];
 
       const prevEl = document.getElementById('trendsPreview');
-      if (prevEl) prevEl.textContent = topics.length ? `· ${trendPeriod === 'weekly' ? '최근 7일' : '최근 30일'}: ${topics.slice(0, 3).map(t => t.label).join(' · ')}` : '';
+      if (prevEl) prevEl.textContent = rising.length ? `· 최근 30일 대표 영상 확인 채널 ${rising.length}곳` : '· 급상승 채널 집계 대기';
       ['weekly', 'monthly'].forEach(period => {
         const btn = document.getElementById(period === 'weekly' ? 'btnTrendWeekly' : 'btnTrendMonthly');
         if (btn) btn.className = trendPeriod === period ? 'px-2 py-1 rounded-md font-bold bg-zinc-900 dark:bg-teal-600 text-white' : 'px-2 py-1 rounded-md font-semibold text-zinc-500';
       });
 
       const tEl = document.getElementById('trendHighTopics');
-      if (!topics.length) {
+      if (tEl && !topics.length) {
         tEl.innerHTML = '<p class="text-xs text-zinc-400 py-3">해당 기간에 기준을 통과한 구체적 주제가 아직 없어. 일반 단어를 억지로 순위에 넣지 않았어.</p>';
-      } else {
+      } else if (tEl) {
         const maxScore = Math.max(...topics.map(x => Number(x.trendScore || 1)), 1);
         tEl.innerHTML = topics.slice(0, 18).map((t, i) => {
           const pct = Math.max(12, Math.round((Number(t.trendScore || 1) / maxScore) * 100));
@@ -2161,6 +2302,19 @@
     }
     function closeAiPitchModal() { document.getElementById('aiPitchModal').classList.add('hidden'); }
 
+    function findTopicRelatedRows(topic, rows, getText, limit = 8) {
+      const terms = getPlanningTopicTerms(topic);
+      if (!terms.length) return [];
+      return (rows || []).map(row => {
+        const hay = String(getText(row) || '').toLowerCase();
+        const hits = terms.filter(t => hay.includes(t));
+        return { row, hits };
+      }).filter(x => x.hits.length > 0)
+        .sort((a, b) => b.hits.length - a.hits.length)
+        .slice(0, limit)
+        .map(x => ({ ...x.row, matchedTerms: x.hits }));
+    }
+
     async function generateAiPitch(topic = '') {
       const loading = document.getElementById('aiLoading');
       const content = document.getElementById('aiContent');
@@ -2169,30 +2323,90 @@
 
       const nowStamp = document.getElementById('clockDisplay')?.textContent || '';
       const ownGuestSet = getAllKnownOwnGuestsSet();
+      const guestPool = (analyticsData?.guestRadar?.untapped || [])
+        .filter(g => !ownGuestSet.has(g.name) && !COMPETITOR_HOST_BLOCKLIST.has(g.name));
+      const archiveCandidates = getOwnArchiveCandidates(topic, 12);
+      const trendPool = [
+        ...(analyticsData?.trends?.highTopics || []),
+        ...(analyticsData?.trends?.highTopicsWeekly || []),
+        ...(analyticsData?.freshTopics || [])
+      ];
+      const relatedTrendSignals = topic
+        ? findTopicRelatedRows(topic, trendPool, r => [r.label, r.reason, r.sampleVideo?.title, ...(r.samples || []).map(s => s.title)].join(' '), 6)
+        : [];
+      const competitorPool = (analyticsData?.searchIndex || []).filter(r => !r.isOwn && r.category !== 'own');
+      const relatedCompetitorVideos = topic
+        ? findTopicRelatedRows(topic, competitorPool, r => [r.title, r.channelName, ...(r.guests || []), ...(r.keywords || [])].join(' '), 8)
+            .map(r => ({ videoId: r.videoId, title: r.title, channelName: r.channelName, publishedDate: r.publishedDate, viewCount: Number(r.viewCount || 0), breakoutRatio: Number(r.breakoutRatio || 1), guests: r.guests || [], matchedTerms: r.matchedTerms || [] }))
+        : [];
+      const relevantGuestPool = topic
+        ? findTopicRelatedRows(topic, guestPool, g => [g.name, ...(g.recentTopics || []), g.bestVideo?.title, ...(g.evidenceVideos || []).map(v => v.title)].join(' '), 12)
+        : guestPool.slice(0, 24);
+      const guestCandidates = relevantGuestPool.map(g => ({
+        name: g.name, category: g.category, channelNames: g.channelNames || [], videoCount: g.videoCount, matchedTerms: g.matchedTerms || [],
+        avgViews: g.avgViews, avgBreakout: g.avgBreakout, recentTopics: g.recentTopics || [],
+        bestVideo: g.bestVideo || null, evidenceVideos: g.evidenceVideos || (g.bestVideo ? [g.bestVideo] : [])
+      }));
       const payloadData = {
-        focusTopic: topic || '전체 주간 기획 회의',
-        upcomingCalendarD7Plus: getCalendarEventsWithDays().filter(e => e.daysUntil >= 7 && e.daysUntil <= 56 && !hiddenCalIds.has(e.id)).slice(0, 5),
-        freshTopics: (analyticsData?.freshTopics || []).slice(0, 6),
-        breakoutTop: (analyticsData?.breakoutTop || []).slice(0, 8),
-        untappedGuests: (analyticsData?.guestRadar?.untapped || []).filter(g => !ownGuestSet.has(g.name)).slice(0, 6),
-        viewerQuestions: (analyticsData?.viewerQuestions || []).slice(0, 8)
+        assignment: topic ? '사용자가 입력한 주제로 만드는 단일 주제 기획안' : '주간 편집회의',
+        focusTopic: topic || '',
+        planningRule: '입력한 주제의 적합성이 최우선. 경쟁 영상·트렌드·달력은 주제와 직접 연결될 때만 보조 근거로 사용.',
+        relatedTrendSignals,
+        relatedCompetitorVideos,
+        guestCandidates,
+        excludedPeople: ['오승훈'],
+        ownArchiveShortsCandidates: archiveCandidates,
+        upcomingCalendarD7Plus: topic
+          ? getCalendarEventsWithDays().filter(e => e.daysUntil >= 7 && e.daysUntil <= 56 && !hiddenCalIds.has(e.id) && getPlanningTopicTerms(topic).some(t => [e.title, ...(e.strictKeywords || [])].join(' ').toLowerCase().includes(t))).slice(0, 4)
+          : getCalendarEventsWithDays().filter(e => e.daysUntil >= 7 && e.daysUntil <= 56 && !hiddenCalIds.has(e.id)).slice(0, 5)
       };
 
       const systemPrompt = topic
-        ? `당신은 CBS 라디오·유튜브 교양 프로그램 〈이강민의 잡지사〉 수석 PD입니다.
-주제 '${topic}'에 대해 제공된 경쟁작·신선한 주제·달력 데이터를 참고해 아래 3개 섹션으로 기획안을 작성하세요.
-맨 첫 줄은 반드시 > 🕒 ${nowStamp} · '${topic}' 맞춤 기획안 으로 시작하세요.
-## 1. 잡지사만의 차별화 기획 앵글 3가지
-- 경쟁 채널과 겹치지 않는 흥미로운 질문/관점과 추천 유튜브 제목(후킹 문구) 포함
-## 2. 추천 게스트 유형 · 섭외 후보
-- 데이터에 있는 미출연 검증 게스트 중 어울리는 인물이 있으면 실명+출처 명시 ({{출처: 채널명 · "영상제목" | URL}})
-## 3. 시의성 타이밍(최소 1주 뒤) & 쇼츠 클립 전략`
-        : `당신은 CBS 〈이강민의 잡지사〉 수석 PD입니다. 제공된 40개 경쟁 채널 성과·신선한 주제·시청자 질문·최소 1주 뒤 달력·미출연 게스트 데이터를 바탕으로 주간 기획 회의 브리핑을 작성하세요.
-맨 첫 줄은 반드시 > 🕒 ${nowStamp} · 잡지사 편집국 주간 기획 브리핑 으로 시작하세요.
-모든 근거 영상에는 {{출처: 채널명 · 날짜 · "영상제목" | URL}} 형식으로 출처를 작게 붙이세요.
-## 1. 지금 잡지사가 선점할 신선한 블루오션 주제 Top 3
-## 2. 1~8주 뒤 시의성 달력 × 잡지사 추천 아이템
-## 3. 주목할 미출연 검증 게스트 & 시청자 질문에서 뽑은 아이템`;
+        ? `당신은 CBS 라디오·유튜브 교양 프로그램 〈이강민의 잡지사〉의 수석 기획 PD다.
+사용자가 정한 주제는 '${topic}'이다. 이 주제가 기획의 중심이며, 주제를 다른 유행 소재로 바꾸거나 연관성이 약한 주제를 끼워 넣지 마라.
+
+[가장 중요한 편집 원칙]
+1. 주제 적합성이 모든 것보다 우선이다. 먼저 '${topic}' 자체에서 시청자가 궁금해할 질문과 방송 가치부터 찾는다.
+2. 제공된 트렌드/경쟁작은 주제와 직접 관련된 항목만 참고한다. 관련 신호가 없으면 트렌드를 언급하지 말고, 억지로 유행어·인물·사건을 붙이지 않는다.
+3. 무관한 학문 분야나 소재를 단순히 '융합'한다는 이유로 연결하지 않는다. 주제와 직접 연결되는 근거가 없으면 아예 제외한다.
+4. 단순히 유명하거나 다른 채널에 자주 출연한다는 이유로 패널을 추천하지 않는다. 해당 주제에 대한 전문성·연구·저술·현장 경험이 증거로 확인되는 사람만 제안한다.
+
+[출연자·패널 안전 규칙]
+- 후보는 guestCandidates의 bestVideo/evidenceVideos 제목, 분야, 실제 다룬 주제를 확인하고 해당 주제와 맞는 경우에만 추천한다. 단어 하나가 겹치거나 recentTopics에 비슷한 말이 있다는 이유만으로 추천하지 않는다. 실제 대표 출연작이 이 주제를 실질적으로 다뤘는지 판단하라.
+- 후보를 최대 3명까지 제안하되, 각 인물마다 '주제와 맞는 이유'와 제공된 실제 출연작 근거를 써라. 조회수나 출연 횟수만으로 적합성을 주장하지 마라.
+- 적합한 후보가 없으면 '현재 추적 데이터에서는 주제 적합성이 검증된 후보를 찾지 못함'이라고 분명히 말한다. 억지로 다른 분야 인물을 끼워 넣지 않는다.
+- excludedPeople에 있는 인물은 어떤 역할로도 추천하지 않는다. 특히 오승훈은 추천 금지다.
+- MBC 경쟁 프로그램의 현직 진행자·고정 패널·앵커·캐스터는 섭외 후보로 추천하지 않는다. 이름이나 소속이 불확실하면 추천하지 말고 확인 필요라고 적는다.
+- guestCandidates에 적합한 사람이 없으면 다른 분야 후보를 억지로 고르지 않는다. 다만 주제 전문가로 널리 알려진 외부 인물을 확실히 알고 있다면 제안할 수 있으며, '외부 후보'라고 표시하고 검증되지 않은 직함·현 소속·섭외 가능성을 단정하지 않는다. 확신이 없으면 후보 없음으로 처리한다.
+
+[기존 촬영분·쇼츠 규칙]
+- ownArchiveShortsCandidates는 이미 촬영·공개된 잡지사 본편 아카이브다. 이 중 '${topic}'과 직접 맞는 것만 찾아 쇼츠 재가공 후보로 제안한다.
+- 검색어 일치는 후보를 찾기 위한 1차 단서일 뿐, 주제 적합성의 증거가 아니다. 원본 영상 제목과 일치 챕터의 문맥을 함께 보고, 주제가 중심적으로 다뤄지는지 판단하라. 잠깐 언급한 일화·농담·비유·곁가지이면 반드시 제외한다. 영상의 중심 주제가 전혀 다른데 챕터 한 줄에만 단어가 나온 경우도 제외한다.
+- 반드시 원본 영상 제목, 날짜, 링크, 실제 타임코드/챕터 제목, 해당 구간을 쇼츠로 잘라야 할 이유를 제시한다. payload에 topic과 직접 일치하는 챕터 타임코드가 없는 영상은 쇼츠 구간으로 추천하지 않는다.
+- 제공된 timecodes는 키워드가 일치한 챕터다. 키워드가 나왔다고 본문 내용이 주제라고 단정하지 말고, 원본 제목과 챕터 문맥상 중심 내용이 아니면 후보에서 제외한다. 다른 챕터를 임의로 골라 주제와 연결하지 않는다.
+- 앞으로 새로 촬영할 쇼츠 아이디어나 촬영 지시를 제안하지 않는다. 오직 이미 촬영된 본편에서 재활용할 구간만 찾는다.
+- 직접 관련된 구작 후보가 없으면 '직접 관련된 기존 촬영분 없음'이라고 말한다. 관련 없는 영상을 대체 후보로 넣지 않는다.
+
+[출력 형식]
+맨 첫 줄은 반드시 > 🕒 ${nowStamp} · '${topic}' 맞춤 기획안 으로 시작한다.
+## 1. 이 주제를 잡지사에서 다룰 이유와 차별화 앵글 3가지
+각 앵글에 핵심 질문, 진행 흐름, 유튜브 제목 후보를 포함한다. 모두 '${topic}' 안에서 나와야 한다.
+## 2. 주제 적합 패널·게스트 후보
+전문성 근거와 출연작 근거를 함께 제시한다. 검증이 안 되면 후보 없음으로 처리한다.
+## 3. 이미 촬영한 본편에서 재활용할 쇼츠 구간
+타임코드·원본 제목·구간의 훅·편집 포인트를 제시한다. 미래 촬영 아이디어는 금지한다.
+## 4. 경쟁작·시의성 참고
+관련TrendSignals/relatedCompetitorVideos/달력 중 직접 연결되는 항목만 짧게 제시한다. 관련 자료가 없으면 생략한다.`
+        : `당신은 CBS 〈이강민의 잡지사〉의 수석 기획 PD다. 제공된 데이터만으로 주간 편집회의 브리핑을 작성한다.
+트렌드 순위만 복사하지 말고, 타 채널 영상 성과·잡지사 기존 촬영분·시의성·게스트 적합성을 균형 있게 살핀다.
+게스트는 출연작 근거로 주제 적합성을 판단하며, 인기나 출연 빈도만으로 추천하지 않는다. excludedPeople의 인물과 MBC 경쟁 프로그램의 현직 진행자·고정 패널·앵커·캐스터는 추천하지 않는다.
+쇼츠 전략은 반드시 ownArchiveShortsCandidates 안의 이미 촬영된 본편에서만 찾고, 새 촬영을 제안하지 않는다. 관련 구작이 없으면 없다고 말한다.
+맨 첫 줄은 반드시 > 🕒 ${nowStamp} · 잡지사 편집국 주간 기획 브리핑 으로 시작한다.
+## 1. 다음 기획 주제 후보: 트렌드 외에 상시 교양·시청자 질문·새로운 인물/사건을 섞어 제안
+## 2. 타 채널에서 조회수가 확인된 영상과 그 성과의 이유
+## 3. 잡지사 기존 아카이브에서 다시 쓸 쇼츠 구간
+## 4. 주제 적합성이 근거로 확인되는 게스트 후보
+## 5. 1~8주 뒤 시의성 일정 중 준비할 만한 것`;
 
       try {
         const text = await callGemini({
@@ -2201,33 +2415,42 @@
         });
         cachedAiPitchText = text.trim();
         content.innerHTML = renderSimpleMd(cachedAiPitchText);
-      } catch {
-        const fresh = payloadData.freshTopics.slice(0, 3);
-        const untapped = payloadData.untappedGuests.slice(0, 3);
-        const evs = payloadData.upcomingCalendarD7Plus.slice(0, 3);
-
+      } catch (err) {
+        const evidence = relatedCompetitorVideos.slice(0, 4);
+        const archive = archiveCandidates.slice(0, 5);
+        const guests = guestCandidates.slice(0, 5);
+        const trendNote = relatedTrendSignals.slice(0, 4);
         const fallback = topic
-          ? `> 🕒 ${nowStamp} · ‘${topic}’ 기획 브리핑 (Gemini API 키 등록 시 AI 맞춤 기획안 자동 생성)
+          ? `> 🕒 ${nowStamp} · ‘${topic}’ 기획 브리핑 (Gemini API 연결 시 주제별 전문가 적합성 및 앵글 분석 생성)
 
-## 1. ‘${topic}’ 잡지사 톤 차별화 앵글
-- **일상·호기심 진입:** 누구나 궁금해하지만 제대로 설명을 들어본 적 없는 핵심 질문으로 오프닝을 여세요.
-- **역사·과학 크로스오버:** 역사적 비하인드와 최신 과학·인문 해석을 교차하면 잡지사 특유의 매거진 결이 살아납니다.
+## 1. 입력 주제
+**${topic}**
 
-## 2. 미출연 검증 게스트 참고
-${untapped.length ? untapped.map(g => `- **${g.name}:** ${(g.channelNames || []).join(', ')}에서 평균 ${formatViewCount(g.avgViews)} (${g.avgBreakout.toFixed(1)}배)`).join('\n') : '- API 설정에 Gemini 키를 입력하면 주제에 맞는 게스트군과 제목 3안을 바로 뽑아줍니다.'}`
-          : `> 🕒 ${nowStamp} · 잡지사 편집국 주간 요약 (Gemini API 키 등록 시 심층 AI 기획안 생성)
+AI 분석 전 단계에서는 입력 주제를 다른 트렌드로 대체하지 않습니다. 관련성이 확인된 자료만 아래에 표시합니다.
 
-## 1. 신선한 블루오션 주제 Top 3
-${fresh.length ? fresh.map(f => `- **#${f.label} (${f.avgBreakout.toFixed(1)}배):** ${f.reason} {{출처: ${f.sampleVideo?.channelName || ''} · "${(f.sampleVideo?.title || '').slice(0, 30)}" | https://www.youtube.com/watch?v=${f.sampleVideo?.videoId || ''}}}`).join('\n') : '- GitHub Actions 싱크 후 신선한 주제가 집계됩니다.'}
+## 2. 같은 주제의 타 채널 영상
+${evidence.length ? evidence.map(v => `- **${v.channelName} · ${v.title}** — ${formatViewCount(v.viewCount)} · ${v.publishedDate} {{출처: ${v.channelName} · "${v.title}" | https://www.youtube.com/watch?v=${v.videoId}}}`).join('\n') : '- 추적 중인 타 채널 아카이브에서 직접 관련된 영상을 찾지 못했습니다.'}
 
-## 2. 1~8주 뒤 시의성 기획 일정
-${evs.map(e => `- **${e.dateLabel} (D-${e.daysUntil}) ${e.title}:** ${e.strictKeywords.slice(0, 4).join(', ')}`).join('\n')}
+## 3. 이미 촬영한 본편에서 찾은 쇼츠 후보
+${archive.length ? archive.map(v => `- **${v.title}** (${v.publishedDate}) · ${formatViewCount(v.viewCount)} · ${(v.timecodes || []).slice(0, 4).map(c => `${c.time} ${c.label}`).join(' / ') || '타임코드 없음'} {{출처: 잡지사 아카이브 | https://www.youtube.com/watch?v=${v.videoId}}}`).join('\n') : '- 주제와 직접 연결되는 기존 촬영분을 찾지 못했습니다. 관련 없는 영상을 억지로 연결하지 않았습니다.'}
 
-## 3. 미출연 검증 게스트 추천
-${untapped.length ? untapped.map(g => `- **${g.name}:** ${(g.channelNames || []).join(', ')} (${g.avgBreakout.toFixed(1)}배 · 평균 ${formatViewCount(g.avgViews)})`).join('\n') : '- 싱크 후 미출연 검증 게스트가 자동 집계됩니다.'}`;
+## 4. 게스트 후보
+- Gemini API 연결 전에는 전문성의 의미적 적합성을 판단할 수 없어 이름을 임의 추천하지 않았습니다. 현재 데이터의 후보 수: ${guests.length}명. 특정 주제와 출연작이 직접 맞는 후보만 추려야 합니다.
 
+## 5. 관련 트렌드 참고
+${trendNote.length ? trendNote.map(t => `- ${t.label}`).join('\n') : '- 입력 주제와 직접 연결되는 트렌드 신호가 없어 트렌드는 기획에 끼워 넣지 않았습니다.'}`
+          : `> 🕒 ${nowStamp} · 잡지사 편집국 주간 요약 (Gemini API 연결 시 균형형 기획 브리핑 생성)
+
+## 1. 기획 회의
+트렌드만 반복하지 않고 타 채널 성과, 상시 교양 소재, 시청자 질문, 시의성 일정을 함께 살펴야 합니다.
+
+## 2. 기존 촬영분 쇼츠 후보
+${archive.length ? archive.map(v => `- **${v.title}** (${v.publishedDate}) · ${formatViewCount(v.viewCount)} · ${(v.timecodes || []).slice(0, 3).map(c => `${c.time} ${c.label}`).join(' / ')}`).join('\n') : '- 기존 본편 아카이브에서 후보를 찾지 못했습니다.'}
+
+## 3. 게스트 검증
+주제 적합성이 출연작 근거로 확인되는 후보만 추천해야 하므로, Gemini API 연결 전에는 실명을 자동 추천하지 않습니다.`;
         cachedAiPitchText = fallback;
-        content.innerHTML = renderSimpleMd(fallback);
+        content.innerHTML = renderSimpleMd(cachedAiPitchText);
       } finally {
         loading.classList.add('hidden');
         content.classList.remove('hidden');
