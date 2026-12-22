@@ -1352,7 +1352,7 @@ def build_analytics(
             "label": topic["label"], "category": topic["category"],
             "channelCount": topic["channelCount"], "videoCount": topic["videoCount"],
             "avgBreakout": topic["avgBreakout"], "avgViews": topic["avgViews"],
-            "reason": f"{br['channelName']}에서 {f"{int(br.get('viewCount') or 0):,}"}회 · 구독자/동종 포맷 기준 {float(br.get('breakoutRatio') or 1):.1f}배",
+            "reason": f"{br['channelName']}에서 {int(br.get('viewCount') or 0):,}회 · 구독자/동종 포맷 기준 {float(br.get('breakoutRatio') or 1):.1f}배",
             "sampleVideo": {
                 "videoId": br["videoId"], "channelName": br["channelName"], "title": br["title"],
                 "viewCount": int(br.get("viewCount") or 0), "breakoutRatio": float(br.get("breakoutRatio") or 1),
