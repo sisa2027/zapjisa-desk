@@ -1,4 +1,4 @@
-name: Sync Jabjisa Desk
+name: Sync Zapzisa Desk
 
 on:
   schedule:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: sync-jabjisa-desk
+  group: sync-zapzisa-desk
   cancel-in-progress: false
 
 jobs:
@@ -28,7 +28,7 @@ jobs:
       - name: Update channels.json & analytics.json
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
-        run: python update_jabjisa.py
+        run: python update_zapzisa.py
 
       - name: Commit and push if changed
         run: |
@@ -36,7 +36,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [[ -n "$(git status --porcelain channels.json analytics.json)" ]]; then
             git add channels.json analytics.json
-            git commit -m "chore: auto sync jabjisa channels & analytics"
+            git commit -m "chore: auto sync zapzisa channels & analytics"
             git pull --rebase origin main || true
             git push
           fi
