@@ -127,7 +127,7 @@ VAGUE_AND_STOP_WORDS = {
     "세계사", "한국사", "현대사", "고대사", "조선사", "중국사", "일본사", "미국사", "전쟁사", "과학사", "천문학", "물리학", "생물학", "인문학", "뇌과학", "우주", "국제정세", "경제위기", "한국경제", "미국경제", "중국경제", "일본경제",
     "년간", "년째", "개월", "주일", "하루", "평생", "초마다", "수억", "수천", "수백억", "천만", "만주", "명의", "명씩", "개의", "분의", "세에", "세로", "세까지", "년전", "년만",
     "클래스", "파트", "회차", "오리지널", "가이드", "라인업", "현실판", "톱", "top", "best", "next", "vs", "don", "panic", "why", "real", "take", "the", "zip", "km",
-    "쑥쑥", "반했다", "예술가", "그린", "같은", "모을", "좋아", "초저", "실력", "캐미", "유행", "숙제", "디테일", "키워드", "압도적", "놀랍지", "놀랍지만", "장난아니네",
+    "쑥쑥", "반했다", "예술가", "그린", "같은", "모을", "좋아", "초저", "실력", "캐미", "유행", "숙제", "디테일", "키워드", "압도적", "놀랍지", "놀랍지만", "장난아니네", "사로잡", "심지어", "눈을", "척박한", "가톨릭", "반을", "띄울", "늙는", "이렇게", "그렇게", "저렇게",
 }
 
 GENERIC_TAGS = SPONSOR_AND_BOILERPLATE_TAGS | VAGUE_AND_STOP_WORDS
@@ -171,11 +171,9 @@ CANONICAL_TOPICS = [
     (r"슈퍼\s*엘니뇨|(?<![가-힣])엘니뇨(?:[가은는을를의에]|(?![가-힣]))|겨울\s*장마", "슈퍼엘니뇨"),
     (r"위고비|천연\s*위고비", "위고비"),
     (r"마운자로|레타트루타이드|터제파타이드", "마운자로"),
-    (r"청주\s*공항", "청주공항"),
     (r"조현병", "조현병"),
     (r"93-94\s*농구대잔치|농구대잔치", "93-94 농구대잔치"),
     (r"바다\s*그림|이상원\s*작가|동양화", "현대미술·전시"),
-    (r"독서의\s*힘|독서할머니|1,?400여\s*권", "시니어 독서"),
     (r"삼성퇴\s*문명|삼성퇴", "삼성퇴 문명"),
     (r"리만\s*가설", "리만 가설"),
     (r"페로브스카이트", "페로브스카이트"),
@@ -188,20 +186,13 @@ CANONICAL_TOPICS = [
     (r"보이저\s*1?호|1광일.*보이저|보이저", "보이저 탐사선"),
     (r"로먼\s*우주망원경|제임스웹|허블\s*망원경", "우주망원경"),
     (r"양자\s*컴퓨터|양자\s*얽힘|카고민|양자\s*내성\s*암호", "양자컴퓨터"),
-    (r"어벤져스\s*:?\s*둠스데이|둠스데이", "어벤져스: 둠스데이"),
     (r"듄\s*:?\s*파트\s*3|듄의\s*메시아|무앗딥", "듄: 파트 3"),
-    (r"유\s*캔\s*씨\s*에브리씽|엘리자베스\s*홈즈", "유 캔 씨 에브리씽"),
     (r"젠슨\s*황|엔비디아", "젠슨 황·엔비디아"),
     (r"AI\s*데이터센터|데이터센터.*전력|데이터센터.*버블", "AI 데이터센터"),
     (r"GPT|챗GPT|오픈AI|OpenAI|스카이다이브", "오픈AI·GPT"),
     (r"피지컬\s*AI|AI\s*안경|AI\s*해킹|AI\s*암호|AI\s*번역|AI\s*상담원|한국형\s*AI|피클AI", "AI 기술·산업"),
     (r"전자담배|연초담배|합성\s*니코틴", "전자담배"),
-    (r"아마스빈|아붐온", "아마스빈"),
     (r"커피빈|커피서울", "커피빈"),
-    (r"성심당|딸기시루", "성심당"),
-    (r"하나로마트", "하나로마트"),
-    (r"핫트랙스", "핫트랙스"),
-    (r"성인\s*태권도|태권도장.*어른|품띠", "성인 태권도"),
     (r"폴란드.*러시아|러시아.*폴란드|발트\s*3국", "폴란드·러시아"),
     (r"이집트|피라미드|투탕카멘|람세스|미라", "이집트"),
     (r"김주애|북한\s*군사력|핵시설.*북한|북한.*핵잠수함", "북한·김주애"),
@@ -258,7 +249,6 @@ CANONICAL_TOPICS = [
     (r"미국\s*중산층|대학\s*가면\s*독립", "미국 중산층"),
     (r"베링\s*해협|AMOC|대서양\s*해류", "베링해협·해류"),
     (r"황우석", "황우석 사건"),
-    (r"데블스\s*플랜|데플3", "데블스 플랜 3"),
     (r"해열진통제|진통제|펜타닐", "진통제·마약성 약물"),
     (r"핵잠수함|K-방산|대드론", "K-방산·핵잠수함"),
     (r"우크라이나.*러시아|드론.*우크라이나|러우전쟁", "러시아-우크라이나 전쟁"),
@@ -277,6 +267,32 @@ CANONICAL_TOPICS = [
     (r"모텔", "모텔과 미국사"),
     (r"생존\s*가방", "생존가방"),
     (r"프라세오디뮴|세륨|주기율표|희토류", "희토류·원소"),
+    (r"교황|바티칸|콘클라베", "교황·바티칸"),
+    (r"산유국|석유.*한반도|한반도.*석유", "한국 산유국·석유"),
+    (r"시베리아|척박한\s*러시아|영구동토", "시베리아·극지"),
+    (r"한반도.*사막|사막.*한반도", "한반도 기후·지리"),
+    (r"한반도\s*요새|고대.*요새|고대.*산성", "고대 한반도 산성"),
+    (r"빙하기.*한반도|한반도.*정착", "빙하기와 한반도"),
+    (r"지하세계|싱크홀", "지하세계·지질학"),
+    (r"고전\s*문학|오만과\s*편견|알베르\s*카뮈|실낙원", "세계 고전문학"),
+    (r"우주\s*방사선|극한\s*생물", "우주 방사선·극한생물"),
+    (r"노스할리우드", "노스할리우드 사건"),
+    (r"아이티\s*갱단", "아이티 사태"),
+    (r"아즈텍|마야\s*문명|잉카", "아즈텍·중남미 문명"),
+    (r"제자백가|고대\s*중국.*우주관", "제자백가·동양 우주관"),
+    (r"악법|법철학", "인류사의 악법"),
+    (r"해저\s*데이터센터|바다속.*데이터센터", "해저 데이터센터"),
+    (r"메타인지", "메타인지"),
+    (r"유럽.*이민|이민자.*난민", "유럽 이민·난민"),
+    (r"일본.*땅|일본인.*10%", "일본 지리·인구"),
+    (r"발가락.*비밀|인체.*진화", "인체 진화"),
+    (r"인공망막|실명.*칩", "인공망막·의공학"),
+    (r"가스터빈|전력망|송전망", "AI 시대 전력망"),
+    (r"초파리.*유전자|초파리.*인류", "초파리 유전학"),
+    (r"파워\s*포즈|바디랭귀지", "파워포즈 심리학"),
+    (r"저가항공사|항공사들", "항공산업·저가항공"),
+    (r"우리가\s*늙는\s*이유|노화.*뇌인지", "노화·뇌과학"),
+    (r"전\s*세계의\s*반을\s*삼기려던\s*일본|대동아공영권", "일본 제국주의·태평양전쟁"),
 ]
 COMPILED_CANONICAL = [(re.compile(pat, re.IGNORECASE), lbl) for pat, lbl in CANONICAL_TOPICS]
 
@@ -976,7 +992,7 @@ def extract_question_keyword(text, fallback_keywords=None):
         "두분", "교수님", "박사님", "작가님", "선생님", "참사님", "소장님", "단장님", "편집장님", "우리말", "대학때",
         "나에겐", "서민들", "말로", "좋은", "중간중간", "학생입니다", "이해하기", "문외한", "여기", "어째", "피겜",
         "이야기", "콘텐츠", "방송", "영상", "설명", "시청", "질문", "주제", "소재", "내용", "부분", "경우",
-        "이대", "실력", "캐미", "장난아니네", "몇십억년동안", "이쯤되면", "신기한", "땅값", "훨씬", "비쌀텐데",
+        "이대", "실력", "캐미", "장난아니네", "몇십억년동안", "이쯤되면", "신기한", "땅값", "훨씬", "비쌀텐데", "이렇게", "그렇게", "저렇게",
     }
     clean = re.sub(r"[‘’'\"“”]", "", text or "")
     clean = re.sub(r"[^가-힣A-Za-z0-9\s]", " ", clean)
@@ -1267,6 +1283,66 @@ def refresh_record_nlp(r, ch_map):
     r["primaryTopic"] = primary
 
 
+
+OFFTONE_TITLE_RE = re.compile(
+    r"(데블스\s*플랜|데플3|딘딘\s*초대석|언더상회|최대\s*\d+%\s*할인|어벤져스|둠스데이|"
+    r"산타랠리|주식\s*던지|은마\s*아파트|토허제|초과이익\s*환수제|P2P\s*대출|강제수용|의무공개매수|"
+    r"M&A|FOMC|코스피|큰손들|종목|주식\s*투자|내\s*주식이\s*오를|투자\s*공식|1억\s*모을|"
+    r"고금리\s*시대.*자산|할머니를\s*쑥쑥|포브스도\s*반했다|눈을\s*의심하게\s*만드는|"
+    r"수능\s*세계사\s*풀어보기|앵무냥이|사주와\s*돌림자|남자친구의\s*연애|오피스\s*빌런|"
+    r"남성호르몬\s*부심|최악의\s*다이어트|아이스크림이\s*250년|빌런대책위원회|몰아보기)",
+    re.IGNORECASE,
+)
+
+SHALLOW_OR_FINANCE_TOPICS = {
+    "금리·연준", "코스피", "부동산·재건축", "비트코인", "데블스 플랜 3", "시니어 독서",
+    "현대미술·전시", "거장 미술 전시", "어벤져스: 둠스데이", "유 캔 씨 에브리씽",
+}
+
+
+def is_deep_editorial_video(r):
+    """잡지사 톤(깊이 있는 역사·과학·인문·우주·자연·의학·심리·지정학·문화사)에 맞는 영상인지 판별"""
+    title = r.get("title") or ""
+    if OFFTONE_TITLE_RE.search(title):
+        return False
+    if int(r.get("durationSec") or 0) < 180:
+        return False
+    pt = r.get("primaryTopic") or ""
+    if pt in SHALLOW_OR_FINANCE_TOPICS:
+        return False
+    return True
+
+
+def fetch_google_trends_kr():
+    """GitHub Actions 실행 시 한국 Google Trends RSS 실시간 인기 키워드 수집 (실패 시 빈 리스트)"""
+    url = "https://trends.google.co.kr/trending/rss?geo=KR"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=4) as res:
+            xml_text = res.read().decode("utf-8", "ignore")
+        titles = re.findall(r"<title><!\[CDATA\[([^\]]+)\]\]></title>|<title>([^<]+)</title>", xml_text)
+        out = []
+        for a, b in titles:
+            t = (a or b or "").strip()
+            if t and "Daily Search Trends" not in t and "Google" not in t:
+                out.append(t)
+        return out[:25]
+    except Exception:
+        return []
+
+
+
+def extract_chapters_from_desc(desc):
+    out = []
+    for line in (desc or "").splitlines():
+        m = re.match(r"^\s*(\d{1,2}:\d{2}(?::\d{2})?)\s+(.{2,60})$", line.strip())
+        if m:
+            out.append(f"{m.group(1)} {m.group(2).strip()}")
+        if len(out) >= 14:
+            break
+    return out
+
+
 def build_analytics(
     archive_map,
     own_archive_map,
@@ -1286,9 +1362,11 @@ def build_analytics(
 
     ch_map = {c.get("id") or "": c for c in channels}
 
+    active_comp_keys = {c.get("id") for c in channels if not c.get("isOwnChannel") and c.get("category") != "own"}
     kept_comp = {
         vid: rec for vid, rec in archive_map.items()
         if (rec.get("publishedDate") or "") >= d_keep_comp
+        and (rec.get("channelKey") or "") in active_comp_keys
     }
     own_sorted = sorted(
         own_archive_map.values(),
@@ -1354,7 +1432,7 @@ def build_analytics(
         r for r in comp_recs
         if (r.get("publishedDate") or "") >= d_month
         and int(r.get("viewCount") or 0) >= 30000
-        and int(r.get("durationSec") or 0) >= 180
+        and is_deep_editorial_video(r)
     ]
     comp_30_sorted = sorted(
         comp_30_long,
@@ -1486,7 +1564,9 @@ def build_analytics(
 
     topic_buckets = {}
     for r in comp_month:
-        t_list = list(r.get("canonicalTopics") or [])
+        if not is_deep_editorial_video(r):
+            continue
+        t_list = [x for x in (r.get("canonicalTopics") or []) if x not in SHALLOW_OR_FINANCE_TOPICS]
         if not t_list and r.get("primaryTopic"):
             t_list = [r["primaryTopic"]]
         for label in dict.fromkeys(t_list):
@@ -1643,6 +1723,69 @@ def build_analytics(
     top_hashtags = agg_tags(comp_month or comp_recs, "hashtags", 14)
     top_yt_tags = agg_tags(comp_month or comp_recs, "ytTags", 14)
 
+    # 5-2) 실시간 교양 트렌드 TOP 5 (최근 14일 단기 화력 + 7일 가중치 + Google Trends 교차 부스트)
+    d_14 = (now_dt - timedelta(days=14)).strftime("%Y-%m-%d")
+    g_trends = fetch_google_trends_kr() if API_KEY else []
+    g_trends_low = [g.lower() for g in g_trends]
+    rt_buckets = {}
+    for r in comp_recs:
+        pd = r.get("publishedDate") or ""
+        if pd < d_14 or not is_deep_editorial_video(r):
+            continue
+        recency_w = 1.8 if pd >= d_week else 1.0
+        t_list = [x for x in (r.get("canonicalTopics") or []) if x not in SHALLOW_OR_FINANCE_TOPICS]
+        for label in dict.fromkeys(t_list):
+            if not label or is_noise_term(label) or label.lower() in BROAD_CATEGORY_TERMS:
+                continue
+            key = re.sub(r"\s+", "", label).lower()
+            b = rt_buckets.setdefault(key, {
+                "label": label,
+                "channels": set(),
+                "channelNames": set(),
+                "videos": 0,
+                "maxViews": 0,
+                "velocity": 0.0,
+                "bestRec": None,
+                "latestDate": "",
+                "inGoogleTrends": False,
+            })
+            vc = int(r.get("viewCount") or 0)
+            br = float(r.get("breakoutRatio") or 1.0)
+            sc = float(r.get("breakoutScore") or 0.5)
+            b["channels"].add(r.get("channelKey") or "")
+            b["channelNames"].add(r.get("channelName") or "")
+            b["videos"] += 1
+            b["maxViews"] = max(b["maxViews"], vc)
+            b["velocity"] += (sc * 1.4 + min(vc / 250000.0, 5.0)) * recency_w
+            if pd > b["latestDate"]:
+                b["latestDate"] = pd
+            if not b["bestRec"] or vc > int(b["bestRec"].get("viewCount") or 0):
+                b["bestRec"] = r
+            if any(part.strip().lower() in gt or gt in part.strip().lower() for part in re.split(r"[·:/\s]", label) if len(part.strip()) >= 2 for gt in g_trends_low):
+                b["inGoogleTrends"] = True
+
+    realtime_trends_top5 = []
+    for b in rt_buckets.values():
+        ch_boost = 1.0 + 0.55 * (len(b["channels"]) - 1)
+        gt_boost = 1.35 if b["inGoogleTrends"] else 1.0
+        final_score = round(b["velocity"] * ch_boost * gt_boost, 2)
+        br = b["bestRec"]
+        realtime_trends_top5.append({
+            "label": b["label"],
+            "channelCount": len(b["channels"]),
+            "channelNames": sorted(list(b["channelNames"]))[:3],
+            "videoCount": b["videos"],
+            "maxViews": b["maxViews"],
+            "latestDate": b["latestDate"],
+            "inGoogleTrends": b["inGoogleTrends"],
+            "score": final_score,
+            "sampleVideoId": br["videoId"] if br else "",
+            "sampleTitle": br["title"] if br else "",
+        })
+    realtime_trends_top5.sort(key=lambda x: (x["score"], x["channelCount"], x["maxViews"]), reverse=True)
+    realtime_trends_top5 = realtime_trends_top5[:5]
+
+
     upcoming_events = get_upcoming_calendar_events(now_dt, min_days_ahead=7, max_days_ahead=56)
     own_last_year = [r for r in own_recs if (r.get("publishedDate") or "") >= d_year]
     for ev in upcoming_events:
@@ -1766,7 +1909,7 @@ def build_analytics(
     weekly_highlights = []
     ch_seen_w = {}
     for r in sorted(
-        [x for x in comp_week if int(x.get("viewCount") or 0) >= 30000],
+        [x for x in comp_week if int(x.get("viewCount") or 0) >= 20000 and is_deep_editorial_video(x)],
         key=lambda x: (int(x.get("viewCount") or 0) * (1.0 + min(float(x.get("breakoutRatio") or 1.0), 5.0) * 0.25)),
         reverse=True,
     ):
@@ -1826,9 +1969,20 @@ def build_analytics(
             "trending": trending_guests,
         },
         "repackageRecommendations": repackage_list[:15],
+        "ownShortsIndex": [{
+            "videoId": r["videoId"],
+            "title": r["title"],
+            "publishedDate": r["publishedDate"],
+            "viewCount": int(r.get("viewCount") or 0),
+            "guests": r.get("guests") or [],
+            "hashtags": (r.get("hashtags") or [])[:6],
+            "canonicalTopics": r.get("canonicalTopics") or [],
+            "chapters": extract_chapters_from_desc(r.get("rawDescription") or ""),
+        } for r in sorted(own_recs, key=lambda x: x.get("publishedDate") or "", reverse=True)[:160]],
         "viewerQuestions": viewer_questions[:36],
         "upcomingEvents": upcoming_events,
         "trends": {
+            "realtimeTop5": realtime_trends_top5,
             "highTopics": high_topics,
             "topHashtags": top_hashtags,
             "topYtTags": top_yt_tags,
