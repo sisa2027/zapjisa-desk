@@ -3,6 +3,7 @@ import math
 import os
 import re
 import urllib.parse
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
@@ -125,9 +126,27 @@ EDITORIAL_CALENDAR = [
 ]
 
 
+class QuotaExceededError(RuntimeError):
+    pass
+
+
+def log(msg):
+    print(f"[zapzisa] {msg}", flush=True)
+
+
 def api_get(url):
-    with urllib.request.urlopen(url, timeout=20) as res:
-        return json.loads(res.read().decode("utf-8"))
+    try:
+        with urllib.request.urlopen(url, timeout=10) as res:
+            return json.loads(res.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        body = ""
+        try:
+            body = e.read().decode("utf-8", "ignore")
+        except Exception:
+            pass
+        if e.code == 403 and ("quotaExceeded" in body or "quota" in body.lower()):
+            raise QuotaExceededError("YouTube API 일일 할당량 초과 (HTTP 403)") from e
+        raise
 
 
 def sanitize_utf8(obj):
@@ -419,11 +438,15 @@ def resolve_channel_ids(channels):
                 ch["recentVideos"] = []
 
     # 2단계: channelId가 비어 있는 채널들 검증 탐색 (search.list는 런당 최대 30회 제한으로 할당량 보호)
-    search_budget = 30
-    for ch in channels:
+    search_budget = 20
+    missing_cnt = sum(1 for c in channels if not str(c.get("channelId") or "").startswith("UC"))
+    log(f"1단계: 채널 ID 검증 시작 (전체 {len(channels)}개 중 미연동 {missing_cnt}개)")
+    resolved_now = 0
+    for idx_ch, ch in enumerate(channels, 1):
         cid = (ch.get("channelId") or "").strip()
         if cid.startswith("UC"):
             continue
+        log(f"  - 채널 탐색 중 ({idx_ch}/{len(channels)}): {ch.get('name')}")
 
         resolved = None
         handles_to_try = []
@@ -443,6 +466,8 @@ def resolve_channel_ids(channels):
                 if items and is_verified_real_channel(items[0]):
                     resolved = items[0]
                     break
+            except QuotaExceededError:
+                raise
             except Exception:
                 pass
 
@@ -509,6 +534,8 @@ def resolve_channel_ids(channels):
         if not st.get("hiddenSubscriberCount"):
             try:
                 ch["subscriberCount"] = int(st.get("subscriberCount") or 0)
+            except QuotaExceededError:
+                raise
             except Exception:
                 pass
         ch["channelUrl"] = f"https://www.youtube.com/channel/{meta['id']}"
@@ -1290,20 +1317,34 @@ def main():
     now_iso = now_dt.isoformat()
 
     # 1) 짝퉁 채널(구독자 0명 등) 강제 재검증 + 미등록 채널 ID 자동 탐색
-    resolve_channel_ids(channels)
+    quota_hit = False
+    try:
+        resolve_channel_ids(channels)
+    except QuotaExceededError as qe:
+        quota_hit = True
+        log(f"⚠️ {qe} — 지금까지 찾은 채널과 데이터만 안전하게 저장합니다.")
 
     vid_cache = {}
     pl_cache = {}
     need_deep_backfill = (last_backfill_date != today_kst) or (len(archive_map) < 200) or (len(own_archive_map) < 150)
 
     # 2) 검증된 채널들의 업로드 목록 수집 (잡지사는 최대 600편 백필, 경쟁 채널은 50~100편)
-    for ch in channels:
+    log(f"2단계: 영상 수집 시작 (백필={need_deep_backfill}, 할당량초과={quota_hit})")
+    for idx_u, ch in enumerate(channels, 1):
+        if quota_hit:
+            break
         cid = (ch.get("channelId") or "").strip()
         if not cid.startswith("UC"):
             continue
         is_own = bool(ch.get("isOwnChannel")) or ch.get("category") == "own"
         max_pages = (12 if need_deep_backfill else 1) if is_own else (2 if need_deep_backfill else 1)
-        items = fetch_uploads_videos(cid, vid_cache, pl_cache, max_pages=max_pages)
+        try:
+            items = fetch_uploads_videos(cid, vid_cache, pl_cache, max_pages=max_pages)
+            log(f"  - [{idx_u}/{len(channels)}] {ch.get('name')}: {len(items)}편 확인")
+        except QuotaExceededError as qe:
+            quota_hit = True
+            log(f"⚠️ {qe} — 영상 수집 중단 후 현재까지 데이터 저장")
+            break
 
         match_kws = ch.get("matchKeywords") or []
         target_map = own_archive_map if is_own else archive_map
@@ -1357,7 +1398,8 @@ def main():
     ]
     comment_cands.sort(key=lambda x: int(x.get("viewCount") or 0), reverse=True)
     fetched_c = 0
-    for rec in comment_cands[:45]:
+    log("3단계: 시청자 질문·요청 댓글 수집")
+    for rec in ([] if quota_hit else comment_cands[:45]):
         if fetched_c >= 25:
             break
         last_c = rec.get("commentsCheckedAt") or ""
@@ -1385,7 +1427,8 @@ def main():
         need_disc = True
 
     rising_channels = prev_rising
-    if need_disc:
+    if need_disc and not quota_hit:
+        log("4단계: 미등록 급상승 채널 탐색")
         found_rising = discover_rising_knowledge_channels(channels, vid_cache)
         if found_rising:
             rising_channels = found_rising
@@ -1412,6 +1455,7 @@ def main():
     with open(CHANNELS_PATH, "w", encoding="utf-8") as f:
         json.dump(safe_channels, f, ensure_ascii=False, indent=2)
 
+    log(f"5단계: 저장 완료 (채널 {len(channels)}개, 경쟁영상 {len(analytics_data.get('archive', {}))}편, 잡지사 {len(analytics_data.get('ownArchive', {}))}편)")
     with open(ANALYTICS_PATH, "w", encoding="utf-8") as af:
         json.dump(analytics_data, af, ensure_ascii=False, indent=2)
 

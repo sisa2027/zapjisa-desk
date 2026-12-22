@@ -541,7 +541,7 @@
         <div class="p-4 rounded-xl border border-teal-200 dark:border-teal-900 bg-teal-50/60 dark:bg-teal-950/25 space-y-2.5">
           <label class="block font-bold text-teal-900 dark:text-teal-300">유튜브 공식 채널 검색 (구독자 0명 짝퉁 자동 차단 · 구독자순 정렬)</label>
           <div class="flex gap-2">
-            <input type="text" id="addChannelSearch" placeholder="채널명, @핸들, 채널 URL 또는 영상 링크 붙여넣기" class="min-w-0 flex-1 px-3 py-2 rounded-lg bg-white dark:bg-[#0B0E11] border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-teal-600" />
+            <input type="text" id="addChannelSearch" onkeydown="if(event.key==='Enter'){event.preventDefault();searchYouTubeChannels();}" placeholder="채널명, @핸들, 채널 URL 또는 영상 링크 붙여넣기" class="min-w-0 flex-1 px-3 py-2 rounded-lg bg-white dark:bg-[#0B0E11] border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-teal-600" />
             <button type="button" onclick="searchYouTubeChannels()" id="addChannelSearchBtn" class="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold transition">찾기</button>
           </div>
           <div id="addChannelSearchResults" class="space-y-2"></div>
@@ -2290,6 +2290,35 @@ ${untapped.length ? untapped.map(g => `- **${g.name}:** ${(g.channelNames || [])
       renderSearchResultsList();
     }
 
+    async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 10000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { ...options, signal: controller.signal });
+        let data = {};
+        try { data = await res.json(); } catch {}
+        if (!res.ok) {
+          const apiMsg = data?.error?.message || '';
+          const reason = data?.error?.errors?.[0]?.reason || '';
+          if (res.status === 403 && (reason === 'quotaExceeded' || /quota/i.test(apiMsg))) {
+            throw new Error('YouTube API 일일 할당량이 초과되었습니다 (HTTP 403). 내일 오후 5시(KST) 초기화됩니다.');
+          }
+          if (res.status === 400 || res.status === 403) {
+            throw new Error(`YouTube API 권한/키 오류 (HTTP ${res.status}${apiMsg ? ` · ${apiMsg}` : ''})`);
+          }
+          throw new Error(`HTTP ${res.status}${apiMsg ? ` · ${apiMsg}` : ''}`);
+        }
+        return data;
+      } catch (err) {
+        if (err.name === 'AbortError') {
+          throw new Error('응답 시간 초과 (10초). 네트워크 상태를 확인하고 다시 시도해 주세요.');
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function searchYouTubeChannels() {
       const q = document.getElementById('addChannelSearch').value.trim();
       const resEl = document.getElementById('addChannelSearchResults');
@@ -2300,34 +2329,42 @@ ${untapped.length ? untapped.map(g => `- **${g.name}:** ${(g.channelNames || [])
 
       showHiddenFakeResults = false;
       btn.disabled = true; btn.textContent = '찾는 중…';
-      resEl.innerHTML = '<p class="text-zinc-500">유튜브 공식 채널을 검증하고 있습니다...</p>';
+      resEl.innerHTML = '<p class="text-zinc-500">⏳ 유튜브 공식 채널을 확인하는 중...</p>';
       try {
         let dec = q; try { dec = decodeURIComponent(q); } catch {}
         const cidM = dec.match(/(?:channel\/)?(UC[\w-]{20,})/i);
         const hM = dec.match(/@([^\s/?#&]+)/);
         const vM = dec.match(/(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
         let rawItems = [];
+
         if (vM && !cidM && !hM) {
-          const vr = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet&id=${vM[1]}&key=${encodeURIComponent(key)}`);
-          const vd = await vr.json();
+          const vd = await fetchJsonWithTimeout(`https://www.googleapis.com/youtube/v3/videos?part=snippet&id=${vM[1]}&key=${encodeURIComponent(key)}`);
           const cid = vd.items?.[0]?.snippet?.channelId;
           if (cid) {
-            const cr = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id=${cid}&key=${encodeURIComponent(key)}`);
-            rawItems = (await cr.json()).items || [];
+            const cd = await fetchJsonWithTimeout(`https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id=${cid}&key=${encodeURIComponent(key)}`);
+            rawItems = cd.items || [];
           }
         } else if (cidM) {
-          const r = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id=${cidM[1]}&key=${encodeURIComponent(key)}`);
-          rawItems = (await r.json()).items || [];
+          const cd = await fetchJsonWithTimeout(`https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id=${cidM[1]}&key=${encodeURIComponent(key)}`);
+          rawItems = cd.items || [];
         } else if (hM) {
-          const r = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&forHandle=${encodeURIComponent(hM[1])}&key=${encodeURIComponent(key)}`);
-          rawItems = (await r.json()).items || [];
+          const cd = await fetchJsonWithTimeout(`https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&forHandle=${encodeURIComponent(hM[1])}&key=${encodeURIComponent(key)}`);
+          rawItems = cd.items || [];
+          // @핸들 직접 조회가 비어 있으면 채널명 검색으로 자동 폴백
+          if (!rawItems.length) {
+            const sd = await fetchJsonWithTimeout(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=channel&maxResults=10&q=${encodeURIComponent(hM[1])}&key=${encodeURIComponent(key)}`);
+            const ids = [...new Set((sd.items || []).map(x => x.id?.channelId).filter(Boolean))];
+            if (ids.length) {
+              const cd2 = await fetchJsonWithTimeout(`https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id=${ids.join(',')}&key=${encodeURIComponent(key)}`);
+              rawItems = cd2.items || [];
+            }
+          }
         } else {
-          const sr = await fetch(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=channel&maxResults=10&q=${encodeURIComponent(q)}&key=${encodeURIComponent(key)}`);
-          const sd = await sr.json();
+          const sd = await fetchJsonWithTimeout(`https://www.googleapis.com/youtube/v3/search?part=snippet&type=channel&maxResults=10&q=${encodeURIComponent(q)}&key=${encodeURIComponent(key)}`);
           const ids = [...new Set((sd.items || []).map(x => x.id?.channelId).filter(Boolean))];
           if (ids.length) {
-            const cr = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id=${ids.join(',')}&key=${encodeURIComponent(key)}`);
-            rawItems = (await cr.json()).items || [];
+            const cd = await fetchJsonWithTimeout(`https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&id=${ids.join(',')}&key=${encodeURIComponent(key)}`);
+            rawItems = cd.items || [];
           }
         }
 
@@ -2341,7 +2378,7 @@ ${untapped.length ? untapped.map(g => `- **${g.name}:** ${(g.channelNames || [])
           pickSearchedChannel(ytSearchItems[0].id);
         }
       } catch (e) {
-        resEl.innerHTML = `<p class="text-rose-600">검색 실패: ${escapeHtml(e.message)}</p>`;
+        resEl.innerHTML = `<div class="p-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 font-semibold">❌ ${escapeHtml(e.message || '검색 실패')}</div>`;
       } finally {
         btn.disabled = false; btn.textContent = '찾기';
       }
@@ -2374,14 +2411,10 @@ ${untapped.length ? untapped.map(g => `- **${g.name}:** ${(g.channelNames || [])
       if (!channelId || !channelId.startsWith('UC') || !ytKey) return [];
       try {
         const pid = 'UU' + channelId.slice(2);
-        const plRes = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=8&playlistId=${pid}&key=${encodeURIComponent(ytKey)}`);
-        if (!plRes.ok) return [];
-        const plData = await plRes.json();
+        const plData = await fetchJsonWithTimeout(`https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=8&playlistId=${pid}&key=${encodeURIComponent(ytKey)}`, {}, 8000);
         const vids = (plData.items || []).map(x => x.contentDetails?.videoId).filter(Boolean);
         if (!vids.length) return [];
-        const vRes = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&id=${vids.join(',')}&key=${encodeURIComponent(ytKey)}`);
-        if (!vRes.ok) return [];
-        const vData = await vRes.json();
+        const vData = await fetchJsonWithTimeout(`https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails,statistics&id=${vids.join(',')}&key=${encodeURIComponent(ytKey)}`, {}, 8000);
         return (vData.items || [])
           .filter(v => parseIsoDurationToSec(v.contentDetails?.duration) >= 120)
           .map(v => ({
