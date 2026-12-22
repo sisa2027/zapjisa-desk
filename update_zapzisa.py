@@ -90,6 +90,100 @@ TOPIC_STOPWORDS = GENERIC_TAGS | {
     "영상", "시청", "구독자", "댓글", "질문", "답변", "편", "회", "화", "총정리", "모음", "합본", "몰아보기",
 }
 
+# 제목에서 주제처럼 보이지만 실제로는 서술어·수식어·범용어인 표현을 별도 차단한다.
+TOPIC_STOPWORDS |= {
+    "요즘", "사건", "마지막", "함께", "말하", "말하는", "말했던", "이야기", "사람들", "사람", "인류", "인간",
+    "마음", "생각", "세상", "세계", "전세계", "진짜", "실제", "이유", "정체", "비밀", "충격", "이런", "저런",
+    "어떤", "무슨", "이렇게", "저렇게", "그렇게", "정말", "너무", "가장", "최초", "역대", "역대급", "대체",
+    "새로운", "놀라운", "뜨거운", "차가운", "엄청난", "거대한", "평범한", "특별한", "완벽한", "수상한",
+    "있는지", "없는지", "한지", "하는지", "되는지", "인지", "일까", "일까요", "인가요", "했을까", "했을까요",
+    "했다", "한다", "하는", "되는", "했던", "하며", "해서", "하고", "한", "된", "인", "있는", "없다", "있다",
+    "가르며", "빠져드", "모르고", "있나요", "가나요", "말하", "얘기", "대해", "관련", "통해", "위해",
+    "대신", "드라마", "살벌한", "기록", "동안", "이것", "준비", "믿어줄래", "때마다", "들린", "귀신",
+    "예쁜", "패딩", "화려하게", "무너지고", "근황", "실적", "큰손들", "던지", "소용없다", "자꾸", "건드리면",
+    "깡패", "그땐", "그때", "거야", "망해", "유독", "심각하다", "가는", "좋아", "사람들이", "인천", "김포",
+    "회사", "데리러", "와주세요", "기업", "돈을", "번다고", "오를", "순진한", "경력있", "신입", "뽑는다",
+    "달라진", "취업", "이직", "옛말", "대학", "가면", "미국", "어쩌다", "됐을까", "삼전닉스", "놓칩니다",
+    "내년", "시장", "버는", "아시아", "전역", "일본인", "대부분", "고작", "땅에", "모여", "사는",
+    "도대체", "누가", "정한", "걸까", "터지면", "이런", "벌어집니다", "아이", "폭발적", "키우고", "싶다면",
+    "첨단", "무기", "참교육", "당한", "갱단", "조상들", "정착한", "역사상", "최악", "넘게", "사용된",
+    "거짓말", "판명난", "움직임", "심상치", "않다", "투자", "바뀝니다", "신부", "고대", "깨우면",
+    "말귀", "알아듣", "아들", "남편", "단어", "순서", "바꿔", "알아서", "척척", "해냅니다",
+    "정보원", "들었다", "공개한", "군사력", "중립", "지키려다", "위기맞", "나만", "가난해졌나",
+    "경찰", "따뜻해", "만든", "겨울", "시작하기", "봐야", "한국형", "돌풍", "일으키고", "월급",
+    "년째", "오른다", "경제학자", "밝힌", "민낯", "폭발", "솔직히", "많잖아", "모범적", "외면받",
+    "반토막난", "무서워하는", "시나리오", "같은", "받아", "부자", "불립니다", "악랄한", "독재자",
+    "수밖", "표현한", "그양반", "때도", "예술", "가는구", "시가전", "그날", "교황청", "신부",
+
+    "코트", "고기", "관측", "탐사", "요즘은", "마지막으로", "동시에", "이후", "당시", "최근", "현재", "미래", "과거",
+}
+
+TOPIC_ENTITY_TERMS = {
+    # 과학·기술
+    "전기차": "전기차", "전기자동차": "전기차", "테슬라": "테슬라", "목성": "목성", "토성": "토성",
+    "화성": "화성", "블랙홀": "블랙홀", "양자컴퓨터": "양자컴퓨터", "인공지능": "인공지능", "데이터센터": "AI 데이터센터",
+    "반도체": "반도체", "위고비": "위고비", "전자담배": "전자담배", "핵융합": "핵융합", "초전도체": "초전도체", "비만약": "비만 치료제", "위고비": "위고비", "AI안경": "AI 안경",
+    "제임스웹": "제임스웹 우주망원경", "허블": "허블 우주망원경", "보이저": "보이저호", "가이아": "가이아 위성",
+    # 역사·인물·지역
+    "찰스다윈": "찰스 다윈", "다윈": "찰스 다윈", "진화론": "진화론", "홀로코스트": "홀로코스트",
+    "도라에몽": "도라에몽", "맹독": "맹독 생물", "독초": "독초", "약초": "약초", "소수": "소수(수학)",
+    "아우슈비츠": "아우슈비츠", "테슬라": "테슬라", "워런버핏": "워런 버핏", "버핏": "워런 버핏",
+    "이집트": "이집트", "문무": "드라마 문무", "연개소문": "연개소문", "삼별초": "삼별초",
+    "광해군": "광해군", "선조": "선조", "양무제": "양무제", "신숙주": "신숙주", "성삼문": "성삼문",
+    "나폴레옹": "나폴레옹", "오펜하이머": "오펜하이머", "히틀러": "아돌프 히틀러", "스탈린": "스탈린",
+    "로마제국": "로마제국", "오스만제국": "오스만제국", "몽골제국": "몽골제국", "베를린장벽": "베를린 장벽",
+    # 사회·문화·예술
+    "농구대잔치": "농구대잔치", "X세대": "X세대", "스크린엑스": "SCREENX",
+    "모텔": "모텔 산업사", "파텔": "파텔 모텔 카르텔", "그린북": "그린 북", "루트66": "루트 66",
+    "바다그림": "바다 그림", "방사능": "방사능", "소록도": "소록도 한센병 역사",
+}
+
+# 최근 경쟁 채널 제목에서 확인된 구체 소재와 자주 나오는 고유명사·개념을 정규화한다.
+# 사전 밖의 일반 명사/문장 조각은 자동으로 주제 순위에 넣지 않는다.
+TOPIC_ENTITY_TERMS.update({
+    # 시사·경제·산업
+    "폴란드": "폴란드", "중국내수": "중국 내수", "하나로마트": "하나로마트", "대형마트": "대형마트 산업",
+    "주식": "주식시장", "주식시장": "주식시장", "코스피": "코스피", "비트코인": "비트코인", "워렌버핏": "워런 버핏", "워렌": "워런 버핏",
+    "금리": "금리", "인플레이션": "인플레이션", "엔비디아": "엔비디아", "젠슨황": "젠슨 황", "삼성전자": "삼성전자", "SK하이닉스": "SK하이닉스", "HBM": "HBM 반도체", "GPT": "GPT", "미중전쟁": "미중 전쟁", "미중": "미중 관계",
+    "한반도": "한반도", "북한": "북한", "핵시설": "북한 핵시설", "김주애": "김주애", "김정은": "김정은",
+    "네타냐후": "베냐민 네타냐후", "스위스": "스위스", "방산": "방위산업", "방위산업": "방위산업",
+    "커피빈": "커피빈", "커피서울": "커피서울", "대기업취업": "대기업 취업", "청년취업": "청년 취업", "아이티갱단": "아이티 갱단", "하나로마트": "하나로마트", "커피서울": "커피서울", "커피빈": "커피빈",
+    "대학독립": "대학과 독립", "아시안증오범죄": "아시안 증오범죄", "증오범죄": "증오범죄",
+    # 지리·역사·정치
+    "청주공항": "청주공항", "김포공항": "김포공항", "인천공항": "인천국제공항", "인천상륙작전": "인천상륙작전",
+    "연개소문": "연개소문", "문무왕": "문무왕", "이집트": "이집트", "아이티": "아이티", "교황청": "교황청",
+    "시가전": "시가전", "폴란드역사": "폴란드 역사", "일본경제": "일본 경제", "일본인구": "일본 인구",
+    "세계지도": "세계 지도", "메르카토르": "메르카토르 도법",
+    # 과학·자연·의학
+    "아시아지렁이": "아시아 지렁이", "지렁이": "지렁이", "조현병": "조현병", "슈퍼엘니뇨": "슈퍼엘니뇨",
+    "엘니뇨": "엘니뇨", "AI데이터센터": "AI 데이터센터", "데이터센터": "AI 데이터센터",
+    "핵시설": "핵시설", "지능": "아동 지능 발달", "독서": "독서", "양자역학": "양자역학",
+    "케슬러증후군": "케슬러 증후군", "케슬러": "케슬러 증후군", "Kessler": "케슬러 증후군",
+    "스위프트망원경": "스위프트 우주망원경", "스위프트": "스위프트 우주망원경",
+    # 사회·문화·교육
+    "농구대잔치": "농구대잔치", "홀로코스트": "홀로코스트", "아우슈비츠": "아우슈비츠",
+    "파텔": "파텔 모텔 카르텔", "모텔": "모텔 산업", "찰스다윈": "찰스 다윈", "다윈": "찰스 다윈",
+    "워런버핏": "워런 버핏", "버핏": "워런 버핏", "테슬라": "테슬라", "전기차": "전기차",
+    "목성": "목성", "이집트": "이집트", "문무": "드라마 문무", "드라마문무": "드라마 문무",
+    "폴란드": "폴란드", "고대악마": "고대 악마 신앙",
+    "귀신들린병": "조현병", "한센병": "한센병", "소록도": "소록도 한센병 역사",
+})
+
+TOPIC_MULTIWORD_TERMS = [
+    ("찰스 다윈", "찰스 다윈"), ("워런 버핏", "워런 버핏"), ("워런버핏", "워런 버핏"), ("워렌 버핏", "워런 버핏"), ("워렌버핏", "워런 버핏"),
+    ("AI 데이터센터", "AI 데이터센터"), ("제임스 웹", "제임스 웹 우주망원경"),
+    ("드라마 문무", "드라마 문무"), ("문무", "드라마 문무"), ("바다 그림", "바다 그림"),
+    ("농구대잔치", "농구대잔치"), ("파텔 모텔 카르텔", "파텔 모텔 카르텔"),
+    ("그린 북", "그린 북"), ("루트 66", "루트 66"), ("소록도", "소록도 한센병 역사"),
+    ("중국 내수", "중국 내수"), ("하나로마트", "하나로마트"), ("청주공항", "청주공항"),
+    ("미중 전쟁", "미중 전쟁"), ("한반도", "한반도"),
+    ("아시아 지렁이", "아시아 지렁이"), ("세계 지도", "세계 지도"), ("슈퍼엘니뇨", "슈퍼엘니뇨"),
+    ("아시안 증오범죄", "아시안 증오범죄"), ("북한 핵시설", "북한 핵시설"),
+    ("스위스 중립", "스위스 중립"), ("대형마트", "대형마트 산업"), ("커피빈", "커피빈"),
+    ("커피서울", "커피서울"), ("조현병", "조현병"), ("인천상륙작전", "인천상륙작전"),
+    ("케슬러 증후군", "케슬러 증후군"), ("스위프트 우주망원경", "스위프트 우주망원경"),
+]
+
 PARTICLE_RE = re.compile(r"(으로|에서|에게|한테|까지|부터|보다|처럼|마저|조차|이나|이라|에는|에도|과는|와는|은|는|이|가|을|를|의|에|로|과|와|도|만)$")
 CHANNEL_SUFFIX_RE = re.compile(r"(라디오|radio|표준fm|방송국|tv$|채널$|공식$|official$|잡지사$|강연$)", re.IGNORECASE)
 
@@ -97,14 +191,28 @@ SPAM_COMMENT_RE = re.compile(r"(https?://|www\.|카톡|오픈채팅|리딩방|�
 GUEST_REQ_RE = re.compile(r"(섭외해|초대해|모셔\s*주|모시고|나와\s*주셨으면|불러\s*주|게스트로)", re.IGNORECASE)
 TOPIC_REQ_RE = re.compile(r"(다뤄\s*주|다루어\s*주|알려\s*주|설명해\s*주|소개해\s*주|다음엔|다음에는|다음\s*편|후속\s*편|2탄|특집으로|주제로|소재로|편도\s*부탁|만들어\s*주)", re.IGNORECASE)
 CURIOSITY_Q_RE = re.compile(r"(궁금합|궁금해|궁금한데|궁금해요|궁금합니다|원리가\s*뭐|차이가\s*뭐|왜\s*그런지|어떻게\s*되는지|맞나요\?|인가요\?|일까요\?|할까요\?)", re.IGNORECASE)
-RHETORICAL_NOISE_RE = re.compile(r"(ㅋㅋ|ㅎㅎ|ㅠㅠ|ㅜㅜ|진짜\s*미쳤|이게\s*나라냐|정신\s*차려|광고\s*많|편집자|썸네일\s*어그로|목소리\s*좋)", re.IGNORECASE)
+RHETORICAL_NOISE_RE = re.compile(r"(ㅋㅋ|ㅎㅎ|ㅠㅠ|ㅜㅜ|진짜\s*미쳤|이게\s*나라냐|정신\s*차려|광고\s*많|편집자|썸네일\s*어그로|목소리\s*좋|안\s*믿김|믿기지\s*않|왜\s*(?:난|나는|내가)|하고.{0,8}보니|어떻게.{0,16}(?:때려서\s*죽|죽이지))", re.IGNORECASE)
 
 # 〈이강민의 잡지사〉 지적·교양 톤에 맞게 엄선한 시의성 기획 달력
 # - 가벼운 상업 기념일(발렌타인 등) 및 억지 매칭 유발 단순 절기(입춘·소한·대한·춘분·하지 등) 완전 제외
 # - 모든 strictKeywords는 2~6음절 구체 개념어로만 구성 (1글자 단어 금지!)
 EDITORIAL_CALENDAR = [
+    {"id": "cal-0101", "mmdd": "01-01", "q": "q1", "title": "새해 · 달력과 시간의 역사", "cat": "문화사·과학사", "strictKeywords": ["그레고리력", "율리우스력", "윤년", "달력의 역사", "시간대", "표준시"]},
+    {"id": "cal-0115", "mmdd": "01-15", "q": "q1", "title": "마틴 루서 킹 탄생일 · 미국 민권운동", "cat": "현대사·사회", "strictKeywords": ["마틴 루서 킹", "마틴루서킹", "민권운동", "몽고메리 버스 보이콧", "셀마 행진", "인종차별"]},
+    {"id": "cal-0118", "mmdd": "01-18", "q": "q1", "title": "미국 민권운동 기념 주간 · 마틴 루서 킹의 유산", "cat": "현대사·사회", "strictKeywords": ["마틴 루서 킹", "민권운동", "시민권법", "인종분리", "셀마 행진"]},
+    {"id": "cal-0119", "mmdd": "01-19", "q": "q1", "title": "에드거 앨런 포 탄생일 · 추리·공포문학의 시작", "cat": "문학·심리", "strictKeywords": ["에드거 앨런 포", "에드거앨런포", "모르그가의 살인", "검은 고양이", "추리소설", "공포문학"]},
+    {"id": "cal-0124", "mmdd": "01-24", "q": "q1", "title": "국제 교육의 날 · 학교와 지식의 역사", "cat": "교육·사회", "strictKeywords": ["교육의 역사", "공교육", "대학교", "문해율", "학교제도", "교육격차"]},
+    {"id": "cal-0126", "mmdd": "01-26", "q": "q1", "title": "인도 공화국의 날 · 인도 헌법과 다양성", "cat": "세계사·정치", "strictKeywords": ["인도 공화국", "인도 헌법", "간디", "인도 독립", "힌두교", "인도 카스트"]},
     {"id": "cal-0127", "mmdd": "01-27", "q": "q1", "title": "아우슈비츠 해방 · 홀로코스트 추모일", "cat": "현대사·심리", "strictKeywords": ["아우슈비츠", "홀로코스트", "나치", "히틀러", "전체주의", "집단심리", "제노사이드", "유대인"]},
+    {"id": "cal-0128", "mmdd": "01-28", "q": "q1", "title": "데이터 프라이버시의 날 · 감시와 개인정보", "cat": "기술·사회", "strictKeywords": ["개인정보", "프라이버시", "감시사회", "빅데이터", "안면인식", "디지털 발자국", "데이터 브로커"]},
+    {"id": "cal-0202", "mmdd": "02-02", "q": "q1", "title": "세계 습지의 날 · 갯벌과 생태계", "cat": "생태·환경", "strictKeywords": ["습지", "갯벌", "람사르", "철새", "생물다양성", "맹그로브", "습지 생태계"]},
+    {"id": "cal-0204", "mmdd": "02-04", "q": "q1", "title": "세계 암의 날 · 암 치료와 의학의 역사", "cat": "의학·과학사", "strictKeywords": ["암 치료", "항암제", "면역항암", "암세포", "방사선 치료", "암 백신", "종양학"]},
+    {"id": "cal-0208", "mmdd": "02-08", "q": "q1", "title": "쥘 베른 탄생일 · 공상과학이 예언한 미래", "cat": "문학·과학", "strictKeywords": ["쥘 베른", "해저 2만리", "80일간의 세계일주", "공상과학", "SF 소설", "잠수함"]},
+    {"id": "cal-0211", "mmdd": "02-11", "q": "q1", "title": "과학 분야 여성과 소녀의 날 · 과학사의 여성들", "cat": "과학사·인물", "strictKeywords": ["여성과학자", "마리 퀴리", "로잘린드 프랭클린", "캐서린 존슨", "여성 과학자", "과학사"]},
     {"id": "cal-0212", "mmdd": "02-12", "q": "q1", "title": "찰스 다윈 탄생일 · 진화론과 자연사", "cat": "생물·과학사", "strictKeywords": ["다윈", "진화론", "자연선택", "진화생물학", "종의기원", "갈라파고스", "화석", "공룡", "대멸종"]},
+    {"id": "cal-0213", "mmdd": "02-13", "q": "q1", "title": "세계 라디오의 날 · 라디오가 바꾼 대중문화", "cat": "미디어·문화사", "strictKeywords": ["라디오의 역사", "라디오 방송", "방송의 역사", "BBC", "오손 웰스", "라디오 드라마", "매스미디어"]},
+    {"id": "cal-0215", "mmdd": "02-15", "q": "q1", "title": "갈릴레오 갈릴레이 탄생일 · 관측과 과학혁명", "cat": "과학사·천문", "strictKeywords": ["갈릴레오", "갈릴레이", "지동설", "천체망원경", "과학혁명", "코페르니쿠스"]},
+    {"id": "cal-0221", "mmdd": "02-21", "q": "q1", "title": "국제 모어의 날 · 사라지는 언어와 문자", "cat": "언어·인류학", "strictKeywords": ["언어 소멸", "사라지는 언어", "모어", "문자", "언어학", "한글", "문해"]},
     {"id": "cal-0301", "mmdd": "03-01", "q": "q1", "title": "3·1절 · 독립운동과 근현대사", "cat": "한국사·근현대", "strictKeywords": ["삼일절", "3.1운동", "독립운동", "임시정부", "일제강점기", "안중근", "윤봉길", "유관순", "항일"]},
     {"id": "cal-0314", "mmdd": "03-14", "q": "q1", "title": "파이데이(3.14) · 아인슈타인 탄생일", "cat": "물리·수학", "strictKeywords": ["아인슈타인", "상대성이론", "원주율", "파이데이", "양자역학", "중력파", "블랙홀", "특수상대성", "수학사"]},
     {"id": "cal-0412", "mmdd": "04-12", "q": "q2", "title": "세계 우주비행의 날 · 인류 우주 탐사사", "cat": "우주·공학", "strictKeywords": ["유리가가린", "우주비행", "우주탐사", "로켓공학", "화성탐사", "보이저", "제임스웹", "스페이스X", "아르테미스"]},
@@ -118,11 +226,11 @@ EDITORIAL_CALENDAR = [
     {"id": "cal-0806", "mmdd": "08-06", "q": "q3", "title": "히로시마 원폭 · 오펜하이머와 핵의 시대", "cat": "핵물리·현대사", "strictKeywords": ["오펜하이머", "맨해튼프로젝트", "원자폭탄", "핵무기", "히로시마", "핵물리", "핵확산", "방사능"]},
     {"id": "cal-0815", "mmdd": "08-15", "q": "q3", "title": "광복절 · 해방 공간과 현대사 분기점", "cat": "한국현대사", "strictKeywords": ["광복절", "해방정국", "신탁통치", "김구", "여운형", "대한민국정부수립", "친일청산", "현대사"]},
     {"id": "cal-0901", "mmdd": "09-01", "q": "q3", "title": "제2차 세계대전 발발 · 국제질서의 재편", "cat": "세계대전·지정학", "strictKeywords": ["2차세계대전", "제2차세계대전", "노르망디", "스탈린그라드", "진주만", "처칠", "루스벨트", "얄타회담"]},
-    {"id": "cal-1003", "mmdd": "10-03", "q": "q4", "title": "개천절 · 한글날 (고대사·고고학·신화)", "cat": "고대사·고고학", "strictKeywords": ["고조선", "단군신화", "고구려", "백제", "신라", "가야", "고고학", "발굴", "유물", "고대사"]},
-    {"id": "cal-1010", "mmdd": "10-10", "q": "q4", "title": "노벨상 발표 주간 · 올해의 과학·문학", "cat": "노벨상·과학", "strictKeywords": ["노벨상", "노벨물리학상", "노벨화학상", "노벨생리의학상", "노벨문학상", "노벨경제학상", "알프레드노벨"]},
+    {"id": "cal-1003", "mmdd": "10-03", "q": "q4", "title": "개천절 · 고대사와 건국 신화", "cat": "고대사·고고학", "strictKeywords": ["고조선", "단군신화", "고구려", "백제", "신라", "가야", "고고학", "발굴", "유물"]},
+    {"id": "cal-1010", "mmdd": "10-10", "q": "q4", "title": "노벨상 시즌 · 과학·문학의 결정적 발견", "cat": "노벨상·과학", "strictKeywords": ["노벨상", "노벨물리학상", "노벨화학상", "노벨생리의학상", "노벨문학상", "노벨경제학상", "알프레드노벨"]},
     {"id": "cal-1109", "mmdd": "11-09", "q": "q4", "title": "베를린 장벽 붕괴 · 냉전 해체와 유럽", "cat": "현대사·지정학", "strictKeywords": ["베를린장벽", "독일통일", "소련붕괴", "고르바초프", "동유럽", "탈냉전", "유럽연합"]},
     {"id": "cal-1114", "mmdd": "11-14", "q": "q4", "title": "수능 시즌 · 기억·학습·집중력의 뇌과학", "cat": "뇌과학·심리", "strictKeywords": ["뇌과학", "해마", "기억력", "도파민", "집중력", "수면과학", "ADHD", "알고리즘중독", "인지심리"]},
-    {"id": "cal-1210", "mmdd": "12-10", "q": "q4", "title": "세계 인권선언 기념일 & 노벨상 시상식", "cat": "법철학·지성사", "strictKeywords": ["세계인권선언", "유엔", "법철학", "민주주의", "헌법", "사법제도", "지성사"]},
+    {"id": "cal-1210", "mmdd": "12-10", "q": "q4", "title": "세계 인권선언 기념일 · 인권과 법의 역사", "cat": "법철학·지성사", "strictKeywords": ["세계인권선언", "유엔", "법철학", "민주주의", "헌법", "사법제도", "지성사"]},
 ]
 
 
@@ -372,42 +480,70 @@ def extract_hashtags_and_tags(title, desc, api_tags=None, channel_name=""):
     return hashtags, yt_tags
 
 
-def extract_topic_keywords(title, hashtags, yt_tags, guests=None, channel_name=""):
+def _clean_topic_token(raw):
+    w = re.sub(r"^#+", "", str(raw or "").strip())
+    w = re.sub(r"[^가-힣A-Za-z0-9]", "", w)
+    if not w:
+        return ""
+    # 제목 조사·어미 제거. '관측한지'를 '한지'라는 소재로 취급하는 문제를 차단한다.
+    suffixes = (
+        "하는지", "되는지", "한지", "했던", "했을까", "했을까요", "일까요", "인가요", "이라는", "이라고",
+        "하면서", "하며", "해서", "하고", "하는", "되는", "했던", "했던", "스럽게", "스럽고", "로운",
+        "뜨거운", "차가운", "거대한", "놀라운", "새로운", "평범한", "특별한", "완벽한", "수상한",
+        "으로는", "에서는", "에게는", "한테는", "까지는", "부터는", "으로", "에서", "에게", "한테",
+        "까지", "부터", "처럼", "보다", "마저", "조차", "이나", "이라", "에는", "에도", "과는", "와는",
+        "은", "는", "이", "가", "을", "를", "의", "에", "로", "과", "와", "도", "만",
+    )
+    for suffix in suffixes:
+        if len(w) - len(suffix) >= 2 and w.endswith(suffix):
+            w = w[:-len(suffix)]
+            break
+    return w
+
+
+def extract_topic_keywords(title, hashtags=None, yt_tags=None, guests=None, channel_name=""):
+    """영상 제목에서 검증된 인물·사건·제품·개념만 추출한다.
+
+    제목 속 조사/어미/형용사/문장 조각을 주제로 오인하지 않도록
+    자동 일반명사 추출은 하지 않고, 편집용 주제 사전에 있는 항목만 반환한다.
+    """
     guest_set = set(guests or [])
     ch_compact = re.sub(r"\s+", "", channel_name or "").lower()
-    out = []
-    seen = set()
+    title_text = re.sub(r"\([^)]{1,100}\)", " ", title or "")
+    title_text = re.sub(r"\[[^\]]{1,90}\]", " ", title_text)
+    title_text = re.sub(r"(?:EP\.?\s*\d+|\d{1,4}화|풀버전|하이라이트|쇼츠)", " ", title_text, flags=re.I)
+    compact_title = re.sub(r"[^가-힣A-Za-z0-9]", "", title_text).lower()
+    out, seen = [], set()
 
-    def add_kw(raw):
-        w = re.sub(r"^#+", "", str(raw or "").strip())
-        w = re.sub(r"[^가-힣A-Za-z0-9]", "", w)
-        if len(w) < 2 or len(w) > 14:
-            return
-        if len(w) >= 3 and re.fullmatch(r"[가-힣]+", w):
-            st = PARTICLE_RE.sub("", w)
-            if len(st) >= 2:
-                w = st
-        wl = w.lower()
-        if w in guest_set or wl == ch_compact or is_noise_term(w):
-            return
-        if ch_compact and len(wl) >= 3 and wl in ch_compact:
-            return
-        if wl not in seen:
-            seen.add(wl)
-            out.append(w)
+    matches = []
+    for phrase, canonical in TOPIC_MULTIWORD_TERMS:
+        key = re.sub(r"[^가-힣A-Za-z0-9]", "", phrase).lower()
+        if key and key in compact_title:
+            matches.append((len(key), phrase, canonical))
+    for alias, canonical in TOPIC_ENTITY_TERMS.items():
+        key = re.sub(r"[^가-힣A-Za-z0-9]", "", alias).lower()
+        if key and key in compact_title:
+            matches.append((len(key), alias, canonical))
 
-    clean_t = re.sub(r"\([^)]{1,45}\)", " ", title or "")
-    clean_t = re.sub(r"\[[^\]]{1,35}\]", " ", clean_t)
-    for tok in re.findall(r"[가-힣]{2,10}|[A-Za-z]{2,8}\d*", clean_t):
-        add_kw(tok)
-
-    for h in (hashtags or []):
-        add_kw(h)
-    for y in (yt_tags or []):
-        if len(re.sub(r"\s+", "", str(y))) <= 12:
-            add_kw(y)
-
-    return out[:14]
+    # 긴 복합 주제를 먼저 적용한다. 이미 잡힌 복합 명칭 안의 짧은 별칭은 중복 집계하지 않는다.
+    ordered_matches = sorted(matches, key=lambda x: x[0], reverse=True)
+    selected_keys = []
+    for match_len, alias, canonical in ordered_matches:
+        alias_key = re.sub(r"[^가-힣A-Za-z0-9]", "", alias).lower()
+        if any(alias_key != longer and alias_key in longer for longer in selected_keys):
+            continue
+        selected_keys.append(alias_key)
+        label = re.sub(r"\s+", " ", canonical).strip()
+        key = re.sub(r"\s+", "", label).lower()
+        if not key or len(key) < 2 or key in seen or label in guest_set:
+            continue
+        if re.sub(r"\s+", "", label).lower() == ch_compact or is_noise_term(label):
+            continue
+        if re.search(r"(한지|하는지|되는지|뜨거운|가르며|살벌한|대신|요즘|마지막)$", label):
+            continue
+        seen.add(key)
+        out.append(label)
+    return out[:8]
 
 
 def resolve_channel_ids(channels):
@@ -606,31 +742,94 @@ def fetch_uploads_videos(channel_id, vid_cache, pl_cache, max_pages=1):
 
 
 def classify_viewer_question(text):
-    """시청자 댓글이 진짜 기획 가치가 있는 질문/요청인지 판별하고 유형 분류"""
-    if not text or SPAM_COMMENT_RE.search(text) or RHETORICAL_NOISE_RE.search(text):
+    """물음표/좋아요가 아니라 실제로 추가 설명을 요구하는 질문만 남긴다."""
+    if not text:
         return None
-    if GUEST_REQ_RE.search(text):
-        return "guest_req"
-    if TOPIC_REQ_RE.search(text):
-        return "request"
-    if CURIOSITY_Q_RE.search(text):
-        return "curiosity"
-    # 단순 '?' 댓글 중에서도 20자 이상이며 실질 질문을 담은 경우만 채택
-    if "?" in text and len(text) >= 22 and not re.search(r"(아닌가요\?|아닐까요\?|맞죠\?|그렇죠\?|뭐죠\?$)", text):
-        return "curiosity"
+    clean = re.sub(r"\s+", " ", str(text)).strip()
+    if len(clean) < 18 or len(clean) > 240 or SPAM_COMMENT_RE.search(clean):
+        return None
+    if re.search(r"(감사합니다|고맙습니다|감사해요|덕분에|잘 봤습니다|잘봤습니다|재밌게 봤|재미있게 봤|귀여우|최고예요|멋져요|응원합니다|수고하셨|사랑합니다|감동받|소개해 주셔서|소개해주셔서|시청해 주셔서)", clean):
+        return None
+    if RHETORICAL_NOISE_RE.search(clean):
+        return None
+
+    if GUEST_REQ_RE.search(clean):
+        # 구체적인 실명·전문가가 언급된 섭외 요청만 인정한다. 일반적인 "교수님 모셔주세요"는 제외.
+        role_named = re.search(r"([가-힣]{3,4})(?:의|은|는|이|가)?\s*(?:교수|박사|작가|연구자|선생님|소장|기자|감독)", clean)
+        known_named = any(name in clean for name in KNOWN_EXPERTS)
+        generic_names = {"교수님", "박사님", "작가님", "선생님", "전문가", "두분", "세분", "콘텐츠", "우리말", "다음에도", "다음에"}
+        role_ok = bool(role_named and role_named.group(1) not in generic_names and role_named.group(1) not in TOPIC_STOPWORDS)
+        if known_named or role_ok:
+            return "guest_req"
+        return None
+
+    explicit_request = re.search(
+        r"(다뤄\s*주세요|다뤄\s*주시면|다루어\s*주세요|설명해\s*주세요|설명해\s*주시면|알려\s*주세요|알려\s*주시면|소개해\s*주세요|소개해\s*주시면|후속\s*편|다음\s*편|2탄|특집으로\s*다뤄)",
+        clean,
+    )
+    if explicit_request:
+        topic = extract_question_keyword(clean)
+        if topic:
+            return "request"
+
+    # 감탄·반문이 아니라, 원인·작동 방식·차이·배경을 실제로 설명해 달라는 문장만 인정.
+    question_intent = re.search(
+        r"(궁금(?:한데|합니다|해요|합니다)?|원리가\s*(?:뭔|뭐죠|무엇)|차이가\s*(?:뭔|뭐죠|무엇)|이유가\s*(?:뭔|뭐죠|무엇)|무슨\s*(?:원리|이유|차이|관계|근거)|어떤\s*(?:원리|이유|차이|조건|과정)|몇\s*(?:년|명|개|번|퍼센트|배)(?:인지|인가요|일까요)?|얼마나\s*(?:되는지|걸리는지|많은지|큰지)|왜.{0,110}(?:걸까요|건가요|인가요|하는지|되는지|인지|일까요|수\s*있는지|궁금)|어떻게.{0,110}(?:되는지|하는지|가능한지|만들어졌는지|설명할\s*수|궁금)|어느\s*(?:정도|쪽|시점)(?:인지|인가요|일까요)|누가.{0,35}(?:했는지|만들었는지|인가요)|언제.{0,35}(?:인지|인가요|시작했는지)|어디서.{0,35}(?:인지|시작했는지)|무슨\s*뜻)",
+        clean,
+    )
+    # "왜 지금?"처럼 문장 중간의 반문 뒤에 주장이 이어지는 댓글은 제외한다.
+    if re.search(r"왜\s*지금[?？].{12,}", clean):
+        return None
+    question_form = (
+        "?" in clean or "？" in clean
+        or re.search(r"(까요|나요|습니까|는지|인지|인지요|걸까요|건가요)[.!…]*$", clean)
+        or re.search(r"궁금(?:합니다|해요|한데|한데요)[.!…]*$", clean)
+    )
+    if question_intent and question_form:
+        # 실제 설명 대상이 확인될 때만 질문 탭에 노출한다.
+        if extract_question_keyword(clean):
+            return "curiosity"
     return None
 
 
 def extract_question_keyword(text, fallback_keywords=None):
+    """질문에서 실제 소재만 꺼낸다. 불명확하면 억지 키워드를 만들지 않는다."""
     clean = re.sub(r"[^가-힣A-Za-z0-9\s]", " ", text or "")
-    for tok in re.findall(r"[가-힣]{2,10}|[A-Za-z]{2,8}", clean):
-        w = PARTICLE_RE.sub("", tok) if len(tok) >= 3 and re.fullmatch(r"[가-힣]+", tok) else tok
-        if len(w) >= 2 and not is_noise_term(w) and w not in ("다뤄", "부탁", "궁금", "다음", "설명", "교수님", "박사님", "작가님"):
-            return w
-    for fb in (fallback_keywords or []):
-        if not is_noise_term(fb):
-            return fb
+    compact = re.sub(r"\s+", "", clean).lower()
+    for alias, canonical in sorted(TOPIC_ENTITY_TERMS.items(), key=lambda x: len(x[0]), reverse=True):
+        if re.sub(r"\s+", "", alias).lower() in compact:
+            if topic_keyword_is_usable(canonical):
+                return canonical
+
+    stop = {
+        "안녕하세요", "안녕", "감사합니다", "감사", "궁금", "궁금한데", "궁금해요", "궁금합니다", "질문", "문의",
+        "영상", "설명", "다음", "다뤄", "다루어", "부탁", "해주세요", "해주시면", "알려", "소개", "교수님",
+        "박사님", "작가님", "정말", "너무", "이런", "저런", "그런", "사람", "여러분", "혹시", "그냥",
+        "생각", "이유", "어떻게", "왜", "무엇", "무슨", "어떤", "어디", "누가", "언제", "얼마나",
+        "이거", "저거", "그거", "이것", "저것", "그것", "이번", "요즘", "자주", "이쯤되면", "진짜",
+        "그런가요", "것인가요", "건가요", "할까요", "될까요", "있을까요", "하는지", "되는지", "한지",
+        "신기한", "신기하게", "대단한", "놀라운", "재미로", "나중", "이쯤되면", "맹독이나", "생물", "콘텐츠",
+        "한국", "미국", "중국", "일본", "세계", "인류", "사람들", "인간", "경제", "역사", "과학", "사회", "문화", "정치", "기술", "산업",
+        "대한", "관련", "관한", "대해서", "대해", "통해", "위해", "때문", "모르겠", "궁금해서",
+    }
+    toks = re.findall(r"[가-힣]{2,12}|[A-Za-z][A-Za-z0-9]{1,14}", clean)
+    for tok in toks:
+        w = _clean_topic_token(tok)
+        if not w or w in stop or len(w) < 2 or not topic_keyword_is_usable(w):
+            continue
+        if re.search(r"(인가|인가요|일까|일까요|하는|되는|했다|한다|했을까|겠지|세요|주세요)$", w):
+            continue
+        return w
     return ""
+
+
+def topic_keyword_is_usable(word):
+    compact = re.sub(r"\s+", "", str(word or "")).lower()
+    if not compact or compact in {"마음", "이쯤되면", "혹시", "이번", "자주", "요즘", "마지막", "사건", "함께", "말하"}:
+        return False
+    if re.search(r"(한지|하는지|되는지|말하|가르며|뜨거운|빠져드|모르고)$", compact):
+        return False
+    return len(compact) >= 2
 
 
 def fetch_question_comments(video_id, fallback_keywords=None, max_items=3):
@@ -640,7 +839,7 @@ def fetch_question_comments(video_id, fallback_keywords=None, max_items=3):
         "part": "snippet",
         "videoId": video_id,
         "order": "relevance",
-        "maxResults": 30,
+        "maxResults": 100,
         "textFormat": "plainText",
         "key": API_KEY,
     })
@@ -649,7 +848,7 @@ def fetch_question_comments(video_id, fallback_keywords=None, max_items=3):
     except Exception:
         return []
 
-    questions = []
+    candidates = []
     seen = set()
     for item in data.get("items") or []:
         top = ((item.get("snippet") or {}).get("topLevelComment") or {}).get("snippet") or {}
@@ -657,39 +856,53 @@ def fetch_question_comments(video_id, fallback_keywords=None, max_items=3):
         if not raw:
             continue
         clean = re.sub(r"\s+", " ", raw).strip()
-        if len(clean) < 14 or len(clean) > 240:
-            continue
         qtype = classify_viewer_question(clean)
         if not qtype:
             continue
-        key = clean[:32]
+        key = re.sub(r"[^가-힣A-Za-z0-9]", "", clean).lower()[:48]
         if key in seen:
             continue
         seen.add(key)
         author = (top.get("authorDisplayName") or "시청자").lstrip("@").strip()[:18]
         likes = int(top.get("likeCount") or 0)
         kw = extract_question_keyword(clean, fallback_keywords=fallback_keywords)
-        questions.append({
+        # 질문의 구체성에 우선순위를 주고 좋아요 수는 동률일 때만 보조한다.
+        intent_score = 3 if qtype == "request" else 2 if qtype == "guest_req" else 1
+        if re.search(r"(원리|차이|이유|과정|조건|몇 년|어떻게|왜)", clean):
+            intent_score += 2
+        candidates.append({
             "type": qtype,
             "author": author,
             "text": clean[:160] + ("…" if len(clean) > 160 else ""),
             "likes": likes,
             "suggestedKeyword": kw,
+            "_quality": intent_score,
+            "_publishedAt": top.get("publishedAt") or "",
         })
-        if len(questions) >= max_items:
-            break
-    return questions
+    candidates.sort(key=lambda x: (x["_quality"], x["likes"], x["_publishedAt"]), reverse=True)
+    for item in candidates:
+        item.pop("_quality", None)
+        item.pop("_publishedAt", None)
+    return candidates[:max_items]
 
 
 def compute_trimmed_baseline(view_counts):
     vals = sorted([int(v) for v in view_counts if int(v) > 0])
     if not vals:
         return 0
-    if len(vals) >= 6:
-        cut = max(1, int(len(vals) * 0.15))
-        trimmed = vals[:-cut]
-        return int(sum(trimmed) / len(trimmed))
-    return int(sum(vals) / len(vals))
+    # 업로드가 적은 채널에서 평균이 Shorts/바이럴 한 편에 흔들리지 않도록 중앙값을 사용한다.
+    mid = len(vals) // 2
+    return int(vals[mid]) if len(vals) % 2 else int((vals[mid - 1] + vals[mid]) / 2)
+
+
+def get_video_format_bucket(rec):
+    """영상 형식을 세 구간으로 나눠 짧은 클립을 장시간 본편과 비교하지 않는다."""
+    sec = int(rec.get("durationSec") or 0)
+    if sec <= 180:
+        return "short_clip"
+    if sec < 1200:
+        return "midform"
+    return "longform"
 
 
 def get_upcoming_calendar_events(now_dt, min_days_ahead=7, max_days_ahead=56):
@@ -866,17 +1079,61 @@ def build_analytics(
     comp_recs = list(kept_comp.values())
     own_recs = list(kept_own.values())
 
-    # 1) Channel baselines & Breakout Ratio calculation
-    by_ch_views = {}
+    # 1) 체급 보정 기준선: 영상 길이/형식을 분리하고 구독자 규모까지 반영한다.
+    # 예전에는 70분 본편을 2분 Shorts와 비교해 사피엔스 스튜디오가 260배로 잘못 튀었다.
+    ch_by_id = {c.get("id"): c for c in channels}
+    subs_by_channel = {c.get("id"): int(c.get("subscriberCount") or 0) for c in channels}
+    by_ch_format = {}
     for r in comp_recs + own_recs:
-        if (r.get("publishedDate") or "") >= d_quarter and int(r.get("viewCount") or 0) > 0:
-            by_ch_views.setdefault(r.get("channelKey") or "", []).append(int(r["viewCount"]))
+        if (r.get("publishedDate") or "") >= d_keep_comp and int(r.get("viewCount") or 0) > 0:
+            key = (r.get("channelKey") or "", get_video_format_bucket(r))
+            by_ch_format.setdefault(key, []).append(int(r["viewCount"]))
 
-    baselines = {ck: compute_trimmed_baseline(vs) for ck, vs in by_ch_views.items()}
+    # 채널별 중앙값을 구한 뒤, 비슷한 포맷의 다른 채널 중간값으로 표본 부족 채널을 보정.
+    channel_format_medians = {key: compute_trimmed_baseline(vals) for key, vals in by_ch_format.items()}
+    peer_ratios = {"short_clip": [], "midform": [], "longform": []}
+    for (ck, fmt), vals in by_ch_format.items():
+        subs = subs_by_channel.get(ck) or 0
+        if subs >= 5000 and len(vals) >= 2:
+            peer_ratios[fmt].append(compute_trimmed_baseline(vals) / subs)
+    peer_fallbacks = {"short_clip": 0.05, "midform": 0.12, "longform": 0.18}
+    peer_ratio = {
+        fmt: (sorted(vals)[len(vals) // 2] if vals else peer_fallbacks[fmt])
+        for fmt, vals in peer_ratios.items()
+    }
+
     for r in comp_recs + own_recs:
-        base = baselines.get(r.get("channelKey") or "") or 0
+        ck = r.get("channelKey") or ""
+        fmt = get_video_format_bucket(r)
         vc = int(r.get("viewCount") or 0)
-        r["breakoutRatio"] = round(vc / base, 2) if (base > 0 and vc > 0) else 1.0
+        subs = subs_by_channel.get(ck) or 0
+        hist = by_ch_format.get((ck, fmt), [])
+        hist_base = channel_format_medians.get((ck, fmt)) or 0
+        peer_expected = int(subs * peer_ratio.get(fmt, 0.08)) if subs else 0
+        if len(hist) >= 3 and hist_base > 0:
+            # 채널 자체 표본이 충분해도 구독자 기준보다 지나치게 낮게 잡히지 않도록 하한을 둔다.
+            expected = max(hist_base, int(peer_expected * 0.55))
+            basis = f"같은 채널 {len(hist)}개 {({'short_clip': '짧은 클립', 'midform': '중간 길이 영상', 'longform': '장편 본편'}[fmt])} 중앙값"
+        elif peer_expected > 0:
+            expected = peer_expected
+            basis = "구독자 규모가 비슷한 채널의 동종 영상 기준"
+        else:
+            expected = hist_base or 0
+            basis = f"채널 내 동종 영상 {len(hist)}개 기준" if hist_base else "비교 표본 부족"
+        r["subscriberCount"] = subs
+        r["expectedViews"] = expected
+        r["breakoutBasis"] = basis
+        r["subscriberViewRate"] = round(vc / subs * 100, 1) if subs > 0 and vc > 0 else 0
+        # 표본이 없는 상태에서 터무니없는 배수가 생기지 않도록 상한을 적용한다.
+        r["breakoutRatio"] = round(min(vc / expected, 20.0), 2) if (expected > 0 and vc > 0) else 1.0
+
+    # 채널 카드에 표시할 기본 기준은 최신 영상 형식과 같은 기준선이다.
+    baselines = {}
+    for ch in channels:
+        ck = ch.get("id") or ""
+        lv = ch.get("latestVideo") or {}
+        fmt = get_video_format_bucket(lv) if lv else "longform"
+        baselines[ck] = channel_format_medians.get((ck, fmt), 0)
 
     for ch in channels:
         ck = ch.get("id") or ""
@@ -900,7 +1157,10 @@ def build_analytics(
             } for r in pool[:8]]
 
     # 2) Breakout Top 16 (체급 보정 대박 영상 — 최근 30일 경쟁 채널)
-    comp_30 = [r for r in comp_recs if (r.get("publishedDate") or "") >= d_month and int(r.get("viewCount") or 0) >= 15000]
+    comp_30 = [r for r in comp_recs if (r.get("publishedDate") or "") >= d_month
+               and int(r.get("viewCount") or 0) >= 15000
+               and int(r.get("durationSec") or 0) >= 120
+               and float(r.get("breakoutRatio") or 1.0) >= 1.5]
     breakout_top = sorted(
         comp_30,
         key=lambda x: (float(x.get("breakoutRatio") or 0), int(x.get("viewCount") or 0)),
@@ -919,6 +1179,10 @@ def build_analytics(
             "duration": r["duration"],
             "viewCount": int(r.get("viewCount") or 0),
             "breakoutRatio": float(r.get("breakoutRatio") or 1.0),
+            "subscriberCount": int(r.get("subscriberCount") or 0),
+            "subscriberViewRate": float(r.get("subscriberViewRate") or 0),
+            "expectedViews": int(r.get("expectedViews") or 0),
+            "breakoutBasis": r.get("breakoutBasis") or "",
             "guests": r.get("guests") or [],
         } for r in sorted(recs, key=lambda x: int(x.get("viewCount") or 0), reverse=True)[:10]]
 
@@ -1008,114 +1272,174 @@ def build_analytics(
         reverse=True,
     )[:14]
 
-    # 5) High-Performing Topics + Fresh Topics Discovery Engine (신선한 주제 발굴!)
-    kw_ch_freq = {}
-    for r in comp_month:
-        ck = r.get("channelKey") or ""
-        for k in set(r.get("keywords") or []):
-            if not is_noise_term(k):
-                kw_ch_freq.setdefault(k.lower(), set()).add(ck)
-
-    own_titles_lower = "\n".join((r.get("title") or "").lower() for r in own_recs)
-
-    primary_buckets = {}
-    for r in comp_month:
-        clean_t = re.sub(r"\([^)]{1,45}\)", " ", r.get("title") or "")
-        clean_t = re.sub(r"\[[^\]]{1,35}\]", " ", clean_t)
-        cands = []
-        for idx_k, k in enumerate(r.get("keywords") or []):
-            if is_noise_term(k):
+    # 5) 실질 주제 분석: 조사·형용사·범용 단어가 아니라 개체/개념 단위로 묶는다.
+    def get_semantic_topics(rec):
+        title = rec.get("title") or ""
+        terms = extract_topic_keywords(title, rec.get("hashtags"), rec.get("ytTags"), rec.get("guests"), rec.get("channelName"))
+        cleaned = []
+        for term in terms:
+            normalized = re.sub(r"\s+", "", term).lower()
+            if len(normalized) < 2 or normalized in {re.sub(r"\s+", "", x).lower() for x in TOPIC_STOPWORDS}:
                 continue
-            in_t = 1 if k in clean_t else 0
-            ch_c = len(kw_ch_freq.get(k.lower()) or set())
-            cands.append((in_t, 1 if ch_c >= 2 else 0, ch_c, -idx_k, k))
-        if not cands:
-            continue
-        cands.sort(reverse=True)
-        pt = cands[0][4]
-        pl = pt.lower()
-        b = primary_buckets.setdefault(pl, {
-            "label": pt, "channels": set(), "videos": [], "views": [], "breakouts": [], "bestRec": None, "category": r.get("category") or "talk"
-        })
-        b["channels"].add(r.get("channelKey") or "")
-        b["videos"].append(r["videoId"])
-        b["views"].append(int(r.get("viewCount") or 0))
-        b["breakouts"].append(float(r.get("breakoutRatio") or 1.0))
-        if not b["bestRec"] or (float(r.get("breakoutRatio") or 0), int(r.get("viewCount") or 0)) > (float(b["bestRec"].get("breakoutRatio") or 0), int(b["bestRec"].get("viewCount") or 0)):
-            b["bestRec"] = r
+            # 동사형 잔재/범용 감정 단어를 다시 한 번 차단한다.
+            if re.search(r"(한지|하는지|되는지|말하|마지막|요즘|함께|사건|뜨거운|가르며|빠져드|모르고)$", term):
+                continue
+            if term not in cleaned:
+                cleaned.append(term)
+        # 한 영상이 지나치게 많은 주제에 중복 기여하지 않도록 상위 4개만 사용.
+        return cleaned[:4]
 
-    topic_rows = []
-    for b in primary_buckets.values():
-        avg_v = int(sum(b["views"]) / len(b["views"])) if b["views"] else 0
-        avg_br = round(sum(b["breakouts"]) / len(b["breakouts"]), 2) if b["breakouts"] else 1.0
-        topic_rows.append({
-            "label": b["label"],
-            "category": b["category"],
-            "channelCount": len(b["channels"]),
-            "videoCount": len(b["videos"]),
-            "avgViews": avg_v,
-            "avgBreakout": avg_br,
-            "bestRec": b["bestRec"],
-            "_channels": b["channels"],
-        })
+    def build_topic_rows(records):
+        topic_buckets = {}
+        for r in records:
+            for term in get_semantic_topics(r):
+                key = re.sub(r"\s+", "", term).lower()
+                bucket = topic_buckets.setdefault(key, {
+                    "label": term, "channels": set(), "videos": set(), "views": [], "breakouts": [], "samples": [], "category": r.get("category") or "talk"
+                })
+                bucket["channels"].add(r.get("channelKey") or "")
+                bucket["videos"].add(r["videoId"])
+                bucket["views"].append(int(r.get("viewCount") or 0))
+                bucket["breakouts"].append(float(r.get("breakoutRatio") or 1.0))
+                bucket["samples"].append(r)
 
-    # 신선한 주제 발굴 (경쟁 1~2곳에서만 터진 1.5배+ & 잡지사 미다룸 소재!)
+        rows = []
+        for bucket in topic_buckets.values():
+            avg_views = int(sum(bucket["views"]) / len(bucket["views"])) if bucket["views"] else 0
+            avg_breakout = round(sum(bucket["breakouts"]) / len(bucket["breakouts"]), 2) if bucket["breakouts"] else 1.0
+            best_rec = max(bucket["samples"], key=lambda x: (float(x.get("breakoutRatio") or 0), int(x.get("viewCount") or 0)))
+            rows.append({
+                "label": bucket["label"], "category": bucket["category"],
+                "channelCount": len(bucket["channels"]), "videoCount": len(bucket["videos"]),
+                "avgViews": avg_views, "avgBreakout": avg_breakout, "bestRec": best_rec,
+                "samples": bucket["samples"], "_channels": bucket["channels"],
+            })
+        return rows
+
+    topic_rows = build_topic_rows(comp_month)
+    topic_rows_week = build_topic_rows(comp_week)
+
+    def topic_is_specific(label):
+        compact = re.sub(r"\s+", "", str(label or "")).lower()
+        if not compact or compact in {re.sub(r"\s+", "", x).lower() for x in TOPIC_STOPWORDS}:
+            return False
+        if compact in {"바다", "고기", "역사", "과학", "경제", "사람", "문화", "마음", "세상", "세계", "시간", "생각", "요즘", "사건", "마지막", "함께", "이유", "정체", "독서", "몰입", "교육", "사회", "예술", "영화", "자연", "전쟁", "심리", "인문", "여행"}:
+            return False
+        if re.search(r"(한지|하는지|되는지|말하|마지막|요즘|함께|사건|뜨거운|가르며|빠져드|모르고)$", compact):
+            return False
+        return len(compact) >= 2
+
+    # 신선한 주제: 구체적인 소재가 실제로 성과를 냈고, 잡지사 아카이브와 겹치지 않는 경우
     fresh_topics = []
-    seen_fresh_vids = set()
+    own_titles_lower = "\n".join((r.get("title") or "").lower() for r in own_recs)
     fresh_cands = sorted(
-        [
-            t for t in topic_rows
-            if 1 <= t["channelCount"] <= 2
-            and t["avgBreakout"] >= 1.45
-            and t["avgViews"] >= 25000
-            and t["label"].lower() not in own_titles_lower
-        ],
-        key=lambda x: (x["avgBreakout"], x["avgViews"]),
+        [t for t in topic_rows if topic_is_specific(t["label"])
+         and 1 <= t["channelCount"] <= 2 and t["avgBreakout"] >= 1.4 and t["avgViews"] >= 25000
+         and re.sub(r"\s+", "", t["label"]).lower() not in re.sub(r"\s+", "", own_titles_lower)],
+        key=lambda x: (min(x["avgBreakout"], 8) * math.log10(max(x["avgViews"], 1)), x["channelCount"], x["avgViews"]),
         reverse=True,
     )
-    for t in fresh_cands:
-        br = t["bestRec"]
-        if not br or br["videoId"] in seen_fresh_vids:
+    used_fresh_labels = set()
+    used_fresh_videos = set()
+    for topic in fresh_cands:
+        label_key = re.sub(r"\s+", "", topic["label"]).lower()
+        br = topic["bestRec"]
+        if label_key in used_fresh_labels or not br or br.get("videoId") in used_fresh_videos:
             continue
-        seen_fresh_vids.add(br["videoId"])
+        used_fresh_labels.add(label_key)
+        used_fresh_videos.add(br.get("videoId"))
         fresh_topics.append({
-            "label": t["label"],
-            "category": t["category"],
-            "channelCount": t["channelCount"],
-            "avgBreakout": t["avgBreakout"],
-            "avgViews": t["avgViews"],
-            "reason": f"{br['channelName']}에서 평소 대비 {br['breakoutRatio']:.1f}배 · 잡지사 미방송 블루오션",
+            "label": topic["label"], "category": topic["category"],
+            "channelCount": topic["channelCount"], "videoCount": topic["videoCount"],
+            "avgBreakout": topic["avgBreakout"], "avgViews": topic["avgViews"],
+            "reason": f"{br['channelName']}에서 {f"{int(br.get('viewCount') or 0):,}"}회 · 구독자/동종 포맷 기준 {float(br.get('breakoutRatio') or 1):.1f}배",
             "sampleVideo": {
-                "videoId": br["videoId"],
-                "channelName": br["channelName"],
-                "title": br["title"],
-                "viewCount": int(br.get("viewCount") or 0),
-                "breakoutRatio": float(br.get("breakoutRatio") or 1.0),
-                "publishedDate": br["publishedDate"],
+                "videoId": br["videoId"], "channelName": br["channelName"], "title": br["title"],
+                "viewCount": int(br.get("viewCount") or 0), "breakoutRatio": float(br.get("breakoutRatio") or 1),
+                "publishedDate": br["publishedDate"], "subscriberCount": int(br.get("subscriberCount") or 0),
             },
         })
-        if len(fresh_topics) >= 10:
+        if len(fresh_topics) >= 12:
             break
 
-    multi_topics = sorted(
-        [t for t in topic_rows if t["channelCount"] >= 2],
-        key=lambda x: (x["avgBreakout"], x["channelCount"], x["avgViews"]),
-        reverse=True,
-    )
-    high_topics = [{k: v for k, v in t.items() if k not in ("_channels", "bestRec")} for t in multi_topics[:8]]
-    if len(high_topics) < 8:
-        used_l = {t["label"] for t in high_topics}
-        used_c = set()
-        for t in sorted(topic_rows, key=lambda x: (x["avgBreakout"], x["avgViews"]), reverse=True):
-            if len(high_topics) >= 8:
-                break
-            if t["label"] in used_l:
+    # 트렌드는 복수 채널 근거를 가장 높게 평가하고, 단일 채널 소재는 아주 강한 성과일 때만 보조 노출.
+    def rank_topic_rows(rows, limit=12):
+        ranked = []
+        for topic in rows:
+            if not topic_is_specific(topic["label"]):
                 continue
-            cid = next(iter(t["_channels"]), "")
-            if cid in used_c:
+            if topic["avgViews"] < 30000 or topic["avgBreakout"] < 1.15:
                 continue
-            used_c.add(cid)
-            high_topics.append({k: v for k, v in t.items() if k not in ("_channels", "bestRec")})
+            # 단일 영상의 폭발적인 배수만으로 순위가 잠식되지 않도록
+            # 여러 편·여러 채널에서 반복 확인되는 정도를 더 크게 반영한다.
+            breadth = 1.0 + min(topic["channelCount"], 4) * 0.9 + min(topic["videoCount"], 6) * 0.45
+            score = math.log10(max(topic["avgViews"], 1)) * breadth * math.sqrt(min(topic["avgBreakout"], 8))
+            if topic["channelCount"] == 1:
+                # 한 채널에서 여러 편이 반복해서 반응한 고유 소재도 트렌드로 인정한다.
+                repeated_single_source = topic["videoCount"] >= 2 and topic["avgViews"] >= 150000 and topic["avgBreakout"] >= 1.25
+                single_video_breakout = topic["avgViews"] >= 150000 and topic["avgBreakout"] >= 2.0
+                if not (repeated_single_source or single_video_breakout):
+                    continue
+            samples = sorted(topic["samples"], key=lambda x: (int(x.get("viewCount") or 0), x.get("publishedDate") or ""), reverse=True)[:2]
+            ranked.append({
+                "label": topic["label"], "category": topic["category"],
+                "channelCount": topic["channelCount"], "videoCount": topic["videoCount"],
+                "avgViews": topic["avgViews"], "avgBreakout": topic["avgBreakout"],
+                "trendScore": round(score, 2),
+                "samples": [{"videoId": x["videoId"], "title": x["title"], "channelName": x["channelName"],
+                             "publishedDate": x["publishedDate"], "viewCount": int(x.get("viewCount") or 0),
+                             "subscriberCount": int(x.get("subscriberCount") or 0),
+                             "breakoutRatio": float(x.get("breakoutRatio") or 1)} for x in samples],
+            })
+        return sorted(ranked, key=lambda x: (x["trendScore"], x["channelCount"], x["avgViews"]), reverse=True)[:limit]
+
+    high_topics = rank_topic_rows(topic_rows, 18)
+    high_topics_weekly = rank_topic_rows(topic_rows_week, 18)
+    recent_week_candidates = [r for r in comp_week if int(r.get("viewCount") or 0) >= 15000]
+    recent_video_picks = sorted(
+        recent_week_candidates,
+        key=lambda r: (int(r.get("viewCount") or 0), float(r.get("breakoutRatio") or 0)), reverse=True
+    )[:12]
+    recent_video_picks = [{
+        "videoId": r["videoId"], "channelName": r["channelName"], "title": r["title"],
+        "publishedDate": r["publishedDate"], "duration": r.get("duration") or "",
+        "viewCount": int(r.get("viewCount") or 0), "breakoutRatio": float(r.get("breakoutRatio") or 1),
+        "subscriberCount": int(r.get("subscriberCount") or 0),
+        "subscriberViewRate": float(r.get("subscriberViewRate") or 0),
+    } for r in recent_video_picks]
+
+    # 최근 30일 성과 영상에서 채널별 대표작을 뽑아 썸네일이 있는 채널 카드로 구성.
+    # 주간 영상 목록은 위에서 별도로 제공하고, 채널 카드에는 최근 7일을 하루 넘긴 SBS뉴스도 담는다.
+    # 기존 등록 채널도 포함해야 크랩·스브스뉴스처럼 이미 추적 중인 채널이 빠지지 않는다.
+    channels_by_key = {c.get("id"): c for c in channels}
+    recent_month_candidates = [r for r in comp_month if int(r.get("viewCount") or 0) >= 15000]
+    channel_picks = {}
+    for rec in recent_month_candidates:
+        ck = rec.get("channelKey") or ""
+        if not ck:
+            continue
+        meta = channels_by_key.get(ck) or {}
+        if meta.get("isOwnChannel"):
+            continue
+        current = channel_picks.get(ck)
+        if current is None or (int(rec.get("viewCount") or 0), rec.get("publishedDate") or "") > (int(current.get("viewCount") or 0), current.get("publishedDate") or ""):
+            channel_picks[ck] = rec
+    rising_channel_cards = []
+    for ck, rec in sorted(channel_picks.items(), key=lambda kv: (int(kv[1].get("viewCount") or 0), float(kv[1].get("breakoutRatio") or 0)), reverse=True)[:9]:
+        meta = channels_by_key.get(ck) or {}
+        rising_channel_cards.append({
+            "channelId": meta.get("channelId") or "",
+            "channelName": rec.get("channelName") or meta.get("name") or "채널",
+            "thumbnail": meta.get("thumbnail") or "",
+            "subscriberCount": int(subs_by_channel.get(ck) or 0),
+            "recentVideoId": rec.get("videoId") or "",
+            "recentVideoTitle": rec.get("title") or "",
+            "recentVideoViews": int(rec.get("viewCount") or 0),
+            "publishedDate": rec.get("publishedDate") or "",
+            "breakoutRatio": float(rec.get("breakoutRatio") or 1),
+            "isBreakout": float(rec.get("breakoutRatio") or 1) >= 1.5,
+            "videoCountLast30d": sum(1 for x in recent_month_candidates if (x.get("channelKey") or "") == ck),
+        })
 
     def agg_tags(recs, field_name, limit=12):
         bks = {}
@@ -1149,7 +1473,7 @@ def build_analytics(
         ev["recentOwnVideo"] = recent_hit
 
     # 7) 구작 재가공 추천 (억지 매칭 ZERO: 제목 직접 일치 또는 2개+ 전문 키워드 동시 일치만 허용!)
-    hot_multi_kws = [t["label"] for t in multi_topics if t["avgBreakout"] >= 1.45][:8]
+    hot_multi_kws = [t["label"] for t in topic_rows if t["channelCount"] >= 2 and t["avgBreakout"] >= 1.45 and topic_is_specific(t["label"])][:8]
     repackage_list = []
 
     for r in own_recs:
@@ -1212,7 +1536,9 @@ def build_analytics(
             if not qt or qt[:28] in seen_q:
                 continue
             seen_q.add(qt[:28])
-            qtype = q_obj.get("type") or classify_viewer_question(qt) or "curiosity"
+            qtype = classify_viewer_question(qt)
+            if not qtype:
+                continue
             viewer_questions.append({
                 "type": qtype,
                 "videoId": r["videoId"],
@@ -1223,9 +1549,16 @@ def build_analytics(
                 "author": q_obj.get("author") or "시청자",
                 "text": qt,
                 "likes": int(q_obj.get("likes") or 0),
-                "suggestedKeyword": q_obj.get("suggestedKeyword") or extract_question_keyword(qt, r.get("keywords")),
+                "suggestedKeyword": "" if qtype == "guest_req" else extract_question_keyword(qt),
             })
-    viewer_questions.sort(key=lambda x: (1 if x["type"] in ("request", "guest_req") else 0, x["likes"], x["publishedDate"]), reverse=True)
+    viewer_questions.sort(key=lambda x: (
+        1 if x["type"] == "request" else 0,
+        1 if x["type"] == "guest_req" else 0,
+        1 if re.search(r"(원리|차이|이유|과정|조건|어떻게|왜|궁금)", x["text"]) else 0,
+        1 if x.get("suggestedKeyword") else 0,
+        1 if len(x.get("text") or "") >= 45 else 0,
+        x["publishedDate"], x["likes"]
+    ), reverse=True)
 
     def to_compact(r):
         return {
@@ -1239,6 +1572,10 @@ def build_analytics(
             "duration": r["duration"],
             "viewCount": int(r.get("viewCount") or 0),
             "breakoutRatio": float(r.get("breakoutRatio") or 1.0),
+            "subscriberCount": int(r.get("subscriberCount") or 0),
+            "subscriberViewRate": float(r.get("subscriberViewRate") or 0),
+            "expectedViews": int(r.get("expectedViews") or 0),
+            "breakoutBasis": r.get("breakoutBasis") or "",
             "guests": r.get("guests") or [],
             "keywords": (r.get("keywords") or [])[:10],
             "hashtags": (r.get("hashtags") or [])[:6],
@@ -1272,9 +1609,11 @@ def build_analytics(
         "upcomingEvents": upcoming_events,
         "trends": {
             "highTopics": high_topics,
+            "highTopicsWeekly": high_topics_weekly,
+            "recentVideos": recent_video_picks,
             "topHashtags": top_hashtags,
             "topYtTags": top_yt_tags,
-            "risingChannels": rising_channels or [],
+            "risingChannels": rising_channel_cards,
         },
         "searchIndex": [to_compact(r) for r in sorted(comp_recs + own_recs, key=lambda x: x.get("publishedDate") or "", reverse=True)],
         "archive": kept_comp,
