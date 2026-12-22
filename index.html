@@ -13,49 +13,42 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Pretendard', '"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            serif: ['"Noto Serif KR"', 'Georgia', 'serif'],
+            sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', '"Noto Sans KR"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-          },
-          colors: {
-            ivory: '#FAF7F2',
-            paper: '#F4EFE6',
-            forest: '#1B4332',
-            forestLight: '#2D6A4F',
-            burgundy: '#8B2635',
-            ink: '#1F2421',
           }
         }
       }
     };
   </script>
 
-  <!-- Fonts: Pretendard, Noto Serif KR & JetBrains Mono -->
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- Fonts: Pretendard Variable & JetBrains Mono -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <style>
-    body {
-      font-family: 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-font-smoothing: antialiased;
+    html {
+      scroll-behavior: smooth;
     }
-    .font-editorial {
-      font-family: 'Noto Serif KR', Georgia, serif;
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      letter-spacing: -0.015em;
     }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #d6cec2; border-radius: 9999px; }
-    .dark ::-webkit-scrollbar-thumb { background: #2d3833; }
+    ::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 9999px; }
+    .dark ::-webkit-scrollbar-thumb { background: #30363d; }
     @keyframes modalIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .modal-in { animation: modalIn 0.16s ease-out forwards; }
+    .modal-in { animation: modalIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     .line-clamp-2 {
       display: -webkit-box;
       -webkit-line-clamp: 2;
@@ -63,83 +56,88 @@
       overflow: hidden;
     }
     mark.hl {
-      background-color: #fde68a;
-      color: #1f2421;
+      background-color: #fef08a;
+      color: #18181b;
       padding: 0 2px;
-      border-radius: 2px;
+      border-radius: 3px;
     }
     .dark mark.hl {
-      background-color: #78350f;
-      color: #fef3c7;
+      background-color: #854d0e;
+      color: #fef9c3;
+    }
+    .scroll-anchor {
+      scroll-margin-top: 84px;
     }
   </style>
 </head>
-<body class="bg-[#FAF7F2] text-[#1F2421] dark:bg-[#0E1211] dark:text-[#E9ECEA] min-h-screen transition-colors duration-200">
+<body class="bg-[#F6F7F8] text-zinc-900 dark:bg-[#0B0E11] dark:text-zinc-100 min-h-screen transition-colors duration-200">
 
-  <!-- ==================== HEADER (EDITORIAL MASTHEAD) ==================== -->
-  <header class="sticky top-0 z-40 bg-[#FAF7F2]/95 dark:bg-[#111615]/95 backdrop-blur-md border-b border-[#E5DDD0] dark:border-[#242E2A]">
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-[#11151B]/90 backdrop-blur-md border-b border-zinc-200/90 dark:border-zinc-800">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <!-- Left: Magazine Emblem, Masthead & KST Clock -->
+        <!-- Left: Brand Identity & KST Clock -->
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <span class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[#1B4332] dark:bg-[#2D6A4F] text-[#FAF7F2] shadow-sm shrink-0" title="잡지사 편집국">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                <path d="M2 6s3-2 10-2 10 2 10 2v13s-3-2-10-2-10 2-10 2V6z"/>
-                <path d="M12 4v13"/>
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-600 text-white shadow-sm shadow-teal-600/20 shrink-0" title="잡지사 편집국">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                <path d="M8 7h8M8 11h6"/>
               </svg>
             </span>
-            <div class="flex items-baseline gap-2.5 flex-wrap">
-              <h1 class="font-editorial text-xl sm:text-2xl font-bold tracking-tight text-[#1B4332] dark:text-[#E9F5EE]">
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-zinc-950 dark:text-white">
                 잡지사 편집국
               </h1>
-              <span id="clockDisplay" class="text-xs font-mono text-stone-500 dark:text-stone-400 tabular-nums">
+              <span class="hidden sm:inline-block h-3.5 w-px bg-zinc-200 dark:bg-zinc-700"></span>
+              <span id="clockDisplay" class="text-xs font-mono font-medium text-zinc-500 dark:text-zinc-400 tabular-nums">
                 --/--(-) --:-- KST
               </span>
-              <span id="lastSyncBadge" class="hidden sm:inline text-[11px] font-mono text-stone-400 dark:text-stone-500 tabular-nums"></span>
+              <span id="lastSyncBadge" class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/50 border border-teal-200/70 dark:border-teal-800/60 text-[11px] font-mono font-medium text-teal-700 dark:text-teal-300 tabular-nums"></span>
             </div>
           </div>
 
-          <button onclick="toggleTheme()" class="lg:hidden p-2 rounded-lg border border-[#DDD4C5] dark:border-[#2B3732] text-stone-600 dark:text-stone-300 hover:bg-stone-200/50 dark:hover:bg-stone-800 transition" aria-label="테마 전환">
+          <button onclick="toggleTheme()" class="lg:hidden p-2 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition" aria-label="테마 전환">
             <span class="theme-icon text-sm">🌙</span>
           </button>
         </div>
 
-        <!-- Right: Familiar Controls -->
+        <!-- Right: Clean Controls -->
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <button onclick="refreshAllData(true)" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-[#DDD4C5] dark:border-[#2B3732] bg-white dark:bg-[#18201D] text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-[#222C28] text-xs font-semibold transition">
+          <button onclick="refreshAllData(true)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-700 text-xs font-semibold transition">
             <svg id="checkSpinner" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
             <span>새로고침</span>
           </button>
 
-          <button data-admin-only onclick="openAddChannelModal()" class="px-2.5 py-1.5 rounded-lg border border-emerald-700/30 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-950/40 text-[#1B4332] dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-semibold transition">
+          <button data-admin-only onclick="openAddChannelModal()" class="px-3 py-1.5 rounded-lg border border-teal-200 dark:border-teal-800 bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900/50 text-xs font-semibold transition">
             + 채널 추가
           </button>
 
-          <button data-admin-only onclick="openManageModal()" class="px-2.5 py-1.5 rounded-lg border border-[#DDD4C5] dark:border-[#2B3732] bg-white dark:bg-[#18201D] text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-[#222C28] text-xs font-semibold transition">
+          <button data-admin-only onclick="openManageModal()" class="px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-700 text-xs font-semibold transition">
             채널 관리
           </button>
 
-          <button data-admin-only onclick="pushChannelsToGitHub()" class="px-2.5 py-1.5 rounded-lg border border-teal-700/30 dark:border-teal-700 bg-teal-50 dark:bg-teal-950/40 text-teal-800 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900/50 text-xs font-semibold transition" title="현재 채널 목록을 GitHub channels.json에 저장해 팀 전체 반영">
+          <button data-admin-only onclick="pushChannelsToGitHub()" class="px-3 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-semibold transition" title="현재 채널 목록을 GitHub channels.json에 저장해 팀 전체 반영">
             ☁️ 팀 전체 반영
           </button>
 
-          <button onclick="openAiPitchModal()" class="px-3 py-1.5 rounded-lg bg-[#1B4332] dark:bg-[#2D6A4F] text-[#FAF7F2] hover:opacity-90 text-xs font-semibold transition shadow-sm">
+          <button onclick="openAiPitchModal()" class="px-3.5 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-white text-xs font-semibold transition shadow-sm">
             ✨ AI 기획 회의
           </button>
 
-          <button data-admin-only onclick="openSettingsModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#DDD4C5] dark:border-[#2B3732] bg-white dark:bg-[#18201D] text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-[#222C28] text-xs font-medium transition">
+          <button data-admin-only onclick="openSettingsModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800/90 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-700 text-xs font-medium transition">
             <span>API 설정</span>
             <span id="apiDot" class="hidden w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           </button>
 
-          <button id="roleModeBtn" onclick="toggleAdminMode()" class="px-2.5 py-1.5 rounded-lg border border-[#D4C9B8] dark:border-[#2B3732] bg-white dark:bg-[#18201D] text-stone-700 dark:text-stone-200 text-xs font-semibold">
+          <button id="roleModeBtn" onclick="toggleAdminMode()" class="px-3 py-1.5 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800/90 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-700 text-xs font-semibold transition">
             관리자 모드
           </button>
 
-          <button onclick="toggleTheme()" class="hidden lg:flex items-center justify-center w-8 h-8 rounded-lg border border-[#DDD4C5] dark:border-[#2B3732] text-stone-600 dark:text-stone-300 hover:bg-stone-200/60 dark:hover:bg-[#222C28] transition" title="라이트/다크 모드 전환">
+          <button onclick="toggleTheme()" class="hidden lg:flex items-center justify-center w-8 h-8 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition" title="라이트/다크 모드 전환">
             <span class="theme-icon text-sm">🌙</span>
           </button>
         </div>
@@ -150,52 +148,98 @@
   <!-- ==================== MAIN ==================== -->
   <main class="max-w-[1440px] mx-auto px-4 sm:px-6 py-5 space-y-5">
 
-    <!-- (1) 주제 · 게스트 중복 & 블루오션 체크 -->
-    <section class="bg-white dark:bg-[#151B19] border border-[#E5DDD0] dark:border-[#242E2A] rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(27,67,50,0.04)]">
-      <div onclick="togglePanel('radar')" class="w-full flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-[#F4EFE6]/80 dark:bg-[#1A221F] border-b border-[#E5DDD0] dark:border-[#242E2A] cursor-pointer hover:opacity-95 transition">
-        <div class="flex flex-wrap items-center gap-2 min-w-0">
-          <span class="text-sm">🧭</span>
-          <h2 class="font-editorial text-sm sm:text-base font-bold text-[#1B4332] dark:text-[#E9F5EE]">소재 · 게스트 중복 & 블루오션 체크</h2>
-          <span id="radarStatusHint" class="text-[11px] text-stone-500 dark:text-stone-400 truncate">경쟁작이 이미 다뤘는지, 잡지사 구작이 있는지 바로 검색</span>
-        </div>
-        <span id="radarChevron" class="text-[11px] font-semibold text-stone-500 dark:text-stone-400 select-none shrink-0">접기 ▲</span>
+    <!-- (0) KPI Summary Strip & Quick Jump Navigation -->
+    <section class="space-y-3">
+      <div id="kpiSummaryStrip" class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="#sec-board" class="group p-3.5 rounded-2xl bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 hover:border-teal-400 dark:hover:border-teal-600 transition shadow-sm">
+          <div class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 mb-1">모니터링 아카이브</div>
+          <div id="kpiChannelsVal" class="text-lg sm:text-xl font-extrabold text-zinc-950 dark:text-white tabular-nums">--</div>
+          <div id="kpiChannelsSub" class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 truncate">경쟁 채널 + 잡지사 구작</div>
+        </a>
+
+        <button type="button" onclick="jumpToBreakoutGallery()" class="text-left group p-3.5 rounded-2xl bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 hover:border-orange-400 dark:hover:border-orange-600 transition shadow-sm">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-orange-600 dark:text-orange-400 mb-1">
+            <span>🔥 최근 30일 최고 성과</span>
+            <span id="kpiBreakoutRatio" class="font-mono font-bold"></span>
+          </div>
+          <div id="kpiBreakoutVal" class="text-sm font-bold text-zinc-950 dark:text-white truncate">집계 대기 중</div>
+          <div id="kpiBreakoutSub" class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 truncate">클릭 시 터진 영상 갤러리 열기</div>
+        </button>
+
+        <a href="#sec-calendar" class="group p-3.5 rounded-2xl bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 hover:border-teal-400 dark:hover:border-teal-600 transition shadow-sm">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-teal-700 dark:text-teal-400 mb-1">
+            <span>📅 가장 임박한 시의성</span>
+            <span id="kpiCalDday" class="font-mono font-bold"></span>
+          </div>
+          <div id="kpiCalVal" class="text-sm font-bold text-zinc-950 dark:text-white truncate">--</div>
+          <div id="kpiCalSub" class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 truncate">달력 키워드 · 기획안 연결</div>
+        </a>
+
+        <a href="#sec-calendar" class="group p-3.5 rounded-2xl bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 hover:border-emerald-400 dark:hover:border-emerald-600 transition shadow-sm">
+          <div class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 mb-1">♻️ 잡지사 구작 재가공</div>
+          <div id="kpiRepackVal" class="text-lg sm:text-xl font-extrabold text-zinc-950 dark:text-white tabular-nums">--</div>
+          <div id="kpiRepackSub" class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5 truncate">시의성·트렌드 매칭 구작</div>
+        </a>
       </div>
 
-      <div id="radarBody" class="p-4 sm:p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row gap-2">
+      <!-- Quick Jump Pills -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
+        <a href="#sec-radar" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-300 font-semibold transition">🧭 중복·블루오션</a>
+        <a href="#sec-calendar" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-300 font-semibold transition">📅 기획 달력·구작</a>
+        <a href="#sec-board" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-300 font-semibold transition">📺 경쟁 채널 보드</a>
+        <a href="#sec-guests" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-300 font-semibold transition">🎤 게스트·시청자 질문</a>
+        <a href="#sec-top10" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-300 font-semibold transition">🏆 조회수 TOP 10</a>
+        <a href="#sec-trends" class="shrink-0 px-3 py-1.5 rounded-full bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-300 font-semibold transition">📈 트렌드·뜨는 채널</a>
+      </nav>
+    </section>
+
+    <!-- (1) 소재 · 게스트 중복 & 블루오션 체크 -->
+    <section id="sec-radar" class="scroll-anchor bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-sm">
+      <div onclick="togglePanel('radar')" class="w-full flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 bg-zinc-50/80 dark:bg-[#171D25] border-b border-zinc-200/80 dark:border-zinc-800 cursor-pointer hover:bg-zinc-100/70 dark:hover:bg-[#1C232D] transition">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <span class="text-base">🧭</span>
+          <h2 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-zinc-950 dark:text-white">소재 · 게스트 중복 & 블루오션 체크</h2>
+          <span id="radarStatusHint" class="text-xs text-zinc-500 dark:text-zinc-400 truncate">경쟁 채널 중복 여부와 잡지사 기존 방송을 즉시 대조</span>
+        </div>
+        <span id="radarChevron" class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 select-none shrink-0">접기 ▲</span>
+      </div>
+
+      <div id="radarBody" class="p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row gap-2.5">
           <div class="relative flex-1">
+            <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
             <input
               type="text"
               id="radarInput"
               oninput="runDuplicateRadar(this.value)"
               placeholder="기획 중인 주제나 게스트 이름을 입력하세요 (예: 양자컴퓨터, 로마, 도파민, 김상욱, 블랙홀...)"
-              class="w-full pl-4 pr-9 py-2.5 rounded-xl bg-[#FAF7F2] dark:bg-[#0E1211] border border-[#DDD4C5] dark:border-[#2B3732] text-xs sm:text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:border-[#1B4332] dark:focus:border-emerald-500 transition"
+              class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-zinc-50 dark:bg-[#0C1015] border border-zinc-200 dark:border-zinc-700 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 transition"
             />
-            <button id="clearRadarBtn" onclick="clearRadarInput()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-white text-xs">✕</button>
+            <button id="clearRadarBtn" onclick="clearRadarInput()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-white text-xs">✕</button>
           </div>
-          <button type="button" onclick="openAiPitchForRadar()" class="px-4 py-2.5 rounded-xl bg-[#8B2635] hover:bg-[#731F2C] text-white text-xs font-bold shrink-0 transition shadow-sm">
+          <button type="button" onclick="openAiPitchForRadar()" class="px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-white text-xs font-bold shrink-0 transition shadow-sm">
             ✨ 이 소재로 잡지사 기획안 뽑기
           </button>
         </div>
 
-        <!-- Quick Topic Chips -->
-        <div id="radarQuickChips" class="flex flex-wrap items-center gap-1.5 text-[11px]"></div>
+        <div id="radarQuickChips" class="flex flex-wrap items-center gap-1.5 text-xs"></div>
 
-        <!-- Radar Output -->
-        <div id="radarResultWrap" class="hidden space-y-3">
-          <div id="radarVerdictBanner" class="p-3.5 rounded-xl border text-xs leading-relaxed"></div>
+        <div id="radarResultWrap" class="hidden space-y-3.5 pt-1">
+          <div id="radarVerdictBanner" class="p-4 rounded-xl border text-[13px] leading-relaxed"></div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div class="p-3.5 rounded-xl bg-[#FAF7F2]/80 dark:bg-[#0F1412] border border-[#E5DDD0] dark:border-[#242E2A] space-y-2">
+            <div class="p-4 rounded-xl bg-zinc-50 dark:bg-[#0D1117] border border-zinc-200/80 dark:border-zinc-800 space-y-2.5">
               <div class="flex items-center justify-between">
-                <h3 class="text-xs font-bold text-stone-800 dark:text-stone-100">경쟁 채널 최근 영상</h3>
-                <span id="radarCompCount" class="font-mono text-[11px] text-stone-500"></span>
+                <h3 class="text-xs font-bold text-zinc-900 dark:text-zinc-100">경쟁 채널 최근 영상</h3>
+                <span id="radarCompCount" class="font-mono text-xs font-semibold text-zinc-500"></span>
               </div>
               <div id="radarCompList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
             </div>
-            <div class="p-3.5 rounded-xl bg-[#F1F7F4]/80 dark:bg-[#121D19] border border-[#D4E4DC] dark:border-[#22362E] space-y-2">
+            <div class="p-4 rounded-xl bg-teal-50/50 dark:bg-teal-950/20 border border-teal-200/70 dark:border-teal-900/50 space-y-2.5">
               <div class="flex items-center justify-between">
-                <h3 class="text-xs font-bold text-[#1B4332] dark:text-emerald-300">📚 이강민의 잡지사 기존 아카이브</h3>
-                <span id="radarOwnCount" class="font-mono text-[11px] text-[#2D6A4F] dark:text-emerald-400"></span>
+                <h3 class="text-xs font-bold text-teal-900 dark:text-teal-300">📚 이강민의 잡지사 기존 아카이브</h3>
+                <span id="radarOwnCount" class="font-mono text-xs font-semibold text-teal-700 dark:text-teal-400"></span>
               </div>
               <div id="radarOwnList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
             </div>
@@ -204,52 +248,50 @@
       </div>
     </section>
 
-    <!-- (2) 시의성 기획 달력 & 잡지사 구작 재가공 추천 -->
-    <section class="bg-white dark:bg-[#151B19] border border-[#E5DDD0] dark:border-[#242E2A] rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(27,67,50,0.04)]">
-      <div onclick="togglePanel('calendar')" class="w-full flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-[#F4EFE6]/80 dark:bg-[#1A221F] border-b border-[#E5DDD0] dark:border-[#242E2A] cursor-pointer hover:opacity-95 transition">
+    <!-- (2) 시의성 기획 달력 & 잡지사 구작 재가공 -->
+    <section id="sec-calendar" class="scroll-anchor bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-sm">
+      <div onclick="togglePanel('calendar')" class="w-full flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 bg-zinc-50/80 dark:bg-[#171D25] border-b border-zinc-200/80 dark:border-zinc-800 cursor-pointer hover:bg-zinc-100/70 dark:hover:bg-[#1C232D] transition">
         <div class="flex flex-wrap items-center gap-2 min-w-0">
-          <span class="text-sm">📅</span>
-          <h2 class="font-editorial text-sm sm:text-base font-bold text-[#1B4332] dark:text-[#E9F5EE]">시의성 기획 달력 & 잡지사 구작 재가공</h2>
-          <span id="calendarPreview" class="text-[11px] font-medium text-[#8B2635] dark:text-amber-300 truncate"></span>
+          <span class="text-base">📅</span>
+          <h2 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-zinc-950 dark:text-white">시의성 기획 달력 & 잡지사 구작 재가공</h2>
+          <span id="calendarPreview" class="text-xs font-semibold text-orange-600 dark:text-orange-400 truncate"></span>
         </div>
-        <span id="calendarChevron" class="text-[11px] font-semibold text-stone-500 dark:text-stone-400 select-none shrink-0">접기 ▲</span>
+        <span id="calendarChevron" class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 select-none shrink-0">접기 ▲</span>
       </div>
 
-      <div id="calendarBody" class="p-4 sm:p-5 grid grid-cols-1 xl:grid-cols-12 gap-5">
-        <!-- Left: Editorial Calendar (7 cols) -->
+      <div id="calendarBody" class="p-5 grid grid-cols-1 xl:grid-cols-12 gap-5">
         <div class="xl:col-span-7 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-stone-600 dark:text-stone-300">다가오는 시의성 일정</h3>
-            <div class="flex items-center bg-[#F4EFE6] dark:bg-[#1E2723] rounded-lg p-0.5 text-[11px]">
-              <button type="button" id="calTabUpcoming" onclick="setCalendarFilter('upcoming')" class="px-2 py-0.5 rounded-md font-semibold transition">다가오는 일정</button>
-              <button type="button" id="calTabQ1" onclick="setCalendarFilter('q1')" class="px-2 py-0.5 rounded-md font-medium transition">1~3월</button>
-              <button type="button" id="calTabQ2" onclick="setCalendarFilter('q2')" class="px-2 py-0.5 rounded-md font-medium transition">4~6월</button>
-              <button type="button" id="calTabQ3" onclick="setCalendarFilter('q3')" class="px-2 py-0.5 rounded-md font-medium transition">7~9월</button>
-              <button type="button" id="calTabQ4" onclick="setCalendarFilter('q4')" class="px-2 py-0.5 rounded-md font-medium transition">10~12월</button>
+            <h3 class="text-xs font-bold text-zinc-700 dark:text-zinc-300">다가오는 시의성 일정</h3>
+            <div class="flex items-center bg-zinc-100 dark:bg-zinc-800/90 rounded-lg p-0.5 text-[11px]">
+              <button type="button" id="calTabUpcoming" onclick="setCalendarFilter('upcoming')" class="px-2.5 py-1 rounded-md font-semibold transition">다가오는 일정</button>
+              <button type="button" id="calTabQ1" onclick="setCalendarFilter('q1')" class="px-2 py-1 rounded-md font-medium transition">1~3월</button>
+              <button type="button" id="calTabQ2" onclick="setCalendarFilter('q2')" class="px-2 py-1 rounded-md font-medium transition">4~6월</button>
+              <button type="button" id="calTabQ3" onclick="setCalendarFilter('q3')" class="px-2 py-1 rounded-md font-medium transition">7~9월</button>
+              <button type="button" id="calTabQ4" onclick="setCalendarFilter('q4')" class="px-2 py-1 rounded-md font-medium transition">10~12월</button>
             </div>
           </div>
-          <div id="calendarList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+          <div id="calendarList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[390px] overflow-y-auto pr-1"></div>
         </div>
 
-        <!-- Right: 잡지사 Archive Re-packaging Recommendations (5 cols) -->
-        <div class="xl:col-span-5 space-y-3 xl:border-l xl:border-[#E5DDD0] dark:xl:border-[#242E2A] xl:pl-5">
+        <div class="xl:col-span-5 space-y-3 xl:border-l xl:border-zinc-200 dark:xl:border-zinc-800 xl:pl-5">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#1B4332] dark:text-emerald-300">♻️ 지금 꺼내 쓰기 좋은 잡지사 구작</h3>
-            <span id="repackageCountBadge" class="text-[10px] font-mono text-stone-400"></span>
+            <h3 class="text-xs font-bold text-teal-800 dark:text-teal-300">♻️ 지금 꺼내 쓰기 좋은 잡지사 구작</h3>
+            <span id="repackageCountBadge" class="text-[11px] font-mono text-zinc-400"></span>
           </div>
-          <div id="repackageList" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+          <div id="repackageList" class="space-y-2.5 max-h-[390px] overflow-y-auto pr-1"></div>
         </div>
       </div>
     </section>
 
     <!-- (3) Filter & View Switcher Bar -->
-    <section class="bg-white dark:bg-[#151B19] border border-[#E5DDD0] dark:border-[#242E2A] rounded-2xl p-3">
+    <section id="sec-board" class="scroll-anchor bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl p-3.5 shadow-sm">
       <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
         <div id="categoryTabs" class="flex flex-wrap items-center gap-1"></div>
 
         <div class="flex flex-wrap items-center gap-2">
           <div class="relative flex-1 sm:flex-initial sm:w-64">
-            <svg class="w-3.5 h-3.5 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-3.5 h-3.5 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
             </svg>
             <input
@@ -257,12 +299,12 @@
               id="searchInput"
               oninput="handleSearch(this.value)"
               placeholder="채널, 영상 제목, 게스트 검색..."
-              class="w-full pl-8 pr-7 py-1.5 rounded-lg bg-[#FAF7F2] dark:bg-[#0E1211] border border-[#DDD4C5] dark:border-[#2B3732] text-xs text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:border-[#1B4332] transition"
+              class="w-full pl-8 pr-7 py-1.5 rounded-lg bg-zinc-50 dark:bg-[#0C1015] border border-zinc-200 dark:border-zinc-700 text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-teal-600 transition"
             />
-            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 dark:hover:text-white text-xs">✕</button>
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-white text-xs">✕</button>
           </div>
 
-          <div class="flex items-center bg-[#F4EFE6] dark:bg-[#1E2723] rounded-lg p-0.5 text-xs">
+          <div class="flex items-center bg-zinc-100 dark:bg-zinc-800/90 rounded-lg p-0.5 text-xs">
             <button onclick="setViewMode('categories')" id="btnViewCategories" class="px-2.5 py-1 rounded-md font-semibold transition">카테고리별</button>
             <button onclick="setViewMode('breakout')" id="btnViewBreakout" class="px-2.5 py-1 rounded-md font-medium transition">🔥 터진 영상 갤러리</button>
             <button onclick="setViewMode('latest')" id="btnViewLatest" class="px-2.5 py-1 rounded-md font-medium transition">최신순 전체</button>
@@ -271,161 +313,159 @@
       </div>
     </section>
 
-    <!-- Active Filter Bar -->
     <div id="activeFilterBar" class="hidden flex flex-wrap items-center gap-2 text-xs">
-      <span class="text-stone-500 font-medium">적용된 필터:</span>
+      <span class="text-zinc-500 font-medium">적용된 필터:</span>
       <div id="activeFilterChips" class="flex flex-wrap items-center gap-1.5"></div>
-      <button onclick="resetFilters()" class="text-[#8B2635] dark:text-rose-400 hover:underline font-semibold ml-1">초기화</button>
+      <button onclick="resetFilters()" class="text-orange-600 dark:text-orange-400 hover:underline font-semibold ml-1">초기화</button>
     </div>
 
     <!-- ==================== CONTENT VIEWS ==================== -->
     <section>
-      <div id="viewCategories" class="space-y-6"></div>
+      <div id="viewCategories" class="space-y-5"></div>
       <div id="viewBreakout" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
       <div id="viewLatest" class="hidden grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
 
-      <div id="emptyState" class="hidden bg-white dark:bg-[#151B19] border border-[#E5DDD0] dark:border-[#242E2A] rounded-2xl py-16 text-center">
-        <p class="text-sm font-bold text-stone-800 dark:text-stone-200">조건에 맞는 채널이나 영상이 없습니다.</p>
-        <p class="text-xs text-stone-400 mt-1">검색어를 초기화하거나 GitHub Actions 싱크를 1회 실행해 주세요.</p>
-        <button onclick="resetFilters()" class="mt-4 px-4 py-1.5 rounded-lg bg-[#1B4332] text-white text-xs font-semibold hover:opacity-90 transition">
+      <div id="emptyState" class="hidden bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 rounded-2xl py-16 text-center">
+        <p class="text-sm font-bold text-zinc-800 dark:text-zinc-200">조건에 맞는 채널이나 영상이 없습니다.</p>
+        <p class="text-xs text-zinc-500 mt-1">검색어를 초기화하거나 GitHub Actions 싱크를 1회 실행해 주세요.</p>
+        <button onclick="resetFilters()" class="mt-4 px-4 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-semibold hover:bg-teal-800 transition">
           전체 보기
         </button>
       </div>
     </section>
 
-    <!-- (4) 게스트 레이더 & 시청자 후속 질문 (하단 접기/펼치기) -->
-    <section class="bg-white dark:bg-[#151B19] border border-[#E5DDD0] dark:border-[#242E2A] rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(27,67,50,0.04)]">
-      <div onclick="togglePanel('guests')" class="w-full flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-[#F4EFE6]/80 dark:bg-[#1A221F] border-b border-[#E5DDD0] dark:border-[#242E2A] cursor-pointer hover:opacity-95 transition">
+    <!-- (4) 게스트 레이더 & 시청자 후속 질문 -->
+    <section id="sec-guests" class="scroll-anchor bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-sm">
+      <div onclick="togglePanel('guests')" class="w-full flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 bg-zinc-50/80 dark:bg-[#171D25] border-b border-zinc-200/80 dark:border-zinc-800 cursor-pointer hover:bg-zinc-100/70 dark:hover:bg-[#1C232D] transition">
         <div class="flex flex-wrap items-center gap-2 min-w-0">
-          <span class="text-sm">🎤</span>
-          <h2 class="font-editorial text-sm sm:text-base font-bold text-[#1B4332] dark:text-[#E9F5EE]">게스트 레이더 & 시청자 소재 요청</h2>
-          <span id="guestPreview" class="text-[11px] font-medium text-[#2D6A4F] dark:text-emerald-300 truncate"></span>
+          <span class="text-base">🎤</span>
+          <h2 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-zinc-950 dark:text-white">게스트 레이더 & 시청자 소재 요청</h2>
+          <span id="guestPreview" class="text-xs font-semibold text-teal-700 dark:text-teal-400 truncate"></span>
         </div>
-        <span id="guestsChevron" class="text-[11px] font-semibold text-stone-500 dark:text-stone-400 select-none shrink-0">접기 ▲</span>
+        <span id="guestsChevron" class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 select-none shrink-0">접기 ▲</span>
       </div>
 
-      <div id="guestsBody" class="p-4 sm:p-5 space-y-5">
+      <div id="guestsBody" class="p-5 space-y-5">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="p-3.5 rounded-xl bg-[#F1F7F4]/70 dark:bg-[#121D19] border border-[#D4E4DC] dark:border-[#22362E] space-y-2.5">
+          <div class="p-4 rounded-xl bg-teal-50/50 dark:bg-teal-950/20 border border-teal-200/70 dark:border-teal-900/50 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs font-bold text-[#1B4332] dark:text-emerald-300">✨ 잡지사 미출연 · 타 채널 검증 게스트</h3>
-              <span class="text-[10px] text-stone-500">클릭 시 출연 이력 확인</span>
+              <h3 class="text-xs font-extrabold text-teal-900 dark:text-teal-300">✨ 잡지사 미출연 · 타 채널 검증 게스트</h3>
+              <span class="text-[11px] text-zinc-500">클릭 시 출연 이력 확인</span>
             </div>
-            <div id="untappedGuestsList" class="space-y-2"></div>
+            <div id="untappedGuestsList" class="space-y-2.5"></div>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-[#FAF7F2]/90 dark:bg-[#0F1412] border border-[#E5DDD0] dark:border-[#242E2A] space-y-2.5">
+          <div class="p-4 rounded-xl bg-zinc-50 dark:bg-[#0D1117] border border-zinc-200/80 dark:border-zinc-800 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs font-bold text-stone-900 dark:text-stone-100">🔥 최근 다채널 섭외 대세 게스트</h3>
-              <span class="text-[10px] text-stone-500">최근 3개월 2곳 이상 출연</span>
+              <h3 class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100">🔥 최근 다채널 섭외 대세 게스트</h3>
+              <span class="text-[11px] text-zinc-500">최근 3개월 2곳 이상 출연</span>
             </div>
-            <div id="trendingGuestsList" class="space-y-2"></div>
+            <div id="trendingGuestsList" class="space-y-2.5"></div>
           </div>
         </div>
 
-        <!-- Viewer Questions -->
-        <div class="p-3.5 rounded-xl bg-[#FAF7F2]/80 dark:bg-[#0F1412] border border-[#E5DDD0] dark:border-[#242E2A] space-y-2.5">
+        <div class="p-4 rounded-xl bg-zinc-50 dark:bg-[#0D1117] border border-zinc-200/80 dark:border-zinc-800 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xs font-bold text-stone-900 dark:text-stone-100">🙋 시청자 후속 질문 · 다뤄달라는 소재 모음</h3>
-            <span class="text-[10px] text-stone-400">경쟁작·잡지사 댓글에서 질문/요청 자동 추출</span>
+            <h3 class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100">🙋 시청자 후속 질문 · 다뤄달라는 소재 모음</h3>
+            <span class="text-[11px] text-zinc-500">경쟁작·잡지사 댓글에서 질문/요청 자동 추출</span>
           </div>
           <div id="viewerQuestionsList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
         </div>
       </div>
     </section>
 
-    <!-- (5) 조회수 TOP 10 (주간 · 월간 · 3개월) -->
-    <section class="bg-white dark:bg-[#151B19] border border-[#E5DDD0] dark:border-[#242E2A] rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(27,67,50,0.04)]">
-      <div onclick="togglePanel('top10')" class="w-full flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-[#F4EFE6]/80 dark:bg-[#1A221F] border-b border-[#E5DDD0] dark:border-[#242E2A] cursor-pointer hover:opacity-95 transition">
-        <div class="flex flex-wrap items-center gap-2 min-w-0">
-          <span class="text-sm">🏆</span>
-          <h2 class="font-editorial text-sm sm:text-base font-bold text-[#1B4332] dark:text-[#E9F5EE]">조회수 TOP 10</h2>
-          <div class="flex items-center bg-[#E7DFD2] dark:bg-[#232D29] rounded-lg p-0.5 text-[11px]" onclick="event.stopPropagation()">
-            <button type="button" id="btnTop10Weekly" onclick="setTop10Period('weekly')" class="px-2 py-0.5 rounded-md font-semibold transition">주간</button>
-            <button type="button" id="btnTop10Monthly" onclick="setTop10Period('monthly')" class="px-2 py-0.5 rounded-md font-medium transition">월간</button>
-            <button type="button" id="btnTop10Quarterly" onclick="setTop10Period('quarterly')" class="px-2 py-0.5 rounded-md font-medium transition">3개월</button>
+    <!-- (5) 조회수 TOP 10 -->
+    <section id="sec-top10" class="scroll-anchor bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-sm">
+      <div onclick="togglePanel('top10')" class="w-full flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 bg-zinc-50/80 dark:bg-[#171D25] border-b border-zinc-200/80 dark:border-zinc-800 cursor-pointer hover:bg-zinc-100/70 dark:hover:bg-[#1C232D] transition">
+        <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+          <span class="text-base">🏆</span>
+          <h2 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-zinc-950 dark:text-white">조회수 TOP 10</h2>
+          <div class="flex items-center bg-zinc-200/80 dark:bg-zinc-800 rounded-lg p-0.5 text-[11px]" onclick="event.stopPropagation()">
+            <button type="button" id="btnTop10Weekly" onclick="setTop10Period('weekly')" class="px-2.5 py-0.5 rounded-md font-semibold transition">주간</button>
+            <button type="button" id="btnTop10Monthly" onclick="setTop10Period('monthly')" class="px-2.5 py-0.5 rounded-md font-medium transition">월간</button>
+            <button type="button" id="btnTop10Quarterly" onclick="setTop10Period('quarterly')" class="px-2.5 py-0.5 rounded-md font-medium transition">3개월</button>
           </div>
-          <span id="top10Preview" class="text-[11px] text-stone-500 dark:text-stone-400 truncate max-w-md hidden md:inline"></span>
+          <span id="top10Preview" class="text-xs text-zinc-500 dark:text-zinc-400 truncate max-w-md hidden md:inline"></span>
         </div>
-        <span id="top10Chevron" class="text-[11px] font-semibold text-stone-500 dark:text-stone-400 select-none shrink-0">접기 ▲</span>
+        <span id="top10Chevron" class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 select-none shrink-0">접기 ▲</span>
       </div>
-      <div id="top10Body" class="p-4 sm:p-5">
-        <div id="top10List" class="grid grid-cols-1 lg:grid-cols-2 gap-2.5"></div>
+      <div id="top10Body" class="p-5">
+        <div id="top10List" class="grid grid-cols-1 lg:grid-cols-2 gap-3"></div>
       </div>
     </section>
 
-    <!-- (6) 트렌드 & 요즘 뜨는 지식·교양 채널 -->
-    <section class="bg-white dark:bg-[#151B19] border border-[#E5DDD0] dark:border-[#242E2A] rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(27,67,50,0.04)]">
-      <div onclick="togglePanel('trends')" class="w-full flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-[#F4EFE6]/80 dark:bg-[#1A221F] border-b border-[#E5DDD0] dark:border-[#242E2A] cursor-pointer hover:opacity-95 transition">
+    <!-- (6) 트렌드 & 요즘 뜨는 채널 -->
+    <section id="sec-trends" class="scroll-anchor bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-sm">
+      <div onclick="togglePanel('trends')" class="w-full flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 bg-zinc-50/80 dark:bg-[#171D25] border-b border-zinc-200/80 dark:border-zinc-800 cursor-pointer hover:bg-zinc-100/70 dark:hover:bg-[#1C232D] transition">
         <div class="flex flex-wrap items-center gap-2 min-w-0">
-          <span class="text-sm">📈</span>
-          <h2 class="font-editorial text-sm sm:text-base font-bold text-[#1B4332] dark:text-[#E9F5EE]">트렌드</h2>
-          <span id="trendsPreview" class="text-[11px] font-medium text-[#8B2635] dark:text-amber-300 truncate max-w-lg hidden md:inline"></span>
+          <span class="text-base">📈</span>
+          <h2 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-zinc-950 dark:text-white">트렌드</h2>
+          <span id="trendsPreview" class="text-xs font-semibold text-orange-600 dark:text-orange-400 truncate max-w-lg hidden md:inline"></span>
         </div>
-        <span id="trendsChevron" class="text-[11px] font-semibold text-stone-500 dark:text-stone-400 select-none shrink-0">접기 ▲</span>
+        <span id="trendsChevron" class="text-xs font-semibold text-zinc-500 dark:text-zinc-400 select-none shrink-0">접기 ▲</span>
       </div>
-      <div id="trendsBody" class="p-4 sm:p-5 space-y-4">
+      <div id="trendsBody" class="p-5 space-y-4">
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <div class="p-3.5 rounded-xl bg-[#FDF6F3] dark:bg-[#1F1716] border border-[#EBD8D0] dark:border-[#362624] space-y-2.5">
+          <div class="p-4 rounded-xl bg-orange-50/50 dark:bg-orange-950/15 border border-orange-200/70 dark:border-orange-900/40 space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-xs font-bold text-stone-900 dark:text-stone-100">🔥 요즘 먹히는 교양 주제</h3>
-              <span class="text-[10px] text-[#8B2635] dark:text-rose-300">체급 보정 · 다채널 기준</span>
+              <h3 class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100">🔥 요즘 먹히는 교양 주제</h3>
+              <span class="text-[11px] font-medium text-orange-600 dark:text-orange-400">체급 보정 · 다채널</span>
             </div>
-            <div id="trendHighTopics" class="space-y-2"></div>
+            <div id="trendHighTopics" class="space-y-2.5"></div>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-[#FAF7F2] dark:bg-[#0F1412] border border-[#E5DDD0] dark:border-[#242E2A] space-y-2.5">
+          <div class="p-4 rounded-xl bg-zinc-50 dark:bg-[#0D1117] border border-zinc-200/80 dark:border-zinc-800 space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-xs font-bold text-stone-900 dark:text-stone-100">#️⃣ 인기 해시태그 TOP</h3>
-              <span class="text-[10px] text-stone-400">클릭 시 중복 체크</span>
+              <h3 class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100">#️⃣ 인기 해시태그 TOP</h3>
+              <span class="text-[11px] text-zinc-500">클릭 시 중복 체크</span>
             </div>
             <div id="trendHashtags" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <div class="p-3.5 rounded-xl bg-[#FAF7F2] dark:bg-[#0F1412] border border-[#E5DDD0] dark:border-[#242E2A] space-y-2.5">
+          <div class="p-4 rounded-xl bg-zinc-50 dark:bg-[#0D1117] border border-zinc-200/80 dark:border-zinc-800 space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-xs font-bold text-stone-900 dark:text-stone-100">🏷️ 유튜브 숨은 영상 태그</h3>
-              <span class="text-[10px] text-stone-400">경쟁 채널 스튜디오 태그</span>
+              <h3 class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100">🏷️ 유튜브 숨은 영상 태그</h3>
+              <span class="text-[11px] text-zinc-500">경쟁 채널 스튜디오 태그</span>
             </div>
             <div id="trendYtTags" class="flex flex-wrap gap-1.5"></div>
           </div>
         </div>
 
-        <div class="p-3.5 rounded-xl bg-[#FAF7F2] dark:bg-[#0F1412] border border-[#E5DDD0] dark:border-[#242E2A] space-y-2.5">
+        <div class="p-4 rounded-xl bg-zinc-50 dark:bg-[#0D1117] border border-zinc-200/80 dark:border-zinc-800 space-y-3">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-xs font-bold text-stone-900 dark:text-stone-100">🚀 놓친 채널 · 요즘 뜨는 지식·교양 채널</h3>
-            <span class="text-[10px] text-stone-400">최근 14일 미등록 급상승 채널 자동 탐색</span>
+            <h3 class="text-xs font-extrabold text-zinc-900 dark:text-zinc-100">🚀 놓친 채널 · 요즘 뜨는 지식·교양 채널</h3>
+            <span class="text-[11px] text-zinc-500">최근 14일 미등록 급상승 채널 자동 탐색</span>
           </div>
-          <div id="trendRisingChannels" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5"></div>
+          <div id="trendRisingChannels" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
         </div>
       </div>
     </section>
   </main>
 
   <!-- Footer -->
-  <footer class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 mt-4 border-t border-[#E5DDD0] dark:border-[#242E2A] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-stone-400">
+  <footer class="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 mt-4 border-t border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400">
     <p>잡지사 편집국 · 지식·교양 경쟁 분석 · 시의성 기획 달력 & 아카이브 재가공</p>
-    <p class="tabular-nums text-[11px] text-stone-400/75 dark:text-stone-500">개선 의견 · 이예찬 <a href="sms:010-4918-5181" class="hover:underline">010-4918-5181</a></p>
+    <p class="tabular-nums text-[11px] text-zinc-400/80 dark:text-zinc-500">개선 의견 · 이예찬 <a href="sms:010-4918-5181" class="hover:underline">010-4918-5181</a></p>
   </footer>
 
-  <!-- ==================== MODAL 1: 상세 보기 (영상 + 채널 최근작) ==================== -->
+  <!-- ==================== MODAL 1: 상세 보기 ==================== -->
   <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px]" onclick="if(event.target===this) closeDetailModal()">
-    <div class="modal-in bg-white dark:bg-[#151B19] border border-[#E5DDD0] dark:border-[#242E2A] rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl">
-      <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-white/95 dark:bg-[#151B19]/95 backdrop-blur border-b border-[#E5DDD0] dark:border-[#242E2A]">
+    <div class="modal-in bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-white/95 dark:bg-[#13181F]/95 backdrop-blur border-b border-zinc-200 dark:border-zinc-800">
         <div class="flex items-center gap-2 min-w-0">
           <span id="detailBadge"></span>
-          <h2 id="detailChannelName" class="text-base font-bold text-stone-900 dark:text-white truncate"></h2>
-          <span id="detailDuration" class="font-mono text-xs text-stone-500 shrink-0"></span>
+          <h2 id="detailChannelName" class="text-base font-bold text-zinc-950 dark:text-white truncate"></h2>
+          <span id="detailDuration" class="font-mono text-xs text-zinc-500 shrink-0"></span>
         </div>
-        <button onclick="closeDetailModal()" class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500">✕</button>
+        <button onclick="closeDetailModal()" class="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500">✕</button>
       </div>
 
       <div class="p-5 space-y-5">
-        <div class="relative w-full pt-[56.25%] bg-stone-950 rounded-xl overflow-hidden border border-[#E5DDD0] dark:border-[#242E2A]">
+        <div class="relative w-full pt-[56.25%] bg-zinc-950 rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800">
           <div class="absolute inset-0 group cursor-pointer" onclick="openYoutubeNewTab(currentDetailVideoId)">
             <img id="detailThumbImg" src="" alt="썸네일" class="w-full h-full object-cover transition duration-300 group-hover:scale-[1.02] group-hover:brightness-90" />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent flex items-center justify-center">
-              <div class="w-16 h-16 rounded-full bg-[#8B2635]/95 group-hover:bg-[#a62e40] text-white flex items-center justify-center shadow-2xl ring-4 ring-white/25 transition transform group-hover:scale-105">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent flex items-center justify-center">
+              <div class="w-16 h-16 rounded-full bg-orange-600/95 group-hover:bg-orange-500 text-white flex items-center justify-center shadow-2xl ring-4 ring-white/25 transition transform group-hover:scale-105">
                 <svg class="w-7 h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
               </div>
             </div>
@@ -434,38 +474,34 @@
 
         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div>
-            <h3 id="detailTitle" class="text-base font-bold text-stone-900 dark:text-white leading-snug"></h3>
-            <p id="detailMeta" class="text-xs text-stone-500 dark:text-stone-400 font-mono mt-1"></p>
+            <h3 id="detailTitle" class="text-base font-bold text-zinc-950 dark:text-white leading-snug"></h3>
+            <p id="detailMeta" class="text-xs text-zinc-500 dark:text-zinc-400 font-mono mt-1"></p>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button onclick="copyDetailSummary()" class="px-3 py-1.5 rounded-lg border border-[#DDD4C5] dark:border-[#2B3732] text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition">
+            <button onclick="copyDetailSummary()" class="px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">
               요약 복사
             </button>
           </div>
         </div>
 
-        <!-- 유튜브 설명글 원문 (맨 위 바로 펼침) -->
         <div>
-          <h4 class="text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-2">유튜브 설명글 원문</h4>
-          <pre id="detailRawDesc" class="p-4 rounded-xl bg-[#FAF7F2] dark:bg-[#0E1211] border border-[#E5DDD0] dark:border-[#242E2A] text-xs sm:text-[13px] text-stone-800 dark:text-stone-200 whitespace-pre-wrap break-words font-sans leading-relaxed max-h-80 overflow-y-auto"></pre>
+          <h4 class="text-xs font-bold text-zinc-500 dark:text-zinc-400 mb-2">유튜브 설명글 원문</h4>
+          <pre id="detailRawDesc" class="p-4 rounded-xl bg-zinc-50 dark:bg-[#0B0E11] border border-zinc-200 dark:border-zinc-800 text-[13px] text-zinc-800 dark:text-zinc-200 whitespace-pre-wrap break-words font-sans leading-relaxed max-h-80 overflow-y-auto"></pre>
         </div>
 
-        <!-- 출연 게스트 -->
         <div id="detailGuestsWrap" class="hidden">
-          <h4 class="text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-2">출연 게스트 · 전문가</h4>
+          <h4 class="text-xs font-bold text-zinc-500 dark:text-zinc-400 mb-2">출연 게스트 · 전문가</h4>
           <div id="detailGuests" class="flex flex-wrap gap-1.5"></div>
         </div>
 
-        <!-- 시청자 후속 질문 댓글 -->
         <div id="detailQuestionsWrap" class="hidden">
-          <h4 class="text-[11px] font-bold uppercase tracking-wider text-stone-400 mb-2">🙋 시청자 후속 질문 · 요청 댓글</h4>
+          <h4 class="text-xs font-bold text-zinc-500 dark:text-zinc-400 mb-2">🙋 시청자 후속 질문 · 요청 댓글</h4>
           <ul id="detailQuestions" class="space-y-2 text-xs"></ul>
         </div>
 
-        <!-- 이 채널의 최근 영상 모아보기 -->
-        <div id="detailRecentWrap" class="hidden p-3.5 rounded-xl bg-[#FAF7F2] dark:bg-[#0E1211] border border-[#E5DDD0] dark:border-[#242E2A] space-y-2.5">
-          <h4 class="text-[11px] font-bold uppercase tracking-wider text-stone-700 dark:text-stone-200">이 채널의 최근 영상 모아보기</h4>
-          <div id="detailRecentList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        <div id="detailRecentWrap" class="hidden p-4 rounded-xl bg-zinc-50 dark:bg-[#0B0E11] border border-zinc-200 dark:border-zinc-800 space-y-2.5">
+          <h4 class="text-xs font-bold text-zinc-800 dark:text-zinc-200">이 채널의 최근 영상 모아보기</h4>
+          <div id="detailRecentList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
       </div>
     </div>
@@ -473,18 +509,18 @@
 
   <!-- ==================== MODAL 2: + 채널 추가 ==================== -->
   <div id="addChannelModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px]" onclick="if(event.target===this) closeAddChannelModal()">
-    <div class="modal-in bg-white dark:bg-[#151B19] border border-[#E5DDD0] dark:border-[#242E2A] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
-      <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-white dark:bg-[#151B19] border-b border-[#E5DDD0] dark:border-[#242E2A]">
-        <h2 class="text-sm font-bold text-stone-900 dark:text-white">+ 벤치마크 지식·교양 채널 추가</h2>
-        <button onclick="closeAddChannelModal()" class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500">✕</button>
+    <div class="modal-in bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-white dark:bg-[#13181F] border-b border-zinc-200 dark:border-zinc-800">
+        <h2 class="text-sm font-bold text-zinc-950 dark:text-white">+ 벤치마크 지식·교양 채널 추가</h2>
+        <button onclick="closeAddChannelModal()" class="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500">✕</button>
       </div>
 
       <div class="p-5 space-y-4 text-xs">
-        <div class="p-3.5 rounded-xl border border-emerald-700/25 bg-emerald-50/60 dark:bg-emerald-950/20 space-y-2">
-          <label class="block font-bold text-[#1B4332] dark:text-emerald-300">유튜브 채널 찾기</label>
+        <div class="p-4 rounded-xl border border-teal-200 dark:border-teal-900 bg-teal-50/60 dark:bg-teal-950/25 space-y-2.5">
+          <label class="block font-bold text-teal-900 dark:text-teal-300">유튜브 채널 찾기</label>
           <div class="flex gap-2">
-            <input type="text" id="addChannelSearch" placeholder="채널명, @핸들, 채널 URL 또는 영상 링크 붙여넣기" class="min-w-0 flex-1 px-3 py-2 rounded-lg bg-white dark:bg-[#0E1211] border border-[#DDD4C5] dark:border-[#2B3732] text-stone-900 dark:text-stone-100 focus:outline-none" />
-            <button type="button" onclick="searchYouTubeChannels()" id="addChannelSearchBtn" class="px-3.5 py-2 rounded-lg bg-[#1B4332] text-white font-semibold hover:opacity-90">찾기</button>
+            <input type="text" id="addChannelSearch" placeholder="채널명, @핸들, 채널 URL 또는 영상 링크 붙여넣기" class="min-w-0 flex-1 px-3 py-2 rounded-lg bg-white dark:bg-[#0B0E11] border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-teal-600" />
+            <button type="button" onclick="searchYouTubeChannels()" id="addChannelSearchBtn" class="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold transition">찾기</button>
           </div>
           <div id="addChannelSearchResults" class="space-y-2"></div>
           <input type="hidden" id="addChannelId" />
@@ -494,12 +530,12 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block font-semibold text-stone-700 dark:text-stone-300 mb-1">채널명 <span class="text-rose-500">*</span></label>
-            <input type="text" id="addName" placeholder="예: 과학쿠키" class="w-full px-3 py-2 rounded-lg bg-[#FAF7F2] dark:bg-[#0E1211] border border-[#DDD4C5] dark:border-[#2B3732] text-stone-900 dark:text-stone-100 focus:outline-none" />
+            <label class="block font-semibold text-zinc-700 dark:text-zinc-300 mb-1">채널명 <span class="text-rose-500">*</span></label>
+            <input type="text" id="addName" placeholder="예: 과학쿠키" class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-[#0B0E11] border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-teal-600" />
           </div>
           <div>
-            <label class="block font-semibold text-stone-700 dark:text-stone-300 mb-1">카테고리</label>
-            <select id="addCategory" class="w-full px-3 py-2 rounded-lg bg-[#FAF7F2] dark:bg-[#0E1211] border border-[#DDD4C5] dark:border-[#2B3732] text-stone-900 dark:text-stone-100 focus:outline-none">
+            <label class="block font-semibold text-zinc-700 dark:text-zinc-300 mb-1">카테고리</label>
+            <select id="addCategory" class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-[#0B0E11] border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-teal-600">
               <option value="talk">🎙️ 종합 토크 · 인터뷰</option>
               <option value="science">🔬 과학 · 우주 · 공학</option>
               <option value="history">🏛️ 역사 · 지정학 · 인문</option>
@@ -511,18 +547,18 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block font-semibold text-stone-700 dark:text-stone-300 mb-1">진행자 / 운영자 (게스트 제외용)</label>
-            <input type="text" id="addHost" placeholder="예: 이효종" class="w-full px-3 py-2 rounded-lg bg-[#FAF7F2] dark:bg-[#0E1211] border border-[#DDD4C5] dark:border-[#2B3732] text-stone-900 dark:text-stone-100 focus:outline-none" />
+            <label class="block font-semibold text-zinc-700 dark:text-zinc-300 mb-1">진행자 / 운영자 (게스트 제외용)</label>
+            <input type="text" id="addHost" placeholder="예: 이효종" class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-[#0B0E11] border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-teal-600" />
           </div>
           <div>
-            <label class="block font-semibold text-stone-700 dark:text-stone-300 mb-1">메모 (참고 포인트)</label>
-            <input type="text" id="addNote" placeholder="예: 물리학 스토리텔링 레퍼런스" class="w-full px-3 py-2 rounded-lg bg-[#FAF7F2] dark:bg-[#0E1211] border border-[#DDD4C5] dark:border-[#2B3732] text-stone-900 dark:text-stone-100 focus:outline-none" />
+            <label class="block font-semibold text-zinc-700 dark:text-zinc-300 mb-1">메모 (참고 포인트)</label>
+            <input type="text" id="addNote" placeholder="예: 물리학 스토리텔링 레퍼런스" class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-[#0B0E11] border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-teal-600" />
           </div>
         </div>
 
-        <div class="flex justify-end gap-2 pt-3 border-t border-[#E5DDD0] dark:border-[#242E2A]">
-          <button onclick="closeAddChannelModal()" class="px-3.5 py-2 rounded-lg border border-[#DDD4C5] dark:border-[#2B3732] text-stone-600 dark:text-stone-300 font-semibold">취소</button>
-          <button id="addSubmitBtn" onclick="submitAddChannel()" class="px-4 py-2 rounded-lg bg-[#1B4332] hover:opacity-90 text-white font-semibold transition">채널 추가하기</button>
+        <div class="flex justify-end gap-2 pt-3 border-t border-zinc-200 dark:border-zinc-800">
+          <button onclick="closeAddChannelModal()" class="px-3.5 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 font-semibold">취소</button>
+          <button id="addSubmitBtn" onclick="submitAddChannel()" class="px-4 py-2 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold transition">채널 추가하기</button>
         </div>
       </div>
     </div>
@@ -530,26 +566,26 @@
 
   <!-- ==================== MODAL 3: 채널 관리 ==================== -->
   <div id="manageModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px]" onclick="if(event.target===this) closeManageModal()">
-    <div class="modal-in bg-white dark:bg-[#151B19] border border-[#E5DDD0] dark:border-[#242E2A] rounded-2xl w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#E5DDD0] dark:border-[#242E2A] shrink-0">
+    <div class="modal-in bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 rounded-2xl w-full max-w-4xl max-h-[88vh] flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800 shrink-0">
         <div>
-          <h2 class="text-sm font-bold text-stone-900 dark:text-white">채널 관리</h2>
-          <p class="text-[11px] text-stone-400">카테고리 이동, 채널 제거, 팀 전체 반영 및 기본 라인업 복원을 관리합니다.</p>
+          <h2 class="text-sm font-bold text-zinc-950 dark:text-white">채널 관리</h2>
+          <p class="text-[11px] text-zinc-500">카테고리 이동, 채널 제거, 팀 전체 반영 및 기본 라인업 복원을 관리합니다.</p>
         </div>
-        <button onclick="closeManageModal()" class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500">✕</button>
+        <button onclick="closeManageModal()" class="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500">✕</button>
       </div>
 
       <div id="manageList" class="p-5 overflow-y-auto space-y-5 flex-1 text-xs"></div>
 
-      <div class="px-5 py-3.5 border-t border-[#E5DDD0] dark:border-[#242E2A] flex flex-wrap items-center justify-between gap-2 shrink-0 text-xs">
+      <div class="px-5 py-3.5 border-t border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2 shrink-0 text-xs">
         <div class="flex items-center gap-2.5">
-          <button onclick="restoreDefaultChannels()" class="text-[#8B2635] dark:text-rose-400 hover:underline font-semibold">기본 17개 초기화</button>
-          <button onclick="pushChannelsToGitHub()" class="px-2.5 py-1 rounded-lg bg-[#1B4332] hover:opacity-90 text-white font-semibold transition">☁️ GitHub 팀 전체 반영</button>
-          <button onclick="exportChannelsJson()" class="px-2.5 py-1 rounded-lg border border-emerald-700/30 text-[#1B4332] dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 font-semibold">JSON 내보내기</button>
+          <button onclick="restoreDefaultChannels()" class="text-rose-600 dark:text-rose-400 hover:underline font-semibold">기본 17개 초기화</button>
+          <button onclick="pushChannelsToGitHub()" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold transition">☁️ GitHub 팀 전체 반영</button>
+          <button onclick="exportChannelsJson()" class="px-3 py-1.5 rounded-lg border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/40 font-semibold">JSON 내보내기</button>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="closeManageModal(); openAddChannelModal();" class="px-3 py-1.5 rounded-lg bg-[#8B2635] text-white font-semibold hover:opacity-90 transition">+ 새 채널 추가</button>
-          <button onclick="closeManageModal()" class="px-3.5 py-1.5 rounded-lg border border-[#DDD4C5] dark:border-[#2B3732] text-stone-700 dark:text-stone-200 font-semibold">닫기</button>
+          <button onclick="closeManageModal(); openAddChannelModal();" class="px-3 py-1.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-semibold hover:opacity-90 transition">+ 새 채널 추가</button>
+          <button onclick="closeManageModal()" class="px-3.5 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-200 font-semibold">닫기</button>
         </div>
       </div>
     </div>
@@ -557,25 +593,25 @@
 
   <!-- ==================== MODAL 4: AI 기획 회의 ==================== -->
   <div id="aiPitchModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px]" onclick="if(event.target===this) closeAiPitchModal()">
-    <div class="modal-in bg-white dark:bg-[#151B19] border border-[#E5DDD0] dark:border-[#242E2A] rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl">
-      <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-[#1B4332] text-[#FAF7F2] border-b border-emerald-900">
+    <div class="modal-in bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-teal-800 text-white border-b border-teal-900">
         <div>
-          <h2 id="aiPitchTitle" class="font-editorial text-sm sm:text-base font-bold">잡지사 편집국 · AI 기획 회의</h2>
-          <p id="aiPitchSub" class="text-[11px] text-emerald-100/80">경쟁작 성과·시의성 달력·잡지사 아카이브를 바탕으로 기획안과 게스트를 제안합니다.</p>
+          <h2 id="aiPitchTitle" class="text-sm sm:text-base font-extrabold">잡지사 편집국 · AI 기획 회의</h2>
+          <p id="aiPitchSub" class="text-[11px] text-teal-100/85">경쟁작 성과·시의성 달력·잡지사 아카이브를 바탕으로 기획안과 게스트를 제안합니다.</p>
         </div>
         <button onclick="closeAiPitchModal()" class="p-1.5 rounded-lg hover:bg-white/15 text-white">✕</button>
       </div>
       <div class="p-5">
         <div id="aiLoading" class="py-10 text-center space-y-2">
-          <div class="inline-block w-6 h-6 border-2 border-[#1B4332] dark:border-emerald-300 border-t-transparent rounded-full animate-spin"></div>
-          <p class="text-xs font-medium text-stone-600 dark:text-stone-300">경쟁 채널 데이터와 달력 시의성을 분석하고 있습니다...</p>
+          <div class="inline-block w-6 h-6 border-2 border-teal-600 dark:border-teal-300 border-t-transparent rounded-full animate-spin"></div>
+          <p class="text-xs font-medium text-zinc-600 dark:text-zinc-300">경쟁 채널 데이터와 달력 시의성을 분석하고 있습니다...</p>
         </div>
-        <div id="aiContent" class="hidden space-y-3 text-sm leading-relaxed text-stone-800 dark:text-stone-200"></div>
-        <div class="mt-5 pt-3.5 border-t border-[#E5DDD0] dark:border-[#242E2A] flex items-center justify-between">
-          <button onclick="generateAiPitch(currentAiTopic)" class="px-3 py-1.5 rounded-lg border border-[#DDD4C5] dark:border-[#2B3732] text-xs font-semibold text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition">
+        <div id="aiContent" class="hidden space-y-3 text-sm leading-relaxed text-zinc-800 dark:text-zinc-200"></div>
+        <div class="mt-5 pt-3.5 border-t border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
+          <button onclick="generateAiPitch(currentAiTopic)" class="px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">
             ↻ 다시 생성
           </button>
-          <button onclick="copyAiPitch()" class="px-3.5 py-1.5 rounded-lg bg-[#1B4332] text-white text-xs font-semibold hover:opacity-90 transition">
+          <button onclick="copyAiPitch()" class="px-4 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition">
             기획안 복사
           </button>
         </div>
@@ -583,50 +619,56 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 5: API 설정 ==================== -->
+  <!-- ==================== MODAL 5: API & GITHUB 설정 ==================== -->
   <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px]" onclick="if(event.target===this) closeSettingsModal()">
-    <div class="modal-in bg-white dark:bg-[#151B19] border border-[#E5DDD0] dark:border-[#242E2A] rounded-2xl w-full max-w-md shadow-2xl">
-      <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#E5DDD0] dark:border-[#242E2A]">
-        <h2 class="text-sm font-bold text-stone-900 dark:text-white">API & GitHub 연동 설정</h2>
-        <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500">✕</button>
+    <div class="modal-in bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 rounded-2xl w-full max-w-md shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-zinc-200 dark:border-zinc-800">
+        <h2 class="text-sm font-bold text-zinc-950 dark:text-white">API & GitHub 연동 설정</h2>
+        <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-500">✕</button>
       </div>
       <div class="p-5 space-y-4 text-xs">
         <div>
-          <label class="block font-semibold text-stone-700 dark:text-stone-200 mb-1">YouTube Data API v3 키</label>
-          <input type="password" id="ytKeyInput" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-lg bg-[#FAF7F2] dark:bg-[#0E1211] border border-[#DDD4C5] dark:border-[#2B3732] text-stone-900 dark:text-stone-100 focus:outline-none" />
+          <label class="block font-semibold text-zinc-700 dark:text-zinc-200 mb-1">YouTube Data API v3 키</label>
+          <input type="password" id="ytKeyInput" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-[#0B0E11] border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-teal-600" />
         </div>
         <div>
-          <label class="block font-semibold text-stone-700 dark:text-stone-200 mb-1">Gemini API 키 (AI 기획 회의용 · 선택)</label>
-          <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-lg bg-[#FAF7F2] dark:bg-[#0E1211] border border-[#DDD4C5] dark:border-[#2B3732] text-stone-900 dark:text-stone-100 focus:outline-none" />
+          <label class="block font-semibold text-zinc-700 dark:text-zinc-200 mb-1">Gemini API 키 (AI 기획 회의용 · 선택)</label>
+          <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-[#0B0E11] border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-teal-600" />
         </div>
-        <div class="pt-2 border-t border-[#E5DDD0] dark:border-[#242E2A] space-y-2.5">
-          <div class="font-bold text-stone-900 dark:text-white">☁️ 팀 전체 즉시 반영 (GitHub 연동)</div>
-          <div>
-            <label class="block font-semibold text-stone-700 dark:text-stone-200 mb-1">GitHub 저장소 (소유자/저장소명)</label>
-            <input type="text" id="ghRepoInput" placeholder="sisa2027/jabjisa-desk" class="w-full px-3 py-2 rounded-lg bg-[#FAF7F2] dark:bg-[#0E1211] border border-[#DDD4C5] dark:border-[#2B3732] text-stone-900 dark:text-stone-100 focus:outline-none" />
+
+        <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-zinc-900 dark:text-white">☁️ 팀 전체 즉시 반영 (GitHub 연동)</span>
+            <button type="button" onclick="testGitHubConnection()" class="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 font-semibold transition">🔌 연결 테스트</button>
           </div>
           <div>
-            <label class="block font-semibold text-stone-700 dark:text-stone-200 mb-1">GitHub 토큰 (Fine-grained PAT · Contents 쓰기 권한)</label>
-            <input type="password" id="ghTokenInput" placeholder="github_pat_..." class="w-full px-3 py-2 rounded-lg bg-[#FAF7F2] dark:bg-[#0E1211] border border-[#DDD4C5] dark:border-[#2B3732] text-stone-900 dark:text-stone-100 focus:outline-none" />
-            <p class="text-[10px] text-stone-400 mt-1">토큰은 관리자 본인 브라우저에만 저장됩니다.</p>
+            <label class="block font-semibold text-zinc-700 dark:text-zinc-200 mb-1">GitHub 저장소 (소유자/저장소명)</label>
+            <input type="text" id="ghRepoInput" placeholder="sisa2027/zapzisa" class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-[#0B0E11] border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-teal-600 font-mono" />
           </div>
+          <div>
+            <label class="block font-semibold text-zinc-700 dark:text-zinc-200 mb-1">GitHub 토큰 (Fine-grained PAT · Contents 쓰기 권한)</label>
+            <input type="password" id="ghTokenInput" placeholder="github_pat_..." class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-[#0B0E11] border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-teal-600" />
+            <p class="text-[11px] text-zinc-500 mt-1 leading-relaxed">기존 토큰을 같이 쓸 경우, GitHub 토큰 설정의 <strong>Repository access</strong>에 이 저장소가 포함되어 있어야 404 없이 반영됩니다.</p>
+          </div>
+          <div id="ghTestResult" class="hidden p-2.5 rounded-lg text-[11px] leading-relaxed"></div>
         </div>
-        <div class="flex justify-end gap-2 pt-2 border-t border-[#E5DDD0] dark:border-[#242E2A]">
-          <button onclick="closeSettingsModal()" class="px-3 py-1.5 rounded-lg border border-[#DDD4C5] dark:border-[#2B3732] text-stone-600 dark:text-stone-300">닫기</button>
-          <button onclick="saveSettings()" class="px-4 py-1.5 rounded-lg bg-[#1B4332] text-white font-semibold">저장</button>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-zinc-200 dark:border-zinc-800">
+          <button onclick="closeSettingsModal()" class="px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 font-semibold">닫기</button>
+          <button onclick="saveSettings()" class="px-4 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold transition">저장</button>
         </div>
       </div>
     </div>
   </div>
 
   <!-- Fullscreen Overlay & Toast -->
-  <div id="refreshOverlay" class="hidden fixed inset-0 z-[80] pointer-events-none flex items-center justify-center bg-stone-950/30 dark:bg-black/45 backdrop-blur-[3px] transition-opacity duration-300 opacity-0">
-    <div id="refreshOverlayCard" class="px-6 py-4 rounded-2xl bg-white/95 dark:bg-[#151B19]/95 text-stone-900 dark:text-white shadow-2xl border border-[#E5DDD0] dark:border-[#242E2A] flex items-center gap-3 text-sm font-bold transform transition-all duration-300 scale-95">
+  <div id="refreshOverlay" class="hidden fixed inset-0 z-[80] pointer-events-none flex items-center justify-center bg-zinc-950/30 dark:bg-black/50 backdrop-blur-[3px] transition-opacity duration-300 opacity-0">
+    <div id="refreshOverlayCard" class="px-6 py-4 rounded-2xl bg-white/95 dark:bg-[#13181F]/95 text-zinc-900 dark:text-white shadow-2xl border border-zinc-200 dark:border-zinc-700 flex items-center gap-3 text-sm font-bold transform transition-all duration-300 scale-95">
       <span id="refreshOverlayIcon" class="inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin"></span>
       <span id="refreshOverlayText">데이터를 불러오는 중...</span>
     </div>
   </div>
-  <div id="toastContainer" class="fixed top-20 right-5 z-[70] flex flex-col gap-2"></div>
+  <div id="toastContainer" class="fixed top-20 right-5 z-[70] flex flex-col gap-2 max-w-md"></div>
 
   <!-- ==================== SCRIPT ==================== -->
   <script>
@@ -634,11 +676,11 @@
     // 1. CATEGORIES, CALENDAR & INITIAL CHANNELS
     // =========================================================================
     const CATEGORIES = [
-      { id: 'own', icon: '📚', label: '이강민의 잡지사', subtitle: '기준 채널 · 아카이브 재가공 기준', border: 'border-l-[#1B4332]', bg: 'bg-[#EEF5F0] dark:bg-[#14221C]', badge: 'bg-[#1B4332] text-white' },
-      { id: 'talk', icon: '🎙️', label: '종합 토크 · 인터뷰', subtitle: '전문가 인터뷰·대담 핵심 비교군', border: 'border-l-[#8B2635]', bg: 'bg-[#FAF0EE] dark:bg-[#231718]', badge: 'bg-[#8B2635]/15 text-[#8B2635] dark:text-rose-300' },
-      { id: 'science', icon: '🔬', label: '과학 · 우주 · 공학', subtitle: '대중 과학 트렌드 & 패널 레이더', border: 'border-l-[#2D6A4F]', bg: 'bg-[#F0F7F4] dark:bg-[#14231E]', badge: 'bg-emerald-700/15 text-emerald-800 dark:text-emerald-300' },
-      { id: 'history', icon: '🏛️', label: '역사 · 지정학 · 인문', subtitle: '세계사·한국사·건축·국제 인문학', border: 'border-l-[#9C6644]', bg: 'bg-[#F8F2EA] dark:bg-[#221C16]', badge: 'bg-amber-800/15 text-amber-900 dark:text-amber-300' },
-      { id: 'curiosity', icon: '💡', label: '생활 · 호기심 · 미스터리', subtitle: '일상 잡학·호기심·후킹 소재 발굴', border: 'border-l-[#5E548E]', bg: 'bg-[#F3F1F8] dark:bg-[#1D1A26]', badge: 'bg-violet-800/15 text-violet-800 dark:text-violet-300' }
+      { id: 'own', icon: '📚', label: '이강민의 잡지사', subtitle: '기준 채널 · 아카이브 재가공 기준', border: 'border-l-teal-600', bg: 'bg-teal-50/70 dark:bg-teal-950/30', badge: 'bg-teal-700 text-white' },
+      { id: 'talk', icon: '🎙️', label: '종합 토크 · 인터뷰', subtitle: '전문가 인터뷰·대담 핵심 비교군', border: 'border-l-orange-500', bg: 'bg-orange-50/60 dark:bg-orange-950/20', badge: 'bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-300' },
+      { id: 'science', icon: '🔬', label: '과학 · 우주 · 공학', subtitle: '대중 과학 트렌드 & 패널 레이더', border: 'border-l-emerald-500', bg: 'bg-emerald-50/60 dark:bg-emerald-950/20', badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300' },
+      { id: 'history', icon: '🏛️', label: '역사 · 지정학 · 인문', subtitle: '세계사·한국사·건축·국제 인문학', border: 'border-l-amber-500', bg: 'bg-amber-50/60 dark:bg-amber-950/20', badge: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300' },
+      { id: 'curiosity', icon: '💡', label: '생활 · 호기심 · 미스터리', subtitle: '일상 잡학·호기심·후킹 소재 발굴', border: 'border-l-indigo-500', bg: 'bg-indigo-50/60 dark:bg-indigo-950/20', badge: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300' }
     ];
 
     const EDITORIAL_CALENDAR = [
@@ -666,7 +708,7 @@
     ];
 
     const DEFAULT_CHANNELS = [
-      { id: 'cbs-jabjisa', category: 'own', isOwnChannel: true, name: '이강민의 잡지사', broadcaster: 'CBS 표준FM', host: '이강민', handle: '@cbsjabjisa', searchQuery: '이강민의 잡지사 CBS', channelId: '', note: '기준 채널 · 아카이브 재가공 기준', recentVideos: [] },
+      { id: 'cbs-zapzisa', category: 'own', isOwnChannel: true, name: '이강민의 잡지사', broadcaster: 'CBS 표준FM', host: '이강민', handle: '@zapzisa', searchQuery: '이강민의 잡지사 CBS', channelId: '', note: '기준 채널 · 아카이브 재가공 기준', recentVideos: [] },
       { id: 'boda', category: 'talk', isOwnChannel: false, name: '보다 BODA', broadcaster: '유튜브 종합 교양', host: '', handle: '@BODA_official', searchQuery: '보다 BODA 과학 역사', channelId: '', note: '전문가 인터뷰·지식 토크 핵심 경쟁군', recentVideos: [] },
       { id: 'jisik-inside', category: 'talk', isOwnChannel: false, name: '지식인사이드', broadcaster: '유튜브 지식 인터뷰', host: '한석준', handle: '@jisikinside', searchQuery: '지식인사이드', channelId: '', note: '사회·심리·경제·인문 인터뷰', recentVideos: [] },
       { id: 'sebasi', category: 'talk', isOwnChannel: false, name: '세바시 강연', broadcaster: 'CBS 세바시', host: '', handle: '@sebasi15', searchQuery: '세바시 강연 Sebasi Talk', channelId: '', note: '신규 연사·저자 게스트 풀', recentVideos: [] },
@@ -686,21 +728,43 @@
     ];
 
     // =========================================================================
-    // 2. STATE & STORAGE
+    // 2. STATE, STORAGE & SMART GITHUB REPO AUTO-DETECTION
     // =========================================================================
     const STORE = {
-      channels: 'jabjisa_desk_v1_channels',
-      pins: 'jabjisa_desk_v1_pins',
-      collapsedCats: 'jabjisa_desk_v1_collapsed_cats',
-      panelCollapse: 'jabjisa_desk_v1_panels',
-      theme: 'jabjisa_desk_v1_theme',
-      ytKey: 'jabjisa_desk_ytkey_v1',
-      geminiKey: 'jabjisa_desk_geminikey_v1',
-      ghToken: 'jabjisa_desk_ghtoken_v1',
-      ghRepo: 'jabjisa_desk_ghrepo_v1'
+      channels: 'zapzisa_desk_v1_channels',
+      pins: 'zapzisa_desk_v1_pins',
+      collapsedCats: 'zapzisa_desk_v1_collapsed_cats',
+      panelCollapse: 'zapzisa_desk_v1_panels',
+      theme: 'zapzisa_desk_v1_theme',
+      ytKey: 'zapzisa_desk_ytkey_v1',
+      geminiKey: 'zapzisa_desk_geminikey_v1',
+      ghToken: 'zapzisa_desk_ghtoken_v1',
+      ghRepo: 'zapzisa_desk_ghrepo_v1'
     };
-    const DEFAULT_GH_REPO = 'sisa2027/jabjisa-desk';
     const ADMIN_PASSWORD = 'zzaca';
+
+    function detectGitHubRepoFromLocation() {
+      try {
+        const host = window.location.hostname || '';
+        const m = host.match(/^([^.]+)\.github\.io$/i);
+        if (m) {
+          const owner = m[1];
+          const seg = (window.location.pathname || '').split('/').filter(Boolean)[0];
+          if (owner && seg) return `${owner}/${seg}`;
+        }
+      } catch {}
+      return 'sisa2027/zapzisa';
+    }
+
+    function normalizeGhRepo(raw) {
+      let s = String(raw || '').trim();
+      if (!s) return detectGitHubRepoFromLocation();
+      const ghUrl = s.match(/github\.com\/([^/\s]+)\/([^/\s#?]+)/i);
+      if (ghUrl) return `${ghUrl[1]}/${ghUrl[2].replace(/\.git$/i, '')}`;
+      const pagesUrl = s.match(/([^/.\s]+)\.github\.io\/([^/\s#?]+)/i);
+      if (pagesUrl) return `${pagesUrl[1]}/${pagesUrl[2]}`;
+      return s.replace(/^\/+|\/+$/g, '').replace(/\.git$/i, '');
+    }
 
     let channels = [];
     let analyticsData = null;
@@ -714,7 +778,7 @@
     let radarQuery = '';
     let calendarFilter = 'upcoming';
     let top10Period = 'monthly';
-    let isAdminMode = sessionStorage.getItem('jabjisa_desk_admin') === 'true';
+    let isAdminMode = sessionStorage.getItem('zapzisa_desk_admin') === 'true';
 
     let currentDetailVideoId = '';
     let currentDetailObj = null;
@@ -725,7 +789,10 @@
     function getYtApiKey() { return (localStorage.getItem(STORE.ytKey) || '').trim(); }
     function getGeminiApiKey() { return (localStorage.getItem(STORE.geminiKey) || '').trim(); }
     function getGhToken() { return (localStorage.getItem(STORE.ghToken) || '').trim(); }
-    function getGhRepo() { return (localStorage.getItem(STORE.ghRepo) || '').trim() || DEFAULT_GH_REPO; }
+    function getGhRepo() {
+      const saved = (localStorage.getItem(STORE.ghRepo) || '').trim();
+      return normalizeGhRepo(saved || detectGitHubRepoFromLocation());
+    }
 
     // =========================================================================
     // 3. INIT & CLOCK
@@ -822,8 +889,8 @@
     }
     function breakoutBadgeHtml(ratio) {
       const r = Number(ratio || 0);
-      if (r >= 2.0) return `<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-[#8B2635] text-white text-[11px] font-extrabold shadow-sm tabular-nums">🔥 ${r.toFixed(1)}배</span>`;
-      if (r >= 1.35) return `<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-amber-600 text-white text-[11px] font-bold shadow-sm tabular-nums">⚡ ${r.toFixed(1)}배</span>`;
+      if (r >= 2.0) return `<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-orange-600 text-white text-[11px] font-extrabold shadow-sm tabular-nums">🔥 ${r.toFixed(1)}배</span>`;
+      if (r >= 1.35) return `<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-amber-500 text-zinc-950 text-[11px] font-extrabold shadow-sm tabular-nums">⚡ ${r.toFixed(1)}배</span>`;
       return '';
     }
     function highlightText(text, query) {
@@ -841,7 +908,7 @@
     }
 
     // =========================================================================
-    // 5. REMOTE DATA LOADING (channels.json & analytics.json)
+    // 5. REMOTE DATA LOADING
     // =========================================================================
     async function refreshAllData(isManual) {
       const spinner = document.getElementById('checkSpinner');
@@ -871,7 +938,7 @@
               const dt = new Date(an.updatedAt);
               const tStr = dt.toLocaleTimeString('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false });
               const badge = document.getElementById('lastSyncBadge');
-              if (badge) badge.textContent = `· 최근 동기화 ${tStr}`;
+              if (badge) badge.textContent = `동기화 ${tStr}`;
             }
           }
         }
@@ -916,6 +983,11 @@
 
     function setCategory(cat) { activeCategory = cat; renderAll(); }
     function setViewMode(mode) { viewMode = mode; renderAll(); }
+    function jumpToBreakoutGallery() {
+      viewMode = 'breakout';
+      renderAll();
+      document.getElementById('sec-board')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
     function setCalendarFilter(f) { calendarFilter = f; renderEditorialCalendar(); }
     function setTop10Period(p) {
       top10Period = p;
@@ -951,10 +1023,11 @@
     }
 
     // =========================================================================
-    // 7. MASTER RENDER
+    // 7. MASTER RENDER & KPI STRIP
     // =========================================================================
     function renderAll() {
       applyPanelCollapseUi();
+      renderKpiStrip();
       renderRadarQuickChips();
       if (radarQuery) runDuplicateRadar(radarQuery);
       renderEditorialCalendar();
@@ -967,6 +1040,39 @@
       renderTop10();
       renderTrends();
       applyRoleMode();
+    }
+
+    function renderKpiStrip() {
+      const stats = analyticsData?.stats || {};
+      const totalVids = Number(stats.competitorVideos || 0) + Number(stats.ownArchiveVideos || 0);
+      document.getElementById('kpiChannelsVal').textContent = `${channels.length}개 채널`;
+      document.getElementById('kpiChannelsSub').textContent = totalVids > 0
+        ? `경쟁 ${stats.competitorVideos}편 · 잡지사 ${stats.ownArchiveVideos}편 분석`
+        : 'GitHub Actions 싱크 1회 실행 대기';
+
+      const topBrk = analyticsData?.breakoutTop?.[0];
+      if (topBrk) {
+        document.getElementById('kpiBreakoutRatio').textContent = `${Number(topBrk.breakoutRatio || 1).toFixed(1)}배`;
+        document.getElementById('kpiBreakoutVal').textContent = topBrk.title;
+        document.getElementById('kpiBreakoutSub').textContent = `${topBrk.channelName} · ${formatViewCount(topBrk.viewCount)}`;
+      } else {
+        document.getElementById('kpiBreakoutRatio').textContent = '';
+        document.getElementById('kpiBreakoutVal').textContent = '싱크 후 자동 집계';
+        document.getElementById('kpiBreakoutSub').textContent = '체급 대비 터진 영상 1위';
+      }
+
+      const upEv = getCalendarEventsWithDays().filter(e => e.daysUntil >= -3).sort((a, b) => a.daysUntil - b.daysUntil)[0];
+      if (upEv) {
+        document.getElementById('kpiCalDday').textContent = upEv.daysUntil <= 0 ? '진행중' : `D-${upEv.daysUntil}`;
+        document.getElementById('kpiCalVal').textContent = `${upEv.dateLabel} ${upEv.title.split('(')[0].trim()}`;
+        document.getElementById('kpiCalSub').textContent = upEv.keywords.slice(0, 4).map(k => `#${k}`).join(' ');
+      }
+
+      const repacks = analyticsData?.repackageRecommendations || [];
+      document.getElementById('kpiRepackVal').textContent = `${repacks.length}편 추천`;
+      document.getElementById('kpiRepackSub').textContent = repacks.length
+        ? repacks[0].title
+        : '잡지사 아카이브 매칭 대기';
     }
 
     // =========================================================================
@@ -1001,11 +1107,11 @@
       if (!chips.length) {
         ['블랙홀', '양자컴퓨터', '인공지능', '로마사', '뇌과학', '김상욱', '곽재식'].forEach(w => chips.push({ label: w, type: 'topic' }));
       }
-      el.innerHTML = `<span class="text-stone-400 mr-1">추천 검색:</span>` + chips.map(c => `
-        <button type="button" onclick="triggerRadarSearch('${escapeJsSingle(c.label)}')" class="px-2.5 py-1 rounded-full border transition ${
+      el.innerHTML = `<span class="text-zinc-400 font-medium mr-1">추천 검색</span>` + chips.map(c => `
+        <button type="button" onclick="triggerRadarSearch('${escapeJsSingle(c.label)}')" class="px-2.5 py-1 rounded-full border font-medium transition ${
           radarQuery === c.label
-            ? 'bg-[#1B4332] text-white border-[#1B4332]'
-            : 'bg-[#FAF7F2] dark:bg-[#111615] border-[#DDD4C5] dark:border-[#2B3732] text-stone-700 dark:text-stone-300 hover:border-[#1B4332]'
+            ? 'bg-teal-700 text-white border-teal-700'
+            : 'bg-zinc-50 dark:bg-zinc-900 border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:border-teal-500 hover:text-teal-700 dark:hover:text-teal-300'
         }">${c.type === 'guest' ? '🎤 ' : ''}${escapeHtml(c.label)}</button>
       `).join('');
     }
@@ -1060,20 +1166,20 @@
       const banner = document.getElementById('radarVerdictBanner');
       let verdictStyle = '', verdictText = '';
       if (compHits.length === 0) {
-        verdictStyle = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200';
+        verdictStyle = 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200';
         verdictText = `<strong>🟢 블루오션 (미개척 틈새)</strong> · 최근 6개월 내 경쟁 채널에서 <strong>‘${escapeHtml(radarQuery)}’</strong>를 다룬 영상이 없습니다. 시의성·제목 후킹만 잘 잡으면 차별화하기 좋습니다.`;
       } else if (compHits.length <= 2) {
-        verdictStyle = 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200';
+        verdictStyle = 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800 text-amber-950 dark:text-amber-200';
         verdictText = `<strong>🟡 검증된 기회 구간</strong> · 경쟁 ${compChannels.size}개 채널(${compHits.length}편)에서 다뤘고 평균 ${formatViewCount(avgViews)} (체급 대비 평균 ${avgBr.toFixed(1)}배)입니다. 다른 각도나 새 게스트로 변주하기 좋습니다.`;
       } else {
-        verdictStyle = 'bg-rose-50 dark:bg-rose-950/30 border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200';
+        verdictStyle = 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800 text-rose-950 dark:text-rose-200';
         verdictText = `<strong>🔴 레드오션 (경쟁작 집중)</strong> · 최근 6개월간 ${compChannels.size}개 경쟁 채널에서 총 ${compHits.length}편이 올라왔습니다 (평균 ${formatViewCount(avgViews)}, ${avgBr.toFixed(1)}배). 겹치지 않는 독특한 앵글이 필요합니다.`;
       }
       if (ownHits.length > 0) {
-        verdictText += `<br/><span class="inline-block mt-1 font-semibold text-[#1B4332] dark:text-emerald-300">♻️ 참고: 〈이강민의 잡지사〉 아카이브에 관련 영상 ${ownHits.length}편이 이미 있습니다 (최근: ${formatShortDate(ownHits[0].publishedDate)}). 재가공·쇼츠화도 고려해 보세요.</span>`;
+        verdictText += `<br/><span class="inline-block mt-1 font-semibold text-teal-800 dark:text-teal-300">♻️ 참고: 〈이강민의 잡지사〉 아카이브에 관련 영상 ${ownHits.length}편이 이미 있습니다 (최근: ${formatShortDate(ownHits[0].publishedDate)}). 재가공·쇼츠화도 고려해 보세요.</span>`;
       }
       if (banner) {
-        banner.className = `p-3.5 rounded-xl border text-xs leading-relaxed ${verdictStyle}`;
+        banner.className = `p-4 rounded-xl border text-[13px] leading-relaxed ${verdictStyle}`;
         banner.innerHTML = verdictText;
       }
 
@@ -1081,26 +1187,26 @@
       document.getElementById('radarOwnCount').textContent = `${ownHits.length}편`;
 
       const renderMiniVideo = (r) => `
-        <a href="https://www.youtube.com/watch?v=${escapeHtml(r.videoId)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2 rounded-lg bg-white dark:bg-[#151B19] border border-[#E5DDD0] dark:border-[#242E2A] hover:border-[#1B4332] transition">
-          <img src="https://i.ytimg.com/vi/${escapeHtml(r.videoId)}/mqdefault.jpg" alt="" loading="lazy" class="w-20 aspect-video rounded object-cover shrink-0 bg-stone-800" />
+        <a href="https://www.youtube.com/watch?v=${escapeHtml(r.videoId)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-xl bg-white dark:bg-[#13181F] border border-zinc-200/80 dark:border-zinc-800 hover:border-teal-500 transition">
+          <img src="https://i.ytimg.com/vi/${escapeHtml(r.videoId)}/mqdefault.jpg" alt="" loading="lazy" class="w-24 aspect-video rounded-lg object-cover shrink-0 bg-zinc-800" />
           <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between gap-1.5 text-[10px]">
-              <span class="font-bold text-stone-700 dark:text-stone-200 truncate">${escapeHtml(r.channelName)}</span>
-              <span class="font-mono font-bold text-[#8B2635] dark:text-rose-400 shrink-0 tabular-nums">${escapeHtml(formatViewCount(r.viewCount))}${r.breakoutRatio >= 1.5 ? ` · ${r.breakoutRatio.toFixed(1)}배` : ''}</span>
+            <div class="flex items-center justify-between gap-1.5 text-[11px]">
+              <span class="font-bold text-zinc-700 dark:text-zinc-200 truncate">${escapeHtml(r.channelName)}</span>
+              <span class="font-mono font-bold text-orange-600 dark:text-orange-400 shrink-0 tabular-nums">${escapeHtml(formatViewCount(r.viewCount))}${r.breakoutRatio >= 1.5 ? ` · ${r.breakoutRatio.toFixed(1)}배` : ''}</span>
             </div>
-            <p class="text-xs text-stone-800 dark:text-stone-100 line-clamp-2 leading-snug mt-0.5">${highlightText(r.title, radarQuery)}</p>
-            <div class="text-[10px] font-mono text-stone-400 mt-0.5">${escapeHtml(formatShortDate(r.publishedDate))} · ${escapeHtml(r.duration || '')}</div>
+            <p class="text-[13px] font-medium text-zinc-900 dark:text-zinc-100 line-clamp-2 leading-snug mt-0.5">${highlightText(r.title, radarQuery)}</p>
+            <div class="text-[11px] font-mono text-zinc-400 mt-0.5">${escapeHtml(formatShortDate(r.publishedDate))} · ${escapeHtml(r.duration || '')}</div>
           </div>
         </a>
       `;
 
       document.getElementById('radarCompList').innerHTML = compHits.length
         ? compHits.slice(0, 12).map(renderMiniVideo).join('')
-        : '<p class="text-xs text-stone-400 py-4 text-center">경쟁 채널에서 일치하는 최근 영상이 없습니다.</p>';
+        : '<p class="text-xs text-zinc-400 py-4 text-center">경쟁 채널에서 일치하는 최근 영상이 없습니다.</p>';
 
       document.getElementById('radarOwnList').innerHTML = ownHits.length
         ? ownHits.slice(0, 12).map(renderMiniVideo).join('')
-        : '<p class="text-xs text-stone-400 py-4 text-center">잡지사 아카이브에 아직 없는 소재입니다.</p>';
+        : '<p class="text-xs text-zinc-400 py-4 text-center">잡지사 아카이브에 아직 없는 소재입니다.</p>';
     }
 
     function openAiPitchForRadar() {
@@ -1109,7 +1215,7 @@
     }
 
     // =========================================================================
-    // 9. SECTION 2: EDITORIAL CALENDAR & JABJISA RE-PACKAGING
+    // 9. SECTION 2: EDITORIAL CALENDAR & ZAPZISA RE-PACKAGING
     // =========================================================================
     function getCalendarEventsWithDays() {
       const today = getKstTodayDateObj();
@@ -1132,8 +1238,8 @@
         const b = document.getElementById(id);
         if (!b) return;
         b.className = calendarFilter === k
-          ? 'px-2 py-0.5 rounded-md font-bold bg-white dark:bg-[#151B19] text-[#1B4332] dark:text-emerald-300 shadow-sm transition'
-          : 'px-2 py-0.5 rounded-md font-medium text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white transition';
+          ? 'px-2.5 py-1 rounded-md font-bold bg-white dark:bg-[#13181F] text-teal-700 dark:text-teal-300 shadow-sm transition'
+          : 'px-2 py-1 rounded-md font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition';
       });
 
       const allEv = getCalendarEventsWithDays();
@@ -1150,32 +1256,32 @@
       const pool = getSearchIndexPool();
       document.getElementById('calendarList').innerHTML = list.map(ev => {
         const dBadge = ev.daysUntil <= 0
-          ? `<span class="px-1.5 py-0.5 rounded bg-[#8B2635] text-white text-[10px] font-bold">진행중</span>`
+          ? `<span class="px-1.5 py-0.5 rounded bg-orange-600 text-white text-[10px] font-bold">진행중</span>`
           : ev.daysUntil <= 21
-            ? `<span class="px-1.5 py-0.5 rounded bg-amber-600 text-white text-[10px] font-bold">D-${ev.daysUntil}</span>`
-            : `<span class="px-1.5 py-0.5 rounded bg-stone-200 dark:bg-stone-800 text-stone-600 dark:text-stone-300 text-[10px] font-mono">D-${ev.daysUntil}</span>`;
+            ? `<span class="px-1.5 py-0.5 rounded bg-amber-500 text-zinc-950 text-[10px] font-bold">D-${ev.daysUntil}</span>`
+            : `<span class="px-1.5 py-0.5 rounded bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 text-[10px] font-mono">D-${ev.daysUntil}</span>`;
 
         const ownCnt = pool.filter(r => r.isOwn && ev.keywords.some(kw => (r.title || '').toLowerCase().includes(kw.toLowerCase()))).length;
         const compCnt = pool.filter(r => !r.isOwn && ev.keywords.some(kw => (r.title || '').toLowerCase().includes(kw.toLowerCase()))).length;
 
         return `
-          <div class="p-3 rounded-xl bg-[#FAF7F2] dark:bg-[#0F1412] border border-[#E5DDD0] dark:border-[#242E2A] hover:border-[#1B4332] dark:hover:border-emerald-600 transition flex flex-col justify-between gap-2">
+          <div class="p-3.5 rounded-xl bg-zinc-50/90 dark:bg-[#0D1117] border border-zinc-200/80 dark:border-zinc-800 hover:border-teal-500 transition flex flex-col justify-between gap-2.5">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
                 <div class="flex items-center gap-1.5">
-                  <span class="font-mono text-xs font-bold text-[#1B4332] dark:text-emerald-400">${ev.dateLabel}</span>
+                  <span class="font-mono text-xs font-bold text-teal-700 dark:text-teal-400">${ev.dateLabel}</span>
                   ${dBadge}
                 </div>
-                <span class="text-[10px] text-stone-400">${escapeHtml(ev.cat)}</span>
+                <span class="text-[11px] text-zinc-500">${escapeHtml(ev.cat)}</span>
               </div>
-              <h4 class="text-xs font-bold text-stone-900 dark:text-stone-100 leading-snug">${escapeHtml(ev.title)}</h4>
-              <div class="mt-1.5 flex flex-wrap gap-1">
-                ${ev.keywords.slice(0, 5).map(kw => `<button type="button" onclick="triggerRadarSearch('${escapeJsSingle(kw)}')" class="px-1.5 py-0.5 rounded bg-white dark:bg-[#18201D] border border-[#E5DDD0] dark:border-[#28342F] text-[10px] text-stone-600 dark:text-stone-300 hover:border-[#1B4332]">#${escapeHtml(kw)}</button>`).join('')}
+              <h4 class="text-[13px] font-bold text-zinc-900 dark:text-zinc-100 leading-snug">${escapeHtml(ev.title)}</h4>
+              <div class="mt-2 flex flex-wrap gap-1">
+                ${ev.keywords.slice(0, 5).map(kw => `<button type="button" onclick="triggerRadarSearch('${escapeJsSingle(kw)}')" class="px-2 py-0.5 rounded-md bg-white dark:bg-[#171D25] border border-zinc-200 dark:border-zinc-700 text-[11px] font-medium text-zinc-600 dark:text-zinc-300 hover:border-teal-500 hover:text-teal-700 transition">#${escapeHtml(kw)}</button>`).join('')}
               </div>
             </div>
-            <div class="pt-2 border-t border-[#E5DDD0]/70 dark:border-[#242E2A] flex items-center justify-between text-[10px]">
-              <span class="text-stone-500 tabular-nums">경쟁 ${compCnt}편 · 잡지사 구작 ${ownCnt}편</span>
-              <button type="button" onclick="openAiPitchModal('${escapeJsSingle(ev.title)}')" class="font-bold text-[#8B2635] dark:text-amber-300 hover:underline">✨ AI 기획안 ↗</button>
+            <div class="pt-2 border-t border-zinc-200/70 dark:border-zinc-800 flex items-center justify-between text-[11px]">
+              <span class="text-zinc-500 tabular-nums">경쟁 ${compCnt}편 · 잡지사 구작 ${ownCnt}편</span>
+              <button type="button" onclick="openAiPitchModal('${escapeJsSingle(ev.title)}')" class="font-bold text-teal-700 dark:text-teal-400 hover:underline">✨ AI 기획안 ↗</button>
             </div>
           </div>
         `;
@@ -1189,24 +1295,24 @@
       if (cntEl) cntEl.textContent = items.length ? `${items.length}편 매칭` : '';
 
       if (!items.length) {
-        listEl.innerHTML = `<div class="p-4 rounded-xl bg-[#F1F7F4]/60 dark:bg-[#121D19] border border-dashed border-[#C7DBD0] dark:border-[#243830] text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+        listEl.innerHTML = `<div class="p-4 rounded-xl bg-teal-50/50 dark:bg-teal-950/20 border border-dashed border-teal-300 dark:border-teal-800 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
           GitHub Actions 싱크가 1회 실행되면 <strong>〈이강민의 잡지사〉 과거 영상 최대 300편</strong>을 자동 분석해, 다가오는 달력 일정·경쟁작 급상승 소재와 맞아떨어지는 <strong>재가공·쇼츠화 추천 구작</strong>을 여기에 띄워줍니다.
         </div>`;
         return;
       }
 
       listEl.innerHTML = items.slice(0, 8).map(r => `
-        <a href="https://www.youtube.com/watch?v=${escapeHtml(r.videoId)}" target="_blank" rel="noopener noreferrer" class="group flex items-start gap-2.5 p-2.5 rounded-xl bg-[#F1F7F4]/60 dark:bg-[#121D19] border border-[#D4E4DC] dark:border-[#22362E] hover:border-[#1B4332] dark:hover:border-emerald-500 transition">
-          <div class="relative w-24 aspect-video rounded-md overflow-hidden shrink-0 bg-stone-800">
+        <a href="https://www.youtube.com/watch?v=${escapeHtml(r.videoId)}" target="_blank" rel="noopener noreferrer" class="group flex items-start gap-3 p-2.5 rounded-xl bg-teal-50/40 dark:bg-teal-950/20 border border-teal-200/70 dark:border-teal-900/50 hover:border-teal-500 transition">
+          <div class="relative w-24 aspect-video rounded-lg overflow-hidden shrink-0 bg-zinc-800">
             <img src="https://i.ytimg.com/vi/${escapeHtml(r.videoId)}/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition" />
-            ${r.duration ? `<span class="absolute bottom-1 right-1 px-1 rounded bg-black/80 text-[9px] font-mono text-white">${escapeHtml(r.duration)}</span>` : ''}
+            ${r.duration ? `<span class="absolute bottom-1 right-1 px-1 rounded bg-black/80 text-[10px] font-mono text-white">${escapeHtml(r.duration)}</span>` : ''}
           </div>
           <div class="min-w-0 flex-1">
             <div class="flex flex-wrap gap-1 mb-1">
-              ${(r.reasons || []).map(rs => `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-[#1B2B25] border border-[#CBE0D5] dark:border-[#2B463C] text-[10px] font-semibold text-[#1B4332] dark:text-emerald-300">${escapeHtml(rs)}</span>`).join('')}
+              ${(r.reasons || []).map(rs => `<span class="px-1.5 py-0.5 rounded bg-white dark:bg-teal-950/70 border border-teal-200 dark:border-teal-800 text-[10px] font-semibold text-teal-800 dark:text-teal-300">${escapeHtml(rs)}</span>`).join('')}
             </div>
-            <p class="text-xs font-bold text-stone-900 dark:text-stone-100 line-clamp-2 group-hover:text-[#1B4332] dark:group-hover:text-emerald-300 leading-snug">${escapeHtml(r.title)}</p>
-            <div class="mt-1 text-[10px] font-mono text-stone-500 tabular-nums">${escapeHtml(formatShortDate(r.publishedDate))} (${Math.floor((r.ageDays || 0) / 30)}개월 전) · ${escapeHtml(formatViewCount(r.viewCount))}</div>
+            <p class="text-[13px] font-bold text-zinc-900 dark:text-zinc-100 line-clamp-2 group-hover:text-teal-700 dark:group-hover:text-teal-300 leading-snug">${escapeHtml(r.title)}</p>
+            <div class="mt-1 text-[11px] font-mono text-zinc-500 tabular-nums">${escapeHtml(formatShortDate(r.publishedDate))} (${Math.floor((r.ageDays || 0) / 30)}개월 전) · ${escapeHtml(formatViewCount(r.viewCount))}</div>
           </div>
         </a>
       `).join('');
@@ -1224,13 +1330,13 @@
       document.getElementById('categoryTabs').innerHTML = tabs.map(t => {
         const active = activeCategory === t.id;
         return `
-          <button onclick="setCategory('${t.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 ${
+          <button onclick="setCategory('${t.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 ${
             active
-              ? 'bg-[#1B4332] dark:bg-[#2D6A4F] text-white'
-              : 'text-stone-600 dark:text-stone-300 hover:bg-[#F4EFE6] dark:hover:bg-[#1E2723]'
+              ? 'bg-zinc-900 dark:bg-teal-600 text-white shadow-sm'
+              : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
           }">
             <span>${t.label}</span>
-            <span class="font-mono text-[10px] ${active ? 'opacity-80' : 'text-stone-400'}">${t.count}</span>
+            <span class="font-mono text-[10px] ${active ? 'opacity-80' : 'text-zinc-400'}">${t.count}</span>
           </button>
         `;
       }).join('');
@@ -1242,15 +1348,15 @@
         const b = document.getElementById(id);
         if (!b) return;
         b.className = viewMode === k
-          ? 'px-2.5 py-1 rounded-md font-bold bg-white dark:bg-[#151B19] text-[#1B4332] dark:text-emerald-300 shadow-sm transition'
-          : 'px-2.5 py-1 rounded-md font-medium text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white transition';
+          ? 'px-3 py-1 rounded-md font-bold bg-white dark:bg-[#13181F] text-zinc-950 dark:text-white shadow-sm transition'
+          : 'px-2.5 py-1 rounded-md font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition';
       });
     }
 
     function renderActiveFilters() {
       const bar = document.getElementById('activeFilterBar');
       if (searchQuery) {
-        document.getElementById('activeFilterChips').innerHTML = `<span class="px-2 py-0.5 rounded bg-[#F4EFE6] dark:bg-[#1E2723] text-stone-800 dark:text-stone-200 font-semibold">검색: "${escapeHtml(searchQuery)}"</span>`;
+        document.getElementById('activeFilterChips').innerHTML = `<span class="px-2.5 py-0.5 rounded-full bg-zinc-200 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 font-semibold">검색: "${escapeHtml(searchQuery)}"</span>`;
         bar.classList.remove('hidden');
       } else {
         bar.classList.add('hidden');
@@ -1325,17 +1431,17 @@
         const isCol = !searchQuery && collapsedCats.has(cat.id);
 
         return `
-          <div class="bg-white dark:bg-[#151B19] border border-[#E5DDD0] dark:border-[#242E2A] border-l-4 ${cat.border} rounded-2xl overflow-hidden shadow-[0_1px_3px_rgba(27,67,50,0.04)]">
-            <button onclick="toggleCatCollapse('${cat.id}')" class="w-full flex items-center justify-between px-4 sm:px-5 py-3 ${cat.bg} border-b border-[#E5DDD0]/80 dark:border-[#242E2A] text-left hover:opacity-95 transition">
-              <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div class="bg-white dark:bg-[#13181F] border border-zinc-200/90 dark:border-zinc-800 border-l-4 ${cat.border} rounded-2xl overflow-hidden shadow-sm">
+            <button onclick="toggleCatCollapse('${cat.id}')" class="w-full flex items-center justify-between px-5 py-3.5 ${cat.bg} border-b border-zinc-200/70 dark:border-zinc-800 text-left hover:opacity-95 transition">
+              <div class="flex flex-wrap items-center gap-2.5">
                 <span class="text-base">${cat.icon}</span>
-                <h2 class="font-editorial text-sm sm:text-base font-bold text-stone-900 dark:text-white">${cat.label}</h2>
-                <span class="text-xs text-stone-500 dark:text-stone-400">${cat.subtitle}</span>
+                <h2 class="text-sm sm:text-[15px] font-extrabold tracking-tight text-zinc-950 dark:text-white">${cat.label}</h2>
+                <span class="text-xs text-zinc-500 dark:text-zinc-400">${cat.subtitle}</span>
                 <span class="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${cat.badge}">${items.length}개</span>
               </div>
-              <span class="text-xs font-semibold text-stone-500 select-none">${isCol ? '펼치기 ▼' : '접기 ▲'}</span>
+              <span class="text-xs font-semibold text-zinc-500 select-none">${isCol ? '펼치기 ▼' : '접기 ▲'}</span>
             </button>
-            <div class="${isCol ? 'hidden' : 'p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4'}">
+            <div class="${isCol ? 'hidden' : 'p-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4'}">
               ${items.map(buildChannelCardHtml).join('')}
             </div>
           </div>
@@ -1350,71 +1456,75 @@
       const showBestPill = bv && lv && bv.videoId !== lv.videoId && Number(bv.breakoutRatio || 0) >= 1.5;
       const thumb = lv?.videoId ? `https://i.ytimg.com/vi/${lv.videoId}/hqdefault.jpg` : '';
       const subsStr = ch.subscriberCount ? `구독 ${formatCompactNum(ch.subscriberCount)}` : '';
-      const baseStr = ch.baselineViews ? `평소 ${formatCompactNum(ch.baselineViews)}` : '';
+      const baseStr = ch.baselineViews ? `평균 ${formatCompactNum(ch.baselineViews)}` : '';
       const brBadge = lv ? breakoutBadgeHtml(lv.breakoutRatio) : '';
+      const perfPct = lv && lv.breakoutRatio ? Math.min(100, Math.max(12, Math.round((lv.breakoutRatio / 3.0) * 100))) : 0;
 
       return `
-        <article class="bg-[#FFFEFC] dark:bg-[#101513] rounded-xl border transition flex flex-col overflow-hidden ${
-          isPinned ? 'border-amber-500/80' : 'border-[#E5DDD0] dark:border-[#242E2A] hover:border-[#C7BCAE] dark:hover:border-[#374640]'
+        <article class="bg-white dark:bg-[#10141A] rounded-xl border transition flex flex-col overflow-hidden ${
+          isPinned ? 'border-amber-400 ring-1 ring-amber-400/40' : 'border-zinc-200/90 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-md'
         }">
-          <div onclick="${lv?.videoId ? `openYoutubeNewTab('${lv.videoId}')` : `openChannelDetail('${escapeJsSingle(ch.id)}')`}" class="relative aspect-video bg-stone-900 overflow-hidden cursor-pointer group">
-            ${thumb ? `<img src="${thumb}" alt="${escapeHtml(ch.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.02] group-hover:brightness-90 transition duration-300" />` : `
-              <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#1B4332] to-[#0E1E17] text-[#FAF7F2]">
+          <div onclick="${lv?.videoId ? `openYoutubeNewTab('${lv.videoId}')` : `openChannelDetail('${escapeJsSingle(ch.id)}')`}" class="relative aspect-video bg-zinc-900 overflow-hidden cursor-pointer group">
+            ${thumb ? `<img src="${thumb}" alt="${escapeHtml(ch.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />` : `
+              <div class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-teal-900 to-zinc-900 text-white">
                 <span class="text-xs opacity-75 mb-1">${escapeHtml(ch.broadcaster || '')}</span>
-                <span class="font-editorial text-lg font-bold">${escapeHtml(ch.name)}</span>
+                <span class="text-lg font-extrabold tracking-tight">${escapeHtml(ch.name)}</span>
                 <span class="text-[11px] opacity-65 mt-2">Actions 싱크 후 최신 영상 자동 표시</span>
               </div>
             `}
+            <div class="absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-black/60 to-transparent pointer-events-none"></div>
             <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 pointer-events-none">
-              ${brBadge || (lv?.publishedDate ? `<span class="px-2 py-0.5 rounded-md bg-black/75 text-white text-[11px] font-mono font-semibold">${escapeHtml(formatShortDate(lv.publishedDate))}</span>` : '')}
+              ${brBadge || (lv?.publishedDate ? `<span class="px-2 py-0.5 rounded-md bg-black/75 text-white text-[11px] font-mono font-semibold backdrop-blur-sm">${escapeHtml(formatShortDate(lv.publishedDate))}</span>` : '')}
             </div>
             <div class="absolute top-2.5 right-2.5 flex items-center gap-1" onclick="event.stopPropagation()">
-              <button onclick="togglePin('${escapeJsSingle(ch.id)}')" title="즐겨찾기" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs backdrop-blur-sm transition ${isPinned ? 'bg-amber-400 text-stone-950 font-bold' : 'bg-black/55 text-white hover:bg-black/75'}">${isPinned ? '★' : '☆'}</button>
+              <button onclick="togglePin('${escapeJsSingle(ch.id)}')" title="즐겨찾기" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs backdrop-blur-sm transition ${isPinned ? 'bg-amber-400 text-zinc-950 font-bold' : 'bg-black/55 text-white hover:bg-black/75'}">${isPinned ? '★' : '☆'}</button>
               <button data-admin-only onclick="removeChannel('${escapeJsSingle(ch.id)}')" title="채널 제거" class="w-7 h-7 rounded-lg flex items-center justify-center text-xs backdrop-blur-sm bg-black/55 text-white hover:bg-rose-600 transition">✕</button>
             </div>
-            ${lv?.duration ? `<div class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[11px] font-mono text-white tabular-nums">${escapeHtml(lv.duration)}</div>` : ''}
+            ${lv?.duration ? `<div class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/80 text-[11px] font-mono font-semibold text-white tabular-nums">${escapeHtml(lv.duration)}</div>` : ''}
           </div>
 
           <div class="p-4 flex-1 flex flex-col">
-            <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="flex items-center justify-between gap-2 mb-2">
               <div class="flex items-center gap-2 min-w-0">
-                ${ch.thumbnail ? `<img src="${escapeHtml(ch.thumbnail)}" alt="" class="w-6 h-6 rounded-full object-cover shrink-0 border border-[#E5DDD0]" />` : ''}
-                <span onclick="openChannelDetail('${escapeJsSingle(ch.id)}')" class="text-sm font-extrabold text-stone-900 dark:text-white truncate cursor-pointer hover:underline">${escapeHtml(ch.name)}</span>
+                ${ch.thumbnail ? `<img src="${escapeHtml(ch.thumbnail)}" alt="" class="w-6 h-6 rounded-full object-cover shrink-0 border border-zinc-200 dark:border-zinc-700" />` : ''}
+                <span onclick="openChannelDetail('${escapeJsSingle(ch.id)}')" class="text-[14px] font-extrabold text-zinc-950 dark:text-white truncate cursor-pointer hover:text-teal-700 dark:hover:text-teal-400 transition">${escapeHtml(ch.name)}</span>
               </div>
-              <span class="text-[10px] font-mono text-stone-400 shrink-0 tabular-nums">${[subsStr, baseStr].filter(Boolean).join(' · ')}</span>
+              <span class="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 shrink-0 tabular-nums">${[subsStr, baseStr].filter(Boolean).join(' · ')}</span>
             </div>
 
             ${lv ? `
-              <h3 onclick="openChannelDetail('${escapeJsSingle(ch.id)}')" class="text-xs sm:text-[13px] font-semibold text-stone-800 dark:text-stone-200 leading-snug line-clamp-2 cursor-pointer hover:text-[#1B4332] dark:hover:text-emerald-300 mb-2">
+              <h3 onclick="openChannelDetail('${escapeJsSingle(ch.id)}')" class="text-[13px] font-semibold text-zinc-800 dark:text-zinc-200 leading-snug line-clamp-2 cursor-pointer hover:underline mb-2.5">
                 ${highlightText(lv.title, searchQuery)}
               </h3>
-              <div class="flex items-center gap-2 text-[11px] font-mono text-stone-500 dark:text-stone-400 mb-2.5 tabular-nums">
-                <span class="font-bold text-[#8B2635] dark:text-rose-400">${escapeHtml(formatViewCount(lv.viewCount))}</span>
-                <span>·</span>
-                <span>${escapeHtml(formatShortDate(lv.publishedDate))}</span>
+              <div class="flex items-center justify-between text-xs font-mono mb-2 tabular-nums">
+                <span class="font-bold text-orange-600 dark:text-orange-400">${escapeHtml(formatViewCount(lv.viewCount))}</span>
+                <span class="text-zinc-400 text-[11px]">${escapeHtml(formatShortDate(lv.publishedDate))}${lv.breakoutRatio ? ` · 평소 대비 ${lv.breakoutRatio.toFixed(1)}배` : ''}</span>
               </div>
-            ` : `<p class="text-xs text-stone-500 dark:text-stone-400 mb-2.5">${escapeHtml(ch.note || '동기화 대기 중')}</p>`}
+              <div class="w-full h-1.5 bg-zinc-100 dark:bg-zinc-800 rounded-full overflow-hidden mb-3">
+                <div class="h-full rounded-full ${lv.breakoutRatio >= 1.5 ? 'bg-gradient-to-r from-orange-500 to-amber-500' : 'bg-teal-500/80'}" style="width: ${perfPct}%"></div>
+              </div>
+            ` : `<p class="text-xs text-zinc-500 dark:text-zinc-400 mb-3">${escapeHtml(ch.note || '동기화 대기 중')}</p>`}
 
             ${(lv?.guests || []).length ? `
               <div class="flex flex-wrap items-center gap-1 mb-2.5">
-                <span class="text-[10px] font-bold text-stone-400 mr-0.5">게스트</span>
-                ${lv.guests.map(g => `<button type="button" onclick="triggerRadarSearch('${escapeJsSingle(g)}')" class="px-1.5 py-0.5 rounded bg-[#F4EFE6] dark:bg-[#1E2723] text-[11px] font-medium text-stone-700 dark:text-stone-200 hover:bg-[#1B4332] hover:text-white transition">${escapeHtml(g)}</button>`).join('')}
+                <span class="text-[10px] font-bold text-zinc-400 mr-0.5">게스트</span>
+                ${lv.guests.map(g => `<button type="button" onclick="triggerRadarSearch('${escapeJsSingle(g)}')" class="px-2 py-0.5 rounded-md bg-zinc-100 dark:bg-zinc-800 text-[11px] font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-teal-700 hover:text-white transition">${escapeHtml(g)}</button>`).join('')}
               </div>
             ` : ''}
 
             ${showBestPill ? `
-              <a href="https://www.youtube.com/watch?v=${escapeHtml(bv.videoId)}" target="_blank" rel="noopener noreferrer" class="mt-auto mb-2.5 p-2 rounded-lg bg-[#FDF6F3] dark:bg-[#1F1716] border border-[#EBD8D0] dark:border-[#362624] block hover:border-[#8B2635] transition">
-                <div class="flex items-center justify-between text-[10px] font-bold text-[#8B2635] dark:text-rose-300 mb-0.5">
+              <a href="https://www.youtube.com/watch?v=${escapeHtml(bv.videoId)}" target="_blank" rel="noopener noreferrer" class="mt-auto mb-2.5 p-2.5 rounded-xl bg-orange-50/70 dark:bg-orange-950/20 border border-orange-200/80 dark:border-orange-900/50 block hover:border-orange-400 transition">
+                <div class="flex items-center justify-between text-[11px] font-bold text-orange-700 dark:text-orange-300 mb-0.5">
                   <span>🔥 최근 30일 최고 성과 (${bv.breakoutRatio.toFixed(1)}배)</span>
                   <span class="font-mono">${escapeHtml(formatViewCount(bv.viewCount))}</span>
                 </div>
-                <p class="text-[11px] text-stone-700 dark:text-stone-200 truncate">${escapeHtml(bv.title)}</p>
+                <p class="text-xs text-zinc-700 dark:text-zinc-200 truncate">${escapeHtml(bv.title)}</p>
               </a>
             ` : '<div class="flex-1"></div>'}
 
-            <div class="pt-2.5 border-t border-[#EFE9DF] dark:border-[#202925] flex items-center justify-between gap-2 text-[11px]">
-              <span class="text-stone-400 truncate">${escapeHtml(ch.note || ch.broadcaster || '')}</span>
-              <button onclick="openChannelDetail('${escapeJsSingle(ch.id)}')" class="font-bold text-[#1B4332] dark:text-emerald-300 hover:underline shrink-0">
+            <div class="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/80 flex items-center justify-between gap-2 text-xs">
+              <span class="text-[11px] text-zinc-400 truncate">${escapeHtml(ch.note || ch.broadcaster || '')}</span>
+              <button onclick="openChannelDetail('${escapeJsSingle(ch.id)}')" class="font-bold text-teal-700 dark:text-teal-400 hover:underline shrink-0">
                 상세${(ch.recentVideos || []).length ? ` (${ch.recentVideos.length})` : ''}
               </button>
             </div>
@@ -1426,21 +1536,21 @@
     function buildVideoTileHtml(v) {
       const thumb = v.videoId ? `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg` : '';
       return `
-        <article class="bg-white dark:bg-[#151B19] rounded-xl border border-[#E5DDD0] dark:border-[#242E2A] hover:border-[#1B4332] transition overflow-hidden flex flex-col">
-          <a href="https://www.youtube.com/watch?v=${escapeHtml(v.videoId)}" target="_blank" rel="noopener noreferrer" class="relative aspect-video bg-stone-900 overflow-hidden block group">
+        <article class="bg-white dark:bg-[#13181F] rounded-xl border border-zinc-200/90 dark:border-zinc-800 hover:border-teal-500 hover:shadow-md transition overflow-hidden flex flex-col">
+          <a href="https://www.youtube.com/watch?v=${escapeHtml(v.videoId)}" target="_blank" rel="noopener noreferrer" class="relative aspect-video bg-zinc-900 overflow-hidden block group">
             ${thumb ? `<img src="${thumb}" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />` : ''}
             <div class="absolute top-2 left-2">${breakoutBadgeHtml(v.breakoutRatio)}</div>
-            ${v.duration ? `<div class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[10px] font-mono text-white">${escapeHtml(v.duration)}</div>` : ''}
+            ${v.duration ? `<div class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[11px] font-mono text-white">${escapeHtml(v.duration)}</div>` : ''}
           </a>
           <div class="p-3.5 flex-1 flex flex-col">
-            <div class="flex items-center justify-between gap-2 text-[11px] mb-1">
-              <span class="font-bold text-[#1B4332] dark:text-emerald-300 truncate">${escapeHtml(v.channelName)}</span>
-              <span class="font-mono font-bold text-[#8B2635] dark:text-rose-400 shrink-0 tabular-nums">${escapeHtml(formatViewCount(v.viewCount))}</span>
+            <div class="flex items-center justify-between gap-2 text-xs mb-1">
+              <span class="font-bold text-teal-700 dark:text-teal-400 truncate">${escapeHtml(v.channelName)}</span>
+              <span class="font-mono font-bold text-orange-600 dark:text-orange-400 shrink-0 tabular-nums">${escapeHtml(formatViewCount(v.viewCount))}</span>
             </div>
-            <h3 onclick="openVideoDetailById('${escapeJsSingle(v.videoId)}')" class="text-xs font-bold text-stone-900 dark:text-stone-100 line-clamp-2 leading-snug cursor-pointer hover:underline mb-2">
+            <h3 onclick="openVideoDetailById('${escapeJsSingle(v.videoId)}')" class="text-[13px] font-bold text-zinc-900 dark:text-zinc-100 line-clamp-2 leading-snug cursor-pointer hover:underline mb-2.5">
               ${highlightText(v.title, searchQuery)}
             </h3>
-            <div class="mt-auto flex items-center justify-between text-[10px] text-stone-400">
+            <div class="mt-auto flex items-center justify-between text-[11px] text-zinc-400">
               <span class="font-mono">${escapeHtml(formatShortDate(v.publishedDate))}</span>
               ${(v.guests || []).length ? `<span class="truncate max-w-[140px]">🎤 ${escapeHtml(v.guests.slice(0, 2).join(', '))}</span>` : ''}
             </div>
@@ -1463,39 +1573,39 @@
       }
 
       const renderGuestRow = (g, idx, highlightNew) => `
-        <div class="p-2.5 rounded-lg bg-white dark:bg-[#151B19] border border-[#E5DDD0] dark:border-[#242E2A] flex items-start justify-between gap-2.5">
+        <div class="p-3 rounded-xl bg-white dark:bg-[#13181F] border border-zinc-200/80 dark:border-zinc-800 flex items-start justify-between gap-3">
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-1.5 flex-wrap">
-              <button type="button" onclick="triggerRadarSearch('${escapeJsSingle(g.name)}')" class="text-xs font-extrabold text-stone-900 dark:text-white hover:text-[#1B4332] dark:hover:text-emerald-300 hover:underline">${idx + 1}. ${escapeHtml(g.name)}</button>
-              ${highlightNew ? '<span class="px-1.5 py-0.2 rounded bg-emerald-100 dark:bg-emerald-900/50 text-[#1B4332] dark:text-emerald-300 text-[9px] font-bold">잡지사 미출연</span>' : ''}
-              ${g.avgBreakout >= 1.5 ? `<span class="px-1.5 py-0.2 rounded bg-[#8B2635]/15 text-[#8B2635] dark:text-rose-300 text-[9px] font-bold">평균 ${g.avgBreakout.toFixed(1)}배</span>` : ''}
+              <button type="button" onclick="triggerRadarSearch('${escapeJsSingle(g.name)}')" class="text-[13px] font-extrabold text-zinc-950 dark:text-white hover:text-teal-700 dark:hover:text-teal-400 hover:underline">${idx + 1}. ${escapeHtml(g.name)}</button>
+              ${highlightNew ? '<span class="px-1.5 py-0.5 rounded bg-teal-100 dark:bg-teal-900/50 text-teal-800 dark:text-teal-300 text-[10px] font-bold">잡지사 미출연</span>' : ''}
+              ${g.avgBreakout >= 1.5 ? `<span class="px-1.5 py-0.5 rounded bg-orange-100 dark:bg-orange-900/40 text-orange-700 dark:text-orange-300 text-[10px] font-bold">평균 ${g.avgBreakout.toFixed(1)}배</span>` : ''}
             </div>
-            <div class="text-[10px] text-stone-500 mt-0.5">${escapeHtml((g.channelNames || []).join(' · '))} (${g.videoCount}편 · 평균 ${escapeHtml(formatViewCount(g.avgViews))})</div>
-            ${g.bestVideo ? `<a href="https://www.youtube.com/watch?v=${escapeHtml(g.bestVideo.videoId)}" target="_blank" rel="noopener noreferrer" class="block text-[11px] text-stone-600 dark:text-stone-300 hover:underline truncate mt-1">대표작: ${escapeHtml(g.bestVideo.title)}</a>` : ''}
+            <div class="text-[11px] text-zinc-500 mt-0.5">${escapeHtml((g.channelNames || []).join(' · '))} (${g.videoCount}편 · 평균 ${escapeHtml(formatViewCount(g.avgViews))})</div>
+            ${g.bestVideo ? `<a href="https://www.youtube.com/watch?v=${escapeHtml(g.bestVideo.videoId)}" target="_blank" rel="noopener noreferrer" class="block text-xs text-zinc-700 dark:text-zinc-300 hover:underline truncate mt-1">대표작: ${escapeHtml(g.bestVideo.title)}</a>` : ''}
           </div>
-          <button type="button" onclick="openAiPitchModal('${escapeJsSingle(g.name + ' 게스트 섭외 기획')}')" class="px-2 py-1 rounded-md bg-[#F4EFE6] dark:bg-[#1E2723] text-[10px] font-bold text-[#1B4332] dark:text-emerald-300 hover:opacity-80 shrink-0">기획안</button>
+          <button type="button" onclick="openAiPitchModal('${escapeJsSingle(g.name + ' 게스트 섭외 기획')}')" class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 hover:bg-teal-700 hover:text-white text-[11px] font-bold text-zinc-700 dark:text-zinc-200 transition shrink-0">기획안</button>
         </div>
       `;
 
       document.getElementById('untappedGuestsList').innerHTML = untapped.length
         ? untapped.slice(0, 6).map((g, i) => renderGuestRow(g, i, true)).join('')
-        : '<p class="text-xs text-stone-400 py-3">싱크 후 타 채널에서 조회수 검증된 잡지사 미출연 게스트가 표시됩니다.</p>';
+        : '<p class="text-xs text-zinc-400 py-3">싱크 후 타 채널에서 조회수 검증된 잡지사 미출연 게스트가 표시됩니다.</p>';
 
       document.getElementById('trendingGuestsList').innerHTML = trending.length
         ? trending.slice(0, 6).map((g, i) => renderGuestRow(g, i, false)).join('')
-        : '<p class="text-xs text-stone-400 py-3">싱크 후 최근 다채널 동시 출연 게스트가 표시됩니다.</p>';
+        : '<p class="text-xs text-zinc-400 py-3">싱크 후 최근 다채널 동시 출연 게스트가 표시됩니다.</p>';
 
       document.getElementById('viewerQuestionsList').innerHTML = questions.length
         ? questions.slice(0, 8).map(q => `
-            <a href="https://www.youtube.com/watch?v=${escapeHtml(q.videoId)}" target="_blank" rel="noopener noreferrer" class="p-3 rounded-xl bg-white dark:bg-[#151B19] border border-[#E5DDD0] dark:border-[#242E2A] hover:border-[#1B4332] transition block">
-              <p class="text-xs text-stone-800 dark:text-stone-100 leading-relaxed">“${escapeHtml(q.text)}”</p>
-              <div class="mt-1.5 flex items-center justify-between gap-2 text-[10px] text-stone-400">
+            <a href="https://www.youtube.com/watch?v=${escapeHtml(q.videoId)}" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-xl bg-white dark:bg-[#13181F] border border-zinc-200/80 dark:border-zinc-800 hover:border-teal-500 transition block">
+              <p class="text-[13px] text-zinc-800 dark:text-zinc-100 leading-relaxed">“${escapeHtml(q.text)}”</p>
+              <div class="mt-2 flex items-center justify-between gap-2 text-[11px] text-zinc-500">
                 <span class="truncate">${escapeHtml(q.channelName)} · ${escapeHtml(q.videoTitle)}</span>
                 ${q.likes ? `<span class="font-mono shrink-0">👍 ${q.likes}</span>` : ''}
               </div>
             </a>
           `).join('')
-        : '<p class="text-xs text-stone-400 col-span-full py-2">싱크 후 경쟁작·잡지사 댓글에서 시청자의 후속 질문과 소재 요청을 자동으로 모아 보여줍니다.</p>';
+        : '<p class="text-xs text-zinc-400 col-span-full py-2">싱크 후 경쟁작·잡지사 댓글에서 시청자의 후속 질문과 소재 요청을 자동으로 모아 보여줍니다.</p>';
     }
 
     function renderTop10() {
@@ -1504,8 +1614,8 @@
         const b = document.getElementById(id);
         if (!b) return;
         b.className = top10Period === k
-          ? 'px-2 py-0.5 rounded-md font-bold bg-white dark:bg-[#151B19] text-[#1B4332] dark:text-emerald-300 shadow-sm transition'
-          : 'px-2 py-0.5 rounded-md font-medium text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white transition';
+          ? 'px-2.5 py-0.5 rounded-md font-bold bg-white dark:bg-[#13181F] text-zinc-950 dark:text-white shadow-sm transition'
+          : 'px-2.5 py-0.5 rounded-md font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition';
       });
 
       const items = analyticsData?.top10?.[top10Period] || [];
@@ -1514,23 +1624,23 @@
 
       const listEl = document.getElementById('top10List');
       if (!items.length) {
-        listEl.innerHTML = '<p class="text-xs text-stone-400 col-span-full py-2">GitHub Actions 싱크 1회 실행 후 기간별 조회수 TOP 10이 표시됩니다.</p>';
+        listEl.innerHTML = '<p class="text-xs text-zinc-400 col-span-full py-2">GitHub Actions 싱크 1회 실행 후 기간별 조회수 TOP 10이 표시됩니다.</p>';
         return;
       }
 
       listEl.innerHTML = items.map((item, idx) => {
-        const rankStyle = idx === 0 ? 'bg-amber-400 text-stone-950' : idx === 1 ? 'bg-stone-300 text-stone-900' : idx === 2 ? 'bg-amber-700/85 text-white' : 'bg-[#F4EFE6] dark:bg-[#1E2723] text-stone-600 dark:text-stone-300';
+        const rankStyle = idx === 0 ? 'bg-amber-400 text-zinc-950' : idx === 1 ? 'bg-zinc-300 text-zinc-900' : idx === 2 ? 'bg-orange-600 text-white' : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300';
         return `
-          <a href="https://www.youtube.com/watch?v=${escapeHtml(item.videoId)}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 p-2 rounded-xl border border-[#E5DDD0] dark:border-[#242E2A] bg-[#FAF7F2]/60 dark:bg-[#0F1412] hover:bg-white dark:hover:bg-[#18201D] hover:border-[#1B4332] transition">
+          <a href="https://www.youtube.com/watch?v=${escapeHtml(item.videoId)}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 p-2.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/50 dark:bg-[#0D1117] hover:bg-white dark:hover:bg-[#171D25] hover:border-teal-500 transition">
             <span class="w-6 h-6 rounded-lg font-mono text-xs font-extrabold flex items-center justify-center shrink-0 ${rankStyle}">${idx + 1}</span>
-            <img src="https://i.ytimg.com/vi/${escapeHtml(item.videoId)}/mqdefault.jpg" alt="" loading="lazy" class="w-20 aspect-video rounded-md object-cover shrink-0 bg-stone-800" />
+            <img src="https://i.ytimg.com/vi/${escapeHtml(item.videoId)}/mqdefault.jpg" alt="" loading="lazy" class="w-24 aspect-video rounded-lg object-cover shrink-0 bg-zinc-800" />
             <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-2 text-[11px]">
-                <span class="font-bold text-stone-800 dark:text-stone-100 truncate">${escapeHtml(item.channelName)}</span>
-                <span class="font-mono font-bold text-[#8B2635] dark:text-rose-400 shrink-0 tabular-nums">${escapeHtml(formatViewCount(item.viewCount))}${item.breakoutRatio >= 1.5 ? ` · ${item.breakoutRatio.toFixed(1)}배` : ''}</span>
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-zinc-900 dark:text-zinc-100 truncate">${escapeHtml(item.channelName)}</span>
+                <span class="font-mono font-bold text-orange-600 dark:text-orange-400 shrink-0 tabular-nums">${escapeHtml(formatViewCount(item.viewCount))}${item.breakoutRatio >= 1.5 ? ` · ${item.breakoutRatio.toFixed(1)}배` : ''}</span>
               </div>
-              <p class="text-xs text-stone-700 dark:text-stone-300 truncate group-hover:text-[#1B4332] dark:group-hover:text-emerald-300 mt-0.5">${escapeHtml(item.title)}</p>
-              <div class="text-[10px] font-mono text-stone-400 mt-0.5">${escapeHtml(formatShortDate(item.publishedDate))} · ${escapeHtml(item.duration || '')}</div>
+              <p class="text-[13px] text-zinc-700 dark:text-zinc-300 truncate group-hover:text-teal-700 dark:group-hover:text-teal-300 mt-0.5">${escapeHtml(item.title)}</p>
+              <div class="text-[11px] font-mono text-zinc-400 mt-0.5">${escapeHtml(formatShortDate(item.publishedDate))} · ${escapeHtml(item.duration || '')}</div>
             </div>
           </a>
         `;
@@ -1549,19 +1659,19 @@
 
       const tEl = document.getElementById('trendHighTopics');
       if (!topics.length) {
-        tEl.innerHTML = '<p class="text-[11px] text-stone-400">싱크 후 요즘 잘 먹히는 교양 주제가 표시됩니다.</p>';
+        tEl.innerHTML = '<p class="text-xs text-zinc-400">싱크 후 요즘 잘 먹히는 교양 주제가 표시됩니다.</p>';
       } else {
         const maxBr = Math.max(...topics.map(x => Number(x.avgBreakout || 1)), 1);
         tEl.innerHTML = topics.slice(0, 6).map((t, i) => {
           const pct = Math.max(18, Math.round((Number(t.avgBreakout || 1) / maxBr) * 100));
           return `
             <button type="button" onclick="triggerRadarSearch('${escapeJsSingle(t.label)}')" class="w-full text-left group">
-              <div class="flex items-center justify-between gap-2 text-xs mb-0.5">
-                <span class="font-bold text-stone-800 dark:text-stone-100 group-hover:text-[#8B2635] truncate">${i + 1}. ${escapeHtml(t.label)}</span>
-                <span class="font-mono text-[10px] text-stone-500 shrink-0 tabular-nums">${t.channelCount > 1 ? `${t.channelCount}채널 · ` : ''}${t.avgBreakout ? `${t.avgBreakout.toFixed(1)}배` : formatCompactNum(t.avgViews) + '회'}</span>
+              <div class="flex items-center justify-between gap-2 text-xs mb-1">
+                <span class="font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-orange-600 truncate">${i + 1}. ${escapeHtml(t.label)}</span>
+                <span class="font-mono text-[11px] text-zinc-500 shrink-0 tabular-nums">${t.channelCount > 1 ? `${t.channelCount}채널 · ` : ''}${t.avgBreakout ? `${t.avgBreakout.toFixed(1)}배` : formatCompactNum(t.avgViews) + '회'}</span>
               </div>
-              <div class="w-full h-1.5 bg-[#EFE3DE] dark:bg-stone-800 rounded-full overflow-hidden">
-                <div class="h-full rounded-full bg-gradient-to-r from-[#8B2635] to-amber-500" style="width: ${pct}%"></div>
+              <div class="w-full h-1.5 bg-orange-100 dark:bg-zinc-800 rounded-full overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-orange-500 to-amber-500" style="width: ${pct}%"></div>
               </div>
             </button>
           `;
@@ -1569,32 +1679,32 @@
       }
 
       document.getElementById('trendHashtags').innerHTML = hashtags.length
-        ? hashtags.map(t => `<button type="button" onclick="triggerRadarSearch('${escapeJsSingle(t.label)}')" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[#DDD4C5] dark:border-[#2B3732] bg-white dark:bg-[#151B19] text-[#1B4332] dark:text-emerald-300 hover:border-[#1B4332] text-[11px] font-semibold"><span>#${escapeHtml(t.label)}</span><span class="font-mono text-[10px] opacity-65">${t.channelCount}</span></button>`).join('')
-        : '<p class="text-[11px] text-stone-400">수집된 해시태그가 없습니다.</p>';
+        ? hashtags.map(t => `<button type="button" onclick="triggerRadarSearch('${escapeJsSingle(t.label)}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#13181F] text-teal-800 dark:text-teal-300 hover:border-teal-500 text-xs font-semibold transition"><span>#${escapeHtml(t.label)}</span><span class="font-mono text-[10px] opacity-65">${t.channelCount}</span></button>`).join('')
+        : '<p class="text-xs text-zinc-400">수집된 해시태그가 없습니다.</p>';
 
       document.getElementById('trendYtTags').innerHTML = ytTags.length
-        ? ytTags.slice(0, 12).map(t => `<button type="button" onclick="triggerRadarSearch('${escapeJsSingle(t.label)}')" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-[#D4E4DC] dark:border-[#22362E] bg-white dark:bg-[#151B19] text-emerald-800 dark:text-emerald-300 hover:border-emerald-600 text-[11px] font-semibold"><span>${escapeHtml(t.label)}</span><span class="font-mono text-[10px] opacity-65">${t.channelCount}</span></button>`).join('')
-        : '<p class="text-[11px] text-stone-400">싱크 후 숨은 영상 태그가 표시됩니다.</p>';
+        ? ytTags.slice(0, 12).map(t => `<button type="button" onclick="triggerRadarSearch('${escapeJsSingle(t.label)}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-emerald-200 dark:border-emerald-900 bg-white dark:bg-[#13181F] text-emerald-800 dark:text-emerald-300 hover:border-emerald-500 text-xs font-semibold transition"><span>${escapeHtml(t.label)}</span><span class="font-mono text-[10px] opacity-65">${t.channelCount}</span></button>`).join('')
+        : '<p class="text-xs text-zinc-400">싱크 후 숨은 영상 태그가 표시됩니다.</p>';
 
       document.getElementById('trendRisingChannels').innerHTML = rising.length
         ? rising.map(rc => `
-            <div class="p-2.5 rounded-xl bg-white dark:bg-[#151B19] border border-[#E5DDD0] dark:border-[#242E2A] flex items-start gap-2.5">
-              ${rc.thumbnail ? `<img src="${escapeHtml(rc.thumbnail)}" alt="" loading="lazy" class="w-10 h-10 rounded-full object-cover shrink-0 bg-stone-200" />` : '<div class="w-10 h-10 rounded-full bg-stone-200 dark:bg-stone-800 shrink-0"></div>'}
+            <div class="p-3 rounded-xl bg-white dark:bg-[#13181F] border border-zinc-200/80 dark:border-zinc-800 flex items-start gap-3">
+              ${rc.thumbnail ? `<img src="${escapeHtml(rc.thumbnail)}" alt="" loading="lazy" class="w-10 h-10 rounded-full object-cover shrink-0 bg-zinc-200" />` : '<div class="w-10 h-10 rounded-full bg-zinc-200 dark:bg-zinc-800 shrink-0"></div>'}
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-1.5">
-                  <a href="https://www.youtube.com/channel/${escapeHtml(rc.channelId)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-stone-900 dark:text-white hover:underline truncate">${escapeHtml(rc.channelName)}</a>
-                  ${rc.isBreakout ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-[9px] font-extrabold shrink-0">급상승</span>' : ''}
+                  <a href="https://www.youtube.com/channel/${escapeHtml(rc.channelId)}" target="_blank" rel="noopener noreferrer" class="text-[13px] font-bold text-zinc-950 dark:text-white hover:underline truncate">${escapeHtml(rc.channelName)}</a>
+                  ${rc.isBreakout ? '<span class="px-1.5 py-0.5 rounded bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 text-[10px] font-extrabold shrink-0">급상승</span>' : ''}
                 </div>
-                <div class="text-[10px] text-stone-400 tabular-nums mt-0.5">${rc.subscriberCount ? `구독 ${formatCompactNum(rc.subscriberCount)} · ` : ''}${escapeHtml(formatViewCount(rc.recentVideoViews))}</div>
-                <a href="https://www.youtube.com/watch?v=${escapeHtml(rc.recentVideoId)}" target="_blank" rel="noopener noreferrer" class="block text-[11px] text-stone-600 dark:text-stone-300 hover:underline truncate mt-1">${escapeHtml(rc.recentVideoTitle)}</a>
-                <div class="mt-1.5 flex items-center justify-between">
-                  <span class="text-[10px] font-mono text-stone-400">${escapeHtml(formatShortDate(rc.publishedDate))}</span>
-                  <button data-admin-only type="button" onclick="quickAddRisingChannel('${escapeJsSingle(rc.channelId)}', '${escapeJsSingle(rc.channelName)}')" class="px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-700/30 text-[#1B4332] dark:text-emerald-300 text-[10px] font-bold">+ 채널 추가</button>
+                <div class="text-[11px] text-zinc-500 tabular-nums mt-0.5">${rc.subscriberCount ? `구독 ${formatCompactNum(rc.subscriberCount)} · ` : ''}${escapeHtml(formatViewCount(rc.recentVideoViews))}</div>
+                <a href="https://www.youtube.com/watch?v=${escapeHtml(rc.recentVideoId)}" target="_blank" rel="noopener noreferrer" class="block text-xs text-zinc-700 dark:text-zinc-300 hover:underline truncate mt-1">${escapeHtml(rc.recentVideoTitle)}</a>
+                <div class="mt-2 flex items-center justify-between">
+                  <span class="text-[11px] font-mono text-zinc-400">${escapeHtml(formatShortDate(rc.publishedDate))}</span>
+                  <button data-admin-only type="button" onclick="quickAddRisingChannel('${escapeJsSingle(rc.channelId)}', '${escapeJsSingle(rc.channelName)}')" class="px-2.5 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300 text-[11px] font-bold">+ 채널 추가</button>
                 </div>
               </div>
             </div>
           `).join('')
-        : '<p class="text-[11px] text-stone-400 col-span-full py-1">Actions 싱크 후 미등록 급상승 지식·교양 채널이 자동 추천됩니다.</p>';
+        : '<p class="text-xs text-zinc-400 col-span-full py-1">Actions 싱크 후 미등록 급상승 지식·교양 채널이 자동 추천됩니다.</p>';
     }
 
     // =========================================================================
@@ -1643,7 +1753,7 @@
       const gWrap = document.getElementById('detailGuestsWrap');
       if ((rec.guests || []).length) {
         gWrap.classList.remove('hidden');
-        document.getElementById('detailGuests').innerHTML = rec.guests.map(g => `<button type="button" onclick="closeDetailModal(); triggerRadarSearch('${escapeJsSingle(g)}')" class="px-2.5 py-1 rounded-md bg-[#F4EFE6] dark:bg-[#1E2723] text-xs font-semibold text-stone-800 dark:text-stone-200 hover:bg-[#1B4332] hover:text-white transition">🎤 ${escapeHtml(g)}</button>`).join('');
+        document.getElementById('detailGuests').innerHTML = rec.guests.map(g => `<button type="button" onclick="closeDetailModal(); triggerRadarSearch('${escapeJsSingle(g)}')" class="px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:bg-teal-700 hover:text-white transition">🎤 ${escapeHtml(g)}</button>`).join('');
       } else {
         gWrap.classList.add('hidden');
       }
@@ -1651,7 +1761,7 @@
       const qWrap = document.getElementById('detailQuestionsWrap');
       if ((rec.questionComments || []).length) {
         qWrap.classList.remove('hidden');
-        document.getElementById('detailQuestions').innerHTML = rec.questionComments.map(q => `<li class="p-2.5 rounded-lg bg-[#FAF7F2] dark:bg-[#0E1211] border border-[#E5DDD0] dark:border-[#242E2A] flex items-start justify-between gap-2"><span>“${escapeHtml(q.text)}”</span>${q.likes ? `<span class="font-mono text-[10px] text-stone-400 shrink-0">👍 ${q.likes}</span>` : ''}</li>`).join('');
+        document.getElementById('detailQuestions').innerHTML = rec.questionComments.map(q => `<li class="p-3 rounded-xl bg-zinc-50 dark:bg-[#0B0E11] border border-zinc-200 dark:border-zinc-800 flex items-start justify-between gap-2"><span>“${escapeHtml(q.text)}”</span>${q.likes ? `<span class="font-mono text-[11px] text-zinc-400 shrink-0">👍 ${q.likes}</span>` : ''}</li>`).join('');
       } else {
         qWrap.classList.add('hidden');
       }
@@ -1661,11 +1771,11 @@
       if (rVids.length) {
         rWrap.classList.remove('hidden');
         document.getElementById('detailRecentList').innerHTML = rVids.slice(0, 6).map(v => `
-          <a href="https://www.youtube.com/watch?v=${escapeHtml(v.videoId)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 p-2 rounded-lg bg-white dark:bg-[#151B19] border border-[#E5DDD0] dark:border-[#242E2A] hover:border-[#1B4332] transition">
-            <img src="https://i.ytimg.com/vi/${escapeHtml(v.videoId)}/mqdefault.jpg" alt="" loading="lazy" class="w-20 aspect-video rounded object-cover shrink-0 bg-stone-800" />
+          <a href="https://www.youtube.com/watch?v=${escapeHtml(v.videoId)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2 rounded-xl bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-800 hover:border-teal-500 transition">
+            <img src="https://i.ytimg.com/vi/${escapeHtml(v.videoId)}/mqdefault.jpg" alt="" loading="lazy" class="w-20 aspect-video rounded-md object-cover shrink-0 bg-zinc-800" />
             <div class="min-w-0 flex-1">
-              <p class="text-[11px] font-semibold text-stone-800 dark:text-stone-100 line-clamp-2 leading-snug">${escapeHtml(v.title)}</p>
-              <div class="text-[10px] font-mono text-[#8B2635] dark:text-rose-400 font-bold mt-0.5">${escapeHtml(formatViewCount(v.viewCount))}${v.breakoutRatio >= 1.5 ? ` · ${v.breakoutRatio.toFixed(1)}배` : ''}</div>
+              <p class="text-xs font-semibold text-zinc-800 dark:text-zinc-100 line-clamp-2 leading-snug">${escapeHtml(v.title)}</p>
+              <div class="text-[11px] font-mono text-orange-600 dark:text-orange-400 font-bold mt-0.5">${escapeHtml(formatViewCount(v.viewCount))}${v.breakoutRatio >= 1.5 ? ` · ${v.breakoutRatio.toFixed(1)}배` : ''}</div>
             </div>
           </a>
         `).join('');
@@ -1691,7 +1801,7 @@
     }
 
     // =========================================================================
-    // 13. AI 기획 회의 (GEMINI + CLEAN FALLBACK WITH CITATIONS)
+    // 13. AI 기획 회의
     // =========================================================================
     async function callGemini(payload) {
       const apiKey = getGeminiApiKey();
@@ -1798,13 +1908,13 @@ ${repacks.length ? repacks.map(r => `- **${r.title}** (${(r.reasons || []).join(
     function renderSimpleMd(md) {
       let safe = String(md || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       safe = safe.replace(/\{\{출처:\s*([^|{}]+?)\s*(?:\|\s*(https?:\/\/[^}\s]+))?\s*\}\}/g, (_, label, url) => (
-        url ? `<span class="block sm:inline sm:ml-1.5 text-[11px] font-normal text-stone-400">[출처: <a href="${url}" target="_blank" rel="noopener noreferrer" class="underline hover:text-[#1B4332]">${label.trim()} ↗</a>]</span>`
-            : `<span class="block sm:inline sm:ml-1.5 text-[11px] font-normal text-stone-400">[출처: ${label.trim()}]</span>`
+        url ? `<span class="block sm:inline sm:ml-1.5 text-[11px] font-normal text-zinc-400">[출처: <a href="${url}" target="_blank" rel="noopener noreferrer" class="underline hover:text-teal-600">${label.trim()} ↗</a>]</span>`
+            : `<span class="block sm:inline sm:ml-1.5 text-[11px] font-normal text-zinc-400">[출처: ${label.trim()}]</span>`
       ));
-      safe = safe.replace(/^&gt;\s*(.*$)/gim, '<div class="px-3 py-2 rounded-lg bg-[#F4EFE6] dark:bg-[#1E2723] border border-[#E5DDD0] dark:border-[#2B3732] text-xs font-mono text-stone-600 dark:text-stone-300 mb-3">$1</div>');
+      safe = safe.replace(/^&gt;\s*(.*$)/gim, '<div class="px-3.5 py-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200 dark:border-zinc-700 text-xs font-mono text-zinc-600 dark:text-zinc-300 mb-3">$1</div>');
       return safe
-        .replace(/^## (.*$)/gim, '<h3 class="font-editorial text-sm font-bold text-[#1B4332] dark:text-emerald-300 mt-4 mb-2 pb-1 border-b border-[#E5DDD0] dark:border-[#242E2A]">$1</h3>')
-        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-stone-900 dark:text-white">$1</strong>')
+        .replace(/^## (.*$)/gim, '<h3 class="text-sm font-extrabold text-teal-800 dark:text-teal-300 mt-4 mb-2 pb-1.5 border-b border-zinc-200 dark:border-zinc-800">$1</h3>')
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-zinc-950 dark:text-white">$1</strong>')
         .replace(/^- (.*$)/gim, '<li class="ml-4 list-disc mb-1.5 leading-relaxed">$1</li>')
         .replace(/\n\n/g, '<div class="h-1.5"></div>')
         .replace(/\n/g, '<br/>');
@@ -1818,7 +1928,7 @@ ${repacks.length ? repacks.map(r => `- **${r.title}** (${(r.reasons || []).join(
     }
 
     // =========================================================================
-    // 14. ADMIN: ADD / MANAGE / SETTINGS / GITHUB PUSH
+    // 14. ADMIN: ADD / MANAGE / SETTINGS / GITHUB PUSH & DIAGNOSTICS
     // =========================================================================
     function applyRoleMode() {
       document.querySelectorAll('[data-admin-only]').forEach(el => el.classList.toggle('hidden', !isAdminMode));
@@ -1828,7 +1938,7 @@ ${repacks.length ? repacks.map(r => `- **${r.title}** (${(r.reasons || []).join(
     function toggleAdminMode() {
       if (isAdminMode) {
         isAdminMode = false;
-        sessionStorage.removeItem('jabjisa_desk_admin');
+        sessionStorage.removeItem('zapzisa_desk_admin');
         applyRoleMode();
         showToast('뷰어 모드로 전환했습니다.');
         return;
@@ -1837,7 +1947,7 @@ ${repacks.length ? repacks.map(r => `- **${r.title}** (${(r.reasons || []).join(
       if (pw === null) return;
       if (pw !== ADMIN_PASSWORD) { showToast('비밀번호가 올바르지 않습니다.'); return; }
       isAdminMode = true;
-      sessionStorage.setItem('jabjisa_desk_admin', 'true');
+      sessionStorage.setItem('zapzisa_desk_admin', 'true');
       applyRoleMode();
       showToast('관리자 모드로 전환했습니다.');
     }
@@ -1878,7 +1988,7 @@ ${repacks.length ? repacks.map(r => `- **${r.title}** (${(r.reasons || []).join(
       if (!key) return showToast('API 설정에서 YouTube API 키를 먼저 등록하세요.');
 
       btn.disabled = true; btn.textContent = '찾는 중…';
-      resEl.innerHTML = '<p class="text-stone-500">유튜브 채널을 검색하고 있습니다...</p>';
+      resEl.innerHTML = '<p class="text-zinc-500">유튜브 채널을 검색하고 있습니다...</p>';
       try {
         let dec = q; try { dec = decodeURIComponent(q); } catch {}
         const cidM = dec.match(/(?:channel\/)?(UC[\w-]{20,})/i);
@@ -1913,10 +2023,10 @@ ${repacks.length ? repacks.map(r => `- **${r.title}** (${(r.reasons || []).join(
         resEl.innerHTML = ytSearchItems.map((c, i) => {
           const thumb = c.snippet?.thumbnails?.medium?.url || c.snippet?.thumbnails?.default?.url || '';
           const subs = c.statistics?.hiddenSubscriberCount ? '비공개' : `구독 ${formatCompactNum(c.statistics?.subscriberCount)}명`;
-          return `<button type="button" onclick="pickSearchedChannel(${i})" class="w-full flex items-center gap-3 text-left p-2 rounded-lg border border-[#DDD4C5] dark:border-[#2B3732] bg-white dark:bg-[#151B19] hover:border-[#1B4332] transition">
+          return `<button type="button" onclick="pickSearchedChannel(${i})" class="w-full flex items-center gap-3 text-left p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-[#13181F] hover:border-teal-500 transition">
             ${thumb ? `<img src="${escapeHtml(thumb)}" class="w-10 h-10 rounded-full object-cover shrink-0" />` : ''}
-            <div class="min-w-0 flex-1"><div class="font-bold text-stone-900 dark:text-white truncate">${escapeHtml(c.snippet?.title)}</div><div class="text-[10px] text-stone-500">${escapeHtml(subs)} · ${escapeHtml(c.id)}</div></div>
-            <span class="text-[#1B4332] dark:text-emerald-300 font-bold">선택 ›</span>
+            <div class="min-w-0 flex-1"><div class="font-bold text-zinc-900 dark:text-white truncate">${escapeHtml(c.snippet?.title)}</div><div class="text-[11px] text-zinc-500">${escapeHtml(subs)} · ${escapeHtml(c.id)}</div></div>
+            <span class="text-teal-700 dark:text-teal-300 font-bold">선택 ›</span>
           </button>`;
         }).join('');
         if (cidM || hM || vM) pickSearchedChannel(0);
@@ -1934,7 +2044,7 @@ ${repacks.length ? repacks.map(r => `- **${r.title}** (${(r.reasons || []).join(
       document.getElementById('addName').value = c.snippet?.title || '';
       document.getElementById('addChannelThumb').value = c.snippet?.thumbnails?.medium?.url || c.snippet?.thumbnails?.default?.url || '';
       document.getElementById('addChannelSubs').value = c.statistics?.hiddenSubscriberCount ? '0' : String(c.statistics?.subscriberCount || 0);
-      document.getElementById('addChannelSearchResults').innerHTML = `<div class="p-2 rounded-lg bg-emerald-100/80 dark:bg-emerald-950/50 text-[#1B4332] dark:text-emerald-300 font-bold">✓ ${escapeHtml(c.snippet?.title)} 선택됨 (${escapeHtml(c.id)})</div>`;
+      document.getElementById('addChannelSearchResults').innerHTML = `<div class="p-2.5 rounded-lg bg-teal-100 dark:bg-teal-950/60 text-teal-900 dark:text-teal-300 font-bold">✓ ${escapeHtml(c.snippet?.title)} 선택됨 (${escapeHtml(c.id)})</div>`;
     }
 
     function submitAddChannel() {
@@ -2006,26 +2116,26 @@ ${repacks.length ? repacks.map(r => `- **${r.title}** (${(r.reasons || []).join(
         const items = channels.filter(c => c.category === cat.id);
         return `
           <div>
-            <div class="flex items-center gap-2 mb-2 pb-1 border-b border-[#E5DDD0] dark:border-[#242E2A]">
+            <div class="flex items-center gap-2 mb-2 pb-1 border-b border-zinc-200 dark:border-zinc-800">
               <span>${cat.icon}</span>
-              <h3 class="font-bold text-stone-900 dark:text-white">${cat.label}</h3>
-              <span class="font-mono text-stone-400">${items.length}개</span>
+              <h3 class="font-bold text-zinc-900 dark:text-white">${cat.label}</h3>
+              <span class="font-mono text-zinc-400">${items.length}개</span>
             </div>
             <div class="space-y-1.5">
               ${items.length ? items.map(ch => `
-                <div class="p-2.5 rounded-lg bg-[#FAF7F2] dark:bg-[#0E1211] border border-[#E5DDD0] dark:border-[#242E2A] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="p-2.5 rounded-xl bg-zinc-50 dark:bg-[#0B0E11] border border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div class="min-w-0">
-                    <div class="font-bold text-stone-900 dark:text-white truncate">${escapeHtml(ch.name)} <span class="font-normal text-stone-400">· ${escapeHtml(ch.note || '')}</span></div>
-                    <div class="text-[10px] font-mono text-stone-400">${escapeHtml(ch.channelId || 'ID 자동 탐색 예정')} · 영상 ${ch.videoCount || 0}편</div>
+                    <div class="font-bold text-zinc-900 dark:text-white truncate">${escapeHtml(ch.name)} <span class="font-normal text-zinc-400">· ${escapeHtml(ch.note || '')}</span></div>
+                    <div class="text-[11px] font-mono text-zinc-400">${escapeHtml(ch.channelId || 'ID 자동 탐색 예정')} · 영상 ${ch.videoCount || 0}편</div>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
-                    <select onchange="moveChannelCategory('${escapeJsSingle(ch.id)}', this.value)" class="px-2 py-1 rounded bg-white dark:bg-[#151B19] border border-[#DDD4C5] dark:border-[#2B3732] text-[11px]">
+                    <select onchange="moveChannelCategory('${escapeJsSingle(ch.id)}', this.value)" class="px-2 py-1 rounded-lg bg-white dark:bg-[#13181F] border border-zinc-200 dark:border-zinc-700 text-[11px]">
                       ${CATEGORIES.map(c => `<option value="${c.id}" ${c.id === ch.category ? 'selected' : ''}>${c.icon} ${c.label}</option>`).join('')}
                     </select>
-                    <button onclick="removeChannel('${escapeJsSingle(ch.id)}')" class="px-2 py-1 rounded border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 font-semibold">제거</button>
+                    <button onclick="removeChannel('${escapeJsSingle(ch.id)}')" class="px-2.5 py-1 rounded-lg border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-400 font-semibold">제거</button>
                   </div>
                 </div>
-              `).join('') : '<p class="text-[11px] text-stone-400">채널이 없습니다.</p>'}
+              `).join('') : '<p class="text-xs text-zinc-400">채널이 없습니다.</p>'}
             </div>
           </div>
         `;
@@ -2070,22 +2180,73 @@ ${repacks.length ? repacks.map(r => `- **${r.title}** (${(r.reasons || []).join(
       document.getElementById('geminiKeyInput').value = getGeminiApiKey();
       document.getElementById('ghRepoInput').value = getGhRepo();
       document.getElementById('ghTokenInput').value = getGhToken();
+      const box = document.getElementById('ghTestResult');
+      if (box) box.classList.add('hidden');
       document.getElementById('settingsModal').classList.remove('hidden');
     }
     function closeSettingsModal() { document.getElementById('settingsModal').classList.add('hidden'); }
     function saveSettings() {
       if (!requireAdmin()) return;
       const setOrDel = (k, v) => { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); };
+      const cleanedRepo = normalizeGhRepo(document.getElementById('ghRepoInput').value);
       setOrDel(STORE.ytKey, document.getElementById('ytKeyInput').value.trim());
       setOrDel(STORE.geminiKey, document.getElementById('geminiKeyInput').value.trim());
-      setOrDel(STORE.ghRepo, document.getElementById('ghRepoInput').value.trim());
+      setOrDel(STORE.ghRepo, cleanedRepo);
       setOrDel(STORE.ghToken, document.getElementById('ghTokenInput').value.trim());
       updateApiDot();
       closeSettingsModal();
-      showToast('설정이 저장되었습니다.');
+      showToast(`설정이 저장되었습니다. (저장소: ${cleanedRepo})`);
     }
     function updateApiDot() {
       document.getElementById('apiDot').classList.toggle('hidden', !getYtApiKey());
+    }
+
+    async function testGitHubConnection() {
+      const box = document.getElementById('ghTestResult');
+      const repo = normalizeGhRepo(document.getElementById('ghRepoInput').value);
+      const token = document.getElementById('ghTokenInput').value.trim();
+      document.getElementById('ghRepoInput').value = repo;
+      if (!box) return;
+      box.classList.remove('hidden');
+
+      if (!token) {
+        box.className = 'p-2.5 rounded-lg text-[11px] bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800';
+        box.textContent = 'GitHub 토큰을 먼저 입력해 주세요.';
+        return;
+      }
+
+      box.className = 'p-2.5 rounded-lg text-[11px] bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300';
+      box.textContent = `'${repo}' 저장소 연결 및 쓰기 권한을 확인 중...`;
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${repo}`, {
+          headers: { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' },
+          cache: 'no-store'
+        });
+        if (res.status === 401) {
+          box.className = 'p-2.5 rounded-lg text-[11px] bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
+          box.textContent = '❌ 토큰이 만료되었거나 잘못되었습니다 (HTTP 401). 새 토큰을 확인해 주세요.';
+          return;
+        }
+        if (res.status === 404) {
+          box.className = 'p-2.5 rounded-lg text-[11px] bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
+          box.innerHTML = `❌ <strong>HTTP 404 (저장소 접근 불가)</strong><br/>1) 저장소명 <code>${escapeHtml(repo)}</code>이 맞는지 확인하세요.<br/>2) 기존 토큰이 <code>sisa-today</code>에만 허용되어 있다면 GitHub 토큰 설정 → <strong>Repository access</strong>에 <code>${escapeHtml(repo)}</code>를 추가해야 합니다.`;
+          return;
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const info = await res.json();
+        const canPush = info?.permissions?.push;
+        if (canPush) {
+          box.className = 'p-2.5 rounded-lg text-[11px] bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+          box.textContent = `✅ 연결 성공! '${repo}' 저장소에 팀 전체 반영(쓰기)이 정상 작동합니다.`;
+        } else {
+          box.className = 'p-2.5 rounded-lg text-[11px] bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800';
+          box.textContent = `⚠️ 저장소는 보이지만 쓰기 권한이 없습니다. 토큰 설정에서 Contents: Read and write를 켜주세요.`;
+        }
+      } catch (e) {
+        box.className = 'p-2.5 rounded-lg text-[11px] bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800';
+        box.textContent = `❌ 연결 오류: ${e.message}`;
+      }
     }
 
     function utf8ToBase64(str) {
@@ -2104,27 +2265,40 @@ ${repacks.length ? repacks.map(r => `- **${r.title}** (${(r.reasons || []).join(
         openSettingsModal();
         return;
       }
-      showRefreshOverlay('GitHub에 channels.json 저장 중...', true);
+      showRefreshOverlay(`GitHub(${repo})에 저장 중...`, true);
       try {
         const apiUrl = `https://api.github.com/repos/${repo}/contents/channels.json`;
         const headers = { 'Authorization': `Bearer ${token}`, 'Accept': 'application/vnd.github+json' };
         let sha;
         const getRes = await fetch(apiUrl, { headers, cache: 'no-store' });
-        if (getRes.ok) sha = (await getRes.json()).sha;
-        else if (getRes.status !== 404) throw new Error(`HTTP ${getRes.status}`);
+        if (getRes.ok) {
+          sha = (await getRes.json()).sha;
+        } else if (getRes.status === 401) {
+          throw new Error('토큰 만료 또는 오타 (HTTP 401)');
+        } else if (getRes.status !== 404) {
+          throw new Error(`조회 실패 (HTTP ${getRes.status})`);
+        }
 
         const putRes = await fetch(apiUrl, {
           method: 'PUT',
           headers: { ...headers, 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            message: 'chore: update channels.json from jabjisa desk',
+            message: 'chore: update channels.json from zapzisa desk',
             content: utf8ToBase64(JSON.stringify(channels, null, 2)),
             ...(sha ? { sha } : {})
           })
         });
-        if (!putRes.ok) throw new Error(`HTTP ${putRes.status}`);
+        if (!putRes.ok) {
+          if (putRes.status === 404) {
+            throw new Error(`HTTP 404 — '${repo}' 저장소명 오류 또는 토큰 Repository access 미포함`);
+          }
+          if (putRes.status === 403) {
+            throw new Error('HTTP 403 — 토큰에 Contents: Read and write 권한 필요');
+          }
+          throw new Error(`HTTP ${putRes.status}`);
+        }
         showRefreshOverlay('팀 전체 반영 완료! (1~2분 내 적용)', false, 1500);
-        showToast('GitHub channels.json이 갱신되었습니다.');
+        showToast(`'${repo}'의 channels.json이 갱신되었습니다.`);
       } catch (err) {
         hideRefreshOverlay();
         showToast(`GitHub 반영 실패: ${err.message}`);
@@ -2167,7 +2341,7 @@ ${repacks.length ? repacks.map(r => `- **${r.title}** (${(r.reasons || []).join(
       lbl.textContent = text;
       icon.className = spinning
         ? 'inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin'
-        : 'inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#1B4332] text-white text-xs font-extrabold';
+        : 'inline-flex items-center justify-center w-5 h-5 rounded-full bg-teal-600 text-white text-xs font-extrabold';
       icon.textContent = spinning ? '' : '✓';
       el.classList.remove('hidden');
       requestAnimationFrame(() => {
@@ -2187,13 +2361,13 @@ ${repacks.length ? repacks.map(r => `- **${r.title}** (${(r.reasons || []).join(
     function showToast(msg, withUndo = false) {
       const box = document.getElementById('toastContainer');
       const el = document.createElement('div');
-      el.className = 'flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-[#1B4332] dark:bg-[#E9F5EE] text-white dark:text-[#1B4332] text-xs font-semibold shadow-lg transition-all duration-300';
-      el.innerHTML = `<span>${escapeHtml(msg)}</span>${withUndo ? `<button onclick="undoRemoveChannel(); this.parentElement.remove();" class="px-2 py-0.5 rounded bg-amber-400 text-stone-950 font-bold">실행 취소</button>` : ''}`;
+      el.className = 'flex items-center gap-3 px-4 py-3 rounded-xl bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-semibold shadow-xl transition-all duration-300 leading-snug';
+      el.innerHTML = `<span>${escapeHtml(msg)}</span>${withUndo ? `<button onclick="undoRemoveChannel(); this.parentElement.remove();" class="px-2 py-0.5 rounded bg-amber-400 text-zinc-950 font-bold shrink-0">실행 취소</button>` : ''}`;
       box.appendChild(el);
       setTimeout(() => {
         el.style.opacity = '0'; el.style.transform = 'translateY(6px)';
         setTimeout(() => el.remove(), 250);
-      }, withUndo ? 4500 : 2800);
+      }, withUndo ? 5000 : 3800);
     }
   </script>
 </body>
