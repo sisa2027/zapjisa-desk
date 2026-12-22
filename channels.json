@@ -115,7 +115,7 @@
         "publishedDate": "2026-12-18",
         "duration": "47:00",
         "viewCount": 261869,
-        "breakoutRatio": 1.0,
+        "breakoutRatio": 1,
         "guests": []
       },
       {
@@ -1239,7 +1239,7 @@
       "subscriberCount": 1420000,
       "expectedViews": 173105,
       "breakoutBasis": "같은 채널 35개 장편 본편 중앙값",
-      "subscriberViewRate": 48.0,
+      "subscriberViewRate": 48,
       "breakoutRatio": 3.94
     },
     "recentVideos": [
@@ -1380,7 +1380,7 @@
       "subscriberCount": 3750000,
       "expectedViews": 1081625,
       "breakoutBasis": "같은 채널 35개 장편 본편 중앙값",
-      "subscriberViewRate": 4.0,
+      "subscriberViewRate": 4,
       "breakoutRatio": 0.14
     },
     "bestRecentVideo": {
@@ -1888,7 +1888,7 @@
       "subscriberCount": 5500000,
       "expectedViews": 416755,
       "breakoutBasis": "같은 채널 18개 중간 길이 영상 중앙값",
-      "subscriberViewRate": 2.0,
+      "subscriberViewRate": 2,
       "breakoutRatio": 0.26
     },
     "recentVideos": [
@@ -2124,7 +2124,7 @@
         "publishedDate": "2026-12-22",
         "duration": "32:41",
         "viewCount": 229,
-        "breakoutRatio": 0.0,
+        "breakoutRatio": 0,
         "guests": [
           "이대한",
           "항성",
@@ -2319,7 +2319,7 @@
       "expectedViews": 32473,
       "breakoutBasis": "같은 채널 52개 장편 본편 중앙값",
       "subscriberViewRate": 2330.5,
-      "breakoutRatio": 20.0
+      "breakoutRatio": 20
     },
     "recentVideos": [
       {
@@ -2409,7 +2409,7 @@
         "publishedDate": "2026-12-05",
         "duration": "45:47",
         "viewCount": 808673,
-        "breakoutRatio": 20.0,
+        "breakoutRatio": 20,
         "guests": [
           "우주먼지",
           "지웅배"
@@ -3099,7 +3099,7 @@
         "publishedDate": "2026-11-15",
         "duration": "10:26",
         "viewCount": 215850,
-        "breakoutRatio": 1.0,
+        "breakoutRatio": 1,
         "guests": []
       },
       {
@@ -3254,7 +3254,7 @@
         "publishedDate": "2026-12-04",
         "duration": "27:57",
         "viewCount": 1003132,
-        "breakoutRatio": 1.0,
+        "breakoutRatio": 1,
         "guests": [
           "황우석"
         ]
@@ -3390,7 +3390,7 @@
         "publishedDate": "2026-12-10",
         "duration": "12:08",
         "viewCount": 183469,
-        "breakoutRatio": 1.0,
+        "breakoutRatio": 1,
         "guests": []
       },
       {
@@ -3567,7 +3567,7 @@
         "publishedDate": "2026-12-17",
         "duration": "15:56",
         "viewCount": 250524,
-        "breakoutRatio": 2.0,
+        "breakoutRatio": 2,
         "guests": []
       },
       {
@@ -3767,7 +3767,7 @@
         "publishedDate": "2026-12-18",
         "duration": "1:29:17",
         "viewCount": 789959,
-        "breakoutRatio": 1.0,
+        "breakoutRatio": 1,
         "guests": []
       },
       {
@@ -3962,7 +3962,7 @@
         "publishedDate": "2026-10-29",
         "duration": "7:22",
         "viewCount": 224641,
-        "breakoutRatio": 1.0,
+        "breakoutRatio": 1,
         "guests": []
       }
     ]
@@ -4303,7 +4303,7 @@
         "publishedDate": "2026-11-27",
         "duration": "24:30",
         "viewCount": 217531,
-        "breakoutRatio": 1.0,
+        "breakoutRatio": 1,
         "guests": []
       },
       {
@@ -5141,7 +5141,7 @@
       "subscriberCount": 1550000,
       "expectedViews": 117449,
       "breakoutBasis": "같은 채널 21개 중간 길이 영상 중앙값",
-      "subscriberViewRate": 3.0,
+      "subscriberViewRate": 3,
       "breakoutRatio": 0.4
     },
     "bestRecentVideo": {
@@ -5317,7 +5317,7 @@
       "subscriberCount": 1470000,
       "expectedViews": 674578,
       "breakoutBasis": "같은 채널 33개 중간 길이 영상 중앙값",
-      "subscriberViewRate": 16.0,
+      "subscriberViewRate": 16,
       "breakoutRatio": 0.35
     },
     "bestRecentVideo": {
@@ -6120,7 +6120,7 @@
         "publishedDate": "2026-12-21",
         "duration": "4:50",
         "viewCount": 1409588,
-        "breakoutRatio": 1.0,
+        "breakoutRatio": 1,
         "guests": []
       },
       {
@@ -6669,7 +6669,7 @@
       "expectedViews": 12199,
       "breakoutBasis": "같은 채널 25개 중간 길이 영상 중앙값",
       "subscriberViewRate": 177.3,
-      "breakoutRatio": 20.0
+      "breakoutRatio": 20
     },
     "recentVideos": [
       {
@@ -6723,7 +6723,7 @@
         "publishedDate": "2026-12-10",
         "duration": "4:54",
         "viewCount": 285435,
-        "breakoutRatio": 20.0,
+        "breakoutRatio": 20,
         "guests": []
       },
       {
