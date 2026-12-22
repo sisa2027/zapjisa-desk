@@ -797,7 +797,7 @@
         "duration": "14:03",
         "viewCount": 8913,
         "breakoutRatio": 0.03,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -978,8 +978,8 @@
         "publishedDate": "2026-12-19",
         "duration": "2:08",
         "viewCount": 2375,
-        "breakoutRatio": 0.0,
-        "subsRatio": 0.0,
+        "breakoutRatio": 0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -988,8 +988,8 @@
         "publishedDate": "2026-12-17",
         "duration": "2:28",
         "viewCount": 2174,
-        "breakoutRatio": 0.0,
-        "subsRatio": 0.0,
+        "breakoutRatio": 0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -999,7 +999,7 @@
         "duration": "2:30",
         "viewCount": 3590,
         "breakoutRatio": 0.01,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -1008,8 +1008,8 @@
         "publishedDate": "2026-12-17",
         "duration": "2:19",
         "viewCount": 1767,
-        "breakoutRatio": 0.0,
-        "subsRatio": 0.0,
+        "breakoutRatio": 0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -1019,7 +1019,7 @@
         "duration": "2:02",
         "viewCount": 2581,
         "breakoutRatio": 0.01,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -1028,8 +1028,8 @@
         "publishedDate": "2026-12-17",
         "duration": "3:00",
         "viewCount": 1814,
-        "breakoutRatio": 0.0,
-        "subsRatio": 0.0,
+        "breakoutRatio": 0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -1038,8 +1038,8 @@
         "publishedDate": "2026-12-11",
         "duration": "2:16",
         "viewCount": 1249,
-        "breakoutRatio": 0.0,
-        "subsRatio": 0.0,
+        "breakoutRatio": 0,
+        "subsRatio": 0,
         "guests": []
       }
     ]
@@ -1313,7 +1313,7 @@
       "primaryTopic": "토스",
       "subscriberCount": 1420000,
       "baselineViews": 159767,
-      "subsRatio": 0.0,
+      "subsRatio": 0,
       "breakoutScore": 0.02,
       "breakoutReason": "구독 142만 대형 채널 · 체급 대비 0% 도달 · 안희철 출연 · ‘토스’ 소재"
     },
@@ -1376,7 +1376,7 @@
         "duration": "1:28:08",
         "viewCount": 1955,
         "breakoutRatio": 0.01,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": [
           "안희철"
         ]
@@ -1620,7 +1620,7 @@
         "publishedDate": "2026-12-14",
         "duration": "29:51",
         "viewCount": 1074604,
-        "breakoutRatio": 1.0,
+        "breakoutRatio": 1,
         "subsRatio": 0.29,
         "guests": []
       },
@@ -2071,7 +2071,7 @@
       "subscriberCount": 5500000,
       "baselineViews": 18883,
       "breakoutRatio": 0.02,
-      "subsRatio": 0.0,
+      "subsRatio": 0,
       "breakoutScore": 0.03,
       "breakoutReason": "구독 550만 대형 채널 · 체급 대비 0% 도달 · ‘레오나르도 다빈치’ 소재"
     },
@@ -2118,7 +2118,7 @@
         "duration": "12:00",
         "viewCount": 15572,
         "breakoutRatio": 0.02,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -2138,7 +2138,7 @@
         "duration": "17:10",
         "viewCount": 11716,
         "breakoutRatio": 0.01,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -2158,7 +2158,7 @@
         "duration": "14:48",
         "viewCount": 13470,
         "breakoutRatio": 0.02,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -2168,7 +2168,7 @@
         "duration": "38:10",
         "viewCount": 14967,
         "breakoutRatio": 0.02,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": [
           "이대한"
         ]
@@ -2180,7 +2180,7 @@
         "duration": "9:21",
         "viewCount": 6876,
         "breakoutRatio": 0.01,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -2190,7 +2190,7 @@
         "duration": "15:24",
         "viewCount": 20293,
         "breakoutRatio": 0.02,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       }
     ]
@@ -2355,7 +2355,7 @@
         "duration": "32:41",
         "viewCount": 7853,
         "breakoutRatio": 0.02,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": [
           "이대한",
           "항성",
@@ -2369,7 +2369,7 @@
         "duration": "1:13:57",
         "viewCount": 6706,
         "breakoutRatio": 0.01,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": [
           "이대한",
           "장홍제",
@@ -3029,7 +3029,7 @@
         "duration": "2:14",
         "viewCount": 5547,
         "breakoutRatio": 0.02,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -4030,7 +4030,7 @@
         "duration": "2:53",
         "viewCount": 3022,
         "breakoutRatio": 0.01,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       }
     ]
@@ -5262,7 +5262,7 @@
         "publishedDate": "2026-10-17",
         "duration": "23:32",
         "viewCount": 593226,
-        "breakoutRatio": 1.0,
+        "breakoutRatio": 1,
         "subsRatio": 0.42,
         "guests": []
       }
@@ -5590,7 +5590,7 @@
         "duration": "11:31",
         "viewCount": 2866,
         "breakoutRatio": 0.03,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -5600,7 +5600,7 @@
         "duration": "16:55",
         "viewCount": 2657,
         "breakoutRatio": 0.02,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -6387,7 +6387,7 @@
       "subscriberCount": 1170000,
       "baselineViews": 32952,
       "breakoutRatio": 0.03,
-      "subsRatio": 0.0,
+      "subsRatio": 0,
       "breakoutScore": 0.04,
       "breakoutReason": "구독 117만 대형 채널 · 체급 대비 0% 도달 · ‘사료’ 소재"
     },
@@ -6454,7 +6454,7 @@
         "duration": "14:47",
         "viewCount": 4875,
         "breakoutRatio": 0.03,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -6464,7 +6464,7 @@
         "duration": "8:35",
         "viewCount": 2815,
         "breakoutRatio": 0.02,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -6474,7 +6474,7 @@
         "duration": "14:59",
         "viewCount": 3758,
         "breakoutRatio": 0.02,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -6494,7 +6494,7 @@
         "duration": "14:59",
         "viewCount": 5557,
         "breakoutRatio": 0.03,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -6524,7 +6524,7 @@
         "duration": "14:52",
         "viewCount": 4222,
         "breakoutRatio": 0.02,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       }
     ]
@@ -7348,7 +7348,7 @@
         "duration": "2:16",
         "viewCount": 4890,
         "breakoutRatio": 0.02,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -7368,7 +7368,7 @@
         "duration": "2:59",
         "viewCount": 3047,
         "breakoutRatio": 0.01,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -7697,7 +7697,7 @@
       "primaryTopic": "전자담배",
       "subscriberCount": 453000,
       "baselineViews": 24825,
-      "breakoutRatio": 3.0,
+      "breakoutRatio": 3,
       "subsRatio": 0.45,
       "breakoutScore": 1.32,
       "breakoutReason": "구독 45.3만 중형 채널 · 체급 대비 45% 도달 · 평소(2.5만) 대비 3.0배 · ‘전자담배’ 소재"
