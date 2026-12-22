@@ -742,7 +742,7 @@
       <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-3.5 bg-teal-800 text-white border-b border-teal-900">
         <div>
           <h2 id="aiPitchTitle" class="text-sm sm:text-base font-extrabold">잡지사 편집국 · AI 기획 회의</h2>
-          <p id="aiPitchSub" class="text-[11px] text-teal-100/85">경쟁작 성과·신선한 주제·1주+ 뒤 시의성 달력을 바탕으로 기획안과 게스트를 제안합니다.</p>
+          <p id="aiPitchSub" class="text-[11px] text-teal-100/85">입력한 주제를 중심으로 Gemini AI가 기획안·패널·구작 활용도를 분석합니다. Gemini API 키 등록이 필요합니다.</p>
         </div>
         <button onclick="closeAiPitchModal()" class="p-1.5 rounded-lg hover:bg-white/15 text-white">✕</button>
       </div>
@@ -773,8 +773,9 @@
           <input type="password" id="ytKeyInput" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-[#0B0E11] border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-teal-600" />
         </div>
         <div>
-          <label class="block font-semibold text-zinc-700 dark:text-zinc-200 mb-1">Gemini API 키 (AI 기획 회의용 · 선택)</label>
-          <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-[#0B0E11] border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-teal-600" />
+          <label class="block font-semibold text-zinc-700 dark:text-zinc-200 mb-1">Gemini API 키 (AI 맞춤 기획안 생성에 필요)</label>
+          <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." autocomplete="off" class="w-full px-3 py-2 rounded-lg bg-zinc-50 dark:bg-[#0B0E11] border border-zinc-200 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-teal-600" />
+          <p class="text-[11px] text-zinc-500 mt-1 leading-relaxed">키가 없으면 AI 기획안이 생성되지 않습니다. <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="underline text-teal-700 dark:text-teal-400">Google AI Studio에서 API 키 만들기 ↗</a><br/>이 키는 현재 브라우저에만 저장되며 GitHub 팀원이나 다른 기기에 자동 공유되지 않습니다. 공개 저장소·코드에 키를 붙여넣지 마세요.</p>
         </div>
 
         <div class="pt-3 border-t border-zinc-200 dark:border-zinc-800 space-y-2.5">
@@ -2277,19 +2278,73 @@
       showToast('영상 요약이 복사되었습니다.');
     }
 
+    // Stable Gemini model for the browser-based AI planning feature.
+    const GEMINI_MODEL_ID = 'gemini-3.8-flash';
+
     async function callGemini(payload) {
       const apiKey = getGeminiApiKey();
-      if (!apiKey) throw new Error('NO_KEY');
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-      if (!text) throw new Error('EMPTY');
-      return text;
+      if (!apiKey) {
+        const err = new Error('Gemini API 키가 등록되지 않았습니다.');
+        err.code = 'NO_KEY';
+        throw err;
+      }
+
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL_ID}:generateContent`;
+      let lastError = null;
+      // Retry transient capacity/rate-limit failures once; do not hide permanent auth/config errors.
+      for (let attempt = 0; attempt < 2; attempt++) {
+        let res;
+        try {
+          res = await fetch(endpoint, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': apiKey
+            },
+            body: JSON.stringify(payload)
+          });
+        } catch (cause) {
+          const err = new Error('Gemini API에 연결하지 못했습니다. 인터넷 연결 또는 브라우저 네트워크 차단을 확인해 주세요.');
+          err.code = 'NETWORK';
+          err.cause = cause;
+          throw err;
+        }
+
+        let data = {};
+        try { data = await res.json(); } catch (_) { data = {}; }
+        if (res.ok) {
+          const generated = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+          if (!generated) {
+            const blockReason = data?.promptFeedback?.blockReason || data?.candidates?.[0]?.finishReason || '응답 내용 없음';
+            const err = new Error(`Gemini가 텍스트를 반환하지 않았습니다. (${blockReason})`);
+            err.code = 'EMPTY';
+            throw err;
+          }
+          return generated;
+        }
+
+        const apiMessage = data?.error?.message || data?.error?.status || `HTTP ${res.status}`;
+        lastError = new Error(`HTTP ${res.status}: ${apiMessage}`);
+        lastError.status = res.status;
+        lastError.code = `HTTP_${res.status}`;
+        if (![429, 500, 502, 503, 504].includes(res.status) || attempt === 1) throw lastError;
+        await new Promise(resolve => setTimeout(resolve, 900 * (attempt + 1)));
+      }
+      throw lastError || new Error('알 수 없는 Gemini API 오류');
+    }
+
+    function describeGeminiError(err) {
+      const code = err?.code || '';
+      const message = String(err?.message || '알 수 없는 오류');
+      if (code === 'NO_KEY') return 'Gemini API 키가 등록되지 않았습니다. 관리자 모드에서 상단 「API 설정」을 열고 Gemini API 키를 입력한 뒤 저장해 주세요.';
+      if (code === 'NETWORK') return 'Gemini API 서버에 연결하지 못했습니다. 인터넷 연결, 브라우저 확장 프로그램의 차단 여부를 확인해 주세요.';
+      if (code === 'HTTP_400') return `Gemini 요청 형식 또는 모델 설정 오류입니다. ${message}`;
+      if (code === 'HTTP_401' || code === 'HTTP_403') return `Gemini API 키가 잘못됐거나 해당 프로젝트의 API 사용 권한이 없습니다. AI Studio에서 키와 프로젝트 설정을 확인해 주세요. ${message}`;
+      if (code === 'HTTP_404') return `요청한 Gemini 모델을 찾을 수 없습니다. 모델 설정을 확인해 주세요. ${message}`;
+      if (code === 'HTTP_429') return `Gemini API 사용량 한도에 도달했습니다. 잠시 후 다시 시도하거나 AI Studio의 사용량·한도를 확인해 주세요. ${message}`;
+      if (['HTTP_500', 'HTTP_502', 'HTTP_503', 'HTTP_504'].includes(code)) return `Gemini 서버가 일시적으로 응답하지 않습니다. 잠시 후 다시 시도해 주세요. ${message}`;
+      if (code === 'EMPTY') return `Gemini가 분석 문장을 반환하지 않았습니다. 입력을 조금 바꾸거나 다시 생성해 주세요. ${message}`;
+      return `AI 분석에 실패했습니다. ${message}`;
     }
 
     function openAiPitchModal(topic = '') {
@@ -2420,35 +2475,35 @@
         const archive = archiveCandidates.slice(0, 5);
         const guests = guestCandidates.slice(0, 5);
         const trendNote = relatedTrendSignals.slice(0, 4);
+        const reason = describeGeminiError(err);
         const fallback = topic
-          ? `> 🕒 ${nowStamp} · ‘${topic}’ 기획 브리핑 (Gemini API 연결 시 주제별 전문가 적합성 및 앵글 분석 생성)
+          ? `> 🕒 ${nowStamp} · ‘${topic}’ 맞춤 기획안
 
-## 1. 입력 주제
-**${topic}**
+## AI 분석이 실행되지 않았습니다
+**실패 원인:** ${reason}
 
-AI 분석 전 단계에서는 입력 주제를 다른 트렌드로 대체하지 않습니다. 관련성이 확인된 자료만 아래에 표시합니다.
+위 내용은 AI가 작성한 기획안이 아닙니다. 오류를 해결한 뒤 「다시 생성」을 눌러 주세요. 주제를 다른 트렌드로 대체하지 않으며, 아래 자료는 저장된 데이터에서 찾은 참고 후보일 뿐 적합성이 검증된 AI 추천이 아닙니다.
 
-## 2. 같은 주제의 타 채널 영상
-${evidence.length ? evidence.map(v => `- **${v.channelName} · ${v.title}** — ${formatViewCount(v.viewCount)} · ${v.publishedDate} {{출처: ${v.channelName} · "${v.title}" | https://www.youtube.com/watch?v=${v.videoId}}}`).join('\n') : '- 추적 중인 타 채널 아카이브에서 직접 관련된 영상을 찾지 못했습니다.'}
+## 1. 같은 주제의 타 채널 영상 참고
+${evidence.length ? evidence.map(v => `- **${v.channelName} · ${v.title}** — ${formatViewCount(v.viewCount)} · ${v.publishedDate} {{출처: ${v.channelName} · "${v.title}" | https://www.youtube.com/watch?v=${v.videoId}}}`).join('\n') : '- 저장된 타 채널 아카이브에서 제목·키워드가 일치하는 영상을 찾지 못했습니다.'}
 
-## 3. 이미 촬영한 본편에서 찾은 쇼츠 후보
-${archive.length ? archive.map(v => `- **${v.title}** (${v.publishedDate}) · ${formatViewCount(v.viewCount)} · ${(v.timecodes || []).slice(0, 4).map(c => `${c.time} ${c.label}`).join(' / ') || '타임코드 없음'} {{출처: 잡지사 아카이브 | https://www.youtube.com/watch?v=${v.videoId}}}`).join('\n') : '- 주제와 직접 연결되는 기존 촬영분을 찾지 못했습니다. 관련 없는 영상을 억지로 연결하지 않았습니다.'}
+## 2. 잡지사 기존 촬영분 검색 결과
+${archive.length ? archive.map(v => `- **${v.title}** (${v.publishedDate}) · ${(v.timecodes || []).slice(0, 4).map(c => `${c.time} ${c.label}`).join(' / ') || '일치 타임코드 없음'} {{출처: 잡지사 아카이브 | https://www.youtube.com/watch?v=${v.videoId}}}`).join('\n') : '- 입력 주제와 검색어가 일치하는 기존 촬영분을 찾지 못했습니다.'}
 
-## 4. 게스트 후보
-- Gemini API 연결 전에는 전문성의 의미적 적합성을 판단할 수 없어 이름을 임의 추천하지 않았습니다. 현재 데이터의 후보 수: ${guests.length}명. 특정 주제와 출연작이 직접 맞는 후보만 추려야 합니다.
+## 3. 게스트 후보 데이터
+- 키워드가 일치한 저장 후보 ${guests.length}명. AI의 전문성·출연작 적합성 검토가 실행되지 않았으므로 이름을 추천하지 않습니다.
 
-## 5. 관련 트렌드 참고
-${trendNote.length ? trendNote.map(t => `- ${t.label}`).join('\n') : '- 입력 주제와 직접 연결되는 트렌드 신호가 없어 트렌드는 기획에 끼워 넣지 않았습니다.'}`
-          : `> 🕒 ${nowStamp} · 잡지사 편집국 주간 요약 (Gemini API 연결 시 균형형 기획 브리핑 생성)
+## 4. 관련 트렌드 참고
+${trendNote.length ? trendNote.map(t => `- ${t.label}`).join('\n') : '- 저장된 트렌드 중 입력 주제와 직접 일치하는 항목이 없습니다.'}`
+          : `> 🕒 ${nowStamp} · 잡지사 편집국 주간 기획 회의
 
-## 1. 기획 회의
-트렌드만 반복하지 않고 타 채널 성과, 상시 교양 소재, 시청자 질문, 시의성 일정을 함께 살펴야 합니다.
+## AI 분석이 실행되지 않았습니다
+**실패 원인:** ${reason}
 
-## 2. 기존 촬영분 쇼츠 후보
-${archive.length ? archive.map(v => `- **${v.title}** (${v.publishedDate}) · ${formatViewCount(v.viewCount)} · ${(v.timecodes || []).slice(0, 3).map(c => `${c.time} ${c.label}`).join(' / ')}`).join('\n') : '- 기존 본편 아카이브에서 후보를 찾지 못했습니다.'}
+위 내용은 AI가 작성한 회의 결과가 아닙니다. API 연결을 해결한 뒤 「다시 생성」을 눌러 주세요.
 
-## 3. 게스트 검증
-주제 적합성이 출연작 근거로 확인되는 후보만 추천해야 하므로, Gemini API 연결 전에는 실명을 자동 추천하지 않습니다.`;
+## 기존 촬영분 참고
+${archive.length ? archive.map(v => `- **${v.title}** (${v.publishedDate}) · ${(v.timecodes || []).slice(0, 3).map(c => `${c.time} ${c.label}`).join(' / ')}`).join('\n') : '- 기존 본편 아카이브에서 후보를 찾지 못했습니다.'}`;
         cachedAiPitchText = fallback;
         content.innerHTML = renderSimpleMd(cachedAiPitchText);
       } finally {
