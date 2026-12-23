@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-24T00:52:00+09:00",
+  "updatedAt": "2026-12-24T01:15:00+09:00",
   "note": "팀 공용 AI 중계 서버 주소 및 주간 회의록 링크 (비밀 API 키는 Cloudflare Secrets에 보관)",
   "aiProxyUrl": "https://dry-paper-8c35.yechan5181.workers.dev",
-  "meetingNotesUrl": ""
+  "meetingNotesUrl": "https://docs.google.com/document/d/1jReJxXgOv2oIBiMr_R-uoixt-NsPzRIfjgc_jYtL5Ic/edit"
 }

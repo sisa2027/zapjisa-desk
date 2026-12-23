@@ -156,7 +156,7 @@
           소재 · 질문 · 게스트
         </button>
         <button type="button" id="wsTab-calendar" onclick="switchWorkspaceTab('calendar')" class="ws-tab shrink-0 px-3.5 py-2.5 text-[13px] font-semibold border-b-2 transition">
-          시의성 달력 · 구작
+          방송·녹화 일정표
         </button>
         <button type="button" id="wsTab-channels" onclick="switchWorkspaceTab('channels')" class="ws-tab shrink-0 px-3.5 py-2.5 text-[13px] font-semibold border-b-2 transition">
           채널 모니터 <span id="wsTabChannelsCnt" class="ml-1 font-mono text-[11px] opacity-70">26</span>
@@ -480,59 +480,78 @@
     </section>
 
     <!-- ======================================================================= -->
-    <!-- WORKSPACE TAB 4: 시의성 달력 · 구작 재가공                                -->
+    <!-- WORKSPACE TAB 4: 잡지사 방송·녹화 일정표 (시의성 통합) · 구작 재가공  -->
     <!-- ======================================================================= -->
     <section id="wsPanel-calendar" class="hidden tab-fade space-y-6">
-      <!-- 잡지사 방송 · 녹화 일정표 (구글 캘린더 연동) -->
+      <!-- 통합 메인 카드: 잡지사 방송 · 녹화 일정표 (월간 달력 / 주간 보드 / 시의성 리스트 통합) -->
       <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-800">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-800">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">잡지사 방송 · 녹화 일정표</h2>
-              <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-[10.5px] font-semibold text-slate-600 dark:text-slate-300">구글 캘린더 연동</span>
+              <span class="px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 text-[10.5px] font-bold">구글 캘린더 · 시의성 통합</span>
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">고정 요일 편성(월 썬킴 · 화 박광일 · 수 곽재식 · 격주 목 지웅배) 기준으로 방송일(컬러)과 녹화 스케줄(회갈색)을 구분해 보여줍니다.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 text-[11px]">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300 font-bold"><span class="w-2 h-2 rounded-full bg-teal-600"></span>방송 날짜·주제</span>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-stone-100 dark:bg-stone-800/80 border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 font-bold"><span class="w-2 h-2 rounded-full bg-stone-500"></span>녹화 스케줄</span>
-          </div>
-        </div>
-        <!-- 고정 요일 출연진 바 -->
-        <div id="regularLineupBar" class="flex flex-wrap items-center gap-2 text-xs"></div>
-        <!-- 향후 방송·녹화 주간 보드 -->
-        <div id="scheduleWeeksGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-3.5"></div>
-      </div>
-
-      <!-- 실시간 시의성 (커뮤니티 · 날씨 · 세계 정세) -->
-      <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-3.5">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">실시간 시의성 이슈 (커뮤니티 · 날씨 · 세계 정세)</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">디데이 기념일 외에 지금 뜨는 디저트·트렌드·기상·국제 정세를 역대 방송과 함께 확인합니다.</p>
-          </div>
-        </div>
-        <div id="calLiveTimelinessGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
-      </div>
-
-      <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-4">
-        <!-- Calendar Header & View Toggle -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-800">
-          <div>
-            <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">시의성 기획 달력</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">리스트 보기와 실제 월간 달력 보기를 자유롭게 전환해 제작 일정을 잡을 수 있습니다.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">방송 날짜·주제(컬러), 녹화 스케줄(회갈색), 시의성 기획 기념일(★)을 한 달력에서 보고 주간·리스트로 전환할 수 있습니다.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" id="btnRestoreHiddenCal" onclick="restoreHiddenCalendarEvents()" class="hidden text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline mr-1">제외 일정 복원</button>
             <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 text-xs">
-              <button type="button" id="calViewListBtn" onclick="setCalendarViewMode('list')" class="px-3 py-1 rounded-lg font-semibold transition">리스트 보기</button>
-              <button type="button" id="calViewMonthBtn" onclick="setCalendarViewMode('month')" class="px-3 py-1 rounded-lg font-medium transition">달력 보기</button>
+              <button type="button" id="calViewMonthBtn" onclick="setCalendarViewMode('month')" class="px-3 py-1 rounded-lg font-bold transition">월간 달력</button>
+              <button type="button" id="calViewWeekBtn" onclick="setCalendarViewMode('week')" class="px-3 py-1 rounded-lg font-medium transition">주간 일정</button>
+              <button type="button" id="calViewListBtn" onclick="setCalendarViewMode('list')" class="px-3 py-1 rounded-lg font-medium transition">시의성 리스트</button>
             </div>
           </div>
         </div>
 
-        <!-- Mode A: List View -->
-        <div id="calListWrap" class="space-y-4">
+        <!-- 고정 요일 편성 & 범례 바 -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="regularLineupBar" class="flex flex-wrap items-center gap-1.5 text-xs"></div>
+          <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300 font-bold"><span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>방송</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800/80 border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 font-bold"><span class="w-1.5 h-1.5 rounded-full bg-stone-500"></span>녹화</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 font-bold">★ 시의성</span>
+          </div>
+        </div>
+
+        <!-- Mode A (Default): 통합 월간 달력 -->
+        <div id="calMonthWrap" class="grid grid-cols-1 xl:grid-cols-12 gap-5 pt-1">
+          <div class="xl:col-span-8 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="shiftCalendarMonth(-1)" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-sm font-bold transition">‹</button>
+                <h3 id="calMonthTitle" class="text-base font-extrabold text-slate-950 dark:text-white min-w-[120px] text-center tabular-nums">2027년 1월</h3>
+                <button type="button" onclick="shiftCalendarMonth(1)" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-sm font-bold transition">›</button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-800 dark:text-teal-300 cursor-pointer"><input type="checkbox" id="calLayerBroadcast" checked onchange="renderMonthCalendarGrid()" class="accent-teal-600 rounded" /> 방송</label>
+                <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-stone-600 dark:text-stone-300 cursor-pointer"><input type="checkbox" id="calLayerRecording" checked onchange="renderMonthCalendarGrid()" class="accent-stone-600 rounded" /> 녹화</label>
+                <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300 cursor-pointer"><input type="checkbox" id="calLayerTimely" checked onchange="renderMonthCalendarGrid()" class="accent-amber-600 rounded" /> 시의성</label>
+                <button type="button" onclick="jumpCalendarToUpcoming()" class="px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">이번 달</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-400 pb-1">
+              <div class="text-rose-500">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="text-sky-500">토</div>
+            </div>
+            <div id="calMonthGrid" class="grid grid-cols-7 gap-1.5"></div>
+          </div>
+
+          <div class="xl:col-span-4 p-4 rounded-2xl bg-slate-50 dark:bg-[#0D1117] border border-slate-200/80 dark:border-slate-800 flex flex-col">
+            <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200/80 dark:border-slate-800">
+              <h4 id="calSelectedHeader" class="text-xs font-extrabold text-slate-900 dark:text-white">이번 달 일정 요약</h4>
+              <span id="calSelectedCount" class="text-[11px] font-mono text-slate-400"></span>
+            </div>
+            <div id="calSelectedDetail" class="space-y-3 overflow-y-auto max-h-[480px] pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Mode B: 주간 방송·녹화 보드 -->
+        <div id="calWeekWrap" class="hidden space-y-3 pt-1">
+          <div id="scheduleWeeksGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-3.5"></div>
+        </div>
+
+        <!-- Mode C: 시의성 기획 리스트 -->
+        <div id="calListWrap" class="hidden space-y-4 pt-1">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span id="calListCount" class="text-xs font-mono text-slate-500"></span>
             <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 text-xs">
@@ -545,38 +564,17 @@
           </div>
           <div id="calendarList" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
         </div>
+      </div>
 
-        <!-- Mode B: True Interactive Monthly Calendar Grid -->
-        <div id="calMonthWrap" class="hidden grid grid-cols-1 xl:grid-cols-12 gap-5">
-          <div class="xl:col-span-8 space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <button type="button" onclick="shiftCalendarMonth(-1)" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-sm font-bold transition">‹</button>
-                <h3 id="calMonthTitle" class="text-base font-extrabold text-slate-950 dark:text-white min-w-[120px] text-center tabular-nums">2027년 1월</h3>
-                <button type="button" onclick="shiftCalendarMonth(1)" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-sm font-bold transition">›</button>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-800 dark:text-teal-300 cursor-pointer"><input type="checkbox" id="calLayerBroadcast" checked onchange="renderMonthCalendarGrid()" class="accent-teal-600 rounded" /> 방송</label>
-                <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-stone-600 dark:text-stone-300 cursor-pointer"><input type="checkbox" id="calLayerRecording" checked onchange="renderMonthCalendarGrid()" class="accent-stone-600 rounded" /> 녹화</label>
-                <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300 cursor-pointer"><input type="checkbox" id="calLayerTimely" checked onchange="renderMonthCalendarGrid()" class="accent-amber-600 rounded" /> 시의성</label>
-                <button type="button" onclick="jumpCalendarToUpcoming()" class="px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">다가오는 달</button>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-7 text-center text-[11px] font-bold text-slate-400 pb-1">
-              <div class="text-rose-500">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div class="text-sky-500">토</div>
-            </div>
-            <div id="calMonthGrid" class="grid grid-cols-7 gap-1.5"></div>
-          </div>
-
-          <div class="xl:col-span-4 p-4 rounded-2xl bg-slate-50 dark:bg-[#0D1117] border border-slate-200/80 dark:border-slate-800 flex flex-col">
-            <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200/80 dark:border-slate-800">
-              <h4 id="calSelectedHeader" class="text-xs font-extrabold text-slate-900 dark:text-white">이번 달 시의성 일정</h4>
-              <span id="calSelectedCount" class="text-[11px] font-mono text-slate-400"></span>
-            </div>
-            <div id="calSelectedDetail" class="space-y-3 overflow-y-auto max-h-[460px] pr-1"></div>
+      <!-- 실시간 시의성 이슈 (커뮤니티 · 날씨 · 세계 정세) -->
+      <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-3.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">실시간 시의성 이슈 (커뮤니티 · 날씨 · 세계 정세)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">디데이 기념일 외에 지금 뜨는 디저트·트렌드·기상·국제 정세를 역대 방송과 함께 확인합니다.</p>
           </div>
         </div>
+        <div id="calLiveTimelinessGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
       </div>
 
       <!-- Curated Repackage Section -->
@@ -1153,7 +1151,7 @@
     let archiveVisibleLimit = 60;
     let archiveFilteredCache = [];
     let remoteAiProxyUrl = '';
-    let remoteMeetingNotesUrl = '';
+    let remoteMeetingNotesUrl = 'https://docs.google.com/document/d/1jReJxXgOv2oIBiMr_R-uoixt-NsPzRIfjgc_jYtL5Ic/edit';
     let scheduleData = { items: [], regularLineup: [] };
     let realtimePeriod = 'surge';
     let archiveTypeFilter = 'all';
@@ -1170,7 +1168,7 @@
     let searchQuery = '';
     let radarQuery = '';
     let calendarFilter = 'upcoming';
-    let calendarViewMode = 'list'; // 'list' | 'month'
+    let calendarViewMode = 'month'; // 'month' | 'week' | 'list'
     let calViewYear = 2027;
     let calViewMonth = 1; // 1-12
     let calSelectedDateKey = ''; // 'MM-DD'
@@ -1292,10 +1290,10 @@
         if (Array.isArray(savedCats)) collapsedCats = new Set(savedCats);
       } catch {}
 
-      // Default month calendar to first upcoming month (D+7)
-      const d7 = new Date(getKstTodayDateObj().getTime() + 7 * 86400000);
-      calViewYear = d7.getUTCFullYear();
-      calViewMonth = d7.getUTCMonth() + 1;
+      // Default month calendar to current KST month (shows this week's broadcast & recording schedule immediately)
+      const todayCal = getKstTodayDateObj();
+      calViewYear = todayCal.getUTCFullYear();
+      calViewMonth = todayCal.getUTCMonth() + 1;
 
       updateClock();
       setInterval(updateClock, 1000);
@@ -2514,9 +2512,9 @@
     }
 
     function jumpCalendarToUpcoming() {
-      const d7 = new Date(getKstTodayDateObj().getTime() + 7 * 86400000);
-      calViewYear = d7.getUTCFullYear();
-      calViewMonth = d7.getUTCMonth() + 1;
+      const todayCal = getKstTodayDateObj();
+      calViewYear = todayCal.getUTCFullYear();
+      calViewMonth = todayCal.getUTCMonth() + 1;
       calSelectedDateKey = '';
       renderMonthCalendarGrid();
     }
@@ -2610,21 +2608,33 @@
     }
 
     function renderEditorialCalendar() {
-      const listBtn = document.getElementById('calViewListBtn');
       const monthBtn = document.getElementById('calViewMonthBtn');
-      const listWrap = document.getElementById('calListWrap');
+      const weekBtn = document.getElementById('calViewWeekBtn');
+      const listBtn = document.getElementById('calViewListBtn');
       const monthWrap = document.getElementById('calMonthWrap');
+      const weekWrap = document.getElementById('calWeekWrap');
+      const listWrap = document.getElementById('calListWrap');
 
-      if (listBtn) listBtn.className = calendarViewMode === 'list' ? 'px-3 py-1 rounded-lg font-bold bg-white dark:bg-[#131922] text-slate-950 dark:text-white shadow-sm transition' : 'px-3 py-1 rounded-lg font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white transition';
-      if (monthBtn) monthBtn.className = calendarViewMode === 'month' ? 'px-3 py-1 rounded-lg font-bold bg-white dark:bg-[#131922] text-slate-950 dark:text-white shadow-sm transition' : 'px-3 py-1 rounded-lg font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white transition';
-      if (listWrap) listWrap.classList.toggle('hidden', calendarViewMode !== 'list');
+      const activeCls = 'px-3 py-1 rounded-lg font-bold bg-white dark:bg-[#131922] text-slate-950 dark:text-white shadow-sm transition';
+      const idleCls = 'px-3 py-1 rounded-lg font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white transition';
+
+      if (monthBtn) monthBtn.className = calendarViewMode === 'month' ? activeCls : idleCls;
+      if (weekBtn) weekBtn.className = calendarViewMode === 'week' ? activeCls : idleCls;
+      if (listBtn) listBtn.className = calendarViewMode === 'list' ? activeCls : idleCls;
+
       if (monthWrap) monthWrap.classList.toggle('hidden', calendarViewMode !== 'month');
+      if (weekWrap) weekWrap.classList.toggle('hidden', calendarViewMode !== 'week');
+      if (listWrap) listWrap.classList.toggle('hidden', calendarViewMode !== 'list');
 
       const restoreBtn = document.getElementById('btnRestoreHiddenCal');
       if (restoreBtn) restoreBtn.classList.toggle('hidden', hiddenCalIds.size === 0);
 
       if (calendarViewMode === 'month') {
         renderMonthCalendarGrid();
+        return;
+      }
+      if (calendarViewMode === 'week') {
+        renderScheduleBoard();
         return;
       }
 
@@ -2718,7 +2728,7 @@
                   ${escapeHtml(s.guest || '방송')}${s.topic ? '·' + escapeHtml(s.topic) : ''}
                 </div>
               `).join('')}
-              ${scs.filter(s => s.type === 'recording').slice(0, 1).map(s => `
+              ${scs.filter(s => s.type === 'recording').slice(0, 2).map(s => `
                 <div class="px-1.5 py-0.5 rounded border text-[9.5px] font-medium truncate ${getScheduleColorClass(s.guest, 'recording')}">
                   녹화 ${escapeHtml(s.raw || s.guest)}
                 </div>
