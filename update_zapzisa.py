@@ -1,3 +1,4 @@
+import html
 import json
 import math
 import os
@@ -1377,60 +1378,136 @@ def load_schedule_data():
         return {"items": [], "regularLineup": []}
 
 
+def _clean_html_text(raw):
+    s = re.sub(r"<[^>]+>", " ", str(raw or ""))
+    s = html.unescape(s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+TIMELINESS_EXCLUDE_RE = re.compile(
+    r"(로또|연금복권|주가|코스피|코스닥|나스닥|비트코인|환율|가상자산|코인\s*투자|재테크|부동산|아파트\s*분양|청약|재건축|전세|"
+    r"프로야구|프로축구|프로배구|프로농구|KBO|K리그|MLB|NBA|EPL|프리미어리그|라리가|분데스리가|챔피언스리그|유로파리그|"
+    r"사우디\s*프로|알나스르|알아흘리|알힐랄|호날두|메시|손흥민|이강인|김민재|오타니|류현진|골프|LPGA|PGA|테니스\s*오픈|승리\s*견인|멀티골|홈런|선발\s*등판|"
+    r"열애설|결혼\s*발표|이혼|쌍둥이|득남|득녀|출산|임신\s*고백|부고|별세|발인|드라마\s*시청률|몇부작|재방송|출연진|아이돌|걸그룹|보이그룹|컴백|쇼케이스|팬미팅|음방|빌보드\s*차트|"
+    r"연세대\s*원주|원주캠|수시\s*모집|정시\s*모집|입시\s*결과|합격자\s*발표|모의고사|등급컷|"
+    r"신차\s*출시|시승기|프로모션|할인\s*행사|사전예약|호텔\s*패키지|숙박\s*특가|무료\s*증정|쿠폰\s*지급|오픈\s*이벤트|"
+    r"국회의원|여당|야당|탄핵|대선\s*후보|총선|정당\s*지지율|공천|특검|국정감사|대통령\s*지지율|장관\s*후보)",
+    re.IGNORECASE,
+)
+
+
 def fetch_google_news_rss(query, limit=6):
     url = f"https://news.google.com/rss/search?q={urllib.parse.quote(query)}&hl=ko&gl=KR&ceid=KR:ko"
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=5) as res:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/126.0 Safari/537.36"})
+        with urllib.request.urlopen(req, timeout=6) as res:
             xml_text = res.read().decode("utf-8", "ignore")
         items = re.findall(r"<item>(.*?)</item>", xml_text, re.S)
         out = []
-        for it in items[:limit]:
+        for it in items:
             tm = re.search(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", it, re.S)
             lm = re.search(r"<link>(.*?)</link>", it, re.S)
             sm = re.search(r"<source[^>]*>(.*?)</source>", it, re.S)
-            title = re.sub(r"\s*-\s*[^-]+$", "", (tm.group(1) if tm else "").strip()).strip()
-            if title and len(title) >= 6:
-                out.append({
-                    "title": title[:95],
-                    "url": (lm.group(1) if lm else "").strip(),
-                    "source": (sm.group(1) if sm else "Google News").strip(),
-                })
+            title = re.sub(r"\s*-\s*[^-]+$", "", _clean_html_text(tm.group(1) if tm else "")).strip()
+            if not title or len(title) < 6 or TIMELINESS_EXCLUDE_RE.search(title) or ECONOMY_POLITICS_RE.search(title):
+                continue
+            out.append({
+                "title": title[:95],
+                "summary": "",
+                "url": (lm.group(1) if lm else "").strip(),
+                "source": _clean_html_text(sm.group(1) if sm else "Google News") or "Google News",
+            })
+            if len(out) >= limit:
+                break
         return out
     except Exception:
         return []
 
 
-def fetch_google_trends_kr_rich(limit=12):
-    """Google Trends KR RSS에서 실시간 급상승 검색어와 연결 뉴스 제목·트래픽을 함께 수집"""
-    url = "https://trends.google.co.kr/trending/rss?geo=KR"
+def fetch_naver_news_section(sid1, sid2=None, label="네이버 생활문화", limit=6):
+    """네이버 뉴스 섹션(생활/문화 103, IT/과학 105 및 세부 탭)에서 교양 기사 수집"""
+    url = f"https://news.naver.com/breakingnews/section/{sid1}/{sid2}" if sid2 else f"https://news.naver.com/section/{sid1}"
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+                "Accept-Language": "ko-KR,ko;q=0.9,en-US;q=0.8",
+                "Referer": "https://news.naver.com/",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=7) as res:
+            page = res.read().decode("utf-8", "ignore")
+        # 네이버 뉴스 카드 블록 단위 파싱 (sa_text)
+        blocks = re.findall(r'<div class="sa_text">(.*?)</div>\s*</div>', page, re.S)
+        if not blocks:
+            blocks = re.findall(r'<a[^>]*class="[^"]*sa_text_title[^"]*"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', page, re.S)
+            out = []
+            for href, raw_t in blocks:
+                title = _clean_html_text(raw_t)
+                if not title or len(title) < 8 or TIMELINESS_EXCLUDE_RE.search(title) or ECONOMY_POLITICS_RE.search(title):
+                    continue
+                out.append({"title": title[:95], "summary": "", "url": html.unescape(href), "source": f"네이버 {label}"})
+                if len(out) >= limit:
+                    break
+            return out
+
+        out = []
+        seen = set()
+        for blk in blocks:
+            am = re.search(r'<a[^>]*class="[^"]*sa_text_title[^"]*"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', blk, re.S)
+            if not am:
+                continue
+            href = html.unescape(am.group(1)).strip()
+            title = _clean_html_text(am.group(2))
+            if not title or len(title) < 8 or title in seen:
+                continue
+            if TIMELINESS_EXCLUDE_RE.search(title) or ECONOMY_POLITICS_RE.search(title):
+                continue
+            seen.add(title)
+            lede_m = re.search(r'<div class="sa_text_lede">(.*?)</div>', blk, re.S)
+            press_m = re.search(r'<div class="sa_text_press">(.*?)</div>', blk, re.S)
+            lede = _clean_html_text(lede_m.group(1)) if lede_m else ""
+            press = _clean_html_text(press_m.group(1)) if press_m else f"네이버 {label}"
+            if lede and TIMELINESS_EXCLUDE_RE.search(lede):
+                continue
+            out.append({
+                "title": title[:95],
+                "summary": lede[:130],
+                "url": href,
+                "source": f"{press} · {label}",
+            })
+            if len(out) >= limit:
+                break
+        return out
+    except Exception:
+        return []
+
+
+def fetch_bbc_korea_rss(limit=8):
+    """BBC 뉴스 코리아 RSS에서 국제 교양·과학·역사·문화 해설 기사 수집"""
+    url = "https://feeds.bbci.co.uk/korean/rss.xml"
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=6) as res:
+        with urllib.request.urlopen(req, timeout=7) as res:
             xml_text = res.read().decode("utf-8", "ignore")
         items = re.findall(r"<item>(.*?)</item>", xml_text, re.S)
         out = []
-        skip_re = re.compile(
-            r"(로또|연금복권|주가|코스피|코스닥|나스닥|비트코인|환율|날씨\s*오늘|프로야구|KBO|NBA|EPL|프리미어리그|"
-            r"손흥민|이강인|김민재|열애설|결혼|이혼|부고|별세|출연진|몇부작|재방송|시청률|정당|여당|야당|국회의원|탄핵|대선|공천)",
-            re.IGNORECASE,
-        )
         for it in items:
             tm = re.search(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", it, re.S)
-            traf = re.search(r"<ht:approx_traffic>(.*?)</ht:approx_traffic>", it, re.S)
-            ntm = re.search(r"<ht:news_item_title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</ht:news_item_title>", it, re.S)
-            nlm = re.search(r"<ht:news_item_url>(.*?)</ht:news_item_url>", it, re.S)
-            nsm = re.search(r"<ht:news_item_source>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</ht:news_item_source>", it, re.S)
-            kw = (tm.group(1) if tm else "").strip()
-            news_title = re.sub(r"&[a-z#0-9]+;", " ", (ntm.group(1) if ntm else "").strip()).strip()
-            if not kw or skip_re.search(f"{kw} {news_title}"):
+            dm = re.search(r"<description>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</description>", it, re.S)
+            lm = re.search(r"<link>(.*?)</link>", it, re.S)
+            title = _clean_html_text(tm.group(1) if tm else "")
+            desc = _clean_html_text(dm.group(1) if dm else "")
+            if not title or len(title) < 8:
+                continue
+            if TIMELINESS_EXCLUDE_RE.search(f"{title} {desc}") or ECONOMY_POLITICS_RE.search(title):
                 continue
             out.append({
-                "keyword": kw,
-                "traffic": (traf.group(1) if traf else "").strip(),
-                "newsTitle": news_title[:95],
-                "url": (nlm.group(1) if nlm else "").strip(),
-                "source": (nsm.group(1) if nsm else "Google Trends KR").strip(),
+                "title": title[:95],
+                "summary": desc[:130],
+                "url": (lm.group(1) if lm else "").strip(),
+                "source": "BBC 뉴스 코리아",
             })
             if len(out) >= limit:
                 break
@@ -1443,75 +1520,209 @@ def infer_timeliness_category_and_slot(text):
     t = text or ""
     if re.search(r"(우주|행성|망원경|NASA|별|은하|블랙홀|로켓|스타십|혜성|천문)", t, re.I):
         return "과학·우주", "격주 목 지웅배 · 수 곽재식"
-    if re.search(r"(과학|기술|AI|인공지능|바이오|물리|화학|의학|질병|신약|로봇|에너지|반도체|양자|기후|엘니뇨|폭염|한파|지진|화산)", t, re.I):
-        return "과학·이슈", "수 곽재식 · 금 스페셜"
-    if re.search(r"(조선|고려|신라|백제|고구려|한국사|문화재|발굴|박물관|유물|한글|독립)", t, re.I):
-        return "역사·문화", "화 박광일"
-    if re.search(r"(미국|중국|일본|유럽|러시아|중동|전쟁|외교|국제|지정학|세계사|역사)", t, re.I):
+    if re.search(r"(과학|기술|AI|인공지능|바이오|물리|화학|의학|질병|신약|로봇|에너지|반도체|양자|기후|엘니뇨|폭염|한파|지진|화산|생태)", t, re.I):
+        return "과학·자연", "수 곽재식 · 금 스페셜"
+    if re.search(r"(조선|고려|신라|백제|고구려|한국사|문화재|발굴|박물관|유물|한글|독립|고고학|국보|보물)", t, re.I):
+        return "역사·문화재", "화 박광일"
+    if re.search(r"(미국|중국|일본|유럽|러시아|중동|전쟁|외교|국제|지정학|세계사|역사|BBC)", t, re.I):
         return "세계·지정학", "월 썬킴 · 금 스페셜"
-    if re.search(r"(디저트|음식|카페|유행|트렌드|열풍|품절|바이럴|MZ|심리|사회|문화|영화|전시|책)", t, re.I):
+    if re.search(r"(책|신간|저자|도서|문학|전시|미술|음악|영화|디저트|음식|카페|식문화|유행|트렌드|열풍|건강|심리|뇌과학)", t, re.I):
         return "트렌드·문화", "수 곽재식 · 금 초대"
-    return "실시간 화제", "기획 검토"
+    return "생활·교양", "금 초대 · 기획 검토"
+
+
+def _extract_json_payload(raw_text):
+    txt = str(raw_text or "").strip()
+    if not txt:
+        return None
+    m = re.search(r"```(?:json)?\s*([\[\{].*?[\]\}])\s*```", txt, re.S)
+    if m:
+        txt = m.group(1).strip()
+    else:
+        m2 = re.search(r"([\[\{].*[\]\}])", txt, re.S)
+        if m2:
+            txt = m2.group(1).strip()
+    try:
+        return json.loads(txt)
+    except Exception:
+        return None
+
+
+def curate_timeliness_with_gemini(candidates, now_dt):
+    """수집된 네이버 생활/문화·과학·BBC·교양 뉴스 후보 25~30건 중 잡지사 결에 맞는 6건만 Gemini가 1차 선별"""
+    if not GEMINI_API_KEY or len(candidates) < 4:
+        return []
+    compact = [
+        {
+            "idx": i,
+            "beat": c.get("beat") or "",
+            "source": c.get("source") or "",
+            "title": c.get("title") or "",
+            "summary": (c.get("summary") or "")[:110],
+        }
+        for i, c in enumerate(candidates[:32])
+    ]
+    sys_prompt = """당신은 CBS 라디오·유튜브 교양 프로그램 〈이강민의 잡지사〉 기획 PD입니다.
+고정 편성: 월 썬킴(세계사) · 화 박광일(한국사) · 수 곽재식(과학) · 격주 목 지웅배(우주) · 금/격주 목 초대 게스트(인문·의학·식문화·예술).
+
+아래 기사 후보 목록에서 **40분 토크 방송으로 풀어내기 좋은 지식·교양·역사·과학·문화·트렌드 기사 정확히 6건**을 선별해 JSON 배열만 출력하세요.
+[절대 제외]
+- 스포츠 경기 결과, 연예인 사생활/출산/열애, 대학 입시/캠퍼스 단신, 단순 사건·사고, 주식/부동산 시황, 정당 정치 싸움, 신차/호텔/할인 홍보 기사
+[선별 기준]
+- 분야가 한쪽으로 쏠리지 않게 역사·문화재 / 과학·우주·자연 / 식문화·의학·트렌드 / 세계·인문·책이 골고루 섞이도록 6건 선택
+- 각 항목 JSON 스키마:
+[
+  {
+    "idx": 원본 후보 idx 정수,
+    "category": "역사·문화재" | "과학·우주" | "과학·자연" | "트렌드·문화" | "세계·지정학" | "책·인문",
+    "title": "원본 기사 핵심을 살린 깔끔한 기획 제목 (42자 이내)",
+    "summary": "잡지사 방송에서 어떤 질문/앵글로 풀면 흥미로울지 1~2문장 (90자 이내)",
+    "suggestedSlot": "예: 화 박광일 / 수 곽재식 / 월 썬킴 / 격주 목 지웅배 / 금 초대",
+    "keywords": ["핵심키워드1", "핵심키워드2", "핵심키워드3"]
+  }
+]
+JSON 외 다른 설명 문장은 쓰지 마세요."""
+
+    raw = call_gemini_server(sys_prompt, {"today": now_dt.strftime("%Y-%m-%d"), "candidates": compact}, use_search=False)
+    parsed = _extract_json_payload(raw)
+    if not isinstance(parsed, list):
+        return []
+    curated = []
+    used_idx = set()
+    for pos, item in enumerate(parsed):
+        if not isinstance(item, dict):
+            continue
+        idx = item.get("idx")
+        if not isinstance(idx, int) or idx < 0 or idx >= len(candidates) or idx in used_idx:
+            continue
+        used_idx.add(idx)
+        orig = candidates[idx]
+        title = str(item.get("title") or orig["title"]).strip()[:88]
+        summary = str(item.get("summary") or orig.get("summary") or "").strip()[:140]
+        cat = str(item.get("category") or orig.get("beat") or "생활·교양").strip()[:16]
+        slot = str(item.get("suggestedSlot") or "").strip() or infer_timeliness_category_and_slot(f"{title} {summary}")[1]
+        kws = [str(k).strip() for k in (item.get("keywords") or []) if str(k).strip() and len(str(k).strip()) >= 2 and not is_noise_term(str(k).strip())][:4]
+        if not kws:
+            kws = [w for w in re.findall(r"[가-힣A-Za-z0-9]{2,10}", title) if not is_noise_term(w)][:4]
+        curated.append({
+            "id": f"lt-ai-{pos}",
+            "category": cat,
+            "tag": orig.get("tag") or "AI 선별",
+            "title": title,
+            "summary": summary,
+            "keywords": kws,
+            "suggestedSlot": slot,
+            "sourceLabel": orig.get("source") or "뉴스",
+            "url": orig.get("url") or "",
+            "updatedDate": now_dt.strftime("%Y-%m-%d"),
+        })
+        if len(curated) >= 6:
+            break
+    return curated
 
 
 def build_live_timeliness_cards(now_dt, full_episodes, comp_recs=None):
-    """하드코딩 예시 없이 실시간 검색·뉴스·최근 화제 영상에서 요즘 핫한 이슈를 동적 수집"""
-    cards = []
-    seen_keys = set()
+    """구글 실검 대신 네이버 뉴스 생활·문화/과학 세부 탭 + BBC 코리아 + 교양 뉴스에서 잡지사 결 이슈만 엄선"""
+    candidates = []
+    seen_titles = set()
 
-    def push_card(cid, title, summary, keywords, url="", source_label="", tag="실시간 화제", cat_override=None):
-        norm = re.sub(r"[^가-힣a-z0-9]", "", (title or "").lower())[:18]
-        if not norm or norm in seen_keys:
+    def add_cand(beat, tag, item):
+        t = (item.get("title") or "").strip()
+        norm = re.sub(r"[^가-힣a-z0-9]", "", t.lower())[:20]
+        if not norm or norm in seen_titles:
             return
-        seen_keys.add(norm)
-        cat, slot = infer_timeliness_category_and_slot(f"{title} {summary} {' '.join(keywords)}")
-        if cat_override:
-            cat = cat_override
-        cards.append({
-            "id": cid,
-            "category": cat,
+        seen_titles.add(norm)
+        candidates.append({
+            "beat": beat,
             "tag": tag,
-            "title": title[:88],
-            "summary": summary[:140],
-            "keywords": [k for k in keywords if k and len(k) >= 2 and not is_noise_term(k)][:4],
-            "suggestedSlot": slot,
-            "sourceLabel": source_label or "실시간 탐색",
-            "url": url,
-            "updatedDate": now_dt.strftime("%Y-%m-%d"),
+            "title": t,
+            "summary": (item.get("summary") or "").strip(),
+            "url": (item.get("url") or "").strip(),
+            "source": (item.get("source") or beat).strip(),
         })
 
-    # 1) 온라인 실행(GitHub Actions): Google Trends KR + Google News KR 실시간 동적 수집
+    # 1) 온라인 실행(GitHub Actions): 네이버 생활/문화(103) 세부 탭 + 과학 일반(105/228) + BBC 코리아 + Google 교양 뉴스
     if API_KEY:
-        for idx_t, gt in enumerate(fetch_google_trends_kr_rich(limit=8)):
-            title = f"{gt['keyword']} · {gt['newsTitle']}" if gt["newsTitle"] else gt["keyword"]
-            traf_s = f" ({gt['traffic']})" if gt["traffic"] else ""
-            summary = f"실시간 검색 급상승{traf_s} · {gt['source']} 보도 기준 잡지사 관점 검토"
-            kws = [gt["keyword"]] + [w for w in re.findall(r"[가-힣A-Za-z0-9]{2,10}", gt["newsTitle"]) if not is_noise_term(w)][:3]
-            push_card(f"lt-gt-{idx_t}", title, summary, kws, url=gt["url"], source_label=gt["source"], tag=f"급상승 {gt['traffic']}".strip())
-
-        news_beats = [
-            ("트렌드·문화", "요즘 유행 OR 품절 대란 OR SNS 화제"),
-            ("과학·우주", "과학계 발견 OR 우주 탐사 OR 신기술 화제"),
-            ("기후·자연", "이상기후 OR 기상 이변 OR 생태계 화제"),
-            ("세계·역사", "국제 이슈 OR 세계사 OR 고고학 발굴"),
+        naver_beats = [
+            ("103", "242", "역사·문화재", "학술/문화재", "네이버 문화재", 5),
+            ("103", "243", "책·인문", "책", "네이버 책", 4),
+            ("105", "228", "과학·우주", "과학 일반", "네이버 과학", 5),
+            ("103", "238", "트렌드·문화", "음식/맛집", "네이버 식문화", 4),
+            ("103", "241", "과학·자연", "건강정보", "네이버 건강", 4),
+            ("103", "245", "트렌드·문화", "생활문화", "네이버 생활문화", 4),
         ]
-        for b_idx, (b_cat, q) in enumerate(news_beats):
-            for n_idx, n in enumerate(fetch_google_news_rss(q, limit=2)):
-                if ECONOMY_POLITICS_RE.search(n["title"]):
-                    continue
-                kws = [w for w in re.findall(r"[가-힣A-Za-z0-9]{2,10}", n["title"]) if not is_noise_term(w)][:4]
-                push_card(
-                    f"lt-news-{b_idx}-{n_idx}",
-                    n["title"],
-                    f"{n['source']} 최신 보도 · 역사·과학·문화 앵글로 확장 검토",
-                    kws,
-                    url=n["url"],
-                    source_label=n["source"],
-                    tag="실시간 뉴스",
-                    cat_override=b_cat,
-                )
+        naver_total = 0
+        for sid1, sid2, beat, lbl, tag, lim in naver_beats:
+            rows = fetch_naver_news_section(sid1, sid2, label=lbl, limit=lim)
+            naver_total += len(rows)
+            for r in rows:
+                add_cand(beat, tag, r)
+        # 세부 탭이 비어 있으면 네이버 생활/문화 103 메인 헤드라인 폴백
+        if naver_total < 4:
+            for r in fetch_naver_news_section("103", None, label="생활/문화", limit=8):
+                add_cand("트렌드·문화", "네이버 생활문화", r)
 
-    # 2) 오프라인(--rebuild-only) 또는 수집 카드가 6개 미만일 때: 최근 14일 유튜브 화제 교양 영상에서 동적 보강
+        for r in fetch_bbc_korea_rss(limit=6):
+            add_cand("세계·지정학", "BBC 코리아", r)
+
+        gnews_beats = [
+            ("과학·우주", "과학계 발견 OR 우주 탐사 OR 천문 연구"),
+            ("역사·문화재", "고고학 발굴 OR 문화재 복원 OR 역사 사료"),
+            ("트렌드·문화", "식문화 트렌드 OR 디저트 열풍 OR 인문학 화제"),
+        ]
+        for beat, q in gnews_beats:
+            for r in fetch_google_news_rss(q, limit=3):
+                add_cand(beat, "교양 뉴스", r)
+
+        log(f"  - 시의성 교양 후보 수집: 총 {len(candidates)}건 (네이버 {naver_total}건 포함)")
+
+    cards = []
+    # 2) Gemini 1차 편집장 선별 (잡지사 결에 딱 맞는 6건)
+    if candidates and GEMINI_API_KEY:
+        try:
+            cards = curate_timeliness_with_gemini(candidates, now_dt)
+            if cards:
+                log(f"  - Gemini 잡지사 결 시의성 선별 완료: {len(cards)}건")
+        except Exception as e:
+            log(f"⚠️ 시의성 AI 선별 실패(규칙 기반으로 대체): {e}")
+
+    # 3) 규칙 기반 균형 선별 폴백 (Gemini 미설정 또는 선별 부족 시)
+    if len(cards) < 6 and candidates:
+        used_urls = {c.get("url") for c in cards if c.get("url")}
+        used_norms = {re.sub(r"[^가-힣a-z0-9]", "", (c.get("title") or "").lower())[:18] for c in cards}
+        beat_counts = {}
+        for c in cards:
+            beat_counts[c["category"]] = beat_counts.get(c["category"], 0) + 1
+        for idx_c, cand in enumerate(candidates):
+            if len(cards) >= 6:
+                break
+            norm = re.sub(r"[^가-힣a-z0-9]", "", cand["title"].lower())[:18]
+            if (cand["url"] and cand["url"] in used_urls) or norm in used_norms:
+                continue
+            cat, slot = infer_timeliness_category_and_slot(f"{cand['title']} {cand['summary']}")
+            if cand["beat"] and cat == "생활·교양":
+                cat = cand["beat"]
+            if beat_counts.get(cat, 0) >= 2 and len(candidates) > 10:
+                continue
+            beat_counts[cat] = beat_counts.get(cat, 0) + 1
+            used_norms.add(norm)
+            if cand["url"]:
+                used_urls.add(cand["url"])
+            kws = [w for w in re.findall(r"[가-힣A-Za-z0-9]{2,10}", cand["title"]) if not is_noise_term(w)][:4]
+            cards.append({
+                "id": f"lt-cur-{idx_c}",
+                "category": cat,
+                "tag": cand["tag"],
+                "title": cand["title"][:88],
+                "summary": (cand["summary"] or f"{cand['source']} 최신 보도 · 역사·과학·문화 앵글 확장 검토")[:140],
+                "keywords": kws,
+                "suggestedSlot": slot,
+                "sourceLabel": cand["source"],
+                "url": cand["url"],
+                "updatedDate": now_dt.strftime("%Y-%m-%d"),
+            })
+
+    # 4) 오프라인(--rebuild-only) 또는 수집 카드가 6개 미만일 때: 최근 14일 유튜브 화제 교양 영상에서 보강
     if len(cards) < 6 and comp_recs:
         d_14 = (now_dt - timedelta(days=14)).strftime("%Y-%m-%d")
         recent_hot = sorted(
@@ -1523,23 +1734,27 @@ def build_live_timeliness_cards(now_dt, full_episodes, comp_recs=None):
         for idx_r, r in enumerate(recent_hot):
             if len(cards) >= 6:
                 break
-            ct = (r.get("canonicalTopics") or [""])[0]
+            ct = (r.get("canonicalTopics") or [r.get("primaryTopic") or ""])[0]
             if not ct or ct in seen_topic or ct in SHALLOW_OR_FINANCE_TOPICS:
                 continue
             seen_topic.add(ct)
             vc_txt = format_compact_num(r.get("viewCount") or 0)
             br_val = float(r.get("breakoutRatio") or 1.0)
-            push_card(
-                f"lt-vid-{idx_r}",
-                f"{ct} · {r['title'][:52]}",
-                f"{r['channelName']} ({r['publishedDate']} · 조회 {vc_txt}{f' · 평소 {br_val:.1f}배' if br_val >= 1.5 else ''})",
-                [ct] + list(r.get("hashtags") or [])[:3],
-                url=f"https://www.youtube.com/watch?v={r['videoId']}",
-                source_label=r["channelName"],
-                tag="유튜브 화제",
-            )
+            cat, slot = infer_timeliness_category_and_slot(f"{ct} {r['title']}")
+            cards.append({
+                "id": f"lt-vid-{idx_r}",
+                "category": cat,
+                "tag": "유튜브 화제",
+                "title": f"{ct} · {r['title'][:52]}",
+                "summary": f"{r['channelName']} ({r['publishedDate']} · 조회 {vc_txt}{f' · 평소 {br_val:.1f}배' if br_val >= 1.5 else ''})",
+                "keywords": [ct] + [k for k in (r.get("hashtags") or []) if k and not is_noise_term(k)][:3],
+                "suggestedSlot": slot,
+                "sourceLabel": r["channelName"],
+                "url": f"https://www.youtube.com/watch?v={r['videoId']}",
+                "updatedDate": now_dt.strftime("%Y-%m-%d"),
+            })
 
-    cards = cards[:9]
+    cards = cards[:6]
     for card in cards:
         hits = []
         for ep in full_episodes:
@@ -1558,6 +1773,358 @@ def build_live_timeliness_cards(now_dt, full_episodes, comp_recs=None):
         card["relatedOwnEpisodes"] = hits
     return cards
 
+
+# =========================================================================
+# KYOBO BOOKSTORE BESTSELLERS (잡지사 결 교양 도서 · 주제 발굴 & 저자 섭외)
+# =========================================================================
+KYOBO_SKIP_BOOK_RE = re.compile(
+    r"(토익|TOEIC|토플|TOEFL|텝스|TEPS|JLPT|HSK|수능|기출문제|기출|자격증|한국사능력검정|운전면허|공무원|"
+    r"공인중개사|회계사|세무사|기사\s*필기|실기|모의고사|어휘|영단어|문법|독해|문제집|워크북|편입|"
+    r"주식\s*투자|차트\s*분석|ETF|코인|가상자산|부동산\s*경매|재테크|청약|분양|부자\s*되는|월급쟁이|"
+    r"만화|코믹스|웹툰|어린이|초등|중학|고등|학습만화|스티커북|컬러링|필사\s*노트|필사집|다이어리|"
+    r"타로|사주|관상|명리|운세|장편소설|추리소설|연애|라이트노벨|시집|에세이\s*집|하루\s*한\s*장)",
+    re.IGNORECASE,
+)
+
+
+def _clean_book_author(raw_author):
+    s = _clean_html_text(raw_author)
+    s = re.sub(r"\s*(지음|글|저자|저|원작|엮음|편저|감수|그림|옮김|역)\b.*$", "", s).strip()
+    s = re.sub(r"\s*[,/|·]\s*$", "", s).strip()
+    return s[:40]
+
+
+def _extract_primary_author_name(author_str):
+    cleaned = _clean_book_author(author_str)
+    first = re.split(r"[,/|·]", cleaned)[0].strip()
+    first = re.sub(r"\([^)]*\)", "", first).strip()
+    return first
+
+
+def _is_likely_korean_author(name):
+    return bool(re.match(r"^[가-힣]{2,4}$", name or ""))
+
+
+def _infer_book_topic_and_slot(title, cat_label, author_name, is_kr):
+    clean_t = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", str(title or "")).strip()
+    core = re.split(r"[:：\-·|]", clean_t)[0].strip() or clean_t
+    core = core[:24].strip()
+    _, inferred_slot = infer_timeliness_category_and_slot(f"{title} {cat_label}")
+    if cat_label == "역사·문화":
+        slot = "화 박광일 · 월 썬킴"
+    elif cat_label == "과학":
+        slot = "수 곽재식 · 격주 목 지웅배"
+    elif cat_label == "인문":
+        slot = "금 초대 · 저자 섭외" if is_kr else "금 초대 · 인문 특집"
+    else:
+        slot = inferred_slot
+    return core, slot
+
+
+def _fetch_kyobo_api_category(clst_code, cat_label, per=14):
+    """교보문고 온라인 주간 베스트셀러 JSON API (Tier 1)"""
+    url = (
+        f"https://store.kyobobook.co.kr/api/gw/best/best-seller/online"
+        f"?page=1&per={per}&period=002&bsslBksClstCode={urllib.parse.quote(clst_code)}&dsplGbCode=001"
+    )
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            "Accept": "application/json, text/plain, */*",
+            "Accept-Language": "ko-KR,ko;q=0.9",
+            "Referer": "https://store.kyobobook.co.kr/bestseller/online/weekly",
+            "Origin": "https://store.kyobobook.co.kr",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=8) as res:
+            data = json.loads(res.read().decode("utf-8", "ignore"))
+        rows = ((data.get("data") or {}).get("bestSeller")) or []
+        out = []
+        for row in rows:
+            title = _clean_html_text(row.get("cmdtName") or "")
+            if not title or KYOBO_SKIP_BOOK_RE.search(title):
+                continue
+            author = _clean_book_author(row.get("chrcName") or "")
+            publisher = _clean_html_text(row.get("pbcmName") or "")
+            rank = int(row.get("prstRnkn") or (len(out) + 1))
+            sale_id = str(row.get("saleCmdtId") or "").strip()
+            cmdt_code = str(row.get("cmdtCode") or "").strip()
+            inbn_desc = _clean_html_text(row.get("inbnDesc") or row.get("cmdtDesc") or "")
+            if inbn_desc and KYOBO_SKIP_BOOK_RE.search(inbn_desc):
+                continue
+            book_url = (
+                f"https://product.kyobobook.co.kr/detail/{sale_id}"
+                if sale_id
+                else f"https://search.kyobobook.co.kr/search?keyword={urllib.parse.quote(title)}"
+            )
+            cover_url = f"https://contents.kyobobook.co.kr/sih/fit-in/200x0/pdt/{cmdt_code}.jpg" if cmdt_code else ""
+            out.append({
+                "category": cat_label,
+                "rank": rank,
+                "title": title[:72],
+                "author": author,
+                "publisher": publisher[:30],
+                "summary": inbn_desc[:110],
+                "url": book_url,
+                "coverUrl": cover_url,
+                "pubDate": str(row.get("rlseDate") or "")[:10],
+            })
+        return out
+    except Exception:
+        return []
+
+
+def _curate_kyobo_with_gemini(raw_books, now_dt):
+    """교보문고 수집 도서 중 잡지사 결(역사·과학·인문·예술·교양)에 맞는 16권만 추리고 방송 주제·앵글 생성"""
+    if not GEMINI_API_KEY or len(raw_books) < 4:
+        return []
+    compact = [
+        {
+            "idx": i,
+            "category": b.get("category") or "",
+            "rank": b.get("rank") or (i + 1),
+            "title": b.get("title") or "",
+            "author": b.get("author") or "",
+            "publisher": b.get("publisher") or "",
+            "summary": (b.get("summary") or "")[:90],
+        }
+        for i, b in enumerate(raw_books[:36])
+    ]
+    sys_prompt = """당신은 CBS 라디오·유튜브 교양 프로그램 〈이강민의 잡지사〉 기획 PD입니다.
+고정 편성: 월 썬킴(세계사) · 화 박광일(한국사) · 수 곽재식(과학) · 격주 목 지웅배(우주) · 금/격주 목 초대 게스트(인문·의학·식문화·예술).
+
+아래 교보문고 베스트셀러 후보에서 **잡지사 방송 주제나 저자 섭외로 쓰기 좋은 교양서 최대 16권**을 선별해 JSON 배열만 출력하세요.
+[절대 제외]
+- 소설, 시집, 가벼운 힐링·연애 에세이, 자기계발·성공학, 수험서·자격증·어학, 주식/부동산 재테크, 사주·타로, 필사책, 어린이 학습만화
+[선별 & 가공 규칙]
+- 역사·문화 / 과학 / 인문 / 예술·교양이 골고루 들어가게 선별
+- 각 책마다 잡지사에서 바로 다룰 수 있는 구체적인 **방송 주제명(jabjisaTopic)**과 **흥미로운 1줄 질문 앵글(broadcastAngle)**을 제안
+[JSON 형식]
+[
+  {
+    "idx": 원본 idx 정수,
+    "category": "역사·문화" | "과학" | "인문" | "예술·교양",
+    "jabjisaTopic": "잡지사 방송 주제 키워드 (예: 고대 로마 식문화, 양자역학과 시간)",
+    "broadcastAngle": "40분 토크로 풀 만한 흥미로운 질문/앵글 1문장 (75자 이내)",
+    "suggestedSlot": "예: 금 초대 (저자 섭외) / 화 박광일 / 수 곽재식 / 월 썬킴 / 격주 목 지웅배",
+    "keywords": ["검색키워드1", "검색키워드2", "검색키워드3"]
+  }
+]
+JSON 배열 외 다른 문장은 출력하지 마세요."""
+    raw = call_gemini_server(sys_prompt, {"today": now_dt.strftime("%Y-%m-%d"), "books": compact}, use_search=False)
+    parsed = _extract_json_payload(raw)
+    if not isinstance(parsed, list):
+        return []
+    out = []
+    used = set()
+    for item in parsed:
+        if not isinstance(item, dict):
+            continue
+        idx = item.get("idx")
+        if not isinstance(idx, int) or idx < 0 or idx >= len(raw_books) or idx in used:
+            continue
+        used.add(idx)
+        orig = raw_books[idx]
+        cat = str(item.get("category") or orig.get("category") or "인문").strip()
+        if cat not in ("역사·문화", "과학", "인문", "예술·교양"):
+            cat = orig.get("category") or "인문"
+        out.append({
+            **orig,
+            "category": cat,
+            "jabjisaTopic": _clean_html_text(item.get("jabjisaTopic") or "")[:32],
+            "broadcastAngle": _clean_html_text(item.get("broadcastAngle") or orig.get("summary") or "")[:120],
+            "suggestedSlot": _clean_html_text(item.get("suggestedSlot") or "")[:28],
+            "keywords": [str(k).strip() for k in (item.get("keywords") or []) if str(k).strip() and len(str(k).strip()) >= 2][:4],
+        })
+        if len(out) >= 16:
+            break
+    return out
+
+
+def _fetch_kyobo_via_gemini_search(now_dt):
+    """교보문고 API가 해외 GitHub Actions IP에서 차단될 때 Gemini 웹 검색으로 잡지사 결 교보문고 베스트셀러 수집 (Tier 2)"""
+    if not GEMINI_API_KEY:
+        return []
+    sys_prompt = f"""오늘({now_dt.strftime('%Y-%m-%d')}) 기준 한국 교보문고 온라인 주간 베스트셀러 중 CBS 교양 토크 프로그램 〈이강민의 잡지사〉 결(역사·과학·인문·예술·식문화·의학·지정학)에 딱 맞는 실제 도서 16권을 Google 검색으로 확인해 JSON 배열만 출력하세요.
+[구성 & 제외]
+- "역사·문화" 4권, "과학" 4권, "인문" 4권, "예술·교양" 4권
+- 소설, 시집, 가벼운 에세이, 자기계발, 수험서, 자격증, 학습만화, 주식/부동산 재테크 책은 절대 제외
+- 반드시 실제로 교보문고에서 판매 중인 책만 정확히 적으세요 (없는 책 지어내기 금지).
+[JSON 형식]
+[
+  {{
+    "category": "역사·문화" | "과학" | "인문" | "예술·교양",
+    "rank": 1,
+    "title": "정확한 도서명",
+    "author": "저자명 (한국 저자는 실명)",
+    "publisher": "출판사",
+    "jabjisaTopic": "잡지사 방송 주제 키워드 (예: 고려사, 양자컴퓨터, 로마 건축)",
+    "broadcastAngle": "잡지사 방송에서 풀면 좋은 질문/앵글 1문장 (75자 이내)",
+    "suggestedSlot": "예: 금 초대 (저자 섭외) / 화 박광일 / 수 곽재식 / 월 썬킴 / 격주 목 지웅배",
+    "keywords": ["핵심키워드1", "핵심키워드2", "핵심키워드3"]
+  }}
+]
+JSON 배열 외 다른 설명 문장은 출력하지 마세요."""
+    raw = call_gemini_server(sys_prompt, {"task": "교보문고 주간 베스트셀러 잡지사 결 교양서 16권 검색", "date": now_dt.strftime("%Y-%m-%d")}, use_search=True)
+    parsed = _extract_json_payload(raw)
+    if not isinstance(parsed, list):
+        return []
+    out = []
+    for row in parsed:
+        if not isinstance(row, dict):
+            continue
+        title = _clean_html_text(row.get("title") or "")
+        if not title or len(title) < 2 or KYOBO_SKIP_BOOK_RE.search(title):
+            continue
+        cat = str(row.get("category") or "인문").strip()
+        if cat not in ("역사·문화", "과학", "인문", "예술·교양"):
+            cat = "인문"
+        angle = _clean_html_text(row.get("broadcastAngle") or row.get("summary") or "")[:120]
+        out.append({
+            "category": cat,
+            "rank": int(row.get("rank") or 1),
+            "title": title[:72],
+            "author": _clean_book_author(row.get("author") or ""),
+            "publisher": _clean_html_text(row.get("publisher") or "")[:30],
+            "summary": angle,
+            "jabjisaTopic": _clean_html_text(row.get("jabjisaTopic") or "")[:32],
+            "broadcastAngle": angle,
+            "suggestedSlot": _clean_html_text(row.get("suggestedSlot") or "")[:28],
+            "keywords": [str(k).strip() for k in (row.get("keywords") or []) if str(k).strip() and len(str(k).strip()) >= 2][:4],
+            "url": f"https://search.kyobobook.co.kr/search?keyword={urllib.parse.quote(title)}",
+            "coverUrl": "",
+            "pubDate": "",
+        })
+    return out[:20]
+
+
+def fetch_kyobo_bestsellers(now_dt, known_own_guests, full_episodes, prev_kyobo=None):
+    """교보문고 주간 베스트셀러(잡지사 결: 역사·문화, 과학, 인문, 예술·교양) 수집 + 주제/앵글 가공 + 기출연 대조"""
+    prev_obj = prev_kyobo if isinstance(prev_kyobo, dict) else {}
+    prev_books = prev_obj.get("books") if isinstance(prev_obj.get("books"), list) else []
+    prev_at = prev_obj.get("updatedAt") or ""
+
+    if (not API_KEY) or (prev_books and _hours_since(prev_at, now_dt) < 12.0):
+        books = prev_books
+        source_used = prev_obj.get("source") or "교보문고 주간 베스트"
+        updated_at = prev_at
+    else:
+        raw_books = []
+        source_used = "교보문고 온라인 주간 베스트"
+        cat_specs = [
+            ("E", "역사·문화", 9),
+            ("N", "과학", 9),
+            ("C", "인문", 9),
+            ("J", "예술·교양", 7),
+        ]
+        for code, lbl, lim in cat_specs:
+            got = _fetch_kyobo_api_category(code, lbl, per=14)
+            raw_books.extend(got[:lim])
+
+        if len(raw_books) >= 6:
+            curated = _curate_kyobo_with_gemini(raw_books, now_dt) if GEMINI_API_KEY else []
+            books = curated if len(curated) >= 6 else raw_books[:18]
+            if curated:
+                source_used = "교보문고 주간 베스트 · 잡지사 결 AI 선별"
+        elif GEMINI_API_KEY:
+            log("  - 교보문고 직접 API 응답 없음 → Gemini 웹 검색으로 잡지사 결 베스트셀러 수집")
+            books = _fetch_kyobo_via_gemini_search(now_dt)
+            if books:
+                source_used = "교보문고 주간 베스트 (잡지사 결 선별)"
+        else:
+            books = raw_books
+
+        if books:
+            updated_at = now_dt.isoformat()
+            log(f"  - 교보문고 잡지사 결 베스트셀러 수집 완료: {len(books)}권 ({source_used})")
+        else:
+            books = prev_books
+            source_used = prev_obj.get("source") or "교보문고 주간 베스트"
+            updated_at = prev_at
+
+    own_guest_set = set(known_own_guests or [])
+    enriched = []
+    seen_title_cat = set()
+    for b in books:
+        key = (b.get("category") or "", re.sub(r"\s+", "", (b.get("title") or "").lower()))
+        if not key[1] or key in seen_title_cat:
+            continue
+        seen_title_cat.add(key)
+        author_clean = _clean_book_author(b.get("author") or "")
+        primary_author = _extract_primary_author_name(author_clean)
+        is_own = bool(primary_author and primary_author in own_guest_set)
+        is_kr = _is_likely_korean_author(primary_author)
+
+        fallback_topic, fallback_slot = _infer_book_topic_and_slot(b.get("title"), b.get("category"), primary_author, is_kr)
+        j_topic = (b.get("jabjisaTopic") or "").strip() or fallback_topic
+        j_angle = (b.get("broadcastAngle") or b.get("summary") or "").strip()
+        j_slot = (b.get("suggestedSlot") or "").strip() or fallback_slot
+        kws = [str(k).strip() for k in (b.get("keywords") or []) if str(k).strip() and len(str(k).strip()) >= 2]
+        if not kws:
+            kws = [w for w in re.findall(r"[가-힣A-Za-z0-9]{2,10}", f"{j_topic} {b.get('title') or ''}") if not is_noise_term(w)][:3]
+
+        rel_eps = []
+        seen_vids = set()
+        if primary_author and len(primary_author) >= 2:
+            for ep in (full_episodes or []):
+                if primary_author in (ep.get("guest") or ""):
+                    vid = ep.get("video_id") or ""
+                    if vid and vid not in seen_vids:
+                        seen_vids.add(vid)
+                        rel_eps.append({
+                            "videoId": vid,
+                            "episodeNo": ep.get("episode_no"),
+                            "broadcastDate": ep.get("broadcast_date") or "",
+                            "guest": ep.get("guest") or "",
+                            "topic": ep.get("topic") or "",
+                            "title": ep.get("title") or "",
+                            "matchType": "저자 출연",
+                        })
+                        if len(rel_eps) >= 2:
+                            break
+            if rel_eps:
+                is_own = True
+
+        if len(rel_eps) < 2 and kws:
+            for ep in (full_episodes or []):
+                hay = f"{ep.get('topic') or ''} {ep.get('title') or ''} {' '.join(ep.get('keywords') or [])}"
+                if any(match_keyword_boundary(kw, hay) for kw in kws if len(kw) >= 2 and kw.lower() not in BROAD_CATEGORY_TERMS):
+                    vid = ep.get("video_id") or ""
+                    if vid and vid not in seen_vids:
+                        seen_vids.add(vid)
+                        rel_eps.append({
+                            "videoId": vid,
+                            "episodeNo": ep.get("episode_no"),
+                            "broadcastDate": ep.get("broadcast_date") or "",
+                            "guest": ep.get("guest") or "",
+                            "topic": ep.get("topic") or "",
+                            "title": ep.get("title") or "",
+                            "matchType": "유사 주제",
+                        })
+                        if len(rel_eps) >= 2:
+                            break
+
+        guest_status = "기출연 저자" if is_own else ("미출연 · 섭외후보" if is_kr else "해외 저자 · 도서기획")
+        enriched.append({
+            **b,
+            "author": author_clean,
+            "primaryAuthor": primary_author,
+            "isOwnGuest": is_own,
+            "guestStatus": guest_status,
+            "jabjisaTopic": j_topic,
+            "broadcastAngle": j_angle,
+            "suggestedSlot": j_slot,
+            "keywords": kws[:4],
+            "relatedOwnEpisodes": rel_eps,
+        })
+
+    return {
+        "updatedAt": updated_at,
+        "source": source_used,
+        "books": enriched[:20],
+    }
 
 def fetch_meeting_notes_text():
     """ai_config.json에 등록된 구글 독스 회의록이 공개(링크 공유)되어 있으면 텍스트 자동 수집"""
@@ -1778,6 +2345,7 @@ def build_analytics(
     prev_topic_ranks=None,
     last_discovery_at="",
     last_backfill_date="",
+    prev_kyobo_bestsellers=None,
 ):
     d_daily = (now_dt - timedelta(days=2)).strftime("%Y-%m-%d")
     d_week = (now_dt - timedelta(days=7)).strftime("%Y-%m-%d")
@@ -2276,6 +2844,12 @@ def build_analytics(
     realtime_trends_top5 = realtime_by_period["surge"] or realtime_by_period["weekly"]
 
     live_timeliness = build_live_timeliness_cards(now_dt, full_episodes, comp_recs=comp_deep)
+    kyobo_bestsellers = fetch_kyobo_bestsellers(
+        now_dt,
+        known_own_guests=sorted(own_guests_set),
+        full_episodes=full_episodes,
+        prev_kyobo=prev_kyobo_bestsellers,
+    )
     _mn_url, _mn_text = fetch_meeting_notes_text() if API_KEY else ('', '')
 
     upcoming_events = get_upcoming_calendar_events(now_dt, min_days_ahead=7, max_days_ahead=56)
@@ -2488,6 +3062,7 @@ def build_analytics(
         "viewerQuestions": viewer_questions[:36],
         "upcomingEvents": upcoming_events,
         "liveTimeliness": live_timeliness,
+        "kyoboBestsellers": kyobo_bestsellers,
         "meetingNotesSync": {"url": _mn_url, "text": _mn_text[:8000], "syncedAt": now_iso if _mn_text else ""},
         "hypePicks": (hype_picks or [{
             "videoId": r["videoId"],
@@ -2724,7 +3299,7 @@ def discover_server_gemini_models():
     return fallback
 
 
-def call_gemini_server(system_prompt, payload_obj):
+def call_gemini_server(system_prompt, payload_obj, use_search=True):
     if not GEMINI_API_KEY:
         return ""
     base_payload = {
@@ -2733,7 +3308,7 @@ def call_gemini_server(system_prompt, payload_obj):
     }
     models = discover_server_gemini_models()
     for model_name in models:
-        for grounded in (True, False):
+        for grounded in ((True, False) if use_search else (False,)):
             req_obj = {**base_payload, "tools": [{"google_search": {}}]} if grounded else base_payload
             body = json.dumps(req_obj).encode("utf-8")
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(GEMINI_API_KEY)}"
@@ -2929,6 +3504,7 @@ def main():
     prev_hype = []
     prev_topic_ranks = {}
     prev_ai_briefings = {}
+    prev_kyobo_bestsellers = {}
     last_discovery_at = ""
     last_backfill_date = ""
 
@@ -2945,6 +3521,7 @@ def main():
                     prev_hype = prev.get("hypePicks") or []
                     prev_topic_ranks = ((prev.get("trends") or {}).get("topicRanksMap")) or {}
                     prev_ai_briefings = prev.get("aiBriefings") if isinstance(prev.get("aiBriefings"), dict) else {}
+                    prev_kyobo_bestsellers = prev.get("kyoboBestsellers") if isinstance(prev.get("kyoboBestsellers"), dict) else {}
                     last_discovery_at = prev.get("lastDiscoveryAt") or ""
                     last_backfill_date = prev.get("lastBackfillDate") or ""
         except Exception:
@@ -3098,6 +3675,7 @@ def main():
             prev_topic_ranks=prev_topic_ranks,
             last_discovery_at=last_discovery_at,
             last_backfill_date=last_backfill_date,
+            prev_kyobo_bestsellers=prev_kyobo_bestsellers,
         )
     )
 
