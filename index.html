@@ -264,17 +264,18 @@
         </button>
       </div>
 
-      <!-- 🇸🇪 오늘의 스웨덴 뉴스 (제목 + 링크 1건) -->
-      <div id="briefingSwedenStrip" class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#006AA7]/10 dark:bg-[#006AA7]/25 border border-[#006AA7]/20 text-[#005082] dark:text-[#7CC4FA] text-[11px] font-extrabold shrink-0">
-            <span>🇸🇪</span><span>오늘의 스웨덴</span>
-          </span>
-          <a id="swedenNewsLink" href="https://www.svt.se/nyheter" target="_blank" rel="noopener noreferrer" class="text-[13.5px] font-bold text-slate-900 dark:text-white hover:text-teal-700 dark:hover:text-teal-300 hover:underline truncate">
-            스웨덴 최신 교양 기사 수집 대기 중 (Actions 싱크 시 자동 업데이트)
-          </a>
+      <!-- 🇸🇪 오늘의 스웨덴 뉴스 (컴팩트 5건 리스트 · 썸네일 없음) -->
+      <div id="briefingSwedenStrip" class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl px-4 py-3 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#006AA7]/10 dark:bg-[#006AA7]/25 border border-[#006AA7]/20 text-[#005082] dark:text-[#7CC4FA] text-[11px] font-extrabold">
+              <span>🇸🇪</span><span>오늘의 스웨덴</span>
+            </span>
+            <span id="swedenNewsCount" class="text-[11px] font-mono text-slate-400"></span>
+          </div>
+          <a href="https://www.svt.se/nyheter" target="_blank" rel="noopener noreferrer" class="text-[11px] font-mono text-slate-400 hover:text-teal-600 dark:hover:text-teal-400 transition">SVT Nyheter ↗</a>
         </div>
-        <span id="swedenNewsSource" class="text-[11px] font-mono text-slate-400 shrink-0 hidden sm:inline"></span>
+        <ul id="swedenNewsList" class="divide-y divide-slate-100 dark:divide-slate-800/70"></ul>
       </div>
 
       <!-- Live Timeliness Radar (Community · Dessert · Weather · World) -->
@@ -632,11 +633,8 @@
       <div id="radioClosingSection" class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">🎙️ 라디오 클로징 멘트 · 확정 주제 짤막 정보</h2>
-              <span class="px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 text-[10.5px] font-bold">라디오 전용 · 유튜브 미송출</span>
-            </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">이미 녹화가 끝난 회차는 자동 제외하고, 앞으로 녹화할 확정 주제의 이강민 편집장 클로징 짤막 정보만 보여줍니다.</p>
+            <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">🎙️ 라디오 클로징 멘트 · 확정 주제 짤막 정보</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">앞으로 녹화할 확정 주제의 클로징 멘트와 팩트체크 출처를 정리했습니다.</p>
           </div>
           <span id="radioClosingCount" class="text-[11px] font-mono text-slate-400"></span>
         </div>
@@ -1235,10 +1233,14 @@
           <p class="text-[10.5px] text-slate-400 mt-1">저장 후 [팀 전체 반영]을 누르면 상단 [📝 회의록 연동] 탭이 모든 팀원에게 연결됩니다.</p>
         </div>
 
-        <div>
-          <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1">구글 독스 양방향 수정 웹훅 URL (Apps Script · 선택)</label>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label class="font-semibold text-slate-700 dark:text-slate-200">구글 독스 양방향 수정 웹훅 URL (Apps Script · 선택)</label>
+            <button type="button" onclick="testDocWebhookConnection()" class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-semibold transition shrink-0">웹훅 테스트</button>
+          </div>
           <input type="url" id="docWebhookUrlInput" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-teal-600 font-mono text-[11px]" />
-          <p class="text-[10.5px] text-slate-400 mt-1">등록 후 [팀 전체 반영]을 누르면 회의록 탭에서 주제 × 삭제 · 기사 추가 시 실제 구글 독스에도 자동 반영됩니다.</p>
+          <p class="text-[10.5px] text-slate-400">등록 후 [팀 전체 반영]을 누르면 회의록 탭에서 주제 × 삭제 · 기사 추가 시 실제 구글 독스에도 자동 반영됩니다.</p>
+          <div id="docWebhookTestResult" class="hidden p-2 rounded-lg text-[11px] leading-relaxed"></div>
         </div>
 
         <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
@@ -1885,21 +1887,26 @@
         }
       }
 
-      // 🇸🇪 오늘의 스웨덴 뉴스 (제목 + 링크)
+      // 🇸🇪 오늘의 스웨덴 뉴스 (컴팩트 5건 리스트)
       const sw = analyticsData?.swedenNews || {};
-      const swLink = document.getElementById('swedenNewsLink');
-      const swSrc = document.getElementById('swedenNewsSource');
-      if (swLink) {
-        if (sw.title && sw.url) {
-          swLink.textContent = sw.title;
-          swLink.href = sw.url;
-          if (sw.originalTitle) swLink.title = `원제: ${sw.originalTitle}`;
-          if (swSrc) swSrc.textContent = sw.source || 'Sweden';
-        } else {
-          swLink.textContent = '스웨덴 최신 기사 수집 대기 중 (Actions 1회 실행 시 자동 업데이트)';
-          swLink.href = 'https://www.svt.se/nyheter';
-          if (swSrc) swSrc.textContent = 'SVT Nyheter ↗';
-        }
+      const swItems = (Array.isArray(sw.items) && sw.items.length)
+        ? sw.items.slice(0, 5)
+        : (sw.title && sw.url ? [{ title: sw.title, originalTitle: sw.originalTitle || '', url: sw.url, source: sw.source || 'Sweden' }] : []);
+      const swListEl = document.getElementById('swedenNewsList');
+      const swCntEl = document.getElementById('swedenNewsCount');
+      if (swCntEl) swCntEl.textContent = swItems.length ? `${swItems.length}건` : '';
+      if (swListEl) {
+        swListEl.innerHTML = swItems.length
+          ? swItems.map((it, i) => `
+              <li class="py-1.5 flex items-center justify-between gap-3 text-[12.5px]">
+                <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" ${it.originalTitle ? `title="원제: ${escapeHtml(it.originalTitle)}"` : ''} class="flex items-center gap-2 min-w-0 text-slate-800 dark:text-slate-100 hover:text-teal-700 dark:hover:text-teal-300 group">
+                  <span class="font-mono text-[10.5px] font-bold text-[#006AA7] dark:text-[#7CC4FA] shrink-0 w-3.5 text-center">${i + 1}</span>
+                  <span class="font-semibold truncate group-hover:underline">${escapeHtml(it.title)}</span>
+                </a>
+                <span class="text-[10.5px] font-mono text-slate-400 shrink-0 hidden sm:inline">${escapeHtml(it.source || 'Sweden')}</span>
+              </li>
+            `).join('')
+          : `<li class="py-1.5 text-xs text-slate-400">스웨덴 최신 기사 5건 수집 대기 중 (Actions 1회 실행 시 자동 업데이트)</li>`;
       }
 
       // Weekly Highlights (Recent 7 Days Viral Grid with guaranteed thumbnails)
@@ -5420,26 +5427,82 @@ ${owns.length ? owns.map(o => `- **${o.title}** (${formatShortDate(o.publishedDa
       const webhookUrl = getDocWebhookUrl();
       const proxyUrl = getAiProxyUrl();
       if (!webhookUrl) return { ok: false, skipped: true };
-      try {
-        if (proxyUrl) {
+
+      // 1순위: Cloudflare Worker(/doc-edit) 서버 중계 (CORS 없음 + 정확한 응답 확인)
+      if (proxyUrl) {
+        try {
           const res = await fetch(`${proxyUrl}/doc-edit`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ webhookUrl, action, ...payload })
           });
           const data = await res.json().catch(() => ({}));
-          if (res.ok && data?.ok) return data;
+          if (res.ok && data?.ok) return { ...data, ok: true, via: 'proxy' };
+          if (data?.needAuth) return { ok: false, needAuth: true, error: data.error };
+        } catch {
+          // Worker 미배포/네트워크 오류 시 아래 브라우저 직결 no-cors로 자동 폴백
         }
-        // Fallback: direct Apps Script Web App simple POST
-        const res2 = await fetch(webhookUrl, {
+      }
+
+      // 2순위: Google Apps Script 웹 앱 직결 POST (mode: 'no-cors'로 302 리다이렉트 CORS 차단 회피)
+      try {
+        await fetch(webhookUrl, {
           method: 'POST',
+          mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action, ...payload })
         });
-        const data2 = await res2.json().catch(() => ({ ok: res2.ok }));
-        return data2;
+        return { ok: true, opaque: true, via: 'direct' };
       } catch (e) {
-        return { ok: false, error: e?.message || '동기화 실패' };
+        return { ok: false, error: e?.message || '웹훅 전송 실패' };
+      }
+    }
+
+    async function testDocWebhookConnection() {
+      const resEl = document.getElementById('docWebhookTestResult');
+      const webhookUrl = normalizeProxyUrl(document.getElementById('docWebhookUrlInput')?.value || getDocWebhookUrl());
+      const proxyUrl = normalizeProxyUrl(document.getElementById('aiProxyUrlInput')?.value || getAiProxyUrl());
+      if (!resEl) return;
+      resEl.classList.remove('hidden');
+      if (!webhookUrl || !/^https:\/\/script\.google\.com\/macros\/s\//i.test(webhookUrl)) {
+        resEl.className = 'p-2 rounded-lg text-[11px] bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300';
+        resEl.textContent = '올바른 Apps Script 웹 앱 URL(https://script.google.com/macros/s/.../exec)을 입력해 주세요.';
+        return;
+      }
+      resEl.className = 'p-2 rounded-lg text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+      resEl.textContent = '구글 독스 수정 웹훅 연결 확인 중...';
+      if (proxyUrl) {
+        try {
+          const r = await fetch(`${proxyUrl}/doc-edit`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ webhookUrl, action: 'ping' })
+          });
+          const d = await r.json().catch(() => ({}));
+          if (d?.needAuth) {
+            resEl.className = 'p-2 rounded-lg text-[11px] bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300';
+            resEl.textContent = `권한 오류: ${d.error}`;
+            return;
+          }
+          if (r.status === 200 || (d && typeof d.error === 'string' && d.error.includes('지원하지 않는'))) {
+            resEl.className = 'p-2 rounded-lg text-[11px] bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-semibold';
+            resEl.textContent = '✓ Cloudflare 중계 + 구글 독스 Apps Script 웹훅 정상 연결 확인!';
+            return;
+          }
+        } catch {}
+      }
+      try {
+        await fetch(webhookUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'ping' })
+        });
+        resEl.className = 'p-2 rounded-lg text-[11px] bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-semibold';
+        resEl.textContent = '✓ 브라우저 직결 전송 성공! (Cloudflare Worker도 최신 코드로 업데이트하면 상세 응답까지 확인할 수 있습니다.)';
+      } catch (e) {
+        resEl.className = 'p-2 rounded-lg text-[11px] bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300';
+        resEl.textContent = `연결 실패: ${e?.message || 'URL을 다시 확인해 주세요.'}`;
       }
     }
 
@@ -5468,7 +5531,9 @@ ${owns.length ? owns.map(o => `- **${o.title}** (${formatShortDate(o.publishedDa
         if (getDocWebhookUrl()) {
           const r = await syncMeetingDocChange('delete', { topic: target.topic, rawLine: target.rawLine || '' });
           if (r && r.ok) {
-            showToast(`‘${target.topic}’ 주제를 구글 독스에서도 삭제했습니다.`);
+            showToast(r.opaque
+              ? `‘${target.topic}’ 삭제 요청을 구글 독스로 전송했습니다.`
+              : `‘${target.topic}’ 주제를 구글 독스에서도 삭제했습니다.`);
           } else {
             showToast(`화면에서 삭제 완료 · 구글 독스 반영 실패(${r?.error || '웹훅 확인'})`);
           }
@@ -6095,7 +6160,12 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
         guest: '박광일',
         topic: '벽란도',
         triviaTitle: '‘코리아(Korea)’를 세계에 알린 관문',
-        script: '오늘 박광일 선생님과 다녀온 고려의 국제항 벽란도는 사실 섬이 아니라 예성강 어귀의 포구였습니다. 당시 이곳을 드나들던 아라비아 상인들이 고려를 ‘꼬레아’라고 부르며 서방에 전한 것이 오늘날 영문 국호 ‘코리아(Korea)’의 뿌리가 됐죠. 천 년 전 세계와 통하던 열린 바다처럼, 내일도 시야가 트이는 이야기로 찾아뵙겠습니다. 지금까지 이강민의 잡지사였습니다.'
+        script: '오늘 박광일 선생님과 다녀온 고려의 국제항 벽란도는 사실 섬이 아니라 예성강 어귀의 나루(渡)였습니다. 당시 이곳까지 찾아온 아라비아 상인들이 고려를 ‘꼬레아’라고 부르며 서방에 전한 것이 오늘날 영문 국호 ‘코리아(Korea)’의 뿌리가 됐죠. 천 년 전 세계와 통하던 열린 바다처럼, 내일도 시야가 트이는 이야기로 찾아뵙겠습니다. 지금까지 이강민의 잡지사였습니다.',
+        sourceNote: '벽란도는 예성강 하구 국제무역항(나루)으로 아라비아(대식국) 상인 교류를 통해 고려가 서방에 알려짐',
+        sources: [
+          { label: '한국민족문화대백과사전 (벽란도)', url: 'https://encykorea.aks.ac.kr/Article/E0022829' },
+          { label: '조선일보 NIE 한국사', url: 'https://www.chosun.com/national/nie/2026/01/08/YYPWCTCVRJE3PMYERDEPVZU76U/' }
+        ]
       },
       {
         key: '2027-01-06|곽재식|꿈',
@@ -6104,8 +6174,13 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
         recordingTime: '14:00',
         guest: '곽재식',
         topic: '꿈',
-        triviaTitle: '꿈을 깬 뒤 5분이면 절반이 사라지는 이유',
-        script: '우리가 밤새 생생한 꿈을 꾸고도 눈을 뜬 지 5분만 지나면 절반 이상을 잊어버리는 건, 렘수면 동안 단기 기억을 장기 기억으로 옮기는 뇌의 회로가 잠시 쉬기 때문이라고 합니다. 그래서 재미있는 꿈을 기억하고 싶다면 일어나자마자 휴대폰 메모장에 키워드 하나만 적어두는 게 가장 확실하다네요. 오늘 밤은 기분 좋은 꿈 꾸시길 바랍니다. 지금까지 이강민의 잡지사였습니다.'
+        triviaTitle: '생생한 꿈이 깨자마자 잊히는 이유',
+        script: '우리가 밤새 생생한 꿈을 꾸고도 눈을 뜨자마자 금세 잊어버리는 건, 렘수면 동안 기억을 장기 저장으로 넘기는 해마와 대뇌 신피질의 연결이 약해져 있기 때문이라고 합니다. 그래서 재미있는 꿈을 남기고 싶다면 일어나자마자 휴대폰 메모장에 키워드 하나만 바로 적어두는 게 가장 확실하다네요. 오늘 밤은 기분 좋은 꿈 꾸시길 바랍니다. 지금까지 이강민의 잡지사였습니다.',
+        sourceNote: '렘수면 단계에서 해마-신피질 간 기억 저장 연결이 약화되어 기상 직후 꿈이 쉽게 소실됨',
+        sources: [
+          { label: '매경헬스 (우리가 꿈을 잊어버리는 이유)', url: 'https://www.mkhealth.co.kr/news/articleView.html?idxno=62904' },
+          { label: '삼성전자 뉴스룸 (렘수면과 꿈의 세계)', url: 'https://news.samsung.com/kr/%EC%95%8C%EC%88%98%EB%A1%9D-%EC%8B%A0%EA%B8%B0%ED%95%9C-%EB%A0%98rem%EC%88%98%EB%A9%B4%EA%B3%BC-%EA%BF%88%EC%9D%98-%EC%84%B8%EA%B3%84' }
+        ]
       },
       {
         key: '2027-01-04|썬킴|인클로저 운동',
@@ -6115,7 +6190,11 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
         guest: '썬킴',
         topic: '인클로저 운동',
         triviaTitle: '토머스 모어 『유토피아』의 한탄',
-        script: '16세기 영국에서 인클로저 운동이 거세지자, 사상가 토머스 모어는 『유토피아』에서 “온순하던 양들이 이제는 사람까지 잡아먹는다”고 꼬집었습니다. 양모 산업이 커지며 농민들이 일터와 땅에서 밀려난 현실을 빗댄 말이었죠. 오늘날 거대한 산업 전환기에도 되새겨볼 만한 역사적 장면이 아닌가 싶습니다. 지금까지 이강민의 잡지사였습니다.'
+        script: '16세기 영국에서 인클로저 운동이 거세지자, 사상가 토머스 모어는 『유토피아』에서 “온순하던 양들이 이제는 사람까지 잡아먹는다”고 꼬집었습니다. 양모 산업이 커지며 농민들이 일터와 땅에서 밀려난 현실을 빗댄 말이었죠. 오늘날 거대한 산업 전환기에도 되새겨볼 만한 역사적 장면이 아닌가 싶습니다. 지금까지 이강민의 잡지사였습니다.',
+        sourceNote: '토머스 모어 『유토피아』(1516) 1부 원문: "Your sheep... may be said now to devour men"',
+        sources: [
+          { label: 'Project Gutenberg 『Utopia』 원문', url: 'https://www.gutenberg.org/cache/epub/2130/pg2130-images.html' }
+        ]
       },
       {
         key: '2027-01-07|류상진|과학애니',
@@ -6124,8 +6203,12 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
         recordingTime: '14:00',
         guest: '류상진',
         topic: '과학애니',
-        triviaTitle: '‘로봇’과 ‘우주정거장’을 앞당긴 상상력',
-        script: '오늘 과학 애니메이션 이야기 들으시면서 어린 시절 만화 속 장면이 떠오르신 분들 많으시죠? 실제로 휴대폰 폴더폰 디자인은 공상과학 드라마 ‘스타트렉’의 통신기에서 영감을 받았고, 많은 로봇 공학자들이 어릴 적 보던 ‘아톰’과 ‘건담’을 계기로 연구자의 길에 들어섰다고 합니다. 오늘의 엉뚱한 상상이 내일의 과학이 되듯, 내일도 호기심 가득한 이야기로 돌아오겠습니다. 지금까지 이강민의 잡지사였습니다.'
+        triviaTitle: '폴더폰을 현실로 부른 SF의 상상력',
+        script: '오늘 과학 애니메이션과 SF 이야기 들으시면서 어린 시절 명장면이 떠오르신 분들 많으시죠? 실제로 1996년 세계 최초의 클램셸 폴더폰 모토로라 ‘스타택(StarTAC)’은 이름과 접는 형태 모두 SF 드라마 〈스타트렉〉의 통신기에서 영감을 받았고, 휴대전화 발명가 마틴 쿠퍼도 커크 선장의 통신기가 개발 목표가 됐다고 밝혔습니다. 오늘의 엉뚱한 상상이 내일의 과학이 되듯, 내일도 호기심 가득한 이야기로 돌아오겠습니다. 지금까지 이강민의 잡지사였습니다.',
+        sourceNote: '마틴 쿠퍼의 스타트렉 통신기 언급 및 1996년 모토로라 스타택(StarTAC) 디자인·작명 배경',
+        sources: [
+          { label: 'TV Insider (현실이 된 스타트렉 기술)', url: 'https://www.tvinsider.com/gallery/star-trek-technology-that-became-real/' }
+        ]
       },
       {
         key: '2027-01-08|곽한영|구룡성채',
@@ -6134,8 +6217,12 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
         recordingTime: '14:30',
         guest: '곽한영',
         topic: '구룡성채',
-        triviaTitle: '철거 전까지 남은 마지막 흔적, 공원',
-        script: '전 세계에서 가장 인구 밀도가 높았던 홍콩 구룡성채는 1994년 완전히 철거됐지만, 그 자리엔 지금 청나라 시절 관아 건물을 보존한 평화로운 ‘구룡채성 공원’이 들어서 있습니다. 미로 같던 500여 채의 불법 건물은 사라졌지만, 영화와 애니메이션 속 사이버펑크 도시의 원형으로 여전히 살아 숨 쉬고 있죠. 지금까지 이강민의 잡지사였습니다.'
+        triviaTitle: '철거 뒤 남은 평화로운 청나라 공원',
+        script: '전 세계에서 가장 인구 밀도가 높았던 홍콩 구룡성채는 1994년 완전히 철거됐지만, 그 자리엔 지금 청나라 시절 관아와 남문 유적을 보존한 평화로운 ‘구룡채성 공원’이 들어서 있습니다. 미로 같던 무허가 건물들은 사라졌지만, 영화와 애니메이션 속 사이버펑크 도시의 원형으로 여전히 살아 숨 쉬고 있죠. 지금까지 이강민의 잡지사였습니다.',
+        sourceNote: '1993년 3월~1994년 4월 철거 후 구룡채성공원 조성, 청나라 관아·남문 유적 보존',
+        sources: [
+          { label: '위키백과 (구룡채성)', url: 'https://ko.wikipedia.org/wiki/%EA%B5%AC%EB%A3%A1%EC%B1%84%EC%84%B1' }
+        ]
       },
       {
         key: '2027-01-15|앞잘|무굴제국',
@@ -6145,7 +6232,12 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
         guest: '앞잘',
         topic: '무굴제국',
         triviaTitle: '영어 단어 ‘모굴(Mogul)’의 유래',
-        script: '오늘날 미디어 재벌이나 거물을 뜻하는 영어 단어 ‘모굴(mogul)’이 바로 오늘 다룬 ‘무굴(Mughal)’ 제국에서 유래했다는 사실, 알고 계셨나요? 17세기 무굴 제국의 부와 위세가 워낙 압도적이어서 유럽인들이 ‘어마어마한 권력자’를 가리키는 보통명사로 쓰기 시작했다고 합니다. 말 한마디에도 제국의 역사가 숨어 있네요. 지금까지 이강민의 잡지사였습니다.'
+        script: '오늘날 미디어 재벌이나 거물을 뜻하는 영어 단어 ‘모굴(mogul)’이 바로 오늘 다룬 ‘무굴(Mughal)’ 제국에서 유래했다는 사실, 알고 계셨나요? 16~19세기 무굴 제국의 부와 위세가 워낙 압도적이어서 유럽인들이 ‘어마어마한 권력자’를 가리키는 보통명사로 쓰기 시작했다고 합니다. 말 한마디에도 제국의 역사가 숨어 있네요. 지금까지 이강민의 잡지사였습니다.',
+        sourceNote: '옥스퍼드 영어사전 등재: mogul(거물/재벌)은 인도 무굴(Mughal) 제국 황제 호칭에서 유래',
+        sources: [
+          { label: 'Oxford Learner’s Dictionaries (mogul)', url: 'https://www.oxfordlearnersdictionaries.com/definition/english/mogul' },
+          { label: '대학지성 In&Out (무굴 제국 서평)', url: 'https://www.unipress.co.kr/news/articleView.html?idxno=12495' }
+        ]
       },
       {
         key: '2027-01-22|앞잘|인도분단',
@@ -6154,8 +6246,12 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
         recordingTime: '14:00',
         guest: '앞잘',
         topic: '인도분단',
-        triviaTitle: '단 5주 만에 그어진 래드클리프 선',
-        script: '1947년 인도와 파키스탄을 가른 국경선 ‘래드클리프 선’을 그린 영국 변호사 시릴 래드클리프는, 놀랍게도 국경선을 긋기 전까지 인도에 단 한 번도 와본 적이 없었습니다. 그가 낡은 지도와 인구 통계만 들고 불과 5주 만에 그은 선 하나가 수백만 명의 운명을 갈라놓았죠. 역사의 경계선이 남긴 교훈을 곱씹어보며 오늘 방송 마칩니다. 지금까지 이강민의 잡지사였습니다.'
+        triviaTitle: '인도에 가본 적 없던 변호사가 그은 국경선',
+        script: '1947년 인도와 파키스탄을 가른 국경선 ‘래드클리프 선’을 그린 영국 변호사 시릴 래드클리프는, 놀랍게도 임명 전까지 인도에 단 한 번도 와본 적이 없었습니다. 그가 낡은 지도와 인구 통계만 들고 불과 5주 만에 그은 선 하나가 수백만 명의 운명을 갈라놓았죠. 역사의 경계선이 남긴 교훈을 곱씹어보며 오늘 방송 마칩니다. 지금까지 이강민의 잡지사였습니다.',
+        sourceNote: '1947년 8월 17일 발표된 래드클리프 선 — 시릴 래드클리프는 임명 전 인도 방문 이력 없었으며 약 5주 만에 획정',
+        sources: [
+          { label: '위키백과 (래드클리프 라인)', url: 'https://ko.wikipedia.org/wiki/%EB%9E%98%EB%93%9C%ED%81%B4%EB%A6%AC%ED%94%84_%EB%9D%BC%EC%9D%B8' }
+        ]
       }
     ];
 
@@ -6177,13 +6273,11 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
       if (recDate) {
         if (recDate > now.dateIso) return true;
         if (recDate < now.dateIso) return false;
-        // 오늘 녹화: 시작 시각 + 60분(녹화 완료 추정) 전까지만 노출
         const m = String(recTime || '').trim().match(/^(\d{1,2}):(\d{2})/);
         if (!m) return true;
         const endMins = Number(m[1]) * 60 + Number(m[2]) + 60;
         return now.minutesOfDay <= endMins;
       }
-      // 녹화일이 비어 있으면 7일 넘게 남은 미래 방송분만 유지 (7일 이내는 이미 사전녹화 완료로 간주)
       if (!bcastDate) return false;
       const bDt = new Date(bcastDate + 'T00:00:00Z');
       const nDt = new Date(now.dateIso + 'T00:00:00Z');
@@ -6246,7 +6340,17 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
             recTime = matched.time || '';
           }
         }
-        map.set(k, { ...prev, ...item, recordingDate: recDate, recordingTime: recTime });
+        const mergedSources = (Array.isArray(item.sources) && item.sources.length)
+          ? item.sources
+          : (Array.isArray(prev.sources) ? prev.sources : []);
+        map.set(k, {
+          ...prev,
+          ...item,
+          recordingDate: recDate,
+          recordingTime: recTime,
+          sourceNote: item.sourceNote || prev.sourceNote || '',
+          sources: mergedSources
+        });
       };
 
       DEFAULT_RADIO_CLOSING_NOTES.forEach(upsert);
@@ -6254,7 +6358,6 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
         if (item && item.date && item.topic && item.script) upsert(item);
       });
 
-      // scheduleData에 새로 확정된 주제가 있으면 녹화 예정분만 자동 추가
       const todayIso = getKstNowParts().dateIso;
       (scheduleData?.items || []).forEach(it => {
         if (it.type !== 'broadcast') return;
@@ -6274,7 +6377,9 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
             guest: it.guest || '초대',
             topic: t,
             triviaTitle: `${t} 짤막 클로징`,
-            script: ''
+            script: '',
+            sourceNote: '',
+            sources: []
           });
         }
       });
@@ -6283,7 +6388,6 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
         if (map.has(k)) map.set(k, { ...map.get(k), ...v });
       });
 
-      // 이미 녹화가 끝난 날짜/시간은 모두 자동 제거하고, 앞으로 녹화할 순서대로 정렬!
       return [...map.values()]
         .filter(item => isRecordingStillUpcoming(item.recordingDate, item.recordingTime, item.date))
         .sort((a, b) => {
@@ -6297,8 +6401,11 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
       const item = getMergedRadioClosingNotes().find(x => x.date === date && x.topic === topic);
       if (!item || !item.script) return showToast('복사할 클로징 멘트가 없습니다.');
       const recLabel = item.recordingDate ? `녹화 ${item.recordingDate}${item.recordingTime ? ' ' + item.recordingTime : ''} / ` : '';
-      copyToClipboard(`[${recLabel}방송 ${item.date} · ${item.guest} - ${item.topic}] 라디오 클로징 (${item.triviaTitle})\n${item.script}`);
-      showToast(`‘${item.topic}’ 라디오 클로징 멘트가 복사되었습니다.`);
+      const srcTxt = (item.sources || []).length
+        ? `\n출처: ${item.sources.map(s => `${s.label} (${s.url})`).join(', ')}`
+        : (item.sourceNote ? `\n출처: ${item.sourceNote}` : '');
+      copyToClipboard(`[${recLabel}방송 ${item.date} · ${item.guest} - ${item.topic}] 라디오 클로징 (${item.triviaTitle})\n${item.script}${srcTxt}`);
+      showToast(`‘${item.topic}’ 클로징 멘트와 출처가 복사되었습니다.`);
     }
 
     async function regenerateRadioClosingWithAi(date, guest, topic) {
@@ -6308,26 +6415,42 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
         showToast('실시간 AI 생성을 위해 관리자 AI 중계 또는 Gemini 키가 필요합니다.');
         return;
       }
-      if (btn) { btn.disabled = true; btn.textContent = '작성 중…'; }
+      if (btn) { btn.disabled = true; btn.textContent = '팩트 검색 중…'; }
       try {
         const sysPrompt = `당신은 CBS 표준FM 〈이강민의 잡지사〉 라디오 작가입니다.
-유튜브에는 나가지 않고 라디오 본방송 엔딩에서만 이강민 편집장이 읽는 20~35초 클로징 멘트 1편을 작성하세요.
-- 주제('${topic}', 출연진: '${guest}')와 관련된 흥미롭고 정확한 짤막 정보(어원·역사적 비화·과학 상식) 1가지를 자연스럽게 전달하고 “지금까지 이강민의 잡지사였습니다.”로 끝맺으세요.
+방송 엔딩에서 이강민 편집장이 읽는 20~35초 클로징 멘트 1편을 작성하고, **반드시 Google 검색으로 팩트체크된 출처**를 함께 첨부하세요.
+- 주제('${topic}', 출연진: '${guest}')와 관련된 흥미롭고 100% 사실로 검증된 짤막 정보(어원·역사적 비화·과학 상식) 1가지만 쓰고, “지금까지 이강민의 잡지사였습니다.”로 끝맺으세요.
+- 확인되지 않은 수치·가짜뉴스·과장 일화 절대 금지!
 - 3~4문장, 구어체 라디오 진행 톤. JSON만 출력:
-{"triviaTitle": "짤막 정보 핵심 한 줄 제목 (18자 이내)", "script": "낭독용 멘트 전문 (150~240자)"}`;
+{"triviaTitle": "짤막 정보 핵심 한 줄 제목 (18자 이내)", "script": "낭독용 멘트 전문 (150~240자)", "sourceNote": "팩트 근거 1줄 요약", "sources": [{"label": "출처 기관/매체명", "url": "https://실제URL"}]}`;
         const res = await callGemini({
           systemInstruction: { parts: [{ text: sysPrompt }] },
           contents: [{ parts: [{ text: JSON.stringify({ date, guest, topic }) }] }]
-        }, false);
+        }, true);
         const m = String(res.text || '').match(/\{[\s\S]*\}/);
         const parsed = m ? JSON.parse(m[0]) : null;
         if (parsed && parsed.script) {
+          const srcs = [];
+          const seenU = new Set();
+          const rawSrcs = [
+            ...(Array.isArray(parsed.sources) ? parsed.sources : []),
+            ...((res.webSources || []).map(w => ({ label: w.title || w.uri, url: w.uri })))
+          ];
+          rawSrcs.forEach(s => {
+            const u = String(s?.url || '').trim();
+            if (u.startsWith('http') && !seenU.has(u) && srcs.length < 2) {
+              seenU.add(u);
+              srcs.push({ label: String(s?.label || '참고 출처').slice(0, 42), url: u });
+            }
+          });
           radioClosingOverrides[k] = {
             triviaTitle: String(parsed.triviaTitle || topic).slice(0, 36),
-            script: String(parsed.script).trim()
+            script: String(parsed.script).trim(),
+            sourceNote: String(parsed.sourceNote || '').slice(0, 90),
+            sources: srcs
           };
           renderRadioClosingNotes();
-          showToast(`‘${topic}’ 새 라디오 클로징 멘트를 작성했습니다.`);
+          showToast(`‘${topic}’ 새 클로징 멘트와 출처를 작성했습니다.`);
         }
       } catch (e) {
         showToast(`클로징 멘트 생성 실패: ${e?.message || '오류'}`);
@@ -6361,6 +6484,9 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
         const bcastLbl = fmtMd(item.date);
         const k = `${item.date}|${item.topic}`;
         const safeId = btoa(unescape(encodeURIComponent(k))).replace(/[^a-zA-Z0-9]/g, '');
+        const srcs = Array.isArray(item.sources) ? item.sources : [];
+        const factSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(`${item.topic} ${item.triviaTitle || ''}`.trim())}`;
+
         return `
           <article class="p-4 rounded-xl bg-slate-50/80 dark:bg-[#0D1117] border ${isTodayRec ? 'border-teal-500 ring-1 ring-teal-500/25' : 'border-slate-200/80 dark:border-slate-800 hover:border-indigo-400'} transition flex flex-col justify-between gap-2.5">
             <div class="space-y-1.5">
@@ -6375,6 +6501,16 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
               ${item.script
                 ? `<p class="text-[12.5px] text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">“${escapeHtml(item.script)}”</p>`
                 : `<p class="text-xs text-slate-400 italic">아직 클로징 멘트가 생성되지 않았습니다. 아래 [✨ 새로 쓰기]를 눌러 바로 만들어 보세요.</p>`}
+
+              ${(srcs.length || item.sourceNote || item.script) ? `
+                <div class="pt-2 mt-1.5 border-t border-dashed border-slate-200 dark:border-slate-800 space-y-1">
+                  ${item.sourceNote ? `<div class="text-[11px] text-slate-500 dark:text-slate-400 leading-snug"><strong class="text-slate-600 dark:text-slate-300">📎 팩트 근거:</strong> ${escapeHtml(item.sourceNote)}</div>` : ''}
+                  <div class="flex flex-wrap items-center gap-1.5 text-[10.5px]">
+                    ${srcs.map(s => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white dark:bg-[#131922] border border-slate-200 dark:border-slate-700 text-teal-800 dark:text-teal-300 hover:border-teal-500 font-semibold transition max-w-[240px] truncate"><span>${escapeHtml(s.label || '출처 확인')}</span><span class="shrink-0 opacity-70">↗</span></a>`).join('')}
+                    <a href="${escapeHtml(factSearchUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white font-medium transition">팩트 검색 ↗</a>
+                  </div>
+                </div>
+              ` : ''}
             </div>
             <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-end gap-2 text-[11px]">
               <button type="button" id="rcGenBtn-${safeId}" onclick="regenerateRadioClosingWithAi('${escapeJsSingle(item.date)}','${escapeJsSingle(item.guest)}','${escapeJsSingle(item.topic)}')" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-500 font-semibold transition">✨ 새로 쓰기</button>

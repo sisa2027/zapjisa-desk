@@ -2231,62 +2231,109 @@ def _fetch_rss_items_generic(url, source_label, lang="sv", limit=8):
 
 
 def fetch_sweden_news_pick(now_dt, prev_sweden=None):
-    """스웨덴 친화 방송용 오늘의 스웨덴 뉴스 1건 선별 (한국 기사 또는 스웨덴 현지 기사 번역)"""
+    """스웨덴 친화 방송용 오늘의 스웨덴 뉴스 5건 선별 (한국 기사 + 스웨덴 현지 기사 번역)"""
     prev_obj = prev_sweden if isinstance(prev_sweden, dict) else {}
+    prev_items = prev_obj.get("items") if isinstance(prev_obj.get("items"), list) else []
     prev_at = prev_obj.get("updatedAt") or ""
-    if (not API_KEY) or (prev_obj.get("title") and prev_obj.get("url") and _hours_since(prev_at, now_dt) < 6.0):
+    if (not API_KEY) or (len(prev_items) >= 5 and _hours_since(prev_at, now_dt) < 6.0):
         return prev_obj
 
     cands = []
-    # 1) 한국어 스웨덴 교양/사회/문화/과학 기사
-    for r in fetch_google_news_rss("스웨덴 문화 OR 사회 OR 역사 OR 과학 OR 일상 OR 노벨", limit=6):
-        cands.append({"title": r["title"], "url": r["url"], "source": r["source"], "lang": "ko"})
-    # 2) 스웨덴 공영방송 SVT Nyheter & Google News Sweden
-    cands.extend(_fetch_rss_items_generic("https://www.svt.se/nyheter/rss.xml", "SVT Nyheter", lang="sv", limit=6))
-    cands.extend(_fetch_rss_items_generic("https://news.google.com/rss?hl=sv&gl=SE&ceid=SE:sv", "Google News SE", lang="sv", limit=6))
+    seen_norm = set()
+
+    def add_c(title, url, source, lang):
+        t = _clean_html_text(title)
+        u = str(url or "").strip()
+        norm = re.sub(r"[^가-힣a-z0-9]", "", t.lower())[:22]
+        if not t or len(t) < 8 or not u or not norm or norm in seen_norm:
+            return
+        seen_norm.add(norm)
+        cands.append({"title": t[:110], "url": u, "source": source, "lang": lang})
+
+    # 1) 한국어 스웨덴 교양/사회/문화/과학/역사 기사
+    for r in fetch_google_news_rss("스웨덴 문화 OR 사회 OR 역사 OR 과학 OR 일상 OR 노벨 OR 복지", limit=10):
+        add_c(r["title"], r["url"], r["source"], "ko")
+    # 2) 스웨덴 공영방송 SVT Nyheter & Google News Sweden (현지어)
+    for r in _fetch_rss_items_generic("https://www.svt.se/nyheter/rss.xml", "SVT Nyheter", lang="sv", limit=10):
+        add_c(r["title"], r["url"], r["source"], "sv")
+    for r in _fetch_rss_items_generic("https://news.google.com/rss?hl=sv&gl=SE&ceid=SE:sv", "Google News SE", lang="sv", limit=10):
+        add_c(r["title"], r["url"], r["source"], "sv")
 
     if not cands:
         return prev_obj
 
+    picked_items = []
     if GEMINI_API_KEY:
-        compact = [{"idx": i, "lang": c["lang"], "source": c["source"], "title": c["title"]} for i, c in enumerate(cands[:18])]
+        compact = [{"idx": i, "lang": c["lang"], "source": c["source"], "title": c["title"]} for i, c in enumerate(cands[:28])]
         sys_prompt = """당신은 스웨덴 친화 교양 라디오 〈이강민의 잡지사〉 기획 PD입니다.
-아래 스웨덴 관련 기사 후보(한국어 + 스웨덴어) 중에서 오늘 라디오 오프닝·브리핑에서 한 줄로 소개하면 가장 흥미롭고 교양미 있는 기사 **딱 1건**을 고르세요.
-[제외] 단순 범죄·총격 사건, 스포츠 경기 결과, 단순 주식/환율 시황
+아래 스웨덴 관련 기사 후보(한국어 + 스웨덴어) 중에서 오늘 브리핑에서 참고하기 좋은 흥미롭고 교양미 있는 기사 **정확히 5건**을 고르세요.
+[제외] 단순 범죄·총격 사건, 스포츠 경기 결과, 단순 주식/환율 시황, 중복 주제
 [규칙]
-- 스웨덴어 기사라면 자연스럽고 깔끔한 한국어 기사 제목(42자 이내)으로 번역하세요.
-- 한국어 기사라면 원제 핵심을 살려 깔끔하게 다듬으세요.
-- 반드시 아래 JSON 객체 1개만 출력하세요:
-{"idx": 0, "koTitle": "자연스러운 한국어 제목"}"""
+- 스웨덴어 기사(lang="sv")는 자연스럽고 깔끔한 한국어 기사 제목(42자 이내)으로 정확히 번역하세요.
+- 한국어 기사(lang="ko")는 원제 핵심을 살려 깔끔하게 다듬으세요.
+- 한국 기사 + 스웨덴 현지 기사가 골고루 섞이면 좋습니다.
+- 반드시 아래 JSON 배열(길이 5)만 출력하세요:
+[
+  {"idx": 0, "koTitle": "자연스러운 한국어 제목"}
+]"""
         raw = call_gemini_server(sys_prompt, {"today": now_dt.strftime("%Y-%m-%d"), "candidates": compact}, use_search=False)
         parsed = _extract_json_payload(raw)
-        if isinstance(parsed, dict) and isinstance(parsed.get("idx"), int) and 0 <= parsed["idx"] < len(cands):
-            chosen = cands[parsed["idx"]]
-            ko_title = _clean_html_text(parsed.get("koTitle") or chosen["title"])[:90]
-            log(f"  - 오늘의 스웨덴 뉴스 선별 완료: {ko_title}")
-            return {
-                "title": ko_title,
-                "originalTitle": chosen["title"] if chosen["lang"] != "ko" else "",
-                "url": chosen["url"],
-                "source": f"{chosen['source']} (번역)" if chosen["lang"] == "sv" else chosen["source"],
-                "lang": chosen["lang"],
-                "publishedDate": now_dt.strftime("%Y-%m-%d"),
-                "updatedAt": now_dt.isoformat(),
-            }
+        if isinstance(parsed, list):
+            used = set()
+            for row in parsed:
+                if not isinstance(row, dict):
+                    continue
+                idx = row.get("idx")
+                if not isinstance(idx, int) or idx < 0 or idx >= len(cands) or idx in used:
+                    continue
+                used.add(idx)
+                chosen = cands[idx]
+                ko_title = _clean_html_text(row.get("koTitle") or chosen["title"])[:90]
+                picked_items.append({
+                    "title": ko_title,
+                    "originalTitle": chosen["title"] if chosen["lang"] != "ko" else "",
+                    "url": chosen["url"],
+                    "source": f"{chosen['source']} (번역)" if chosen["lang"] == "sv" else chosen["source"],
+                    "lang": chosen["lang"],
+                    "publishedDate": now_dt.strftime("%Y-%m-%d"),
+                })
+                if len(picked_items) >= 5:
+                    break
 
-    # Gemini 미사용/실패 시 한국어 기사 우선 폴백
-    ko_first = [c for c in cands if c["lang"] == "ko"]
-    chosen = ko_first[0] if ko_first else cands[0]
+    # 부족하면 후보에서 보충 (한국어 우선)
+    if len(picked_items) < 5:
+        used_urls = {x["url"] for x in picked_items}
+        ordered = [c for c in cands if c["lang"] == "ko"] + [c for c in cands if c["lang"] != "ko"]
+        for c in ordered:
+            if c["url"] in used_urls:
+                continue
+            used_urls.add(c["url"])
+            picked_items.append({
+                "title": c["title"][:90],
+                "originalTitle": c["title"] if c["lang"] != "ko" else "",
+                "url": c["url"],
+                "source": c["source"],
+                "lang": c["lang"],
+                "publishedDate": now_dt.strftime("%Y-%m-%d"),
+            })
+            if len(picked_items) >= 5:
+                break
+
+    if not picked_items:
+        return prev_obj
+
+    log(f"  - 오늘의 스웨덴 뉴스 선별 완료: {len(picked_items)}건")
+    first = picked_items[0]
     return {
-        "title": chosen["title"][:90],
-        "originalTitle": chosen["title"] if chosen["lang"] != "ko" else "",
-        "url": chosen["url"],
-        "source": chosen["source"],
-        "lang": chosen["lang"],
+        "title": first["title"],
+        "originalTitle": first.get("originalTitle") or "",
+        "url": first["url"],
+        "source": first["source"],
+        "lang": first["lang"],
         "publishedDate": now_dt.strftime("%Y-%m-%d"),
         "updatedAt": now_dt.isoformat(),
+        "items": picked_items[:5],
     }
-
 
 # =========================================================================
 # RADIO CLOSING NOTES (유튜브 미송출 · 라디오 전용 이강민 편집장 클로징 멘트)
@@ -2426,44 +2473,60 @@ def build_radio_closing_notes(schedule_data, now_dt, prev_closing=None):
     results = []
     to_generate = []
     for c in upcoming_confirmed[:14]:
-        if c["key"] in prev_map:
-            results.append({**prev_map[c["key"]], "recordingDate": c["recordingDate"], "recordingTime": c["recordingTime"]})
+        prev_it = prev_map.get(c["key"])
+        if prev_it and prev_it.get("script") and prev_it.get("sources"):
+            results.append({**prev_it, "recordingDate": c["recordingDate"], "recordingTime": c["recordingTime"]})
         else:
             to_generate.append(c)
 
     if to_generate and GEMINI_API_KEY and API_KEY:
         sys_prompt = """당신은 CBS 표준FM 〈이강민의 잡지사〉 라디오 작가입니다.
-유튜브에는 나가지 않고 **라디오 본방송 엔딩에서만 이강민 편집장이 직접 읽는 20~35초 분량의 짧은 클로징 멘트**를 써주세요.
-[스타일 규칙]
-- 그날 다룬 주제와 관련된 **흥미롭고 정확한 짤막 정보(TMI/어원/역사적 비화/과학 상식) 1가지**를 담고, 자연스럽게 잡지사 라디오 마무리 인사로 끝맺으세요.
+방송 엔딩에서 이강민 편집장이 직접 읽는 20~35초 분량의 짧은 클로징 멘트를 작성하고, **반드시 Google 검색으로 팩트체크된 출처**를 함께 첨부하세요.
+[절대 준수 규칙 — 가짜뉴스 방지]
+- 확인되지 않은 수치·일화·어원은 절대 쓰지 마세요. 반드시 백과사전(한국민족문화대백과·브리태니커·위키백과)·학술/언론 보도로 교차 확인된 사실만 쓰세요.
 - 3~4문장, 구어체 라디오 진행 톤("~하셨나요?", "~라고 합니다.", "지금까지 이강민의 잡지사였습니다.").
-- 억지 과장이나 확인되지 않은 사실은 절대 쓰지 마세요.
+- 각 항목마다 검증 근거(sourceNote)와 실제 출처(sources: [{"label": "출처명", "url": "https://..."}])를 반드시 포함하세요.
 - 아래 JSON 배열만 출력하세요:
 [
   {
     "key": "입력받은 key 그대로",
     "triviaTitle": "짤막 정보 핵심 한 줄 제목 (20자 이내)",
-    "script": "이강민 편집장 낭독용 라디오 클로징 멘트 전문 (150~240자)"
+    "script": "이강민 편집장 낭독용 라디오 클로징 멘트 전문 (150~240자)",
+    "sourceNote": "팩트 근거 1줄 요약 (예: 한국민족문화대백과사전 '벽란도' 항목)",
+    "sources": [{"label": "출처 기관/매체명", "url": "https://실제확인URL"}]
   }
 ]"""
-        raw = call_gemini_server(sys_prompt, {"items": to_generate[:8]}, use_search=False)
-        parsed = _extract_json_payload(raw)
-        gen_map = {}
-        if isinstance(parsed, list):
-            for row in parsed:
-                if isinstance(row, dict) and row.get("key") and row.get("script"):
-                    gen_map[row["key"]] = row
-        for c in to_generate:
-            g = gen_map.get(c["key"])
-            if g:
-                results.append({
-                    **c,
-                    "triviaTitle": _clean_html_text(g.get("triviaTitle") or c["topic"])[:40],
-                    "script": str(g.get("script") or "").strip(),
-                    "updatedAt": now_dt.isoformat(),
-                })
-        if gen_map:
-            log(f"  - 라디오 클로징 멘트 자동 생성 완료(녹화 예정분): {len(gen_map)}건")
+        gen_ok = 0
+        # 주제별로 검색 출처가 섞이지 않게 건별 호출 (최대 6건)
+        for c in to_generate[:6]:
+            raw, grounded_srcs = call_gemini_server_with_grounding(sys_prompt, {"items": [c]})
+            parsed = _extract_json_payload(raw)
+            row = parsed[0] if isinstance(parsed, list) and parsed and isinstance(parsed[0], dict) else (parsed if isinstance(parsed, dict) else None)
+            if not row or not row.get("script"):
+                continue
+            srcs = []
+            seen_u = set()
+            for s in (row.get("sources") or []) + grounded_srcs:
+                if not isinstance(s, dict):
+                    continue
+                u = str(s.get("url") or "").strip()
+                lbl = _clean_html_text(s.get("label") or "")[:45]
+                if u.startswith("http") and u not in seen_u:
+                    seen_u.add(u)
+                    srcs.append({"label": lbl or "참고 출처", "url": u})
+                if len(srcs) >= 2:
+                    break
+            results.append({
+                **c,
+                "triviaTitle": _clean_html_text(row.get("triviaTitle") or c["topic"])[:40],
+                "script": str(row.get("script") or "").strip(),
+                "sourceNote": _clean_html_text(row.get("sourceNote") or "")[:90],
+                "sources": srcs,
+                "updatedAt": now_dt.isoformat(),
+            })
+            gen_ok += 1
+        if gen_ok:
+            log(f"  - 라디오 클로징 멘트+출처 팩트체크 생성 완료(녹화 예정분): {gen_ok}건")
 
     results.sort(key=lambda x: (x.get("recordingDate") or x.get("date") or "", x.get("recordingTime") or ""))
     return results[:14]
@@ -4083,6 +4146,51 @@ def call_gemini_server(system_prompt, payload_obj, use_search=True):
                 continue
     return ""
 
+
+
+def call_gemini_server_with_grounding(system_prompt, payload_obj):
+    """Google Search Grounding과 함께 Gemini를 호출해 (text, web_sources) 반환"""
+    if not GEMINI_API_KEY:
+        return "", []
+    base_payload = {
+        "systemInstruction": {"parts": [{"text": system_prompt}]},
+        "contents": [{"parts": [{"text": json.dumps(payload_obj, ensure_ascii=False)}]}],
+    }
+    models = discover_server_gemini_models()
+    for model_name in models:
+        for grounded in (True, False):
+            req_obj = {**base_payload, "tools": [{"google_search": {}}]} if grounded else base_payload
+            body = json.dumps(req_obj).encode("utf-8")
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(GEMINI_API_KEY)}"
+            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+            try:
+                with urllib.request.urlopen(req, timeout=40) as res:
+                    data = json.loads(res.read().decode("utf-8"))
+                cand = (data.get("candidates") or [{}])[0]
+                parts = (cand.get("content") or {}).get("parts") or []
+                text = "".join(p.get("text") or "" for p in parts).strip()
+                chunks = (cand.get("groundingMetadata") or {}).get("groundingChunks") or []
+                web_sources = []
+                seen_u = set()
+                for ch in chunks:
+                    w = ch.get("web") if isinstance(ch, dict) else None
+                    if w and w.get("uri") and w["uri"] not in seen_u:
+                        seen_u.add(w["uri"])
+                        web_sources.append({
+                            "label": _clean_html_text(w.get("title") or w["uri"])[:45],
+                            "url": str(w["uri"]).strip(),
+                        })
+                if text:
+                    return text, web_sources[:8]
+            except urllib.error.HTTPError as e:
+                if e.code == 404:
+                    break
+                if e.code in (400, 429):
+                    continue
+                continue
+            except Exception:
+                continue
+    return "", []
 
 def _hours_since(iso_str, now_dt):
     if not iso_str:
