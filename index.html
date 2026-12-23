@@ -2707,7 +2707,7 @@
         const avColors = ['bg-teal-700', 'bg-indigo-600', 'bg-slate-800', 'bg-amber-600', 'bg-emerald-700'];
         const initialBg = avColors[idx % avColors.length];
         const avatarHtml = prof.photoUrl
-          ? `<img src="${escapeHtml(prof.photoUrl)}" onerror="this.outerHTML='<div class=\\'w-12 h-12 rounded-full ${initialBg} text-white text-sm font-extrabold flex items-center justify-center shrink-0 shadow-sm\\'>${escapeHtml((g.name || '?').slice(0, 1))}</div>'" alt="${escapeHtml(g.name)}" loading="lazy" class="w-12 h-12 rounded-full object-cover shrink-0 border border-slate-200 dark:border-slate-700 bg-slate-100" />`
+          ? `<img src="${escapeHtml(prof.photoUrl)}" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'w-12 h-12 rounded-full ${initialBg} text-white text-sm font-extrabold flex items-center justify-center shrink-0 shadow-sm\\'>${escapeHtml((g.name || '?').slice(0, 1))}</div>'" alt="${escapeHtml(g.name)}" loading="lazy" class="w-12 h-12 rounded-full object-cover object-top shrink-0 border border-slate-200 dark:border-slate-700 bg-slate-100" />`
           : `<div class="w-12 h-12 rounded-full ${initialBg} text-white text-sm font-extrabold flex items-center justify-center shrink-0 shadow-sm">${escapeHtml((g.name || '?').slice(0, 1))}</div>`;
 
         const bookBadgeCls = (tag) => {
@@ -6358,38 +6358,13 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
         if (item && item.date && item.topic && item.script) upsert(item);
       });
 
-      const todayIso = getKstNowParts().dateIso;
-      (scheduleData?.items || []).forEach(it => {
-        if (it.type !== 'broadcast') return;
-        const t = String(it.topic || '').trim();
-        if (!t || t.includes('섭외 예정') || t.includes('미정') || (it.date || '') < todayIso) return;
-        const matched = matchRecordingForBroadcastJs(it, recordings);
-        const recDate = matched?.date || '';
-        const recTime = matched?.time || '';
-        if (!isRecordingStillUpcoming(recDate, recTime, it.date)) return;
-        const k = `${it.date}|${t}`;
-        if (!map.has(k)) {
-          map.set(k, {
-            key: `${it.date}|${it.guest || ''}|${t}`,
-            date: it.date,
-            recordingDate: recDate,
-            recordingTime: recTime,
-            guest: it.guest || '초대',
-            topic: t,
-            triviaTitle: `${t} 짤막 클로징`,
-            script: '',
-            sourceNote: '',
-            sources: []
-          });
-        }
-      });
-
       Object.entries(radioClosingOverrides).forEach(([k, v]) => {
         if (map.has(k)) map.set(k, { ...map.get(k), ...v });
       });
 
+      // 아직 멘트가 생성되지 않은 빈 항목과 이미 녹화가 끝난 날짜는 모두 제외
       return [...map.values()]
-        .filter(item => isRecordingStillUpcoming(item.recordingDate, item.recordingTime, item.date))
+        .filter(item => Boolean(item.script && String(item.script).trim()) && isRecordingStillUpcoming(item.recordingDate, item.recordingTime, item.date))
         .sort((a, b) => {
           const da = a.recordingDate || a.date || '';
           const db = b.recordingDate || b.date || '';
@@ -6498,9 +6473,7 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
                 <span class="text-xs font-extrabold text-slate-900 dark:text-white">${escapeHtml(item.guest)} · ${escapeHtml(item.topic)}</span>
               </div>
               <div class="text-[11.5px] font-bold text-indigo-700 dark:text-indigo-300">💡 ${escapeHtml(item.triviaTitle || item.topic)}</div>
-              ${item.script
-                ? `<p class="text-[12.5px] text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">“${escapeHtml(item.script)}”</p>`
-                : `<p class="text-xs text-slate-400 italic">아직 클로징 멘트가 생성되지 않았습니다. 아래 [✨ 새로 쓰기]를 눌러 바로 만들어 보세요.</p>`}
+              <p class="text-[12.5px] text-slate-700 dark:text-slate-300 leading-relaxed whitespace-pre-line">“${escapeHtml(item.script)}”</p>
 
               ${(srcs.length || item.sourceNote || item.script) ? `
                 <div class="pt-2 mt-1.5 border-t border-dashed border-slate-200 dark:border-slate-800 space-y-1">
@@ -6527,6 +6500,7 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
     const GUEST_PROFILE_SEEDS = {
       '채승병': {
         affiliation: '한양대 기술경영전문대학원 겸임교수 · KAIST 물리학 박사',
+        naverQuery: '채승병 교수 한양대',
         specialty: ['복잡계 물리학', '현대 군사기술·K-방산', '제2차 세계대전·독소전쟁'],
         bio: '전 삼성글로벌리서치 수석연구원. 물리학 박사 출신으로 2차대전 전쟁사와 드론·AI·핵잠수함 등 현대 군사기술 해설로 유명.',
         books: [
@@ -6537,6 +6511,7 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
       },
       '김난도': {
         affiliation: '서울대 소비자학과 교수 · 소비트렌드분석센터장',
+        naverQuery: '김난도 교수',
         specialty: ['소비 트렌드', '현대사회 문화심리', '세대 분석'],
         bio: '매년 대한민국 소비·생활문화 흐름을 짚는 〈트렌드 코리아〉 시리즈 대표 저자.',
         books: [
@@ -6546,18 +6521,21 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
       },
       '최준영': {
         affiliation: '법무법인 율촌 전문위원 · 지구본연구소장',
+        naverQuery: '최준영 박사 율촌',
         specialty: ['국제정세·지정학', '글로벌 산업·공급망', '경제지리'],
         bio: '세계 지정학과 에너지·반도체·자원 공급망을 알기 쉽게 풀어내는 산업·국제정세 전문가.',
         books: [{ title: '지구본 연구소', pubYear: '2024', tag: '대표작' }]
       },
       '궤도': {
-        affiliation: '과학 커뮤니케이터 · 안될과학 멤버',
+        affiliation: '과학 커뮤니케이터 · 안될과학 멤버 (김재혁)',
+        naverQuery: '방송인 궤도',
         specialty: ['우주·천문학', '대중과학', '인공위성·로켓'],
         bio: '연세대 천문우주학 석사 출신 과학 커뮤니케이터. 과학 대중화 및 우주 이슈 해설.',
         books: [{ title: '궤도의 과학 허세', pubYear: '2019', tag: '대표작' }]
       },
       '장홍제': {
         affiliation: '광운대 화학과 교수',
+        naverQuery: '장홍제 광운대 교수',
         specialty: ['원소·주기율표', '일상 화학', '화학사'],
         bio: '원소와 일상 속 화학 반응을 스토리텔링으로 풀어내는 화학자.',
         books: [
@@ -6567,93 +6545,215 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
       },
       '김기범': {
         affiliation: '경상국립대 지질과학과 교수',
+        naverQuery: '김기범 경상국립대 교수',
         specialty: ['지질학', '석유·자원', '지구 내부 구조'],
         bio: '한반도 지질 구조, 지하세계, 석유·광물 자원 탐사를 생생하게 해설하는 지질학자.',
         books: []
       },
       '항성': {
         affiliation: '과학 커뮤니케이터 · 안될과학 멤버 (강성주 박사)',
+        naverQuery: '방송인 항성 강성주',
         specialty: ['천문학', '우주탐사·로켓', '첨단과학'],
         bio: '천문학 박사 출신 과학 커뮤니케이터. 스페이스X·우주탐사 및 최신 과학 뉴스 해설.',
         books: []
       },
       '지웅배': {
         affiliation: '세종대 자유전공학부 교수 · 천문학자 (우주먼지)',
+        naverQuery: '지웅배 교수 천문학자',
+        specialty: ['은하 진화', '외계행성', '우주망원경·천문학'],
+        bio: '유튜브 〈우주먼지의 현자타임즈〉 운영 및 〈이강민의 잡지사〉 고정 천문 패널.',
+        books: [{ title: '우주먼지의 우주 이야기', pubYear: '2023', tag: '대표작' }]
+      },
+      '우주먼지': {
+        affiliation: '세종대 자유전공학부 교수 · 천문학자 지웅배',
+        naverQuery: '지웅배 교수 천문학자',
         specialty: ['은하 진화', '외계행성', '우주망원경·천문학'],
         bio: '유튜브 〈우주먼지의 현자타임즈〉 운영 및 〈이강민의 잡지사〉 고정 천문 패널.',
         books: [{ title: '우주먼지의 우주 이야기', pubYear: '2023', tag: '대표작' }]
       },
       '권석준': {
         affiliation: '성균관대 화학공학부 교수',
+        naverQuery: '권석준 성균관대 교수',
         specialty: ['반도체 산업·기술', '첨단소재', '글로벌 기술패권'],
         bio: '전 KIST 책임연구원. 반도체 공정과 글로벌 기술 패권 경쟁 분석 전문가.',
         books: [{ title: '반도체 삼국지', pubYear: '2023', tag: '베스트셀러' }]
       },
       '강인욱': {
         affiliation: '경희대 사학과 교수 · 고고학자',
+        naverQuery: '강인욱 경희대 교수',
         specialty: ['유라시아 고고학', '고대 한반도·북방사', '고대 문명'],
         bio: '시베리아·만주·한반도 고대 유적을 직접 발굴해 온 현장 고고학자.',
         books: [{ title: '강인욱의 고고학 여행', pubYear: '2022', tag: '대표작' }]
       },
       '김승주': {
         affiliation: '고려대 정보보호대학원 교수',
+        naverQuery: '김승주 고려대 교수',
         specialty: ['사이버 보안·해킹', '암호학', 'AI 보안'],
         bio: '국내 대표 정보보호·암호학 전문가. 국가 사이버 안보와 해킹 이슈 해설.',
         books: []
       },
       '백승만': {
         affiliation: '경상국립대 약학대학 교수',
+        naverQuery: '백승만 경상국립대 교수',
         specialty: ['의약화학', '약의 역사', '질병과 신약'],
         bio: '진통제·항생제·마약성 약물 등 인류를 바꾼 약물의 역사와 화학 원리 해설.',
         books: [{ title: '분자 조각가들', pubYear: '2021', tag: '대표작' }]
       },
       '이대한': {
         affiliation: '성균관대 생명과학과 교수',
+        naverQuery: '이대한 성균관대 교수',
         specialty: ['유전학', '진화생물학', '예쁜꼬마선충'],
         bio: '유전자와 생명 진화의 원리를 연구하는 생물학자.',
         books: []
       },
       '조한범': {
         affiliation: '통일연구원 석좌연구위원',
+        naverQuery: '조한범 통일연구원',
         specialty: ['북한 정세', '한반도 안보', '러시아·유라시아'],
         bio: '북한 권력 구조와 한반도·유라시아 지정학 분석 전문가.',
         books: []
       },
       '이일규': {
         affiliation: '전 주쿠바 북한대사관 정무참사',
+        naverQuery: '이일규 전 북한 참사',
         specialty: ['북한 외교', '북한 내부 정세'],
         bio: '쿠바 주재 북한 외교관 출신으로 북한 외교가와 권력층 실상 증언.',
         books: []
       },
       '오건영': {
         affiliation: '신한 프리미어 패스파인더 단장',
+        naverQuery: '오건영 단장 신한',
         specialty: ['거시경제', '금리·환율', '글로벌 금융사'],
         bio: '복잡한 중앙은행 통화정책과 환율·인플레이션 흐름을 쉽게 풀어내는 금융 전문가.',
         books: [{ title: '환율의 대전환', pubYear: '2024', tag: '베스트셀러' }]
       },
       '김상욱': {
         affiliation: '경희대 물리학과 교수',
+        naverQuery: '김상욱 경희대 물리학과 교수',
         specialty: ['양자역학', '물리학 인문', '과학철학'],
         bio: '양자역학과 물리학의 언어로 인간과 우주를 설명하는 물리학자.',
         books: [
           { title: '하늘과 바람과 별과 인간', pubYear: '2023', tag: '베스트셀러' },
           { title: '김상욱의 떨림과 울림', pubYear: '2018', tag: '베스트셀러' }
         ]
+      },
+      '이정모': {
+        affiliation: '전 국립과천과학관장 · 펭귄각종과학관장',
+        naverQuery: '이정모 관장 과학',
+        specialty: ['자연사·고생물학', '공룡·대멸종', '대중과학'],
+        bio: '서대문자연사박물관장·국립과천과학관장을 지낸 대표 과학 커뮤니케이터.',
+        books: [{ title: '찬란한 멸종', pubYear: '2024', tag: '베스트셀러' }]
+      },
+      '이명현': {
+        affiliation: '천문학자 · 과학책방 갈다 대표',
+        naverQuery: '천문학자 이명현 박사',
+        specialty: ['전파천문학', '외계지적생명체(SETI)', '우주사'],
+        bio: '네덜란드 흐로닝언대 천문학 박사. SETI 연구와 우주 교양 저술로 활동.',
+        books: [{ title: '이명현의 별 헤는 밤', pubYear: '2019', tag: '대표작' }]
+      },
+      '장이권': {
+        affiliation: '이화여대 에코과학부 교수',
+        naverQuery: '장이권 이화여대 교수',
+        specialty: ['동물행동학', '생태·외래종', '진화생물학'],
+        bio: '동물 의사소통과 생태계·외래종 이슈를 흥미롭게 풀어내는 행동생태학자.',
+        books: [{ title: '야외생물학자의 우리 땅 생명 이야기', pubYear: '2021', tag: '대표작' }]
+      },
+      '박정재': {
+        affiliation: '서울대 지리학과 교수',
+        naverQuery: '박정재 서울대 지리학과 교수',
+        specialty: ['고환경·기후사', '지리학', '문명과 기후'],
+        bio: '기후 변화가 인류 문명과 한반도 역사에 미친 영향을 연구하는 지리학자.',
+        books: [{ title: '한국인의 기원', pubYear: '2021', tag: '대표작' }]
+      },
+      '최정모': {
+        affiliation: '부산대 화학과 교수',
+        naverQuery: '최정모 부산대 화학과 교수',
+        specialty: ['생물물리화학', '단백질·분자과학', '과학사'],
+        bio: '분자 수준 생명 현상과 화학사를 쉽고 유쾌하게 해설하는 화학자.',
+        books: []
+      },
+      '안주현': {
+        affiliation: '생물학자 · 과학 커뮤니케이터',
+        naverQuery: '안주현 박사 생물학자',
+        specialty: ['해양생물·생태', '생물학', '자연사'],
+        bio: '동식물과 해양 생태계 이야기를 친근하게 전하는 생물학 박사.',
+        books: []
+      },
+      '박정호': {
+        affiliation: '명지대 실물투자분석학과 특임교수',
+        naverQuery: '박정호 명지대 교수',
+        specialty: ['경제사·산업사', '고용·트렌드', '도시경제'],
+        bio: '산업 구조와 생활 경제, 노동시장 변화를 쉽게 풀어내는 경제학자.',
+        books: []
+      },
+      '김경일': {
+        affiliation: '아주대 심리학과 교수',
+        naverQuery: '김경일 아주대 교수',
+        specialty: ['인지심리학', '인간관계·의사결정', '심리 교양'],
+        bio: '인지심리학 관점에서 현대인의 마음과 소통을 해설하는 대표 심리학자.',
+        books: [{ title: '마음의 지혜', pubYear: '2023', tag: '베스트셀러' }]
+      },
+      '강정수': {
+        affiliation: '블루닷AI연구센터장 · 경제학 박사',
+        naverQuery: '강정수 박사 AI',
+        specialty: ['생성형 AI 산업', '디지털 플랫폼', '미디어 경제'],
+        bio: 'AI 생태계와 글로벌 빅테크 기술 패권 변화를 분석하는 AI 산업 연구자.',
+        books: []
+      },
+      '이문영': {
+        affiliation: '서울대 통일평화연구원 교수',
+        naverQuery: '이문영 서울대 교수 러시아',
+        specialty: ['러시아 정치·역사', '우크라이나 전쟁', '유라시아 국제정세'],
+        bio: '러시아 정치·사회와 러우 전쟁의 역사적 맥락을 분석하는 러시아 전문가.',
+        books: []
+      },
+      '권효재': {
+        affiliation: 'COR산업전략연구원 대표 · 서울대 겸임교수',
+        naverQuery: '권효재 대표 서울대',
+        specialty: ['국제 에너지·원유', '해운·조선 산업', '글로벌 공급망'],
+        bio: '글로벌 에너지 시장과 석유·해운 지정학을 분석하는 산업전략 전문가.',
+        books: []
+      },
+      '김경민': {
+        affiliation: '서울대 환경대학원 교수',
+        naverQuery: '김경민 서울대 교수',
+        specialty: ['도시계획', '부동산 경제사', '공간 데이터'],
+        bio: '도시 공간과 주택 시장의 구조적 변화를 데이터로 분석하는 도시계획학자.',
+        books: []
+      },
+      '최재호': {
+        affiliation: '드라마앤컴퍼니(리멤버) 대표',
+        naverQuery: '최재호 리멤버 대표',
+        specialty: ['채용·커리어 시장', 'HR 트렌드', '스타트업'],
+        bio: '직장인 커리어 플랫폼 리멤버 창업자. 대기업 채용·이직 트렌드 해설.',
+        books: []
       }
     };
+
+    const STAGE_NAME_WIKI_BLOCK = new Set(['궤도', '항성', '우주먼지', '갈로아', '슈카', '썬킴', '채사장', '애굽민수']);
+
+    function sanitizeGuestPhotoUrl(name, url) {
+      const u = String(url || '').trim();
+      if (!u || !u.startsWith('http')) return '';
+      if (STAGE_NAME_WIKI_BLOCK.has(name) && /(wikimedia\.org|wikipedia\.org)/i.test(u)) return '';
+      if (/(orbit|kepler|ellipse|planet|galaxy|nebula|solar_system|constellation|cosmic_dust|kyobobook|aladin|yes24)/i.test(u)) return '';
+      return u;
+    }
 
     function getGuestProfileInfo(name, guestObj = null) {
       const clean = String(name || '').trim();
       const serverProf = guestObj?.profile || analyticsData?.guestProfiles?.[clean] || {};
       const seedProf = GUEST_PROFILE_SEEDS[clean] || {};
+      const safePhoto = sanitizeGuestPhotoUrl(clean, serverProf.photoUrl || seedProf.photoUrl || '');
+      const fallbackNaverQ = seedProf.naverQuery || (clean + (seedProf.affiliation ? ' ' + seedProf.affiliation.split(' ')[0] : ' 프로필'));
       return {
         name: clean,
-        photoUrl: serverProf.photoUrl || seedProf.photoUrl || '',
+        photoUrl: safePhoto,
         affiliation: serverProf.affiliation || seedProf.affiliation || '',
         specialty: (serverProf.specialty && serverProf.specialty.length) ? serverProf.specialty : (seedProf.specialty || []),
         bio: serverProf.bio || seedProf.bio || '',
         books: (serverProf.books && serverProf.books.length) ? serverProf.books : (seedProf.books || []),
-        naverUrl: serverProf.naverUrl || `https://search.naver.com/search.naver?query=${encodeURIComponent(clean + (seedProf.affiliation ? ' ' + seedProf.affiliation.split(' ')[0] : ' 프로필'))}`,
+        naverUrl: serverProf.naverUrl || `https://search.naver.com/search.naver?query=${encodeURIComponent(fallbackNaverQ)}`,
         kyoboAuthorUrl: serverProf.kyoboAuthorUrl || `https://search.kyobobook.co.kr/search?keyword=${encodeURIComponent(clean)}&gbCode=TOT&target=kyobo`
       };
     }

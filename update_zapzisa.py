@@ -2465,7 +2465,7 @@ def build_radio_closing_notes(schedule_data, now_dt, prev_closing=None):
         # 이전 데이터에서도 녹화 예정일이 아직 지나지 않은 항목만 유지
         kept_prev = [
             v for v in prev_map.values()
-            if v.get("recordingDate") and _is_recording_upcoming(v.get("recordingDate"), v.get("recordingTime") or "", now_dt)
+            if (v.get("script") or "").strip() and v.get("recordingDate") and _is_recording_upcoming(v.get("recordingDate"), v.get("recordingTime") or "", now_dt)
         ]
         kept_prev.sort(key=lambda x: (x.get("recordingDate") or x.get("date") or "", x.get("recordingTime") or ""))
         return kept_prev[:14]
@@ -2537,6 +2537,7 @@ def build_radio_closing_notes(schedule_data, now_dt, prev_closing=None):
 KNOWN_GUEST_PROFILE_SEEDS = {
     "채승병": {
         "affiliation": "한양대 기술경영전문대학원 겸임교수 · KAIST 물리학 박사",
+        "photoQuery": "채승병 교수 한양대",
         "specialty": ["복잡계 물리학", "현대 군사기술·K-방산", "제2차 세계대전·독소전쟁"],
         "bio": "전 삼성글로벌리서치(삼성경제연구소) 수석연구원. 물리학 박사 출신으로 2차대전 전쟁사와 드론·AI·핵잠수함 등 현대 군사기술 해설로 유명.",
         "books": [
@@ -2547,6 +2548,7 @@ KNOWN_GUEST_PROFILE_SEEDS = {
     },
     "김난도": {
         "affiliation": "서울대 소비자학과 교수 · 소비트렌드분석센터장",
+        "photoQuery": "김난도 교수",
         "specialty": ["소비 트렌드", "현대사회 문화심리", "세대 분석"],
         "bio": "매년 대한민국 소비·생활문화 흐름을 짚는 〈트렌드 코리아〉 시리즈 대표 저자.",
         "books": [
@@ -2556,6 +2558,7 @@ KNOWN_GUEST_PROFILE_SEEDS = {
     },
     "최준영": {
         "affiliation": "법무법인 율촌 전문위원 · 지구본연구소장",
+        "photoQuery": "최준영 박사 율촌",
         "specialty": ["국제정세·지정학", "글로벌 산업·공급망", "경제지리"],
         "bio": "세계 지정학과 에너지·반도체·자원 공급망을 알기 쉽게 풀어내는 산업·국제정세 전문가.",
         "books": [
@@ -2563,7 +2566,8 @@ KNOWN_GUEST_PROFILE_SEEDS = {
         ],
     },
     "궤도": {
-        "affiliation": "과학 커뮤니케이터 · 안될과학 멤버",
+        "affiliation": "과학 커뮤니케이터 · 안될과학 멤버 (김재혁)",
+        "photoQuery": "방송인 궤도",
         "specialty": ["우주·천문학", "대중과학", "인공위성·로켓"],
         "bio": "연세대 천문우주학 석사 출신 과학 커뮤니케이터. 과학 대중화 및 우주 이슈 해설.",
         "books": [
@@ -2572,6 +2576,7 @@ KNOWN_GUEST_PROFILE_SEEDS = {
     },
     "장홍제": {
         "affiliation": "광운대 화학과 교수",
+        "photoQuery": "장홍제 광운대 교수",
         "specialty": ["원소·주기율표", "일상 화학", "화학사"],
         "bio": "원소와 일상 속 화학 반응을 스토리텔링으로 풀어내는 화학자.",
         "books": [
@@ -2581,18 +2586,30 @@ KNOWN_GUEST_PROFILE_SEEDS = {
     },
     "김기범": {
         "affiliation": "경상국립대 지질과학과 교수",
+        "photoQuery": "김기범 경상국립대 교수",
         "specialty": ["지질학", "석유·자원", "지구 내부 구조"],
         "bio": "한반도 지질 구조, 지하세계, 석유·광물 자원 탐사를 쉽고 생생하게 해설하는 지질학자.",
         "books": [],
     },
     "항성": {
         "affiliation": "과학 커뮤니케이터 · 안될과학 멤버 (강성주 박사)",
+        "photoQuery": "방송인 항성 강성주",
         "specialty": ["천문학", "우주탐사·로켓", "첨단과학"],
         "bio": "천문학 박사 출신 과학 커뮤니케이터. 스페이스X·우주탐사 및 최신 과학 뉴스 해설.",
         "books": [],
     },
     "지웅배": {
         "affiliation": "세종대 자유전공학부 교수 · 천문학자 (우주먼지)",
+        "photoQuery": "지웅배 교수 천문학자",
+        "specialty": ["은하 진화", "외계행성", "우주망원경·천문학"],
+        "bio": "유튜브 〈우주먼지의 현자타임즈〉 운영 및 〈이강민의 잡지사〉 고정 천문 패널.",
+        "books": [
+            {"title": "우주먼지의 우주 이야기", "pubYear": "2023", "tag": "대표작"},
+        ],
+    },
+    "우주먼지": {
+        "affiliation": "세종대 자유전공학부 교수 · 천문학자 지웅배",
+        "photoQuery": "지웅배 교수 천문학자",
         "specialty": ["은하 진화", "외계행성", "우주망원경·천문학"],
         "bio": "유튜브 〈우주먼지의 현자타임즈〉 운영 및 〈이강민의 잡지사〉 고정 천문 패널.",
         "books": [
@@ -2601,6 +2618,7 @@ KNOWN_GUEST_PROFILE_SEEDS = {
     },
     "권석준": {
         "affiliation": "성균관대 화학공학부 교수",
+        "photoQuery": "권석준 성균관대 교수",
         "specialty": ["반도체 산업·기술", "첨단소재", "글로벌 기술패권"],
         "bio": "전 KIST 책임연구원. 반도체 공정과 글로벌 기술 패권 경쟁 분석 전문가.",
         "books": [
@@ -2609,6 +2627,7 @@ KNOWN_GUEST_PROFILE_SEEDS = {
     },
     "강인욱": {
         "affiliation": "경희대 사학과 교수 · 고고학자",
+        "photoQuery": "강인욱 경희대 교수",
         "specialty": ["유라시아 고고학", "고대 한반도·북방사", "고대 문명"],
         "bio": "시베리아·만주·한반도 고대 유적을 직접 발굴해 온 현장 고고학자.",
         "books": [
@@ -2617,18 +2636,21 @@ KNOWN_GUEST_PROFILE_SEEDS = {
     },
     "김승주": {
         "affiliation": "고려대 정보보호대학원 교수",
+        "photoQuery": "김승주 고려대 교수",
         "specialty": ["사이버 보안·해킹", "암호학", "AI 보안"],
         "bio": "국내 대표 정보보호·암호학 전문가. 국가 사이버 안보와 해킹 이슈 해설.",
         "books": [],
     },
     "이다지": {
         "affiliation": "역사 강사 · 역사 스토리텔러",
+        "photoQuery": "역사 강사 이다지",
         "specialty": ["세계사", "한국사", "근현대사"],
         "bio": "역사적 사건을 인물과 맥락 중심으로 풀어내는 역사 강사.",
         "books": [],
     },
     "백승만": {
         "affiliation": "경상국립대 약학대학 교수",
+        "photoQuery": "백승만 경상국립대 교수",
         "specialty": ["의약화학", "약의 역사", "질병과 신약"],
         "bio": "진통제·항생제·마약성 약물 등 인류를 바꾼 약물의 역사와 화학 원리 해설.",
         "books": [
@@ -2637,24 +2659,28 @@ KNOWN_GUEST_PROFILE_SEEDS = {
     },
     "이대한": {
         "affiliation": "성균관대 생명과학과 교수",
+        "photoQuery": "이대한 성균관대 교수",
         "specialty": ["유전학", "진화생물학", "예쁜꼬마선충"],
         "bio": "유전자와 생명 진화의 원리를 연구하는 생물학자.",
         "books": [],
     },
     "조한범": {
         "affiliation": "통일연구원 석좌연구위원",
+        "photoQuery": "조한범 통일연구원",
         "specialty": ["북한 정세", "한반도 안보", "러시아·유라시아"],
         "bio": "북한 권력 구조와 한반도·유라시아 지정학 분석 전문가.",
         "books": [],
     },
     "이일규": {
         "affiliation": "전 주쿠바 북한대사관 정무참사",
+        "photoQuery": "이일규 전 북한 참사",
         "specialty": ["북한 외교", "북한 내부 정세"],
         "bio": "쿠바 주재 북한 외교관 출신으로 북한 외교가와 권력층 실상 증언.",
         "books": [],
     },
     "오건영": {
         "affiliation": "신한 프리미어 패스파인더 단장",
+        "photoQuery": "오건영 단장 신한",
         "specialty": ["거시경제", "금리·환율", "글로벌 금융사"],
         "bio": "복잡한 중앙은행 통화정책과 환율·인플레이션 흐름을 쉽게 풀어내는 금융 전문가.",
         "books": [
@@ -2663,6 +2689,7 @@ KNOWN_GUEST_PROFILE_SEEDS = {
     },
     "김상욱": {
         "affiliation": "경희대 물리학과 교수",
+        "photoQuery": "김상욱 경희대 물리학과 교수",
         "specialty": ["양자역학", "물리학 인문", "과학철학"],
         "bio": "양자역학과 물리학의 언어로 인간과 우주를 설명하는 물리학자.",
         "books": [
@@ -2670,45 +2697,387 @@ KNOWN_GUEST_PROFILE_SEEDS = {
             {"title": "김상욱의 떨림과 울림", "pubYear": "2018", "tag": "베스트셀러"},
         ],
     },
+    "이정모": {
+        "affiliation": "전 국립과천과학관장 · 펭귄각종과학관장",
+        "photoQuery": "이정모 관장 과학",
+        "specialty": ["자연사·고생물학", "공룡·대멸종", "대중과학"],
+        "bio": "서대문자연사박물관장·국립과천과학관장을 지낸 대표 과학 커뮤니케이터.",
+        "books": [
+            {"title": "찬란한 멸종", "pubYear": "2024", "tag": "베스트셀러"},
+        ],
+    },
+    "이명현": {
+        "affiliation": "천문학자 · 과학책방 갈다 대표",
+        "photoQuery": "천문학자 이명현 박사",
+        "specialty": ["전파천문학", "외계지적생명체(SETI)", "우주사"],
+        "bio": "네덜란드 흐로닝언대 천문학 박사. SETI 연구와 우주 교양 저술로 활동.",
+        "books": [
+            {"title": "이명현의 별 헤는 밤", "pubYear": "2019", "tag": "대표작"},
+        ],
+    },
+    "장이권": {
+        "affiliation": "이화여대 에코과학부 교수",
+        "photoQuery": "장이권 이화여대 교수",
+        "specialty": ["동물행동학", "생태·외래종", "진화생물학"],
+        "bio": "동물 의사소통과 생태계·외래종 이슈를 흥미롭게 풀어내는 행동생태학자.",
+        "books": [
+            {"title": "야외생물학자의 우리 땅 생명 이야기", "pubYear": "2021", "tag": "대표작"},
+        ],
+    },
+    "박정재": {
+        "affiliation": "서울대 지리학과 교수",
+        "photoQuery": "박정재 서울대 지리학과 교수",
+        "specialty": ["고환경·기후사", "지리학", "문명과 기후"],
+        "bio": "기후 변화가 인류 문명과 한반도 역사에 미친 영향을 연구하는 지리학자.",
+        "books": [
+            {"title": "한국인의 기원", "pubYear": "2021", "tag": "대표작"},
+        ],
+    },
+    "최정모": {
+        "affiliation": "부산대 화학과 교수",
+        "photoQuery": "최정모 부산대 화학과 교수",
+        "specialty": ["생물물리화학", "단백질·분자과학", "과학사"],
+        "bio": "분자 수준 생명 현상과 화학사를 쉽고 유쾌하게 해설하는 화학자.",
+        "books": [],
+    },
+    "안주현": {
+        "affiliation": "생물학자 · 과학 커뮤니케이터",
+        "photoQuery": "안주현 박사 생물학자",
+        "specialty": ["해양생물·생태", "생물학", "자연사"],
+        "bio": "동식물과 해양 생태계 이야기를 친근하게 전하는 생물학 박사.",
+        "books": [],
+    },
+    "박정호": {
+        "affiliation": "명지대 실물투자분석학과 특임교수",
+        "photoQuery": "박정호 명지대 교수",
+        "specialty": ["경제사·산업사", "고용·트렌드", "도시경제"],
+        "bio": "산업 구조와 생활 경제, 노동시장 변화를 쉽게 풀어내는 경제학자.",
+        "books": [],
+    },
+    "김경일": {
+        "affiliation": "아주대 심리학과 교수",
+        "photoQuery": "김경일 아주대 교수",
+        "specialty": ["인지심리학", "인간관계·의사결정", "심리 교양"],
+        "bio": "인지심리학 관점에서 현대인의 마음과 소통을 해설하는 대표 심리학자.",
+        "books": [
+            {"title": "마음의 지혜", "pubYear": "2023", "tag": "베스트셀러"},
+        ],
+    },
+    "강정수": {
+        "affiliation": "블루닷AI연구센터장 · 경제학 박사",
+        "photoQuery": "강정수 박사 AI",
+        "specialty": ["생성형 AI 산업", "디지털 플랫폼", "미디어 경제"],
+        "bio": "AI 생태계와 글로벌 빅테크 기술 패권 변화를 분석하는 AI 산업 연구자.",
+        "books": [],
+    },
+    "이문영": {
+        "affiliation": "서울대 통일평화연구원 교수",
+        "photoQuery": "이문영 서울대 교수 러시아",
+        "specialty": ["러시아 정치·역사", "우크라이나 전쟁", "유라시아 국제정세"],
+        "bio": "러시아 정치·사회와 러우 전쟁의 역사적 맥락을 분석하는 러시아 전문가.",
+        "books": [],
+    },
+    "권효재": {
+        "affiliation": "COR산업전략연구원 대표 · 서울대 겸임교수",
+        "photoQuery": "권효재 대표 서울대",
+        "specialty": ["국제 에너지·원유", "해운·조선 산업", "글로벌 공급망"],
+        "bio": "글로벌 에너지 시장과 석유·해운 지정학을 분석하는 산업전략 전문가.",
+        "books": [],
+    },
+    "김경민": {
+        "affiliation": "서울대 환경대학원 교수",
+        "photoQuery": "김경민 서울대 교수",
+        "specialty": ["도시계획", "부동산 경제사", "공간 데이터"],
+        "bio": "도시 공간과 주택 시장의 구조적 변화를 데이터로 분석하는 도시계획학자.",
+        "books": [],
+    },
+    "최재호": {
+        "affiliation": "드라마앤컴퍼니(리멤버) 대표",
+        "photoQuery": "최재호 리멤버 대표",
+        "specialty": ["채용·커리어 시장", "HR 트렌드", "스타트업"],
+        "bio": "직장인 커리어 플랫폼 리멤버 창업자. 대기업 채용·이직 트렌드 해설.",
+        "books": [],
+    },
 }
 
+PHOTO_PIPELINE_VERSION = 2
 
-def _fetch_naver_and_wiki_photo(name, hint=""):
-    """네이버 인물정보 / 한국어 위키백과에서 공식 프로필 사진 URL 탐색 (실패 시 빈 문자열)"""
-    # 1) 네이버 검색 인물정보 카드 썸네일 시도
+# 예명/보통명사와 겹치는 출연진: 반드시 '방송인/과학커뮤니케이터/실명'으로 얼굴 검색
+GUEST_PHOTO_QUERY_MAP = {
+    "궤도": ["방송인 궤도", "과학 커뮤니케이터 궤도", "안될과학 궤도 김재혁"],
+    "항성": ["방송인 항성 강성주", "안될과학 항성", "천문학자 강성주 박사"],
+    "우주먼지": ["지웅배 교수 천문학자", "우주먼지 지웅배"],
+    "지웅배": ["지웅배 교수 천문학자", "우주먼지 지웅배"],
+    "채승병": ["채승병 교수 한양대", "채승병 박사 삼성경제연구소", "채승병 교수"],
+    "갈로아": ["갈로아 작가 만화가", "김도윤 갈로아"],
+    "슈카": ["방송인 슈카 전석재", "슈카월드 슈카"],
+    "썬킴": ["방송인 썬킴 역사", "역사 스토리텔러 썬킴"],
+    "채사장": ["작가 채사장", "지대넓얕 채사장"],
+    "애굽민수": ["곽민수 소장 이집트", "애굽민수 곽민수"],
+    "곽민수": ["곽민수 소장 이집트", "애굽민수 곽민수"],
+    "한산이가": ["작가 이낙준 의사", "중증외상센터 이낙준"],
+    "이독실": ["이독실 과학 평론가"],
+    "샤를세환": ["샤를세환 역사"],
+    "김대섭": ["화가 김대섭 자두", "김대섭 작가 서양화"],
+    "이승훈": ["이승훈 정신과 의사", "이승훈 정신건강의학과 전문의"],
+    "김진호": ["김진호 교수 자동차"],
+}
+
+STAGE_NAME_BLOCK_WIKI = {
+    "궤도", "항성", "우주먼지", "갈로아", "슈카", "썬킴", "채사장",
+    "애굽민수", "캡틴따거", "샤를세환", "이독실", "한산이가",
+}
+
+BAD_PORTRAIT_URL_RE = re.compile(
+    r"(kyobobook|aladin|yes24|ridibooks|interpark|bookthumb|book_cover|bookcover|"
+    r"favicon|logo|icon|sprite|blank|default_|noimg|\.svg(?:\?|$)|btn_|badge|"
+    r"orbit|kepler|ellipse|planet|galaxy|nebula|solar_system|constellation|cosmic_dust|"
+    r"star_life|hertzsprung|astronomy_diagram|궤도_역학|타원궤도|별의_진화)",
+    re.IGNORECASE,
+)
+BAD_PORTRAIT_TITLE_RE = re.compile(
+    r"(책\s*표지|도서\s*표지|알라딘|교보문고|예스24|타원\s*궤도|인공위성\s*궤도|행성\s*궤도|항성\s*진화|주계열성|성운|은하\s*사진)",
+    re.IGNORECASE,
+)
+WIKI_PERSON_OK_RE = re.compile(
+    r"(출생|년\s*~|교수|박사|작가|방송인|유튜버|과학자|학자|연구원|강사|의사|평론가|기자|기업인|관장|소장|대표|만화가|화가|인물)"
+)
+WIKI_NON_PERSON_RE = re.compile(
+    r"(천체|물리학에서|천문학에서|궤도는|항성은|우주\s*먼지|행성\s*주위|동음이의|소설이다|영화이다)"
+)
+
+
+def _is_bad_portrait_url(url, title=""):
+    u = str(url or "").strip()
+    if not u or not u.startswith("http"):
+        return True
+    if BAD_PORTRAIT_URL_RE.search(u):
+        return True
+    if title and BAD_PORTRAIT_TITLE_RE.search(str(title)):
+        return True
+    return False
+
+
+def _extract_role_hint_from_appearances(name, appearances):
+    """출연 영상 제목에서 '한양대 채승병 교수', '생물학자 안주현 박사' 같은 소속/직함 힌트 자동 추출"""
+    if not name or not appearances:
+        return ""
+    for v in appearances[:5]:
+        t = str(v.get("title") or "")
+        if name not in t:
+            continue
+        m1 = re.search(rf"([가-힣A-Za-z0-9·]{{2,12}}\s+)?{re.escape(name)}\s*(교수|박사|작가|대표|소장|관장|선생님|단장|의사|전문의|연구원)", t)
+        if m1:
+            org = (m1.group(1) or "").strip()
+            role = (m1.group(2) or "").strip()
+            if org in ("feat", "feat.", "X", "x", "vs"):
+                org = ""
+            return f"{org} {role}".strip()
+    return ""
+
+
+def _build_person_photo_queries(name, hint="", appearances=None):
+    queries = []
+    seen = set()
+
+    def add_q(q):
+        q = re.sub(r"\s+", " ", str(q or "")).strip()
+        if q and q not in seen:
+            seen.add(q)
+            queries.append(q)
+
+    for q in GUEST_PHOTO_QUERY_MAP.get(name, []):
+        add_q(q)
+
+    seed = KNOWN_GUEST_PROFILE_SEEDS.get(name) or {}
+    if seed.get("photoQuery"):
+        add_q(seed["photoQuery"])
+
+    app_hint = _extract_role_hint_from_appearances(name, appearances or [])
+    if app_hint:
+        add_q(f"{name} {app_hint}")
+
+    clean_hint = re.sub(r"[·•()]", " ", str(hint or "")).strip()
+    if clean_hint:
+        toks = clean_hint.split()
+        add_q(f"{name} {' '.join(toks[:2])}")
+
+    if name not in STAGE_NAME_BLOCK_WIKI:
+        add_q(f"{name} 교수 프로필")
+        add_q(f"{name} 프로필")
+    else:
+        add_q(f"방송인 {name}")
+        add_q(f"유튜버 {name}")
+
+    return queries[:4]
+
+
+def _fetch_naver_people_card_photo(query):
+    """Tier 1: 네이버 인물정보 카드(데스크톱/모바일) 프로필 사진 추출"""
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Accept-Language": "ko-KR,ko;q=0.9",
+    }
+    for base in ("https://search.naver.com/search.naver?query=", "https://m.search.naver.com/search.naver?query="):
+        try:
+            url = base + urllib.parse.quote(query)
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=6) as res:
+                page = res.read().decode("utf-8", "ignore")
+            # 인물정보 카드 블록 확인 (출생/소속/직업/학력/경력 등이 포함된 경우만 채택)
+            for m_box in re.finditer(r'(?:cm_info_box|detail_info|people_info|profile_wrap|cs_common_module)(.{0,5500})', page, re.S):
+                chunk = m_box.group(1)
+                if not re.search(r"(출생|소속|직업|학력|경력|수상|인물정보|프로필)", chunk):
+                    continue
+                for m_img in re.finditer(r'(?:data-lazysrc|src)="(https://search\.pstatic\.net/common/\?[^"]+)"', chunk):
+                    cand = html.unescape(m_img.group(1))
+                    if not _is_bad_portrait_url(cand):
+                        return cand
+        except Exception:
+            continue
+    return ""
+
+
+def _fetch_bing_face_portrait_photo(query):
+    """Tier 2: Bing 이미지 검색 + 네이티브 얼굴/인물 필터(filterui:face-portrait)"""
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Accept-Language": "ko-KR,ko;q=0.9,en;q=0.8",
+    }
+    for f_filter in ("+filterui:face-portrait", "+filterui:face-face"):
+        try:
+            url = (
+                f"https://www.bing.com/images/search?q={urllib.parse.quote(query)}"
+                f"&qft={urllib.parse.quote(f_filter)}&form=IRFLTR&setlang=ko&cc=KR"
+            )
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=7) as res:
+                page = res.read().decode("utf-8", "ignore")
+            for m in re.finditer(r'class="iusc"[^>]*\bm="([^"]+)"', page):
+                try:
+                    meta = json.loads(html.unescape(m.group(1)))
+                except Exception:
+                    continue
+                turl = str(meta.get("turl") or "").strip()
+                murl = str(meta.get("murl") or "").strip()
+                title = str(meta.get("t") or "").strip()
+                if not turl.startswith("https://"):
+                    continue
+                if _is_bad_portrait_url(murl, title) or _is_bad_portrait_url(turl, title):
+                    continue
+                # 정사각형 얼굴 크롭 파라미터가 있으면 그대로/보강해 반환
+                return turl
+        except Exception:
+            continue
+    return ""
+
+
+def _fetch_google_face_photo(query):
+    """Tier 3: Google 이미지 검색 얼굴 필터(tbm=isch&tbs=itp:face) 썸네일 추출"""
     try:
-        q = f"{name} {hint}".strip() if hint else f"{name} 프로필"
-        url = f"https://search.naver.com/search.naver?query={urllib.parse.quote(q)}"
+        url = (
+            f"https://www.google.com/search?q={urllib.parse.quote(query)}"
+            f"&tbm=isch&tbs=itp:face&hl=ko&gl=kr&safe=active"
+        )
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+                "Accept-Language": "ko-KR,ko;q=0.9",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=7) as res:
+            page = res.read().decode("utf-8", "ignore")
+        matches = re.findall(r'https://encrypted-tbn0\.gstatic\.com/images\?q=tbn:[A-Za-z0-9_\-]+(?:&amp;s|&s)?', page)
+        seen = set()
+        for raw in matches:
+            u = html.unescape(raw)
+            if len(u) < 55 or u in seen:
+                continue
+            seen.add(u)
+            if not _is_bad_portrait_url(u):
+                return u
+    except Exception:
+        pass
+    return ""
+
+
+def _fetch_naver_image_search_photo(query):
+    """Tier 4: 네이버 이미지 검색 썸네일 추출 (인물정보 카드가 없는 교수/연구원용)"""
+    try:
+        url = f"https://search.naver.com/search.naver?where=image&sm=tab_jum&query={urllib.parse.quote(query)}"
         req = urllib.request.Request(
             url,
             headers={
                 "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
                 "Accept-Language": "ko-KR,ko;q=0.9",
+                "Referer": "https://search.naver.com/",
             },
         )
-        with urllib.request.urlopen(req, timeout=6) as res:
+        with urllib.request.urlopen(req, timeout=7) as res:
             page = res.read().decode("utf-8", "ignore")
-        # 인물정보 카드(cm_info_box / detail_info / profile) 안의 pstatic 이미지
-        m_box = re.search(r'(?:cm_info_box|sc_new\s+cs_common_module|profile_wrap)(.{0,4500})', page, re.S)
-        if m_box:
-            m_img = re.search(r'src="(https://search\.pstatic\.net/common/\?[^"]+)"', m_box.group(1))
-            if m_img:
-                return html.unescape(m_img.group(1))
+        # JSON 내 thumb 또는 img 태그 내 search.pstatic.net 추출
+        raw_cands = re.findall(r'"thumb"\s*:\s*"(https:\\/\\/search\.pstatic\.net\\/[^"]+)"', page)
+        raw_cands += re.findall(r'(?:data-lazysrc|src)="(https://search\.pstatic\.net/(?:common|sunny)/[^"]+)"', page)
+        for rc in raw_cands[:12]:
+            u = html.unescape(rc.replace("\\/", "/").replace("\\u0026", "&"))
+            if not _is_bad_portrait_url(u):
+                return u
     except Exception:
         pass
+    return ""
 
-    # 2) 한국어 위키백과 REST Summary API 썸네일 폴백
+
+def _fetch_wiki_person_photo_strict(name):
+    """Tier 5: 한국어 위키백과 — 반드시 실존 인물 문서로 검증된 경우에만 사진 반환 (우주 궤도/항성 오매칭 원천 차단)"""
+    if not name or name in STAGE_NAME_BLOCK_WIKI:
+        return ""
     try:
         wurl = f"https://ko.wikipedia.org/api/rest_v1/page/summary/{urllib.parse.quote(name)}"
         req = urllib.request.Request(wurl, headers={"User-Agent": "ZapzisaDeskBot/1.0"})
         with urllib.request.urlopen(req, timeout=5) as res:
             wdata = json.loads(res.read().decode("utf-8", "ignore"))
+        desc = f"{wdata.get('description') or ''} {wdata.get('extract') or ''}"
+        if WIKI_NON_PERSON_RE.search(desc) or not WIKI_PERSON_OK_RE.search(desc):
+            return ""
         thumb = (wdata.get("thumbnail") or {}).get("source") or ""
-        if thumb:
+        if thumb and not _is_bad_portrait_url(thumb):
             return thumb
     except Exception:
         pass
     return ""
+
+
+def _fetch_naver_and_wiki_photo(name, hint="", appearances=None):
+    """네이버 인물정보 -> Bing 얼굴 필터 -> Google 얼굴 필터 -> 네이버 이미지 -> 위키(인물 검증) 순으로 얼굴 사진 수집"""
+    queries = _build_person_photo_queries(name, hint=hint, appearances=appearances)
+
+    # 1) 네이버 인물정보 카드 (가장 정확)
+    for q in queries[:2]:
+        u = _fetch_naver_people_card_photo(q)
+        if u:
+            return u
+
+    # 2) Bing 이미지 네이티브 얼굴/인물 필터 (GitHub Actions 해외 IP에서도 매우 안정적)
+    for q in queries[:2]:
+        u = _fetch_bing_face_portrait_photo(q)
+        if u:
+            return u
+
+    # 3) Google 이미지 네이티브 얼굴 필터
+    for q in queries[:2]:
+        u = _fetch_google_face_photo(q)
+        if u:
+            return u
+
+    # 4) 네이버 이미지 검색
+    for q in queries[:1]:
+        u = _fetch_naver_image_search_photo(q)
+        if u:
+            return u
+
+    # 5) 한국어 위키백과 (인물 문서 검증 통과 시에만)
+    return _fetch_wiki_person_photo_strict(name)
 
 
 def _fetch_kyobo_books_for_author(author_name, bestseller_titles_set=None, now_year=2026):
@@ -2717,7 +3086,6 @@ def _fetch_kyobo_books_for_author(author_name, bestseller_titles_set=None, now_y
         return []
     bs_set = bestseller_titles_set or set()
     books = []
-    # 교보문고 검색 페이지 파싱 (차단 시 빈 리스트 반환 -> Gemini/Seed 폴백)
     try:
         url = f"https://search.kyobobook.co.kr/search?keyword={urllib.parse.quote(author_name)}&gbCode=TOT&target=total"
         req = urllib.request.Request(
@@ -2729,7 +3097,6 @@ def _fetch_kyobo_books_for_author(author_name, bestseller_titles_set=None, now_y
         )
         with urllib.request.urlopen(req, timeout=6) as res:
             page = res.read().decode("utf-8", "ignore")
-        # 상품 상세 링크와 제목 추출
         matches = re.findall(
             r'href="(https://product\.kyobobook\.co\.kr/detail/[A-Z0-9]+)"[^>]*class="[^"]*prod_info[^"]*"[^>]*>(.*?)</a>',
             page,
@@ -2794,8 +3161,18 @@ def _normalize_guest_books(books, author_name, bestseller_titles_set=None, now_y
     return out
 
 
+def _is_suspect_cached_photo(name, photo_url):
+    if not photo_url:
+        return True
+    if _is_bad_portrait_url(photo_url):
+        return True
+    if name in STAGE_NAME_BLOCK_WIKI and "wikipedia.org" in photo_url.lower() or (name in STAGE_NAME_BLOCK_WIKI and "wikimedia.org" in photo_url.lower()):
+        return True
+    return False
+
+
 def enrich_guest_profiles(untapped_guests, trending_guests, kyobo_bestsellers, now_dt, prev_guest_profiles=None):
-    """섭외 대세/미출연 게스트의 네이버 프로필 사진·약력·전문 분야·교보문고 저서(신간/베스트셀러) 자동 보강"""
+    """섭외 대세/미출연 게스트의 얼굴 사진(네이버·구글·Bing 얼굴 필터)·약력·전문 분야·교보문고 저서 자동 보강"""
     prev_map = prev_guest_profiles if isinstance(prev_guest_profiles, dict) else {}
     now_year = now_dt.year
     bs_titles_set = {
@@ -2804,7 +3181,7 @@ def enrich_guest_profiles(untapped_guests, trending_guests, kyobo_bestsellers, n
         if b.get("title")
     }
 
-    # 대상 게스트 수집 (미출연 + 대세 중복 제거)
+    # 대상 게스트 수집 (미출연 + 대세 중복 제거, 최대 36명 전원)
     targets = []
     seen_names = set()
     for g in list(untapped_guests or []) + list(trending_guests or []):
@@ -2816,41 +3193,65 @@ def enrich_guest_profiles(untapped_guests, trending_guests, kyobo_bestsellers, n
 
     profiles = dict(prev_map)
     need_ai = []
+    photo_updated_cnt = 0
 
-    for g in targets[:22]:
+    for g in targets[:36]:
         nm = g["name"]
+        appearances = g.get("appearances") or ([g["bestVideo"]] if g.get("bestVideo") else [])
         cached = profiles.get(nm) if isinstance(profiles.get(nm), dict) else None
-        fresh_cache = bool(cached and cached.get("bio") and _hours_since(cached.get("updatedAt"), now_dt) < 168.0)
+        seed = KNOWN_GUEST_PROFILE_SEEDS.get(nm)
+        naver_q = _build_person_photo_queries(nm, hint=(seed or {}).get("affiliation") or (cached or {}).get("affiliation") or "", appearances=appearances)[0]
+        naver_url = f"https://search.naver.com/search.naver?query={urllib.parse.quote(naver_q)}"
+        kyobo_url = f"https://search.kyobobook.co.kr/search?keyword={urllib.parse.quote(nm)}&gbCode=TOT&target=kyobo"
 
-        if fresh_cache:
-            # 베스트셀러 태그만 최신화
+        fresh_bio = bool(cached and cached.get("bio") and _hours_since(cached.get("updatedAt"), now_dt) < 168.0)
+        cached_photo = (cached or {}).get("photoUrl") or ""
+        photo_ok = bool(
+            cached_photo
+            and int((cached or {}).get("photoVersion") or 0) >= PHOTO_PIPELINE_VERSION
+            and not _is_suspect_cached_photo(nm, cached_photo)
+        )
+
+        if fresh_bio:
             cached["books"] = _normalize_guest_books(cached.get("books"), nm, bs_titles_set, now_year)
+            cached["naverUrl"] = naver_url
+            if API_KEY and not photo_ok:
+                new_photo = _fetch_naver_and_wiki_photo(nm, hint=cached.get("affiliation") or "", appearances=appearances)
+                if new_photo:
+                    cached["photoUrl"] = new_photo
+                    cached["photoVersion"] = PHOTO_PIPELINE_VERSION
+                    photo_updated_cnt += 1
+                elif _is_suspect_cached_photo(nm, cached_photo):
+                    cached["photoUrl"] = ""
             continue
 
-        seed = KNOWN_GUEST_PROFILE_SEEDS.get(nm)
         if seed:
-            photo_url = (cached or {}).get("photoUrl") or ""
+            photo_url = cached_photo if photo_ok else ""
             if API_KEY and not photo_url:
-                photo_url = _fetch_naver_and_wiki_photo(nm, hint=seed["affiliation"].split("·")[0].strip())
+                photo_url = _fetch_naver_and_wiki_photo(nm, hint=seed["affiliation"], appearances=appearances)
+                if photo_url:
+                    photo_updated_cnt += 1
             profiles[nm] = {
                 "name": nm,
                 "photoUrl": photo_url,
+                "photoVersion": PHOTO_PIPELINE_VERSION if photo_url else 0,
                 "affiliation": seed["affiliation"],
                 "specialty": list(seed["specialty"]),
                 "bio": seed["bio"],
                 "books": _normalize_guest_books(seed.get("books"), nm, bs_titles_set, now_year),
-                "naverUrl": f"https://search.naver.com/search.naver?query={urllib.parse.quote(nm + ' ' + seed['affiliation'].split()[0])}",
-                "kyoboAuthorUrl": f"https://search.kyobobook.co.kr/search?keyword={urllib.parse.quote(nm)}&gbCode=TOT&target=kyobo",
+                "naverUrl": naver_url,
+                "kyoboAuthorUrl": kyobo_url,
                 "updatedAt": now_dt.isoformat(),
                 "source": "verified_seed",
             }
         else:
             need_ai.append(g)
 
-    # 온라인 실행 시 미등록 게스트(최대 10명/회)는 실제 출연작을 컨텍스트로 주고 Gemini 웹검색으로 정확히 프로필·저서 조회
+    # 온라인 실행 시 미등록 게스트(최대 12명/회)는 실제 출연작을 컨텍스트로 주고 Gemini 웹검색으로 정확히 프로필·저서 조회
+    ai_filled = set()
     if API_KEY and GEMINI_API_KEY and need_ai:
         batch = []
-        for g in need_ai[:10]:
+        for g in need_ai[:12]:
             vids = [v.get("title") or "" for v in (g.get("appearances") or [])[:4]]
             if not vids and g.get("bestVideo"):
                 vids = [g["bestVideo"].get("title") or ""]
@@ -2878,6 +3279,7 @@ def enrich_guest_profiles(untapped_guests, trending_guests, kyobo_bestsellers, n
 JSON 배열 외 다른 설명 문장은 쓰지 마세요."""
         raw = call_gemini_server(sys_prompt, {"guests": batch}, use_search=True)
         parsed = _extract_json_payload(raw)
+        by_name_g = {g["name"]: g for g in need_ai}
         if isinstance(parsed, list):
             ai_ok = 0
             for row in parsed:
@@ -2891,24 +3293,63 @@ JSON 배열 외 다른 설명 문장은 쓰지 마세요."""
                 specs = [_clean_html_text(s)[:22] for s in (row.get("specialty") or []) if _clean_html_text(s)][:4]
                 if not aff and not bio:
                     continue
-                photo_url = _fetch_naver_and_wiki_photo(nm, hint=aff.split()[0] if aff else "")
+                g_ref = by_name_g.get(nm) or {}
+                apps = g_ref.get("appearances") or ([g_ref["bestVideo"]] if g_ref.get("bestVideo") else [])
+                photo_url = _fetch_naver_and_wiki_photo(nm, hint=aff, appearances=apps)
+                if photo_url:
+                    photo_updated_cnt += 1
                 kyobo_books = _fetch_kyobo_books_for_author(nm, bs_titles_set, now_year)
                 merged_books = _normalize_guest_books((row.get("books") or []) + kyobo_books, nm, bs_titles_set, now_year)
+                nq = _build_person_photo_queries(nm, hint=aff, appearances=apps)[0]
                 profiles[nm] = {
                     "name": nm,
                     "photoUrl": photo_url,
+                    "photoVersion": PHOTO_PIPELINE_VERSION if photo_url else 0,
                     "affiliation": aff,
                     "specialty": specs,
                     "bio": bio,
                     "books": merged_books,
-                    "naverUrl": f"https://search.naver.com/search.naver?query={urllib.parse.quote(nm + (' ' + aff.split()[0] if aff else ' 프로필'))}",
+                    "naverUrl": f"https://search.naver.com/search.naver?query={urllib.parse.quote(nq)}",
                     "kyoboAuthorUrl": f"https://search.kyobobook.co.kr/search?keyword={urllib.parse.quote(nm)}&gbCode=TOT&target=kyobo",
                     "updatedAt": now_dt.isoformat(),
                     "source": "gemini_search",
                 }
+                ai_filled.add(nm)
                 ai_ok += 1
             if ai_ok:
                 log(f"  - 게스트 프로필·약력·교보 저서 보강 완료: {ai_ok}명")
+
+    # AI 배치에 못 들어간 나머지 미등록 게스트도 얼굴 사진은 빠짐없이 수집!
+    if API_KEY:
+        for g in need_ai:
+            nm = g["name"]
+            if nm in ai_filled:
+                continue
+            existing = profiles.get(nm) if isinstance(profiles.get(nm), dict) else {}
+            if existing.get("photoUrl") and int(existing.get("photoVersion") or 0) >= PHOTO_PIPELINE_VERSION and not _is_suspect_cached_photo(nm, existing.get("photoUrl")):
+                continue
+            apps = g.get("appearances") or ([g["bestVideo"]] if g.get("bestVideo") else [])
+            role_hint = _extract_role_hint_from_appearances(nm, apps)
+            photo_url = _fetch_naver_and_wiki_photo(nm, hint=role_hint, appearances=apps)
+            if photo_url:
+                photo_updated_cnt += 1
+            nq = _build_person_photo_queries(nm, hint=role_hint, appearances=apps)[0]
+            profiles[nm] = {
+                "name": nm,
+                "photoUrl": photo_url,
+                "photoVersion": PHOTO_PIPELINE_VERSION if photo_url else 0,
+                "affiliation": existing.get("affiliation") or role_hint,
+                "specialty": existing.get("specialty") or [],
+                "bio": existing.get("bio") or "",
+                "books": existing.get("books") or [],
+                "naverUrl": f"https://search.naver.com/search.naver?query={urllib.parse.quote(nq)}",
+                "kyoboAuthorUrl": f"https://search.kyobobook.co.kr/search?keyword={urllib.parse.quote(nm)}&gbCode=TOT&target=kyobo",
+                "updatedAt": now_dt.isoformat(),
+                "source": existing.get("source") or "photo_only",
+            }
+
+    if photo_updated_cnt:
+        log(f"  - 게스트 얼굴 프로필 사진 수집 완료: {photo_updated_cnt}명")
 
     # 각 게스트 레코드에 profile 필드 부착 (UI에서 즉시 사용 가능)
     for g in list(untapped_guests or []) + list(trending_guests or []):
@@ -2922,6 +3363,7 @@ JSON 배열 외 다른 설명 문장은 쓰지 마세요."""
         if k in seen_names or _hours_since((v or {}).get("updatedAt"), now_dt) < 720.0
     }
     return pruned
+
 
 def fetch_meeting_notes_text():
     """ai_config.json에 등록된 구글 독스 회의록이 공개(링크 공유)되어 있으면 텍스트 자동 수집"""
