@@ -1205,17 +1205,33 @@ def get_upcoming_calendar_events(now_dt, min_days_ahead=7, max_days_ahead=56):
     return upcoming
 
 
+NON_EDITORIAL_CHANNEL_RE = re.compile(
+    r"(뉴스|NEWS|TV조선|MBN|YTN|JTBC|SBS\s*뉴스|MBCNEWS|KBS\s*News|연합뉴스|채널A|뉴스데스크|뉴스룸|"
+    r"주식|코인|부동산|재테크|경제TV|매불쇼|김어준|겸손|정치|"
+    r"게임|GAME|먹방|브이로그|VLOG|예능|키즈|KIDS|동요|음악|MUSIC|MV|"
+    r"스포츠|축구|야구|농구|배구|골프|낚시|캠핑|ASMR|영화리뷰|결말포함|애니|웹툰|쇼츠|shorts)",
+    re.IGNORECASE,
+)
+
+EDITORIAL_VIBE_SIGNAL_RE = re.compile(
+    r"(역사|세계사|한국사|조선|고려|신라|고구려|로마|고대|중세|전쟁|문명|고고학|유물|"
+    r"과학|우주|천문|물리|화학|생물|뇌과학|심리|의학|질병|인체|유전자|진화|공룡|자연|생태|기후|지질|"
+    r"인문|철학|지리|지정학|건축|도시|예술|미술|문학|고전|신화|종교|언어|식문화|음식사|기원|비밀|다큐|교양|지식)",
+    re.IGNORECASE,
+)
+
+
 def discover_rising_knowledge_channels(existing_channels, vid_cache, extra_hype_picks=None):
     existing_cids = {(c.get("channelId") or "").strip() for c in existing_channels if c.get("channelId")}
     existing_names = {re.sub(r"\s+", "", c.get("name") or "").lower() for c in existing_channels}
     published_after = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    # YouTube Search API는 공백을 AND로 처리하므로 반드시 2어절 핵심 교양 키워드로 검색 (4~20분 제한도 해제해 20분+ 다큐/강연 포함)
     queries = [
         "역사 해설",
         "과학 다큐",
         "우주 천문학",
         "세계사 이야기",
+        "인문학 심리",
     ]
     cand_vids = []
     seen_vids = set()
@@ -1237,10 +1253,13 @@ def discover_rising_knowledge_channels(existing_channels, vid_cache, extra_hype_
                 vid = (it.get("id") or {}).get("videoId")
                 sn = it.get("snippet") or {}
                 cid = sn.get("channelId") or ""
-                ctitle = re.sub(r"\s+", "", sn.get("channelTitle") or "").lower()
+                ctitle_raw = sn.get("channelTitle") or ""
+                ctitle = re.sub(r"\s+", "", ctitle_raw).lower()
                 if not vid or not cid or vid in seen_vids:
                     continue
                 if cid in existing_cids or ctitle in existing_names:
+                    continue
+                if NON_EDITORIAL_CHANNEL_RE.search(ctitle_raw):
                     continue
                 seen_vids.add(vid)
                 cand_vids.append(vid)
@@ -1253,7 +1272,8 @@ def discover_rising_knowledge_channels(existing_channels, vid_cache, extra_hype_
     for h in (extra_hype_picks or []):
         vid = (h.get("videoId") or "").strip()
         cid = (h.get("channelId") or "").strip()
-        if vid and cid and cid not in existing_cids and vid not in seen_vids:
+        cname = h.get("channelName") or ""
+        if vid and cid and cid not in existing_cids and vid not in seen_vids and not NON_EDITORIAL_CHANNEL_RE.search(cname):
             seen_vids.add(vid)
             cand_vids.append(vid)
 
@@ -1261,17 +1281,17 @@ def discover_rising_knowledge_channels(existing_channels, vid_cache, extra_hype_
         log("  - 미등록 급상승 채널 후보 영상 0건")
         return []
 
-    vmap = fetch_videos_by_ids(cand_vids[:80], vid_cache)
+    vmap = fetch_videos_by_ids(cand_vids[:100], vid_cache)
     by_ch = {}
     for vid, v in vmap.items():
         sn = v.get("snippet") or {}
         cid = (sn.get("channelId") or "").strip()
-        if not cid or cid in existing_cids:
+        cname = sn.get("channelTitle") or ""
+        if not cid or cid in existing_cids or NON_EDITORIAL_CHANNEL_RE.search(cname):
             continue
         title = sn.get("title") or ""
         if SHORTS_RE.search(title) or OFFTONE_TITLE_RE.search(title) or ECONOMY_POLITICS_RE.search(title):
             continue
-        # 한국어 제목이 아닌 해외 채널 제외
         if not re.search(r"[가-힣]{2,}", title):
             continue
         sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
@@ -1284,7 +1304,7 @@ def discover_rising_knowledge_channels(existing_channels, vid_cache, extra_hype_
         if not prev or vc > prev["recentVideoViews"]:
             by_ch[cid] = {
                 "channelId": cid,
-                "channelName": sn.get("channelTitle") or "",
+                "channelName": cname,
                 "recentVideoId": vid,
                 "recentVideoTitle": title[:120],
                 "recentVideoViews": vc,
@@ -1315,11 +1335,11 @@ def discover_rising_knowledge_channels(existing_channels, vid_cache, extra_hype_
         subs = int(mst.get("subscriberCount") or 0)
         vids_cnt = int(mst.get("videoCount") or 0)
         hidden = bool(mst.get("hiddenSubscriberCount"))
-        if vids_cnt < 3 or (not hidden and subs < 3000):
+        if vids_cnt < 5 or (not hidden and subs < 5000):
             continue
         msn = meta.get("snippet") or {}
         cname = msn.get("title") or info["channelName"]
-        if re.sub(r"\s+", "", cname).lower() in existing_names:
+        if re.sub(r"\s+", "", cname).lower() in existing_names or NON_EDITORIAL_CHANNEL_RE.search(cname):
             continue
         thumb = ((msn.get("thumbnails") or {}).get("medium") or (msn.get("thumbnails") or {}).get("default") or {}).get("url") or ""
         breakout = info["recentVideoViews"] / max(subs, 10000) if subs > 0 else 1.0
@@ -1340,8 +1360,8 @@ def discover_rising_knowledge_channels(existing_channels, vid_cache, extra_hype_
     results.sort(key=lambda x: x["_rankScore"], reverse=True)
     for r in results:
         r.pop("_rankScore", None)
-    log(f"  - 미등록 급상승 지식·교양 채널 {len(results[:6])}곳 발굴 완료")
-    return results[:6]
+    log(f"  - 미등록 급상승 지식·교양 채널 {len(results[:12])}곳 발굴 완료")
+    return results[:12]
 
 
 def refresh_record_nlp(r, ch_map):
@@ -3522,66 +3542,297 @@ def discover_hype_knowledge_videos(channels, vid_cache):
     return hype_picks[:10]
 
 
-def auto_manage_discovered_channels(channels, rising_channels, hype_picks, archive_map, now_dt):
-    MAX_AUTO_CHANNELS = 5
-    d_60 = (now_dt - timedelta(days=60)).strftime("%Y-%m-%d")
+def _ingest_channel_videos_to_map(ch, items, target_map):
+    """특정 채널의 YouTube 영상 리스트를 archive_map 형식으로 즉시 반영"""
+    is_own = bool(ch.get("isOwnChannel")) or ch.get("category") == "own"
+    match_kws = ch.get("matchKeywords") or []
+    allow_shorts = bool(ch.get("allowShorts"))
+    min_dur = int(ch.get("minDurationSec") or (35 if allow_shorts else 120))
+    added = 0
+    for v in (items or []):
+        sn = v.get("snippet") or {}
+        title = sn.get("title") or ""
+        if not allow_shorts and SHORTS_RE.search(title):
+            continue
+        if match_kws and not any(mk in title for mk in match_kws):
+            continue
+        sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
+        if sec < min_dur:
+            continue
+        vid = v["id"]
+        desc = sn.get("description") or ""
+        api_tags = sn.get("tags") or []
+        guests = extract_guests(title, desc, host=ch.get("host") or "", channel_name=ch.get("name") or "")
+        hashtags, yt_tags = extract_hashtags_and_tags(title, desc, api_tags=api_tags, channel_name=ch.get("name") or "")
+        keywords = extract_topic_keywords(title, hashtags, yt_tags, guests=guests, channel_name=ch.get("name") or "", desc=desc)
+        vc = int((v.get("statistics") or {}).get("viewCount") or 0)
+        pdate = get_video_kst_date(v)
+        prev_rec = target_map.get(vid) or {}
+        target_map[vid] = {
+            "videoId": vid,
+            "channelKey": ch.get("id") or "",
+            "channelName": ch.get("name") or "",
+            "category": ch.get("category") or "curiosity",
+            "isOwn": is_own,
+            "title": title[:160],
+            "publishedDate": pdate,
+            "duration": format_duration(sec),
+            "durationSec": sec,
+            "viewCount": vc,
+            "guests": guests,
+            "hashtags": hashtags,
+            "ytTags": yt_tags,
+            "keywords": keywords,
+            "rawDescription": desc.strip()[:2200],
+            "questionComments": prev_rec.get("questionComments") or [],
+            "topComments": prev_rec.get("topComments") or [],
+            "commentsCheckedAt": prev_rec.get("commentsCheckedAt") or "",
+        }
+        added += 1
+    return added
 
+
+def _infer_auto_channel_category(titles_text):
+    t = str(titles_text or "")
+    scores = {
+        "science": len(re.findall(r"(우주|천문|물리|화학|생물|과학|양자|AI|로봇|반도체|진화|공룡|지질)", t, re.I)),
+        "history": len(re.findall(r"(역사|세계사|한국사|조선|고려|고구려|로마|전쟁|고대|중세|문명|고고학|지정학|건축|미술|문학)", t, re.I)),
+        "talk": len(re.findall(r"(인터뷰|초대석|대담|토크|특강|강연)", t, re.I)),
+        "curiosity": len(re.findall(r"(의학|심리|정신|뇌과학|질병|건강|잡학|상식|다큐|음식|식문화)", t, re.I)),
+    }
+    best_cat, best_sc = max(scores.items(), key=lambda x: x[1])
+    return best_cat if best_sc > 0 else "curiosity"
+
+
+def _verify_similar_vibe_with_gemini(vetted_cands):
+    """Gemini로 잡지사 결(역사·과학·인문·우주·자연·의학·심리·문화 교양) 적합 채널 최종 판별 + 카테고리 배정"""
+    if not GEMINI_API_KEY or not vetted_cands:
+        return None
+    compact = [
+        {
+            "idx": i,
+            "channelName": c["name"],
+            "subs": c["subs"],
+            "recentTitles": c["sampleTitles"][:5],
+        }
+        for i, c in enumerate(vetted_cands[:10])
+    ]
+    sys_prompt = """당신은 CBS 교양 토크 프로그램 〈이강민의 잡지사〉(역사·과학·우주·인문·자연·의학·심리·문화·생활사) 편집장입니다.
+아래 유튜브 채널 후보들의 최근 영상 제목을 보고, **잡지사와 결(깔)이 비슷한 진짜 지식·교양 채널**만 골라 JSON 배열만 출력하세요.
+[제외 대상]
+- 시사 뉴스, 정당 정치 논평, 주식/코인/부동산 시황, 연예/예능/게임/먹방/브이로그, 자극적 썰·가십, 단순 영화 요약
+[카테고리 선택]
+- "science" (과학·우주·공학·자연)
+- "history" (역사·지정학·인문·예술·건축)
+- "talk" (전문가 인터뷰·지식 토크)
+- "curiosity" (의학·심리·생활과학·지식다큐)
+[JSON 형식]
+[
+  {"idx": 0, "category": "history", "note": "채널 성향 1줄 요약 (24자 이내)"}
+]
+적합한 채널이 없으면 빈 배열 []만 출력하세요."""
+    raw = call_gemini_server(sys_prompt, {"candidates": compact}, use_search=False)
+    parsed = _extract_json_payload(raw)
+    if not isinstance(parsed, list):
+        return None
+    chosen = {}
+    for row in parsed:
+        if not isinstance(row, dict):
+            continue
+        idx = row.get("idx")
+        if not isinstance(idx, int) or idx < 0 or idx >= len(vetted_cands):
+            continue
+        cat = str(row.get("category") or "").strip()
+        if cat not in ("science", "history", "talk", "curiosity"):
+            cat = _infer_auto_channel_category(" ".join(vetted_cands[idx]["sampleTitles"]))
+        note = _clean_html_text(row.get("note") or "")[:36]
+        chosen[idx] = {"category": cat, "note": note}
+    return chosen
+
+
+def auto_manage_discovered_channels(channels, rising_channels, hype_picks, archive_map, now_dt, vid_cache=None, pl_cache=None):
+    """비슷한 깔(잡지사 결) 채널 자동 편입(최대 6개) + 비활성/결 이탈 채널 자동 제외 + 신규 채널 영상 즉시 수집"""
+    MAX_AUTO_CHANNELS = 6
+    d_45 = (now_dt - timedelta(days=45)).strftime("%Y-%m-%d")
+
+    # 1) 자동 편입된 채널 중 비활성(45일 업로드 없음) / 화력 저하 / 잡지사 결 이탈 채널 자동 제외
     kept = []
     pruned_names = []
     for ch in channels:
-        if ch.get("isCore", True) or ch.get("isOwnChannel") or ch.get("category") == "own" or not ch.get("autoAdded"):
-            ch["isCore"] = True if ch.get("isCore", True) else False
+        if ch.get("isOwnChannel") or ch.get("category") == "own" or not ch.get("autoAdded"):
+            if "isCore" not in ch:
+                ch["isCore"] = True
             kept.append(ch)
             continue
+
+        # 편입 후 3일 이내 신규 채널은 데이터 안정화 유예
+        added_at = ch.get("addedAt") or ""
+        if added_at and _hours_since(added_at, now_dt) < 72.0:
+            kept.append(ch)
+            continue
+
         ck = ch.get("id") or ""
-        recent = [r for r in archive_map.values() if r.get("channelKey") == ck and (r.get("publishedDate") or "") >= d_60]
+        recent = [r for r in archive_map.values() if r.get("channelKey") == ck and (r.get("publishedDate") or "") >= d_45]
         deep_cnt = sum(1 for r in recent if is_deep_editorial_video(r))
-        if len(recent) >= 1 and deep_cnt >= 1:
+        max_v = max((int(r.get("viewCount") or 0) for r in recent), default=0)
+        deep_ratio = (deep_cnt / len(recent)) if recent else 0.0
+
+        if len(recent) >= 1 and deep_cnt >= 1 and deep_ratio >= 0.35 and max_v >= 15000:
             kept.append(ch)
         else:
             pruned_names.append(ch.get("name") or ck)
 
     channels[:] = kept
     if pruned_names:
-        log(f"  - 알고리즘 자동 정리(비핵심 비활성 채널): {', '.join(pruned_names)}")
+        log(f"  - 타채널 모니터 자동 제외(비활성/결 이탈): {', '.join(pruned_names)}")
 
     auto_cnt = sum(1 for c in channels if c.get("autoAdded"))
-    if auto_cnt >= MAX_AUTO_CHANNELS:
-        return
+    slots_left = MAX_AUTO_CHANNELS - auto_cnt
+    if slots_left <= 0:
+        return []
 
+    # 2) 미등록 후보군 수집 (급상승 지식·교양 채널 + 하입 교양 영상)
     existing_cids = {(c.get("channelId") or "").strip() for c in channels if c.get("channelId")}
-    cands = []
-    for h in (hype_picks or []):
-        if not h.get("isRegistered") and h.get("channelId") and h["channelId"] not in existing_cids:
-            if h.get("subscriberCount", 0) >= 10000 and h.get("viewCount", 0) >= 80000 and not ECONOMY_POLITICS_RE.search(h.get("title") or ""):
-                cands.append({"channelId": h["channelId"], "name": h["channelName"], "subs": h.get("subscriberCount") or 0, "thumb": h.get("thumbnail") or "", "sampleTitle": h.get("title") or ""})
-    for rc in (rising_channels or []):
-        if rc.get("channelId") and rc["channelId"] not in existing_cids:
-            if rc.get("subscriberCount", 0) >= 10000 and rc.get("recentVideoViews", 0) >= 80000 and not ECONOMY_POLITICS_RE.search(rc.get("recentVideoTitle") or ""):
-                cands.append({"channelId": rc["channelId"], "name": rc["channelName"], "subs": rc.get("subscriberCount") or 0, "thumb": rc.get("thumbnail") or "", "sampleTitle": rc.get("recentVideoTitle") or ""})
+    existing_names = {re.sub(r"\s+", "", c.get("name") or "").lower() for c in channels}
 
-    added_names = []
-    for cd in cands:
-        if auto_cnt >= MAX_AUTO_CHANNELS:
+    raw_cands = []
+    seen_cids = set()
+
+    def push_cand(cid, name, subs, thumb, sample_title, sample_views):
+        cid = str(cid or "").strip()
+        name = str(name or "").strip()
+        if not cid or not cid.startswith("UC") or cid in existing_cids or cid in seen_cids:
+            return
+        if re.sub(r"\s+", "", name).lower() in existing_names:
+            return
+        if NON_EDITORIAL_CHANNEL_RE.search(name):
+            return
+        if ECONOMY_POLITICS_RE.search(sample_title or "") or OFFTONE_TITLE_RE.search(sample_title or ""):
+            return
+        if subs > 0 and subs < 5000:
+            return
+        if sample_views < 20000:
+            return
+        seen_cids.add(cid)
+        raw_cands.append({
+            "channelId": cid,
+            "name": name,
+            "subs": int(subs or 0),
+            "thumb": thumb or "",
+            "sampleTitle": sample_title or "",
+            "sampleViews": int(sample_views or 0),
+        })
+
+    for rc in (rising_channels or []):
+        push_cand(
+            rc.get("channelId"), rc.get("channelName"), rc.get("subscriberCount") or 0,
+            rc.get("thumbnail"), rc.get("recentVideoTitle"), rc.get("recentVideoViews") or 0,
+        )
+    for h in (hype_picks or []):
+        if not h.get("isRegistered"):
+            push_cand(
+                h.get("channelId"), h.get("channelName"), h.get("subscriberCount") or 0,
+                h.get("thumbnail"), h.get("title"), h.get("viewCount") or 0,
+            )
+
+    if not raw_cands:
+        return []
+
+    # 3) 채널 단위 검증: 최근 업로드 영상 10~15편을 확인해 채널 전체가 진짜 '잡지사 결'인지 검사
+    v_cache = vid_cache if vid_cache is not None else {}
+    p_cache = pl_cache if pl_cache is not None else {}
+    vetted = []
+
+    for cd in raw_cands[:12]:
+        try:
+            uploads = fetch_uploads_videos(cd["channelId"], v_cache, p_cache, max_pages=1)
+        except QuotaExceededError:
+            raise
+        except Exception:
+            uploads = []
+
+        long_vids = []
+        vibe_hits = 0
+        for v in uploads[:15]:
+            sn = v.get("snippet") or {}
+            title = sn.get("title") or ""
+            sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
+            if sec < 180 or SHORTS_RE.search(title):
+                continue
+            if not re.search(r"[가-힣]{2,}", title):
+                continue
+            if ECONOMY_POLITICS_RE.search(title) or OFFTONE_TITLE_RE.search(title):
+                continue
+            long_vids.append(v)
+            if EDITORIAL_VIBE_SIGNAL_RE.search(title):
+                vibe_hits += 1
+
+        # 최근 영상 중 최소 3편 이상이 한국어 롱폼 교양이고, 2편 이상에 교양/역사/과학 키워드 포함되어야 통과
+        if len(long_vids) >= 3 and vibe_hits >= 2:
+            vetted.append({
+                **cd,
+                "uploads": uploads,
+                "sampleTitles": [(v.get("snippet") or {}).get("title") or "" for v in long_vids[:6]],
+            })
+        if len(vetted) >= 10:
             break
+
+    if not vetted:
+        log("  - 채널 단위 결 검증 통과 후보 0곳")
+        return []
+
+    # 4) Gemini 최종 결 확인 (API 미설정/실패 시 규칙 기반 검증 결과 그대로 사용)
+    ai_picks = _verify_similar_vibe_with_gemini(vetted)
+    selected = []
+    if ai_picks is not None:
+        for idx, info in ai_picks.items():
+            if len(selected) >= slots_left:
+                break
+            selected.append((vetted[idx], info["category"], info["note"]))
+    else:
+        for cd in vetted[:slots_left]:
+            cat = _infer_auto_channel_category(" ".join(cd["sampleTitles"]))
+            selected.append((cd, cat, ""))
+
+    # 5) 타채널 모니터 편입 + 방금 가져온 영상 즉시 archive_map에 적재 (빈 카드 방지!)
+    added_channels = []
+    now_iso_str = now_dt.isoformat()
+    for cd, cat, ai_note in selected:
         if cd["channelId"] in existing_cids:
             continue
-        t = cd["sampleTitle"]
-        cat = "science" if re.search(r"(과학|우주|물리|화학|생물|천문|AI|기술)", t) else ("history" if re.search(r"(역사|조선|고구려|로마|세계사|전쟁|고대|문명)", t) else "curiosity")
-        channels.append({
+        new_ch = {
             "id": f"auto-{cd['channelId'][-8:].lower()}",
-            "category": cat, "isOwnChannel": False, "isCore": False, "autoAdded": True, "filterMode": "knowledge_only",
-            "name": cd["name"], "broadcaster": "알고리즘 추천 채널", "host": "", "handle": "", "searchQuery": cd["name"],
-            "channelId": cd["channelId"], "channelUrl": f"https://www.youtube.com/channel/{cd['channelId']}",
-            "thumbnail": cd["thumb"], "subscriberCount": cd["subs"], "baselineViews": 0, "videoCount": 0,
-            "note": "유튜브 알고리즘 급상승 자동 편입 (비활성 시 자동 정리)",
-            "latestVideo": None, "bestRecentVideo": None, "recentVideos": [],
-        })
+            "category": cat,
+            "isOwnChannel": False,
+            "isCore": False,
+            "autoAdded": True,
+            "addedAt": now_iso_str,
+            "filterMode": "knowledge_only",
+            "name": cd["name"],
+            "broadcaster": "자동 편입 · 교양",
+            "host": "",
+            "handle": "",
+            "searchQuery": cd["name"],
+            "channelId": cd["channelId"],
+            "channelUrl": f"https://www.youtube.com/channel/{cd['channelId']}",
+            "thumbnail": cd["thumb"],
+            "subscriberCount": cd["subs"],
+            "baselineViews": 0,
+            "videoCount": 0,
+            "note": ai_note or "비슷한 결 지식·교양 채널 자동 편입 (비활성 시 자동 제외)",
+            "latestVideo": None,
+            "bestRecentVideo": None,
+            "recentVideos": [],
+        }
+        channels.append(new_ch)
         existing_cids.add(cd["channelId"])
-        auto_cnt += 1
-        added_names.append(cd["name"])
-    if added_names:
-        log(f"  + 알고리즘 자동 편입 채널: {', '.join(added_names)}")
+        ingested = _ingest_channel_videos_to_map(new_ch, cd["uploads"], archive_map)
+        added_channels.append((new_ch["name"], cat, ingested))
+
+    if added_channels:
+        summary = ", ".join(f"{nm}({cat}/{cnt}편)" for nm, cat, cnt in added_channels)
+        log(f"  + 타채널 모니터 자동 편입 완료: {summary}")
+    return added_channels
 
 
 def extract_chapters_from_desc(desc):
@@ -4983,7 +5234,8 @@ def main():
                 rec["commentsCheckedAt"] = now_iso
                 fetched_c += 1
 
-        need_disc = not prev_rising
+        auto_cnt_now = sum(1 for c in channels if c.get("autoAdded"))
+        need_disc = (not prev_rising) or (auto_cnt_now == 0)
         if not need_disc and last_discovery_at:
             try:
                 if (now_dt - datetime.fromisoformat(last_discovery_at.replace("Z", "+00:00"))).total_seconds() >= 24 * 3600:
@@ -4994,13 +5246,17 @@ def main():
             need_disc = True
 
         if need_disc and not quota_hit:
-            log("4단계: 유튜브 하입(Hype) · 미등록 급상승 지식·교양 채널 탐색")
+            log("4단계: 유튜브 하입(Hype) · 비슷한 결 채널 자동 편입/정리 탐색")
             found_hype = discover_hype_knowledge_videos(channels, vid_cache)
             if found_hype:
                 hype_picks = found_hype
             found_rising = discover_rising_knowledge_channels(channels, vid_cache, extra_hype_picks=hype_picks)
             if found_rising:
                 rising_channels = found_rising
+            auto_manage_discovered_channels(
+                channels, rising_channels, hype_picks, archive_map, now_dt,
+                vid_cache=vid_cache, pl_cache=pl_cache,
+            )
             last_discovery_at = now_iso
 
         if need_deep_backfill:
