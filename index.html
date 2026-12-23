@@ -157,6 +157,9 @@
         <button type="button" id="wsTab-channels" onclick="switchWorkspaceTab('channels')" class="ws-tab shrink-0 px-3.5 py-2.5 text-[13px] font-semibold border-b-2 transition">
           채널 모니터 <span id="wsTabChannelsCnt" class="ml-1 font-mono text-[11px] opacity-70">24</span>
         </button>
+        <button type="button" id="wsTab-archive" onclick="switchWorkspaceTab('archive')" class="ws-tab shrink-0 px-3.5 py-2.5 text-[13px] font-semibold border-b-2 transition">
+          역대 방송 <span id="wsTabArchiveCnt" class="ml-1 font-mono text-[11px] opacity-70">--</span>
+        </button>
       </nav>
     </div>
   </header>
@@ -557,6 +560,127 @@
       </div>
     </section>
 
+    <!-- ======================================================================= -->
+    <!-- WORKSPACE TAB 6: 역대 방송 아카이브 (data/episodes.json 자동 연동)        -->
+    <!-- ======================================================================= -->
+    <section id="wsPanel-archive" class="hidden tab-fade space-y-5">
+      <!-- Top Control & Search Card -->
+      <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">이강민의 잡지사 역대 방송 아카이브</h2>
+              <span id="archiveTotalBadge" class="px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 text-[11px] font-mono font-bold tabular-nums">로딩 중...</span>
+              <span id="archiveUpdatedBadge" class="text-[11px] font-mono text-slate-400 tabular-nums"></span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">매일 밤 10시 신규 본편 자동 동기화 · 유튜브 재생목록 및 CBS 초창기(2022~2025.09) 대조본</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 text-xs">
+              <button type="button" id="archiveViewTableBtn" onclick="setArchiveViewMode('table')" class="px-3 py-1 rounded-lg font-bold transition">리스트</button>
+              <button type="button" id="archiveViewCardsBtn" onclick="setArchiveViewMode('cards')" class="px-3 py-1 rounded-lg font-medium transition">카드</button>
+            </div>
+            <button type="button" onclick="downloadArchiveCsv()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">
+              <span>CSV 다운로드</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Duplicate Checker Input -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input
+              type="text"
+              id="archiveSearchInput"
+              oninput="handleArchiveSearch(this.value)"
+              placeholder="주제, 제목, 출연진, 키워드, 회차(예: 1116), CBS 원제목으로 역대 방송 검색..."
+              class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0C1016] border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-600 transition"
+            />
+            <button type="button" id="clearArchiveSearchBtn" onclick="clearArchiveSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white text-xs">✕</button>
+          </div>
+          <button type="button" onclick="openAiPitchForArchive()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-white text-xs font-bold shrink-0 transition">
+            이 주제로 기획안 뽑기
+          </button>
+        </div>
+
+        <!-- Instant Duplicate Check Banner -->
+        <div id="archiveDupBanner" class="hidden p-3.5 rounded-xl border text-[13px] leading-relaxed"></div>
+
+        <!-- Category Pills -->
+        <div id="archiveCatPills" class="flex flex-wrap items-center gap-1.5"></div>
+
+        <!-- Secondary Filters & Sort -->
+        <div class="pt-3 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="archiveGuestSelect" onchange="setArchiveGuest(this.value)" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0C1016] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-teal-600">
+              <option value="all">출연진 전체</option>
+            </select>
+            <select id="archiveYearSelect" onchange="setArchiveYear(this.value)" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0C1016] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-teal-600">
+              <option value="all">연도 전체</option>
+            </select>
+            <select id="archiveCbsSelect" onchange="setArchiveCbsFilter(this.value)" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0C1016] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-teal-600">
+              <option value="all">CBS 대조: 전체</option>
+              <option value="matched">CBS 매칭됨 (2022~2025.09)</option>
+              <option value="unmatched">유튜브 전용 · 미매칭</option>
+            </select>
+            <select id="archiveSortSelect" onchange="setArchiveSort(this.value)" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0C1016] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-teal-600">
+              <option value="date_desc">최신 방송순</option>
+              <option value="date_asc">오래된 방송순</option>
+              <option value="views_desc">조회수 높은순</option>
+              <option value="ep_desc">회차 높은순</option>
+            </select>
+            <button type="button" id="archiveResetBtn" onclick="resetArchiveFilters()" class="hidden px-2.5 py-1.5 rounded-lg text-teal-700 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-950/40 font-semibold transition">필터 초기화</button>
+          </div>
+          <span id="archiveResultSummary" class="font-mono text-[11px] text-slate-500 dark:text-slate-400 tabular-nums"></span>
+        </div>
+      </div>
+
+      <!-- Table View -->
+      <div id="archiveTableWrap" class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50/90 dark:bg-[#171E28] border-b border-slate-200/80 dark:border-slate-800 text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                <th class="py-3 pl-4 pr-3 whitespace-nowrap w-[112px]">회차 · 방송일</th>
+                <th class="py-3 px-3">핵심 주제 · 영상 제목</th>
+                <th class="py-3 px-3 whitespace-nowrap w-[108px]">대분류</th>
+                <th class="py-3 px-3 whitespace-nowrap w-[96px]">출연진</th>
+                <th class="py-3 px-3 whitespace-nowrap text-right w-[108px]">조회 · 길이</th>
+                <th class="py-3 pl-3 pr-4 whitespace-nowrap text-right w-[110px]">바로가기</th>
+              </tr>
+            </thead>
+            <tbody id="archiveTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/80 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Cards View -->
+      <div id="archiveCardsWrap" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+
+      <!-- Pagination / Load More -->
+      <div id="archivePaginationWrap" class="hidden flex flex-wrap items-center justify-center gap-2 pt-1">
+        <button type="button" onclick="loadMoreArchive()" id="archiveLoadMoreBtn" class="px-5 py-2 rounded-xl bg-white dark:bg-[#131922] border border-slate-200 dark:border-slate-700 hover:border-teal-500 text-xs font-bold text-slate-700 dark:text-slate-200 transition shadow-sm">
+          더 보기
+        </button>
+        <button type="button" onclick="showAllArchive()" class="px-4 py-2 rounded-xl border border-slate-200/80 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400 transition">
+          전체 펼치기
+        </button>
+      </div>
+
+      <!-- Empty / Error State -->
+      <div id="archiveEmptyState" class="hidden bg-white dark:bg-[#131922] border border-slate-200 dark:border-slate-800 rounded-2xl py-14 px-5 text-center space-y-2">
+        <p id="archiveEmptyTitle" class="text-sm font-bold text-slate-800 dark:text-slate-200">조건에 맞는 역대 방송이 없습니다.</p>
+        <p id="archiveEmptyDesc" class="text-xs text-slate-500 dark:text-slate-400"></p>
+        <div class="pt-2">
+          <button type="button" onclick="resetArchiveFilters()" class="px-4 py-1.5 rounded-lg bg-slate-900 dark:bg-teal-600 text-white text-xs font-semibold hover:opacity-90 transition">필터 초기화</button>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Footer -->
@@ -920,6 +1044,18 @@
 
     let channels = [];
     let analyticsData = null;
+    let episodesArchive = [];
+    let episodesUpdatedAt = '';
+    let episodesLoadFailed = false;
+    let archiveSearchQuery = '';
+    let archiveCategory = 'all';
+    let archiveGuest = 'all';
+    let archiveYear = 'all';
+    let archiveCbsFilter = 'all';
+    let archiveSort = 'date_desc';
+    let archiveViewMode = 'table';
+    let archiveVisibleLimit = 60;
+    let archiveFilteredCache = [];
     let remoteAiProxyUrl = '';
     let manualOwnGuests = new Set();
     let hiddenCalIds = new Set();
@@ -1157,11 +1293,12 @@
 
       let loadedAny = false;
       try {
-        const [resCh, resAn, resG, resCfg] = await Promise.all([
+        const [resCh, resAn, resG, resCfg, resEp] = await Promise.all([
           fetch(`./channels.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
           fetch(`./analytics.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
           fetch(`./zapzisa_guests.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
-          fetch(`./ai_config.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
+          fetch(`./ai_config.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null),
+          fetch(`./data/episodes.json?t=${Date.now()}`, { cache: 'no-store' }).catch(() => null)
         ]);
         if (resCfg && resCfg.ok) {
           const cfg = await resCfg.json().catch(() => null);
@@ -1197,6 +1334,18 @@
           list.forEach(n => { if (n) manualOwnGuests.add(String(n).trim()); });
           saveManualOwnGuests();
         }
+        if (resEp && resEp.ok) {
+          const epData = await resEp.json().catch(() => null);
+          const epList = Array.isArray(epData) ? epData : (Array.isArray(epData?.episodes) ? epData.episodes : []);
+          if (epList.length) {
+            episodesArchive = epList;
+            episodesUpdatedAt = epData?.updated_at || '';
+            episodesLoadFailed = false;
+            loadedAny = true;
+          }
+        } else if (!episodesArchive.length) {
+          episodesLoadFailed = true;
+        }
       } catch {} finally {
         if (spinner) spinner.classList.remove('animate-spin');
       }
@@ -1216,7 +1365,7 @@
     // =========================================================================
     function switchWorkspaceTab(tabId) {
       activeWorkspaceTab = tabId;
-      const tabs = ['briefing', 'rankings', 'ideas', 'calendar', 'channels'];
+      const tabs = ['briefing', 'rankings', 'ideas', 'calendar', 'channels', 'archive'];
       tabs.forEach(t => {
         const panel = document.getElementById(`wsPanel-${t}`);
         const btn = document.getElementById(`wsTab-${t}`);
@@ -1268,6 +1417,8 @@
     function renderAll() {
       const cntEl = document.getElementById('wsTabChannelsCnt');
       if (cntEl) cntEl.textContent = String(channels.length);
+      const archCntEl = document.getElementById('wsTabArchiveCnt');
+      if (archCntEl) archCntEl.textContent = episodesArchive.length ? episodesArchive.length.toLocaleString('ko-KR') : '--';
 
       switchWorkspaceTabUiOnly();
       renderBriefingTab();
@@ -1283,11 +1434,12 @@
       renderViewButtons();
       renderActiveFilters();
       renderMainBoard();
+      renderArchiveTab();
       applyRoleMode();
     }
 
     function switchWorkspaceTabUiOnly() {
-      ['briefing', 'rankings', 'ideas', 'calendar', 'channels'].forEach(t => {
+      ['briefing', 'rankings', 'ideas', 'calendar', 'channels', 'archive'].forEach(t => {
         const panel = document.getElementById(`wsPanel-${t}`);
         const btn = document.getElementById(`wsTab-${t}`);
         const isActive = t === activeWorkspaceTab;
@@ -1686,7 +1838,31 @@
       });
 
       const compHits = matches.filter(r => !r.isOwn).sort((a, b) => Number(b.viewCount || 0) - Number(a.viewCount || 0));
-      const ownHits = matches.filter(r => r.isOwn).sort((a, b) => String(b.publishedDate || '').localeCompare(String(a.publishedDate || '')));
+      const ownHitMap = new Map();
+      matches.filter(r => r.isOwn).forEach(r => {
+        if (r.videoId) ownHitMap.set(r.videoId, r);
+      });
+      (episodesArchive || []).forEach(ep => {
+        const hay = [
+          ep.topic || '', ep.title || '', ep.cbs_title || '',
+          ep.guest || '', ep.category || '',
+          ...(ep.keywords || []),
+          ep.episode_no ? `${ep.episode_no}화` : ''
+        ].join(' ').toLowerCase();
+        if (terms.every(t => hay.includes(t))) {
+          ownHitMap.set(ep.video_id, {
+            videoId: ep.video_id,
+            channelKey: 'cbs-zapzisa',
+            channelName: ep.guest ? `이강민의 잡지사 · ${ep.guest}` : '이강민의 잡지사',
+            title: ep.episode_no ? `[${ep.episode_no}화 · ${ep.topic || ''}] ${ep.title}` : (ep.topic ? `[${ep.topic}] ${ep.title}` : ep.title),
+            publishedDate: ep.broadcast_date || ep.published_at || '',
+            duration: formatSecToDuration(ep.duration_sec),
+            viewCount: ep.view_count || 0,
+            isOwn: true
+          });
+        }
+      });
+      const ownHits = [...ownHitMap.values()].sort((a, b) => String(b.publishedDate || '').localeCompare(String(a.publishedDate || '')));
 
       const compChannels = new Set(compHits.map(x => x.channelKey));
       const avgViews = compHits.length ? Math.round(compHits.reduce((s, x) => s + Number(x.viewCount || 0), 0) / compHits.length) : 0;
@@ -1705,7 +1881,8 @@
         verdictText = `<strong>경쟁 집중 구간</strong> · 최근 6개월간 ${compChannels.size}개 채널 총 ${compHits.length}편 (평균 ${formatViewCount(avgViews)}, ${avgBr.toFixed(1)}배). 차별화 관점이 필요합니다.`;
       }
       if (ownHits.length > 0) {
-        verdictText += `<br/><span class="inline-block mt-1 font-semibold text-teal-800 dark:text-teal-300">참고: 〈이강민의 잡지사〉 아카이브에 관련 영상 ${ownHits.length}편이 있습니다 (최근: ${formatShortDate(ownHits[0].publishedDate)}).</span>`;
+        const elapsedTxt = formatElapsedSince(ownHits[0].publishedDate);
+        verdictText += `<br/><span class="inline-block mt-1 font-semibold text-teal-800 dark:text-teal-300">참고: 〈이강민의 잡지사〉 역대 아카이브에 관련 방송 ${ownHits.length}편이 있습니다 (최근: ${formatShortDate(ownHits[0].publishedDate)}${elapsedTxt ? ` · ${elapsedTxt}` : ''}). <button type="button" onclick="openArchiveSearch('${escapeJsSingle(radarQuery)}')" class="underline ml-1 hover:opacity-80">아카이브에서 전체 보기 →</button></span>`;
       }
       if (banner) {
         banner.className = `p-4 rounded-xl border text-[13px] leading-relaxed ${verdictStyle}`;
@@ -1970,7 +2147,31 @@
         : `<span class="px-1.5 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-mono">D-${ev.daysUntil}</span>`;
       const srvInfo = serverUpcomingMap.get(ev.id);
       const alreadyCovered = Boolean(srvInfo?.alreadyCoveredRecently);
-      const ownCnt = pool.filter(r => r.isOwn && ev.strictKeywords.some(kw => (r.title || '').toLowerCase().includes(kw.toLowerCase()))).length;
+      const ownMatchedIds = new Set();
+      let firstMatchedKw = ev.strictKeywords[0] || '';
+      const kwHitCounts = new Map();
+      pool.filter(r => r.isOwn).forEach(r => {
+        const tLow = (r.title || '').toLowerCase();
+        ev.strictKeywords.forEach(kw => {
+          if (tLow.includes(kw.toLowerCase())) {
+            if (r.videoId) ownMatchedIds.add(r.videoId);
+            kwHitCounts.set(kw, (kwHitCounts.get(kw) || 0) + 1);
+          }
+        });
+      });
+      (episodesArchive || []).forEach(ep => {
+        const hay = `${ep.topic || ''} ${ep.title || ''} ${ep.cbs_title || ''} ${(ep.keywords || []).join(' ')}`.toLowerCase();
+        ev.strictKeywords.forEach(kw => {
+          if (hay.includes(kw.toLowerCase())) {
+            ownMatchedIds.add(ep.video_id);
+            kwHitCounts.set(kw, (kwHitCounts.get(kw) || 0) + 1);
+          }
+        });
+      });
+      if (kwHitCounts.size) {
+        firstMatchedKw = [...kwHitCounts.entries()].sort((a, b) => b[1] - a[1])[0][0];
+      }
+      const ownCnt = ownMatchedIds.size;
       const compCnt = pool.filter(r => !r.isOwn && ev.strictKeywords.some(kw => (r.title || '').toLowerCase().includes(kw.toLowerCase()))).length;
 
       return `
@@ -1992,7 +2193,7 @@
             </div>
           </div>
           <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-[11px]">
-            <span class="text-slate-500 tabular-nums">경쟁 ${compCnt}편 · 잡지사 구작 ${ownCnt}편</span>
+            <span class="text-slate-500 tabular-nums">경쟁 ${compCnt}편 · ${ownCnt > 0 ? `<button type="button" onclick="openArchiveSearch('${escapeJsSingle(firstMatchedKw)}')" class="font-semibold text-teal-700 dark:text-teal-400 hover:underline">잡지사 구작 ${ownCnt}편</button>` : `잡지사 구작 0편`}</span>
             <button type="button" onclick="openAiPitchModal('${escapeJsSingle(ev.title)}')" class="font-bold text-teal-700 dark:text-teal-400 hover:underline">기획안 ↗</button>
           </div>
         </div>
@@ -2400,7 +2601,31 @@
     }
 
     function openVideoDetailById(vid) {
-      const fullRec = analyticsData?.archive?.[vid] || analyticsData?.ownArchive?.[vid] || getSearchIndexPool().find(x => x.videoId === vid);
+      let fullRec = analyticsData?.archive?.[vid] || analyticsData?.ownArchive?.[vid] || getSearchIndexPool().find(x => x.videoId === vid);
+      if (!fullRec && episodesArchive.length) {
+        const ep = episodesArchive.find(e => e.video_id === vid);
+        if (ep) {
+          const metaLines = [
+            ep.episode_no ? `회차: ${ep.episode_no}화` : '',
+            ep.topic ? `핵심 주제: ${ep.topic}` : '',
+            ep.category ? `대분류: ${ep.category}` : '',
+            ep.guest ? `출연진: ${ep.guest}` : '',
+            (ep.keywords || []).length ? `키워드: ${ep.keywords.map(k => '#' + k).join(' ')}` : '',
+            ep.cbs_title ? `CBS 오늘의 방송 원제목: ${ep.cbs_title}` : ''
+          ].filter(Boolean);
+          fullRec = {
+            videoId: ep.video_id,
+            channelKey: 'cbs-zapzisa',
+            channelName: '이강민의 잡지사',
+            title: ep.title,
+            publishedDate: ep.broadcast_date || ep.published_at || '',
+            duration: formatSecToDuration(ep.duration_sec),
+            viewCount: ep.view_count || 0,
+            guests: ep.guest ? [ep.guest] : [],
+            rawDescription: metaLines.join('\n')
+          };
+        }
+      }
       if (!fullRec) { openYoutubeNewTab(vid); return; }
       const ch = channels.find(c => c.id === fullRec.channelKey) || null;
       showDetailModal(fullRec, ch);
@@ -2769,7 +2994,22 @@
     }
 
     function findOwnArchiveForShorts(topic) {
-      const ownPool = analyticsData?.ownShortsIndex || [];
+      const ownPoolMap = new Map();
+      (analyticsData?.ownShortsIndex || []).forEach(o => { if (o.videoId) ownPoolMap.set(o.videoId, o); });
+      (episodesArchive || []).forEach(ep => {
+        if (!ownPoolMap.has(ep.video_id)) {
+          ownPoolMap.set(ep.video_id, {
+            videoId: ep.video_id,
+            title: ep.title,
+            publishedDate: ep.broadcast_date || ep.published_at || '',
+            viewCount: ep.view_count || 0,
+            hashtags: ep.keywords || [],
+            canonicalTopics: [ep.topic, ep.category, ep.cbs_title].filter(Boolean),
+            chapters: ep.topic ? [`00:00 ${ep.episode_no ? ep.episode_no + '화. ' : ''}${ep.topic}`] : []
+          });
+        }
+      });
+      const ownPool = [...ownPoolMap.values()];
       if (!ownPool.length) return [];
       const t = String(topic || '').trim().toLowerCase();
       if (!t) {
@@ -3610,6 +3850,510 @@ ${owns.length ? owns.map(o => `- **${o.title}** (${formatShortDate(o.publishedDa
         setTimeout(() => el.remove(), 250);
       }, withUndo ? 5000 : 3500);
     }
+
+    // =========================================================================
+    // 15. TAB 6: 역대 방송 아카이브 (data/episodes.json)
+    // =========================================================================
+    const ARCHIVE_CATEGORIES = [
+      '한국사', '세계사', '과학·우주', '음식·문화',
+      '경제·브랜드', '스포츠', '의학·건강', '사회·심리', '기타'
+    ];
+
+    const ARCHIVE_CAT_STYLES = {
+      '한국사': 'bg-amber-50 text-amber-800 border-amber-200/70 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/60',
+      '세계사': 'bg-orange-50 text-orange-800 border-orange-200/70 dark:bg-orange-950/50 dark:text-orange-300 dark:border-orange-800/60',
+      '과학·우주': 'bg-emerald-50 text-emerald-800 border-emerald-200/70 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60',
+      '음식·문화': 'bg-rose-50 text-rose-800 border-rose-200/70 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/60',
+      '경제·브랜드': 'bg-sky-50 text-sky-800 border-sky-200/70 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800/60',
+      '스포츠': 'bg-blue-50 text-blue-800 border-blue-200/70 dark:bg-blue-950/50 dark:text-blue-300 dark:border-blue-800/60',
+      '의학·건강': 'bg-teal-50 text-teal-800 border-teal-200/70 dark:bg-teal-950/50 dark:text-teal-300 dark:border-teal-800/60',
+      '사회·심리': 'bg-indigo-50 text-indigo-800 border-indigo-200/70 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800/60',
+      '기타': 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
+    };
+
+    function getDaysSinceDate(dateStr) {
+      if (!dateStr) return null;
+      const parts = String(dateStr).split('-').map(Number);
+      if (parts.length !== 3 || parts.some(isNaN)) return null;
+      const target = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+      const today = getKstTodayDateObj().getTime();
+      return Math.max(0, Math.round((today - target) / 86400000));
+    }
+
+    function formatElapsedSince(dateStr) {
+      const days = getDaysSinceDate(dateStr);
+      if (days === null) return '';
+      if (days === 0) return '오늘 방송';
+      if (days < 30) return `${days}일 전`;
+      const months = Math.floor(days / 30);
+      if (months < 12) return `${months}개월 전`;
+      const years = Math.floor(days / 365);
+      const remMonths = Math.floor((days % 365) / 30);
+      return remMonths > 0 ? `${years}년 ${remMonths}개월 전` : `${years}년 전`;
+    }
+
+    function openArchiveSearch(term) {
+      switchWorkspaceTab('archive');
+      const inp = document.getElementById('archiveSearchInput');
+      if (inp) {
+        inp.value = term || '';
+        inp.focus();
+      }
+      archiveSearchQuery = String(term || '').trim();
+      archiveCategory = 'all';
+      archiveGuest = 'all';
+      archiveYear = 'all';
+      archiveCbsFilter = 'all';
+      archiveVisibleLimit = 60;
+      renderArchiveTab();
+    }
+
+    function handleArchiveSearch(val) {
+      archiveSearchQuery = String(val || '').trim();
+      archiveVisibleLimit = 60;
+      renderArchiveTab();
+    }
+
+    function clearArchiveSearch() {
+      const inp = document.getElementById('archiveSearchInput');
+      if (inp) inp.value = '';
+      handleArchiveSearch('');
+    }
+
+    function setArchiveCategory(cat) {
+      archiveCategory = cat;
+      archiveVisibleLimit = 60;
+      renderArchiveTab();
+    }
+
+    function setArchiveGuest(guest) {
+      archiveGuest = guest || 'all';
+      archiveVisibleLimit = 60;
+      renderArchiveTab();
+    }
+
+    function setArchiveYear(yr) {
+      archiveYear = yr || 'all';
+      archiveVisibleLimit = 60;
+      renderArchiveTab();
+    }
+
+    function setArchiveCbsFilter(mode) {
+      archiveCbsFilter = mode || 'all';
+      archiveVisibleLimit = 60;
+      renderArchiveTab();
+    }
+
+    function setArchiveSort(sortVal) {
+      archiveSort = sortVal || 'date_desc';
+      archiveVisibleLimit = 60;
+      renderArchiveTab();
+    }
+
+    function setArchiveViewMode(mode) {
+      archiveViewMode = mode;
+      renderArchiveTab();
+    }
+
+    function resetArchiveFilters() {
+      archiveSearchQuery = '';
+      archiveCategory = 'all';
+      archiveGuest = 'all';
+      archiveYear = 'all';
+      archiveCbsFilter = 'all';
+      archiveSort = 'date_desc';
+      archiveVisibleLimit = 60;
+      const inp = document.getElementById('archiveSearchInput');
+      if (inp) inp.value = '';
+      renderArchiveTab();
+    }
+
+    function loadMoreArchive() {
+      archiveVisibleLimit += 60;
+      renderArchiveListOnly();
+    }
+
+    function showAllArchive() {
+      archiveVisibleLimit = archiveFilteredCache.length || 5000;
+      renderArchiveListOnly();
+    }
+
+    function openAiPitchForArchive() {
+      const q = (document.getElementById('archiveSearchInput')?.value || '').trim();
+      openAiPitchModal(q);
+    }
+
+    function filterByArchiveGuest(guestName) {
+      if (!guestName) return;
+      archiveGuest = (archiveGuest === guestName) ? 'all' : guestName;
+      archiveVisibleLimit = 60;
+      renderArchiveTab();
+    }
+
+    function populateArchiveDropdowns() {
+      const guestSel = document.getElementById('archiveGuestSelect');
+      const yearSel = document.getElementById('archiveYearSelect');
+      const cbsSel = document.getElementById('archiveCbsSelect');
+      const sortSel = document.getElementById('archiveSortSelect');
+
+      if (guestSel) {
+        const gCount = new Map();
+        episodesArchive.forEach(ep => {
+          const g = (ep.guest || '').trim();
+          if (g) gCount.set(g, (gCount.get(g) || 0) + 1);
+        });
+        const sortedGuests = [...gCount.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ko'));
+        guestSel.innerHTML = `<option value="all">출연진 전체 (${sortedGuests.length}명)</option>` +
+          sortedGuests.map(([g, cnt]) => `<option value="${escapeHtml(g)}" ${archiveGuest === g ? 'selected' : ''}>${escapeHtml(g)} (${cnt}편)</option>`).join('');
+      }
+
+      if (yearSel) {
+        const yCount = new Map();
+        episodesArchive.forEach(ep => {
+          const y = String(ep.broadcast_date || ep.published_at || '').slice(0, 4);
+          if (/^20\d{2}$/.test(y)) yCount.set(y, (yCount.get(y) || 0) + 1);
+        });
+        const sortedYears = [...yCount.entries()].sort((a, b) => b[0].localeCompare(a[0]));
+        yearSel.innerHTML = `<option value="all">연도 전체</option>` +
+          sortedYears.map(([y, cnt]) => `<option value="${y}" ${archiveYear === y ? 'selected' : ''}>${y}년 (${cnt}편)</option>`).join('');
+      }
+
+      if (cbsSel) cbsSel.value = archiveCbsFilter;
+      if (sortSel) sortSel.value = archiveSort;
+    }
+
+    function renderArchiveTab() {
+      const totalBadge = document.getElementById('archiveTotalBadge');
+      const updatedBadge = document.getElementById('archiveUpdatedBadge');
+      const clearBtn = document.getElementById('clearArchiveSearchBtn');
+      const resetBtn = document.getElementById('archiveResetBtn');
+      const tblBtn = document.getElementById('archiveViewTableBtn');
+      const cardBtn = document.getElementById('archiveViewCardsBtn');
+
+      if (clearBtn) clearBtn.classList.toggle('hidden', !archiveSearchQuery);
+      if (tblBtn) tblBtn.className = archiveViewMode === 'table'
+        ? 'px-3 py-1 rounded-lg font-bold bg-white dark:bg-[#131922] text-slate-950 dark:text-white shadow-sm transition'
+        : 'px-3 py-1 rounded-lg font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white transition';
+      if (cardBtn) cardBtn.className = archiveViewMode === 'cards'
+        ? 'px-3 py-1 rounded-lg font-bold bg-white dark:bg-[#131922] text-slate-950 dark:text-white shadow-sm transition'
+        : 'px-3 py-1 rounded-lg font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white transition';
+
+      const cbsCount = episodesArchive.filter(e => e.cbs_matched).length;
+      if (totalBadge) {
+        totalBadge.textContent = episodesArchive.length
+          ? `총 ${episodesArchive.length.toLocaleString('ko-KR')}편 (CBS 대조 ${cbsCount.toLocaleString('ko-KR')}편)`
+          : (episodesLoadFailed ? 'data/episodes.json 미연동' : '불러오는 중...');
+      }
+      if (updatedBadge) {
+        updatedBadge.textContent = episodesUpdatedAt ? `최종 동기화 ${formatBriefTime(episodesUpdatedAt)}` : '';
+      }
+
+      populateArchiveDropdowns();
+
+      // Category pills
+      const catCounts = new Map();
+      episodesArchive.forEach(ep => {
+        const c = ep.category || '기타';
+        catCounts.set(c, (catCounts.get(c) || 0) + 1);
+      });
+      const pillsEl = document.getElementById('archiveCatPills');
+      if (pillsEl) {
+        const allCats = ['all', ...ARCHIVE_CATEGORIES];
+        pillsEl.innerHTML = allCats.map(c => {
+          const isAll = c === 'all';
+          const cnt = isAll ? episodesArchive.length : (catCounts.get(c) || 0);
+          const active = archiveCategory === c;
+          return `
+            <button type="button" onclick="setArchiveCategory('${escapeJsSingle(c)}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 ${
+              active
+                ? 'bg-slate-900 dark:bg-teal-600 text-white shadow-sm'
+                : 'bg-slate-100/80 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+            }">
+              <span>${isAll ? '전체' : escapeHtml(c)}</span>
+              <span class="font-mono text-[10px] ${active ? 'opacity-85' : 'text-slate-400'}">${cnt}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const hasAnyFilter = Boolean(archiveSearchQuery || archiveCategory !== 'all' || archiveGuest !== 'all' || archiveYear !== 'all' || archiveCbsFilter !== 'all');
+      if (resetBtn) resetBtn.classList.toggle('hidden', !hasAnyFilter);
+
+      // Filter episodes
+      const terms = archiveSearchQuery.toLowerCase().split(/[\s·,]+/).filter(Boolean);
+      const filtered = episodesArchive.filter(ep => {
+        if (archiveCategory !== 'all' && (ep.category || '기타') !== archiveCategory) return false;
+        if (archiveGuest !== 'all' && (ep.guest || '') !== archiveGuest) return false;
+        if (archiveYear !== 'all' && !String(ep.broadcast_date || ep.published_at || '').startsWith(archiveYear)) return false;
+        if (archiveCbsFilter === 'matched' && !ep.cbs_matched) return false;
+        if (archiveCbsFilter === 'unmatched' && ep.cbs_matched) return false;
+        if (terms.length) {
+          const hay = [
+            ep.topic || '',
+            ep.title || '',
+            ep.cbs_title || '',
+            ep.guest || '',
+            ep.category || '',
+            ep.broadcast_date || '',
+            ep.episode_no ? `${ep.episode_no}화 ${ep.episode_no}` : '',
+            ...(ep.keywords || [])
+          ].join(' ').toLowerCase();
+          if (!terms.every(t => hay.includes(t))) return false;
+        }
+        return true;
+      });
+
+      // Sort
+      filtered.sort((a, b) => {
+        if (archiveSort === 'date_asc') {
+          return String(a.broadcast_date || a.published_at || '').localeCompare(String(b.broadcast_date || b.published_at || '')) || ((a.episode_no || 0) - (b.episode_no || 0));
+        }
+        if (archiveSort === 'views_desc') {
+          return Number(b.view_count || 0) - Number(a.view_count || 0);
+        }
+        if (archiveSort === 'ep_desc') {
+          return Number(b.episode_no || 0) - Number(a.episode_no || 0) || String(b.broadcast_date || '').localeCompare(String(a.broadcast_date || ''));
+        }
+        return String(b.broadcast_date || b.published_at || '').localeCompare(String(a.broadcast_date || a.published_at || '')) || (Number(b.episode_no || 0) - Number(a.episode_no || 0));
+      });
+
+      archiveFilteredCache = filtered;
+
+      // Instant Duplicate Banner (across ALL episodes regardless of category/year filter)
+      const dupBanner = document.getElementById('archiveDupBanner');
+      if (dupBanner) {
+        if (!archiveSearchQuery || !episodesArchive.length) {
+          dupBanner.classList.add('hidden');
+        } else {
+          const allMatches = episodesArchive.filter(ep => {
+            const hay = [
+              ep.topic || '', ep.title || '', ep.cbs_title || '',
+              ep.guest || '', ep.category || '',
+              ep.episode_no ? `${ep.episode_no}화 ${ep.episode_no}` : '',
+              ...(ep.keywords || [])
+            ].join(' ').toLowerCase();
+            return terms.every(t => hay.includes(t));
+          }).sort((a, b) => String(b.broadcast_date || '').localeCompare(String(a.broadcast_date || '')));
+
+          dupBanner.classList.remove('hidden');
+          if (!allMatches.length) {
+            dupBanner.className = 'p-3.5 rounded-xl border text-[13px] leading-relaxed bg-emerald-50/70 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200 flex flex-wrap items-center justify-between gap-2';
+            dupBanner.innerHTML = `
+              <div><strong>신규 기획 가능 (미방송)</strong> · 역대 ${episodesArchive.length.toLocaleString('ko-KR')}편 중 <strong>‘${escapeHtml(archiveSearchQuery)}’</strong> 방송 이력이 없습니다.</div>
+              <button type="button" onclick="openAiPitchModal('${escapeJsSingle(archiveSearchQuery)}')" class="px-3 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shrink-0 transition">기획안 바로 뽑기 →</button>
+            `;
+          } else {
+            const latest = allMatches[0];
+            const days = getDaysSinceDate(latest.broadcast_date || latest.published_at);
+            const elapsed = formatElapsedSince(latest.broadcast_date || latest.published_at);
+            let cls = '', statusLbl = '', advice = '';
+            if (days !== null && days < 365) {
+              cls = 'bg-rose-50/70 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800 text-rose-950 dark:text-rose-200';
+              statusLbl = '최근 방송 이력 (중복 주의)';
+              advice = '1년 이내 방송분입니다. 다른 앵글이나 최신 업데이트 사유가 필요합니다.';
+            } else if (days !== null && days < 730) {
+              cls = 'bg-amber-50/70 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800 text-amber-950 dark:text-amber-200';
+              statusLbl = '과거 방송 이력 있음';
+              advice = '후속편·심화 주제 또는 다른 전문가 섭외로 확장하기 좋습니다.';
+            } else {
+              cls = 'bg-teal-50/70 dark:bg-teal-950/30 border-teal-200 dark:border-teal-800 text-teal-950 dark:text-teal-200';
+              statusLbl = '장기 경과 이력 (리메이크·A/S 적기)';
+              advice = '2년 이상 경과했습니다. 최신 연구 반영 A/S 방송이나 쇼츠 재가공에 적합합니다.';
+            }
+            dupBanner.className = `p-3.5 rounded-xl border text-[13px] leading-relaxed ${cls}`;
+            dupBanner.innerHTML = `
+              <strong>${statusLbl}</strong> · 총 <strong>${allMatches.length}편</strong> 검색됨 · 최근 방송: <strong>${escapeHtml(formatShortDate(latest.broadcast_date || latest.published_at))}</strong> (${escapeHtml(elapsed)}${latest.guest ? ` · ${escapeHtml(latest.guest)}` : ''} · “${escapeHtml(latest.topic || latest.title)}”)<br/>
+              <span class="text-xs opacity-90">${advice}</span>
+            `;
+          }
+        }
+      }
+
+      renderArchiveListOnly();
+    }
+
+    function renderArchiveListOnly() {
+      const filtered = archiveFilteredCache || [];
+      const tableWrap = document.getElementById('archiveTableWrap');
+      const tableBody = document.getElementById('archiveTableBody');
+      const cardsWrap = document.getElementById('archiveCardsWrap');
+      const pagWrap = document.getElementById('archivePaginationWrap');
+      const loadMoreBtn = document.getElementById('archiveLoadMoreBtn');
+      const emptyEl = document.getElementById('archiveEmptyState');
+      const emptyTitle = document.getElementById('archiveEmptyTitle');
+      const emptyDesc = document.getElementById('archiveEmptyDesc');
+      const summaryEl = document.getElementById('archiveResultSummary');
+
+      const shown = filtered.slice(0, archiveVisibleLimit);
+
+      if (summaryEl) {
+        summaryEl.textContent = filtered.length
+          ? `표시 ${shown.length.toLocaleString('ko-KR')} / 검색 결과 ${filtered.length.toLocaleString('ko-KR')}편`
+          : `검색 결과 0편`;
+      }
+
+      if (!filtered.length) {
+        if (tableWrap) tableWrap.classList.add('hidden');
+        if (cardsWrap) cardsWrap.classList.add('hidden');
+        if (pagWrap) pagWrap.classList.add('hidden');
+        if (emptyEl) emptyEl.classList.remove('hidden');
+        if (!episodesArchive.length) {
+          if (emptyTitle) emptyTitle.textContent = '아카이브 데이터(data/episodes.json)를 불러오지 못했습니다.';
+          if (emptyDesc) emptyDesc.textContent = '저장소의 data/episodes.json 파일이 업로드되어 있는지 확인한 뒤 상단 새로고침을 눌러주세요.';
+        } else {
+          if (emptyTitle) emptyTitle.textContent = '조건에 맞는 역대 방송이 없습니다.';
+          if (emptyDesc) emptyDesc.textContent = '검색어나 출연진·카테고리 필터를 조정해 보세요.';
+        }
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.add('hidden');
+
+      if (archiveViewMode === 'table') {
+        if (tableWrap) tableWrap.classList.remove('hidden');
+        if (cardsWrap) cardsWrap.classList.add('hidden');
+        if (tableBody) {
+          tableBody.innerHTML = shown.map(ep => {
+            const cat = ep.category || '기타';
+            const catCls = ARCHIVE_CAT_STYLES[cat] || ARCHIVE_CAT_STYLES['기타'];
+            const bDate = ep.broadcast_date || ep.published_at || '';
+            const epNoStr = ep.episode_no ? `${ep.episode_no}화` : '특집/기타';
+            const durStr = formatSecToDuration(ep.duration_sec);
+            const showCbsSub = ep.cbs_title && ep.cbs_title.trim() && ep.cbs_title.trim() !== (ep.title || '').trim();
+            const kws = (ep.keywords || []).slice(0, 4);
+
+            return `
+              <tr class="hover:bg-slate-50/80 dark:hover:bg-[#171E28]/70 transition align-top">
+                <td class="py-3 pl-4 pr-3 whitespace-nowrap">
+                  <div class="font-mono font-bold text-slate-900 dark:text-white tabular-nums">${escapeHtml(epNoStr)}</div>
+                  <div class="font-mono text-[11px] text-slate-400 mt-0.5 tabular-nums">${escapeHtml(bDate)}</div>
+                  ${ep.cbs_matched ? '<span class="inline-block mt-1 px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-[9.5px] font-semibold text-slate-500 dark:text-slate-400">CBS 대조</span>' : ''}
+                </td>
+                <td class="py-3 px-3 min-w-[280px]">
+                  <div class="flex items-start gap-2">
+                    <button type="button" onclick="openVideoDetailById('${escapeJsSingle(ep.video_id)}')" class="text-left text-[13.5px] font-extrabold text-slate-950 dark:text-white hover:text-teal-700 dark:hover:text-teal-300 leading-snug">
+                      ${highlightText(ep.topic || ep.title, archiveSearchQuery)}
+                    </button>
+                  </div>
+                  <a href="${escapeHtml(ep.url || ('https://www.youtube.com/watch?v=' + ep.video_id))}" target="_blank" rel="noopener noreferrer" class="block text-xs text-slate-600 dark:text-slate-300 hover:underline mt-0.5 leading-snug">
+                    ${highlightText(ep.title, archiveSearchQuery)}
+                  </a>
+                  ${showCbsSub ? `<div class="text-[11px] text-slate-400 mt-1 line-clamp-1" title="${escapeHtml(ep.cbs_title)}"><span class="font-semibold text-slate-500 dark:text-slate-400">CBS 원제:</span> ${highlightText(ep.cbs_title, archiveSearchQuery)}</div>` : ''}
+                  ${kws.length ? `<div class="flex flex-wrap gap-1 mt-1.5">${kws.map(k => `<button type="button" onclick="openArchiveSearch('${escapeJsSingle(k)}')" class="px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 hover:bg-teal-50 dark:hover:bg-teal-950/60 text-[10.5px] text-slate-500 dark:text-slate-400 hover:text-teal-700 transition">#${escapeHtml(k)}</button>`).join('')}</div>` : ''}
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  <button type="button" onclick="setArchiveCategory('${escapeJsSingle(cat)}')" class="px-2 py-0.5 rounded-md border text-[11px] font-semibold ${catCls}">${escapeHtml(cat)}</button>
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  ${ep.guest
+                    ? `<button type="button" onclick="filterByArchiveGuest('${escapeJsSingle(ep.guest)}')" class="font-bold text-slate-800 dark:text-slate-200 hover:text-teal-700 dark:hover:text-teal-300 hover:underline">${highlightText(ep.guest, archiveSearchQuery)}</button>`
+                    : '<span class="text-slate-400">-</span>'}
+                </td>
+                <td class="py-3 px-3 whitespace-nowrap text-right font-mono tabular-nums">
+                  <div class="font-bold text-teal-700 dark:text-teal-400">${escapeHtml(formatCompactNum(ep.view_count) || '-')}</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(durStr)}</div>
+                </td>
+                <td class="py-3 pl-3 pr-4 whitespace-nowrap text-right">
+                  <div class="inline-flex items-center gap-1.5">
+                    <a href="${escapeHtml(ep.url || ('https://www.youtube.com/watch?v=' + ep.video_id))}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-teal-500 text-[11px] font-semibold text-slate-600 dark:text-slate-300 transition">영상 ↗</a>
+                    <button type="button" onclick="openAiPitchModal('${escapeJsSingle(ep.topic || ep.title)}')" class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-teal-700 hover:text-white text-[11px] font-bold text-slate-700 dark:text-slate-200 transition">A/S</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      } else {
+        if (tableWrap) tableWrap.classList.add('hidden');
+        if (cardsWrap) cardsWrap.classList.remove('hidden');
+        if (cardsWrap) {
+          cardsWrap.innerHTML = shown.map(ep => {
+            const cat = ep.category || '기타';
+            const catCls = ARCHIVE_CAT_STYLES[cat] || ARCHIVE_CAT_STYLES['기타'];
+            const bDate = ep.broadcast_date || ep.published_at || '';
+            const epNoStr = ep.episode_no ? `${ep.episode_no}화` : '특집';
+            const durStr = formatSecToDuration(ep.duration_sec);
+            return `
+              <article class="bg-white dark:bg-[#131922] rounded-xl border border-slate-200/80 dark:border-slate-800 hover:border-teal-500 transition overflow-hidden flex flex-col">
+                <a href="${escapeHtml(ep.url || ('https://www.youtube.com/watch?v=' + ep.video_id))}" target="_blank" rel="noopener noreferrer" class="relative aspect-video bg-slate-900 overflow-hidden block group">
+                  <img src="https://i.ytimg.com/vi/${escapeHtml(ep.video_id)}/mqdefault.jpg" onerror="this.style.display='none'" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
+                  <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-950/80 text-white text-[10.5px] font-mono font-bold backdrop-blur-sm">${escapeHtml(epNoStr)} · ${escapeHtml(formatShortDate(bDate))}</span>
+                  ${durStr ? `<span class="absolute bottom-2 right-2 px-1.5 py-0.5 rounded bg-black/80 text-[10.5px] font-mono text-white tabular-nums">${escapeHtml(durStr)}</span>` : ''}
+                </a>
+                <div class="p-3.5 flex-1 flex flex-col">
+                  <div class="flex items-center justify-between gap-2 mb-1.5">
+                    <button type="button" onclick="setArchiveCategory('${escapeJsSingle(cat)}')" class="px-2 py-0.5 rounded-md border text-[10.5px] font-semibold ${catCls}">${escapeHtml(cat)}</button>
+                    <span class="font-mono text-[11px] font-bold text-teal-700 dark:text-teal-400 tabular-nums">${escapeHtml(formatViewCount(ep.view_count))}</span>
+                  </div>
+                  <h3 onclick="openVideoDetailById('${escapeJsSingle(ep.video_id)}')" class="text-[13.5px] font-extrabold text-slate-950 dark:text-white leading-snug cursor-pointer hover:text-teal-700 dark:hover:text-teal-300 mb-1">
+                    ${highlightText(ep.topic || ep.title, archiveSearchQuery)}
+                  </h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-snug mb-2.5">${highlightText(ep.title, archiveSearchQuery)}</p>
+                  <div class="mt-auto pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px]">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                      ${ep.guest ? `<button type="button" onclick="filterByArchiveGuest('${escapeJsSingle(ep.guest)}')" class="font-bold text-slate-700 dark:text-slate-200 hover:underline truncate">${escapeHtml(ep.guest)}</button>` : '<span class="text-slate-400">출연진 미상</span>'}
+                      ${ep.cbs_matched ? '<span class="px-1 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-[9.5px] text-slate-500">CBS</span>' : ''}
+                    </div>
+                    <button type="button" onclick="openAiPitchModal('${escapeJsSingle(ep.topic || ep.title)}')" class="font-bold text-teal-700 dark:text-teal-400 hover:underline shrink-0">A/S 기획안</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+        }
+      }
+
+      // Pagination visibility
+      const remaining = filtered.length - shown.length;
+      if (pagWrap) pagWrap.classList.toggle('hidden', remaining <= 0);
+      if (loadMoreBtn && remaining > 0) {
+        loadMoreBtn.textContent = `더 보기 (+${Math.min(60, remaining)}편 · 남은 ${remaining.toLocaleString('ko-KR')}편)`;
+      }
+    }
+
+    function csvEscape(val) {
+      const s = String(val ?? '').replace(/\r?\n/g, ' ');
+      return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }
+
+    function downloadArchiveCsv() {
+      const rows = archiveFilteredCache.length ? archiveFilteredCache : episodesArchive;
+      if (!rows.length) {
+        showToast('다운로드할 아카이브 데이터가 없습니다.');
+        return;
+      }
+      const header = ['회차', '방송일', '대분류', '핵심 주제', '출연진', '키워드', '유튜브 제목', 'CBS 원제목', 'CBS 매칭', '길이', '조회수', 'URL'];
+      const lines = [
+        header.map(csvEscape).join(','),
+        ...rows.map(ep => [
+          ep.episode_no ?? '',
+          ep.broadcast_date || ep.published_at || '',
+          ep.category || '',
+          ep.topic || '',
+          ep.guest || '',
+          (ep.keywords || []).join(' '),
+          ep.title || '',
+          ep.cbs_title || '',
+          ep.cbs_matched ? 'Y' : 'N',
+          formatSecToDuration(ep.duration_sec),
+          ep.view_count ?? 0,
+          ep.url || `https://www.youtube.com/watch?v=${ep.video_id}`
+        ].map(csvEscape).join(','))
+      ];
+      const csvContent = '\uFEFF' + lines.join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+      a.href = url;
+      a.download = `zapzisa_episodes_${stamp}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`${rows.length.toLocaleString('ko-KR')}편을 CSV 파일로 내려받았습니다.`);
+    }
+
   </script>
 </body>
 </html>
