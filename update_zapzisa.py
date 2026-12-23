@@ -9,6 +9,7 @@ import urllib.request
 from datetime import datetime, timezone, timedelta
 
 API_KEY = os.environ.get("YT_API_KEY", "").strip()
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 CHANNELS_PATH = "channels.json"
 ANALYTICS_PATH = "analytics.json"
 GUESTS_PATH = "zapzisa_guests.json"
@@ -1994,6 +1995,350 @@ def build_analytics(
     }
 
 
+
+# =========================================================================
+# SERVER-SIDE AI BRIEFING PRE-GENERATION (GitHub Secrets: GEMINI_API_KEY)
+# =========================================================================
+SERVER_DOMAIN_EXPERTS = [
+    (
+        "음식·식문화·요리사",
+        re.compile(r"(토스트|빵|베이커리|커피|차|술|와인|맥주|위스키|라면|면|국수|김치|치즈|초콜릿|설탕|소금|향신료|요리|음식|식문화|아침식사|디저트|버거|발효|밀가루)", re.IGNORECASE),
+        [
+            {"name": "장준우", "role": "셰프·음식 저술가 (서양 식문화·유럽 음식사)", "inJabjisa": True},
+            {"name": "이용재", "role": "음식 평론가 (한국·미국 식문화 및 외식사)", "inJabjisa": True},
+            {"name": "박상현", "role": "맛 칼럼니스트 (음식사·식재료 문화사)", "inJabjisa": False},
+            {"name": "주영하", "role": "한국학중앙연구원 교수 (음식인문학·식생활사)", "inJabjisa": False},
+            {"name": "곽재식", "role": "숭실사이버대 교수 (마이야르 반응·일상 식품화학·기술사)", "inJabjisa": True},
+        ],
+    ),
+    (
+        "화학·일상과학·발명·기술사",
+        re.compile(r"(화학|원소|플라스틱|금속|전기|배터리|반도체|토스터|가전|발명|소재|재료|방사능|핵|에너지|엔진|자동차|전기차|비행기|드론|로봇|AI|인공지능|해킹|암호|양자|컴퓨터|인터넷|페로브스카이트|태양전지|GPT|오픈AI|엔비디아|젠슨|전력망)", re.IGNORECASE),
+        [
+            {"name": "곽재식", "role": "작가·교수 (화학·생활기술사·발명 비화)", "inJabjisa": True},
+            {"name": "장홍제", "role": "광운대 화학과 교수 (원소·일상 화학)", "inJabjisa": False},
+            {"name": "백승만", "role": "경상국립대 약학대학 교수 (의약화학·약물사)", "inJabjisa": True},
+            {"name": "김상욱", "role": "경희대 물리학과 교수 (물리·과학인문)", "inJabjisa": False},
+            {"name": "권석준", "role": "성균관대 화학공학부 교수 (반도체·첨단소재)", "inJabjisa": False},
+        ],
+    ),
+    (
+        "천문·우주·행성",
+        re.compile(r"(우주|목성|화성|금성|토성|태양|달|블랙홀|외계행성|보이저|망원경|제임스웹|스타십|유성우|천문|은하|다중우주|행성|위성|NASA|스페이스X)", re.IGNORECASE),
+        [
+            {"name": "지웅배 (우주먼지)", "role": "천문학자 (태양계·외계행성·우주탐사)", "inJabjisa": True},
+            {"name": "이명현", "role": "천문학자 (외계지적생명체·우주사)", "inJabjisa": True},
+            {"name": "심채경", "role": "한국천문연구원 박사 (달·행성과학)", "inJabjisa": False},
+        ],
+    ),
+    (
+        "생물·자연·동물·진화·기후",
+        re.compile(r"(동물|식물|나무|공룡|진화|다윈|화석|멸종|곤충|세균|미생물|바이러스|외래종|지렁이|달팽이|곰|고양이|상어|고래|생태|선충|유전자|DNA|기후|엘니뇨|빙하기|지질|지하세계)", re.IGNORECASE),
+        [
+            {"name": "이정모", "role": "전 국립과천과학관장 (자연사·공룡·대멸종)", "inJabjisa": True},
+            {"name": "장이권", "role": "이화여대 에코과학부 교수 (동물행동학·진화)", "inJabjisa": True},
+            {"name": "고규홍", "role": "나무 칼럼니스트 (식물·노거수 인문학)", "inJabjisa": True},
+            {"name": "김응빈", "role": "연세대 시스템생물학과 교수 (미생물·세균)", "inJabjisa": True},
+            {"name": "최재천", "role": "이화여대 석좌교수 (진화생물학·생태)", "inJabjisa": False},
+        ],
+    ),
+    (
+        "한국사·동아시아 고대사",
+        re.compile(r"(조선|고려|신라|고구려|백제|삼국|삼별초|연개소문|문무|광해군|세종|이순신|임진왜란|독립운동|한국사|만리장성|단군|삼국유사|한글|동아시아|한반도)", re.IGNORECASE),
+        [
+            {"name": "박광일", "role": "역사여행 전문가 (한국사·조선사·근현대사)", "inJabjisa": True},
+            {"name": "이성원", "role": "역사 저술가 (중국사·한중관계·고대사)", "inJabjisa": True},
+            {"name": "이익주", "role": "서울시립대 교수 (고려사·무신정권)", "inJabjisa": False},
+            {"name": "신병주", "role": "건국대 교수 (조선사·왕실사)", "inJabjisa": False},
+        ],
+    ),
+    (
+        "세계사·전쟁사·국제정치",
+        re.compile(r"(세계사|전쟁|로마|그리스|유럽|미국|중국|일본|러시아|소련|독일|프랑스|영국|나치|히틀러|홀로코스트|중동|이슬람|페르시아|스파이|냉전|6\.25|우크라이나|폴란드|스위스|북한|김주애|쿠바|혁명|교황|바티칸|아이티|네타냐후)", re.IGNORECASE),
+        [
+            {"name": "썬킴", "role": "역사 스토리텔러 (미국사·세계사·근현대사)", "inJabjisa": True},
+            {"name": "임용한", "role": "역사학자 (전쟁사·군사사)", "inJabjisa": True},
+            {"name": "박현도", "role": "서강대 유로메나연구소 교수 (중동·이슬람·세계사)", "inJabjisa": True},
+            {"name": "김봉중", "role": "전남대 사학과 교수 (미국사)", "inJabjisa": True},
+            {"name": "김지윤", "role": "정치학 박사 (국제정치·미국 현대사)", "inJabjisa": True},
+        ],
+    ),
+    (
+        "고고학·고대문명",
+        re.compile(r"(이집트|피라미드|투탕카멘|람세스|미라|고고학|유물|발굴|메소포타미아|삼성퇴|마야|아즈텍|잉카|폼페이|파라오|문명)", re.IGNORECASE),
+        [
+            {"name": "곽민수 (애굽민수)", "role": "한국이집트학연구소장 (고대 이집트·고고학)", "inJabjisa": True},
+            {"name": "강인욱", "role": "경희대 사학과 교수 (유라시아 고고학·고대문명)", "inJabjisa": False},
+        ],
+    ),
+    (
+        "의학·뇌과학·심리",
+        re.compile(r"(의학|질병|조현병|우울증|치매|알츠하이머|위고비|마운자로|비만|진통제|마약|수면|잠|뇌과학|도파민|리플리|ADHD|심리|정신|노화|파킨슨|암|전염병|건강|인체|인공망막)", re.IGNORECASE),
+        [
+            {"name": "이낙준", "role": "이비인후과 전문의·작가 (의학사·질병 스토리)", "inJabjisa": True},
+            {"name": "이인아", "role": "서울대 뇌인지과학과 교수 (기억·해마·뇌과학)", "inJabjisa": True},
+            {"name": "김경일", "role": "아주대 심리학과 교수 (인지심리학)", "inJabjisa": False},
+            {"name": "장동선", "role": "뇌과학자 (뇌과학·인간행동)", "inJabjisa": False},
+        ],
+    ),
+    (
+        "건축·도시·공간·예술·문학",
+        re.compile(r"(건축|도시|공간|도쿄|파리|뉴욕|박물관|미술|그림|화가|다빈치|모네|피카소|문학|소설|신화|책|출판|도서관|인쇄술|구텐베르크|뮤지컬|디자인)", re.IGNORECASE),
+        [
+            {"name": "유현준", "role": "홍익대 건축도시대학 교수 (건축·도시 인문학)", "inJabjisa": False},
+            {"name": "오영욱", "role": "건축가·작가 (도시·공간·여행 인문학)", "inJabjisa": True},
+            {"name": "김헌", "role": "서울대 인문학연구원 교수 (그리스로마 신화·고전)", "inJabjisa": True},
+            {"name": "강대진", "role": "고전학자 (서양 고전문학·신화)", "inJabjisa": True},
+            {"name": "조승연", "role": "작가 (언어·문화사·서양 예술)", "inJabjisa": False},
+        ],
+    ),
+    (
+        "경제사·기업·산업",
+        re.compile(r"(경제|기업|자본주의|화폐|버핏|은행|모텔|호텔|카지노|항공|유대인|무역|금융|노동|가짜노동|산업혁명|산유국|석유)", re.IGNORECASE),
+        [
+            {"name": "최준영", "role": "법무법인 율촌 전문위원 (글로벌 산업·경제지리)", "inJabjisa": False},
+            {"name": "박정호", "role": "명지대 특임교수 (경제사·산업 트렌드)", "inJabjisa": False},
+            {"name": "한순구", "role": "연세대 경제학부 교수 (게임이론·경제학)", "inJabjisa": False},
+        ],
+    ),
+]
+
+
+def _match_server_experts(topic):
+    out = []
+    seen = set()
+    for domain, rx, exps in SERVER_DOMAIN_EXPERTS:
+        if rx.search(topic or ""):
+            for e in exps:
+                if e["name"] not in seen:
+                    seen.add(e["name"])
+                    out.append({**e, "domain": domain})
+    return out[:6]
+
+
+def _match_server_own_videos(topic, own_shorts_index):
+    if not own_shorts_index:
+        return []
+    t = str(topic or "").strip().lower()
+    if not t:
+        return [o for o in own_shorts_index if len(o.get("chapters") or []) >= 3][:5]
+    tokens = [x for x in re.split(r"[\s·,/]+", t) if len(x) >= 2]
+    direct = []
+    for o in own_shorts_index:
+        hay = " ".join([o.get("title") or ""] + (o.get("hashtags") or []) + (o.get("canonicalTopics") or []) + (o.get("chapters") or [])).lower()
+        if any(tok in hay for tok in tokens):
+            direct.append(o)
+    if direct:
+        return sorted(direct, key=lambda x: int(x.get("viewCount") or 0), reverse=True)[:4]
+    matched_rxs = [rx for _, rx, _ in SERVER_DOMAIN_EXPERTS if rx.search(topic or "")]
+    if matched_rxs:
+        sim = []
+        for o in own_shorts_index:
+            hay = f"{o.get('title') or ''} {' '.join(o.get('hashtags') or [])}"
+            if any(rx.search(hay) for rx in matched_rxs):
+                sim.append({**o, "_similarOnly": True})
+        return sorted(sim, key=lambda x: int(x.get("viewCount") or 0), reverse=True)[:3]
+    return []
+
+
+def _match_server_calendar(topic, upcoming_events):
+    tokens = [x for x in re.split(r"[\s·,/]+", str(topic or "").lower()) if len(x) >= 2]
+    if not tokens:
+        return []
+    hits = []
+    for ev in (upcoming_events or []):
+        hay = f"{ev.get('title') or ''} {' '.join(ev.get('strictKeywords') or [])}".lower()
+        if any(tok in hay for tok in tokens):
+            hits.append(ev)
+    return hits[:2]
+
+
+def call_gemini_server(system_prompt, payload_obj):
+    if not GEMINI_API_KEY:
+        return ""
+    body = json.dumps({
+        "systemInstruction": {"parts": [{"text": system_prompt}]},
+        "contents": [{"parts": [{"text": json.dumps(payload_obj, ensure_ascii=False)}]}],
+    }).encode("utf-8")
+    models = ["gemini-3-flash-preview", "gemini-2.5-flash"]
+    for model_name in models:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(GEMINI_API_KEY)}"
+        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=35) as res:
+                data = json.loads(res.read().decode("utf-8"))
+            text = ((((data.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [{}])[0]).get("text") or ""
+            if text.strip():
+                return text.strip()
+        except urllib.error.HTTPError as e:
+            if e.code in (400, 404):
+                continue
+            if e.code == 429:
+                log(f"⚠️ Gemini 할당량 제한 ({model_name} HTTP 429) — 기존 브리핑 유지")
+                return ""
+            log(f"⚠️ Gemini 호출 실패 ({model_name} HTTP {e.code})")
+            return ""
+        except Exception as e:
+            log(f"⚠️ Gemini 네트워크 오류 ({model_name}): {e}")
+            return ""
+    return ""
+
+
+def _hours_since(iso_str, now_dt):
+    if not iso_str:
+        return 9999.0
+    try:
+        dt = datetime.fromisoformat(str(iso_str).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=KST)
+        return max(0.0, (now_dt - dt).total_seconds() / 3600.0)
+    except Exception:
+        return 9999.0
+
+
+def generate_server_ai_briefings(analytics_data, prev_ai_briefings, now_dt, now_iso):
+    """GitHub Secrets의 GEMINI_API_KEY로 주간 브리핑 및 핵심 주제 기획안을 사전 생성해 analytics.json에 저장"""
+    prev = prev_ai_briefings if isinstance(prev_ai_briefings, dict) else {}
+    weekly_obj = prev.get("weekly") if isinstance(prev.get("weekly"), dict) else None
+    topics_map = dict(prev.get("topics") or {}) if isinstance(prev.get("topics"), dict) else {}
+
+    if not GEMINI_API_KEY:
+        return {
+            "updatedAt": prev.get("updatedAt") or "",
+            "weekly": weekly_obj,
+            "topics": topics_map,
+        }
+
+    weekday_kr = ["월", "화", "수", "목", "금", "토", "일"][now_dt.weekday()]
+    now_stamp = f"{now_dt.strftime('%m/%d')}({weekday_kr}) {now_dt.strftime('%H:%M')} KST"
+    calls_used = 0
+    max_calls = 10
+
+    own_shorts_idx = analytics_data.get("ownShortsIndex") or []
+    upcoming_evs = analytics_data.get("upcomingEvents") or []
+    search_idx = analytics_data.get("searchIndex") or []
+
+    # 1) 주간 기획 회의 브리핑 (5시간 이상 경과 시 갱신)
+    if (not weekly_obj) or (not weekly_obj.get("text")) or _hours_since(weekly_obj.get("generatedAt"), now_dt) >= 5.0:
+        log("4-2단계: Gemini 주간 기획 브리핑 사전 생성 중...")
+        rep_ids = {r.get("videoId") for r in (analytics_data.get("repackageRecommendations") or [])[:5]}
+        own_for_weekly = [o for o in own_shorts_idx if o.get("videoId") in rep_ids]
+        if len(own_for_weekly) < 4:
+            own_for_weekly.extend([o for o in own_shorts_idx if o.get("videoId") not in rep_ids and len(o.get("chapters") or []) >= 3][: 4 - len(own_for_weekly)])
+
+        weekly_payload = {
+            "focus": "주간 기획 회의 브리핑",
+            "realtimeTrendsTop5": ((analytics_data.get("trends") or {}).get("realtimeTop5") or [])[:5],
+            "freshBlueOceanTopics": (analytics_data.get("freshTopics") or [])[:6],
+            "breakoutTop": (analytics_data.get("breakoutTop") or [])[:6],
+            "upcomingCalendarD7Plus": upcoming_evs[:6],
+            "untappedGuests": ((analytics_data.get("guestRadar") or {}).get("untapped") or [])[:5],
+            "viewerQuestions": (analytics_data.get("viewerQuestions") or [])[:6],
+            "ownArchiveForShortsRepackaging": own_for_weekly[:5],
+        }
+        weekly_prompt = f"""CBS 〈이강민의 잡지사〉 주간 기획 회의용 실무 브리핑 문서를 작성하세요.
+[절대 준수 규칙]
+1. 인사말("반갑습니다", "안녕하세요"), 자기소개, 직함 사칭("수석 PD입니다" 등), 서론/마무리 멘트를 절대 쓰지 말고 바로 첫 줄부터 핵심 내용만 간결하게 정리하세요.
+2. 얕은 시사·연예·단기 재테크 이야기는 배제하고, 깊이 있는 역사·과학·인문·자연·의학·지정학 관점으로 정리하세요.
+3. 모든 근거 영상에는 {{{{출처: 채널명 · 날짜 · "영상제목" | https://www.youtube.com/watch?v=VIDEO_ID}}}} 형식으로 출처를 붙이세요.
+
+맨 첫 줄 형식: > {now_stamp} · 주간 기획 회의 브리핑
+## 1. 이번 주 선점 추천 블루오션 주제 Top 3
+- freshBlueOceanTopics와 realtimeTrendsTop5 기반으로 잡지사만의 심층 앵글 제안
+## 2. 주목할 미출연 검증 게스트 & 시청자 질문 아이템
+- 각 주제의 분야에 딱 맞는 게스트만 연결 (억지 조합 금지)
+## 3. 잡지사 기존 영상 재가공 · 쇼츠 추천 (아카이브 활용)
+- ownArchiveForShortsRepackaging의 기존 잡지사 영상 중 지금 트렌드/시의성과 맞물려 바로 쇼츠로 재가공하면 좋은 2~3편과 구체적 챕터 타임스탬프 구간을 짚어 제안"""
+
+        w_text = call_gemini_server(weekly_prompt, weekly_payload)
+        calls_used += 1
+        if w_text:
+            weekly_obj = {"text": w_text, "generatedAt": now_iso, "source": "server"}
+
+    # 2) 핵심 주제별 기획안 사전 생성 (실시간 TOP 5 + 신선한 주제 TOP 6 + 요즘 먹히는 교양 TOP 5)
+    target_topics = []
+    seen_t = set()
+    for src in (
+        ((analytics_data.get("trends") or {}).get("realtimeTop5") or [])[:5],
+        (analytics_data.get("freshTopics") or [])[:6],
+        ((analytics_data.get("trends") or {}).get("highTopics") or [])[:5],
+    ):
+        for item in src:
+            lbl = (item.get("label") or "").strip()
+            if lbl and lbl not in seen_t:
+                seen_t.add(lbl)
+                target_topics.append(lbl)
+
+    active_set = set(target_topics)
+    generated_cnt = 0
+    for lbl in target_topics:
+        if calls_used >= max_calls:
+            break
+        existing = topics_map.get(lbl)
+        if existing and existing.get("text") and _hours_since(existing.get("generatedAt"), now_dt) < 24.0:
+            continue
+        log(f"  - AI 주제 기획안 사전 생성: '{lbl}'")
+        matched_cal = _match_server_calendar(lbl, upcoming_evs)
+        matched_exps = _match_server_experts(lbl)
+        matched_owns = _match_server_own_videos(lbl, own_shorts_idx)
+        comp_refs = [
+            {
+                "videoId": r["videoId"],
+                "channelName": r["channelName"],
+                "title": r["title"],
+                "publishedDate": r["publishedDate"],
+                "viewCount": r["viewCount"],
+                "breakoutRatio": r["breakoutRatio"],
+            }
+            for r in search_idx
+            if not r.get("isOwn") and lbl.lower() in f"{r.get('title') or ''} {' '.join(r.get('keywords') or [])} {r.get('primaryTopic') or ''}".lower()
+        ][:4]
+
+        t_payload = {
+            "mainTopic": lbl,
+            "relatedCalendarEvents": matched_cal,
+            "matchedDomainExperts": matched_exps,
+            "relatedOwnVideosForShortsRepackaging": matched_owns,
+            "competitorReferences": comp_refs,
+        }
+        t_prompt = f"""CBS 라디오·유튜브 교양 프로그램 〈이강민의 잡지사〉 실무 기획 메모를 작성하세요.
+[절대 준수 규칙]
+1. 인사말("반갑습니다", "안녕하세요"), 자기소개, 직함 사칭("수석 PD입니다" 등), 서론/마무리 멘트를 절대 쓰지 말고 바로 첫 줄부터 시작하세요.
+2. 메인 주제인 '{lbl}' 자체가 기획안의 중심이어야 합니다.
+3. 시의성·기념일 강제 연결 금지: relatedCalendarEvents가 비어 있으면 날짜·기념일·인물 탄생일을 절대 억지로 끌어오지 말고 시의성 언급 자체를 생략하세요.
+4. 게스트 억지 매칭 금지: 분야가 다른 인물을 절대 추천하지 말고 matchedDomainExperts 및 '{lbl}' 분야에 정확히 맞는 국내 실존 전문가만 제안하세요.
+5. 3번 섹션은 반드시 〈이강민의 잡지사〉 기존 아카이브 영상(relatedOwnVideosForShortsRepackaging) 중 재가공해서 쇼츠로 뽑아 쓸 만한 영상과 구체적인 챕터·타임스탬프 구간을 제안하세요. 직접 일치하는 구작이 없다면 솔직히 밝히고 유사 구작 또는 신규 녹화 쇼츠 포인트를 제시하세요.
+
+맨 첫 줄 형식: > {now_stamp} · ‘{lbl}’ 기획 검토 메모
+## 1. ‘{lbl}’ 잡지사 차별화 기획 앵글 3안
+- 각 안마다 핵심 질문, 깊이 있는 역사·과학·문화 스토리 전개, 유튜브 제목 시안 포함
+## 2. 주제 맞춤 섭외 후보 (기출연 · 신규)
+- 반드시 '{lbl}' 분야 전문성이 있는 인물만 추천 (기출연/신규 구분, 추천 이유 1줄)
+## 3. 잡지사 기존 영상 재가공 · 쇼츠 포인트
+- relatedOwnVideosForShortsRepackaging의 챕터 타임스탬프 활용 (출처 형식: {{{{출처: 이강민의 잡지사 · 날짜 · "영상제목" | https://www.youtube.com/watch?v=VIDEO_ID}}}})"""
+
+        t_text = call_gemini_server(t_prompt, t_payload)
+        calls_used += 1
+        if t_text:
+            topics_map[lbl] = {"topic": lbl, "text": t_text, "generatedAt": now_iso, "source": "server"}
+            generated_cnt += 1
+
+    # 7일 넘고 현재 목록에 없는 오래된 캐시 정리
+    pruned_topics = {}
+    for k, v in topics_map.items():
+        if k in active_set or _hours_since((v or {}).get("generatedAt"), now_dt) < 168.0:
+            pruned_topics[k] = v
+
+    if generated_cnt > 0 or (weekly_obj and weekly_obj.get("generatedAt") == now_iso):
+        log(f"4-2단계 완료: AI 브리핑 사전 생성 (이번 실행 Gemini {calls_used}회 호출, 총 주제 {len(pruned_topics)}개 보유)")
+
+    return {
+        "updatedAt": now_iso if calls_used > 0 else (prev.get("updatedAt") or ""),
+        "weekly": weekly_obj,
+        "topics": pruned_topics,
+    }
+
+
 def main():
     rebuild_only = "--rebuild-only" in sys.argv
     if not rebuild_only and not API_KEY:
@@ -2007,6 +2352,7 @@ def main():
     archive_map = {}
     own_archive_map = {}
     prev_rising = []
+    prev_ai_briefings = {}
     last_discovery_at = ""
     last_backfill_date = ""
 
@@ -2020,6 +2366,7 @@ def main():
                     if isinstance(prev.get("ownArchive"), dict):
                         own_archive_map = prev["ownArchive"]
                     prev_rising = ((prev.get("trends") or {}).get("risingChannels")) or []
+                    prev_ai_briefings = prev.get("aiBriefings") if isinstance(prev.get("aiBriefings"), dict) else {}
                     last_discovery_at = prev.get("lastDiscoveryAt") or ""
                     last_backfill_date = prev.get("lastBackfillDate") or ""
         except Exception:
@@ -2168,6 +2515,13 @@ def main():
             last_backfill_date=last_backfill_date,
         )
     )
+
+    if not rebuild_only:
+        analytics_data["aiBriefings"] = sanitize_utf8(
+            generate_server_ai_briefings(analytics_data, prev_ai_briefings, now_dt, now_iso)
+        )
+    else:
+        analytics_data["aiBriefings"] = sanitize_utf8(prev_ai_briefings or {"updatedAt": "", "weekly": None, "topics": {}})
 
     safe_channels = sanitize_utf8(channels)
     with open(CHANNELS_PATH, "w", encoding="utf-8") as f:
