@@ -2156,20 +2156,27 @@ def _match_server_calendar(topic, upcoming_events):
 def call_gemini_server(system_prompt, payload_obj):
     if not GEMINI_API_KEY:
         return ""
-    body = json.dumps({
+    base_payload = {
         "systemInstruction": {"parts": [{"text": system_prompt}]},
         "contents": [{"parts": [{"text": json.dumps(payload_obj, ensure_ascii=False)}]}],
-    }).encode("utf-8")
-    models = ["gemini-3-flash-preview", "gemini-2.5-flash"]
-    for model_name in models:
+    }
+    attempts = [
+        ("gemini-2.5-flash", True),
+        ("gemini-2.5-flash", False),
+        ("gemini-3-flash-preview", False),
+    ]
+    for model_name, grounded in attempts:
+        req_obj = {**base_payload, "tools": [{"google_search": {}}]} if grounded else base_payload
+        body = json.dumps(req_obj).encode("utf-8")
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(GEMINI_API_KEY)}"
         req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
         try:
-            with urllib.request.urlopen(req, timeout=35) as res:
+            with urllib.request.urlopen(req, timeout=40) as res:
                 data = json.loads(res.read().decode("utf-8"))
-            text = ((((data.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [{}])[0]).get("text") or ""
-            if text.strip():
-                return text.strip()
+            parts = (((data.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
+            text = "".join(p.get("text") or "" for p in parts).strip()
+            if text:
+                return text
         except urllib.error.HTTPError as e:
             if e.code in (400, 404):
                 continue
