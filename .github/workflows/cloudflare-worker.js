@@ -1,3 +1,4 @@
+// zapzisa-worker (Gemini AI + Google Docs 2-way sync)
 let cachedModels = null;
 let cachedAt = 0;
 
