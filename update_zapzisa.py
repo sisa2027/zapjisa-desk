@@ -1401,95 +1401,146 @@ def fetch_google_news_rss(query, limit=6):
         return []
 
 
-def build_live_timeliness_cards(now_dt, full_episodes):
-    curated = [
-        {
-            "id": "lt-meringue",
-            "category": "커뮤니티·디저트",
-            "tag": "SNS 급상승",
-            "title": "머랭롤 열풍 · 왜 바스락 식감에 열광하나",
-            "summary": "SNS ASMR과 과일 단면 비주얼로 검색량 9배 급증 후 백화점 완판·편의점 출시까지 초고속 확산 중.",
-            "angles": ["곽재식(수): 달걀흰자 단백질 변성과 머랭 거품의 물리·화학", "썬킴(월): 파블로바·머랭 디저트의 유럽 왕실사"],
-            "keywords": ["머랭롤", "머랭", "디저트", "달걀"],
-            "suggestedSlot": "수 곽재식 · 월 썬킴",
-            "sourceLabel": "커뮤니티·유통 트렌드",
-            "updatedDate": now_dt.strftime("%Y-%m-%d"),
-        },
-        {
-            "id": "lt-freeze-ice",
-            "category": "커뮤니티·디저트",
-            "tag": "바이럴",
-            "title": "동결건조 아이스크림 · 우주식에서 올리브영 품절템까지",
-            "summary": "안 녹고 오독오독 씹히는 식감 영상이 쇼츠·커뮤니티에서 폭발하며 편의점·H&B 대란.",
-            "angles": ["곽재식(수): 진공 승화(동결건조) 기술과 식품 보존의 과학", "지웅배(목): NASA 아폴로 우주식과 우주비행사 식단의 진화"],
-            "keywords": ["동결건조", "아이스크림", "우주식"],
-            "suggestedSlot": "수 곽재식 · 격주 목 지웅배",
-            "sourceLabel": "올리브영·쇼츠 바이럴",
-            "updatedDate": now_dt.strftime("%Y-%m-%d"),
-        },
-        {
-            "id": "lt-dessert-cycle",
-            "category": "커뮤니티·트렌드",
-            "tag": "문화 현상",
-            "title": "두쫀쿠·버터떡·이삭토스트 · 디저트 유행 수명이 17일로 짧아진 이유",
-            "summary": "크로플(163일)→탕후루(54일)→두쫀쿠(17일)로 유행 반감기가 급감하고, 쇼츠 한 편이 브랜드 매출을 뒤집는 현상.",
-            "angles": ["사회·심리: 알고리즘과 숏폼이 만든 초단기 유행 심리", "음식문화: K-디저트 변형·재해석의 문화사"],
-            "keywords": ["두쫀쿠", "디저트", "유행", "토스트"],
-            "suggestedSlot": "금 스페셜 · 수 곽재식",
-            "sourceLabel": "트렌드·검색 데이터",
-            "updatedDate": now_dt.strftime("%Y-%m-%d"),
-        },
-        {
-            "id": "lt-super-elnino",
-            "category": "날씨·기후",
-            "tag": "기상 시의성",
-            "title": "슈퍼 엘니뇨 정점 · 한겨울 장마와 이상 고온의 메커니즘",
-            "summary": "세계기상기구(WMO)가 최강급 엘니뇨 정점을 경고하며 겨울 폭우·한파 롤러코스터가 전 세계 화제.",
-            "angles": ["과학·기후: 해수면 2℃ 변화가 전 지구 제트기류를 흔드는 원리", "한국사(화): 조선 실록 속 이상기후와 대기근 대응사"],
-            "keywords": ["엘니뇨", "슈퍼엘니뇨", "이상기후", "날씨"],
-            "suggestedSlot": "수 곽재식 · 금 기후학자",
-            "sourceLabel": "WMO·기상 이슈",
-            "updatedDate": now_dt.strftime("%Y-%m-%d"),
-        },
-        {
-            "id": "lt-world-ai-grid",
-            "category": "세계 정세·기술",
-            "tag": "글로벌 현안",
-            "title": "글로벌 AI 데이터센터 전력 전쟁 & 우주·북극 지정학",
-            "summary": "빅테크의 원전·가스터빈 확보전, 북극항로·우주 발사체(스타십) 패권 경쟁이 국제 정세의 핵심 축으로 부상.",
-            "angles": ["세계사(월): 석탄·석유에서 전력망으로 이어진 에너지 패권사", "우주(목): 민간 우주 로켓 패권과 달·화성 선점 경쟁"],
-            "keywords": ["전력망", "스타십", "북극항로", "에너지"],
-            "suggestedSlot": "월 썬킴 · 격주 목 지웅배",
-            "sourceLabel": "국제 정세·과학계",
-            "updatedDate": now_dt.strftime("%Y-%m-%d"),
-        },
-    ]
+def fetch_google_trends_kr_rich(limit=12):
+    """Google Trends KR RSS에서 실시간 급상승 검색어와 연결 뉴스 제목·트래픽을 함께 수집"""
+    url = "https://trends.google.co.kr/trending/rss?geo=KR"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=6) as res:
+            xml_text = res.read().decode("utf-8", "ignore")
+        items = re.findall(r"<item>(.*?)</item>", xml_text, re.S)
+        out = []
+        skip_re = re.compile(
+            r"(로또|연금복권|주가|코스피|코스닥|나스닥|비트코인|환율|날씨\s*오늘|프로야구|KBO|NBA|EPL|프리미어리그|"
+            r"손흥민|이강인|김민재|열애설|결혼|이혼|부고|별세|출연진|몇부작|재방송|시청률|정당|여당|야당|국회의원|탄핵|대선|공천)",
+            re.IGNORECASE,
+        )
+        for it in items:
+            tm = re.search(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", it, re.S)
+            traf = re.search(r"<ht:approx_traffic>(.*?)</ht:approx_traffic>", it, re.S)
+            ntm = re.search(r"<ht:news_item_title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</ht:news_item_title>", it, re.S)
+            nlm = re.search(r"<ht:news_item_url>(.*?)</ht:news_item_url>", it, re.S)
+            nsm = re.search(r"<ht:news_item_source>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</ht:news_item_source>", it, re.S)
+            kw = (tm.group(1) if tm else "").strip()
+            news_title = re.sub(r"&[a-z#0-9]+;", " ", (ntm.group(1) if ntm else "").strip()).strip()
+            if not kw or skip_re.search(f"{kw} {news_title}"):
+                continue
+            out.append({
+                "keyword": kw,
+                "traffic": (traf.group(1) if traf else "").strip(),
+                "newsTitle": news_title[:95],
+                "url": (nlm.group(1) if nlm else "").strip(),
+                "source": (nsm.group(1) if nsm else "Google Trends KR").strip(),
+            })
+            if len(out) >= limit:
+                break
+        return out
+    except Exception:
+        return []
 
+
+def infer_timeliness_category_and_slot(text):
+    t = text or ""
+    if re.search(r"(우주|행성|망원경|NASA|별|은하|블랙홀|로켓|스타십|혜성|천문)", t, re.I):
+        return "과학·우주", "격주 목 지웅배 · 수 곽재식"
+    if re.search(r"(과학|기술|AI|인공지능|바이오|물리|화학|의학|질병|신약|로봇|에너지|반도체|양자|기후|엘니뇨|폭염|한파|지진|화산)", t, re.I):
+        return "과학·이슈", "수 곽재식 · 금 스페셜"
+    if re.search(r"(조선|고려|신라|백제|고구려|한국사|문화재|발굴|박물관|유물|한글|독립)", t, re.I):
+        return "역사·문화", "화 박광일"
+    if re.search(r"(미국|중국|일본|유럽|러시아|중동|전쟁|외교|국제|지정학|세계사|역사)", t, re.I):
+        return "세계·지정학", "월 썬킴 · 금 스페셜"
+    if re.search(r"(디저트|음식|카페|유행|트렌드|열풍|품절|바이럴|MZ|심리|사회|문화|영화|전시|책)", t, re.I):
+        return "트렌드·문화", "수 곽재식 · 금 초대"
+    return "실시간 화제", "기획 검토"
+
+
+def build_live_timeliness_cards(now_dt, full_episodes, comp_recs=None):
+    """하드코딩 예시 없이 실시간 검색·뉴스·최근 화제 영상에서 요즘 핫한 이슈를 동적 수집"""
+    cards = []
+    seen_keys = set()
+
+    def push_card(cid, title, summary, keywords, url="", source_label="", tag="실시간 화제", cat_override=None):
+        norm = re.sub(r"[^가-힣a-z0-9]", "", (title or "").lower())[:18]
+        if not norm or norm in seen_keys:
+            return
+        seen_keys.add(norm)
+        cat, slot = infer_timeliness_category_and_slot(f"{title} {summary} {' '.join(keywords)}")
+        if cat_override:
+            cat = cat_override
+        cards.append({
+            "id": cid,
+            "category": cat,
+            "tag": tag,
+            "title": title[:88],
+            "summary": summary[:140],
+            "keywords": [k for k in keywords if k and len(k) >= 2 and not is_noise_term(k)][:4],
+            "suggestedSlot": slot,
+            "sourceLabel": source_label or "실시간 탐색",
+            "url": url,
+            "updatedDate": now_dt.strftime("%Y-%m-%d"),
+        })
+
+    # 1) 온라인 실행(GitHub Actions): Google Trends KR + Google News KR 실시간 동적 수집
     if API_KEY:
-        rss_queries = [
-            ("날씨·기후", "이상기후 OR 엘니뇨 OR 한파 과학"),
-            ("세계 정세", "국제 정세 OR 지정학 역사"),
-            ("트렌드·문화", "머랭롤 OR 동결건조 아이스크림 OR 디저트 유행"),
-            ("과학·우주", "NASA OR 우주망원경 OR 신기술 발견"),
-        ]
-        for cat, q in rss_queries:
-            news = fetch_google_news_rss(q, limit=2)
-            for idx_n, n in enumerate(news[:1]):
-                curated.append({
-                    "id": f"lt-rss-{cat}-{idx_n}",
-                    "category": cat,
-                    "tag": "실시간 뉴스",
-                    "title": n["title"],
-                    "summary": f"{n['source']} 보도 · 최신 시의성 이슈를 잡지사 역사·과학 앵글로 재해석해 볼 수 있습니다.",
-                    "angles": [],
-                    "keywords": [w for w in re.findall(r"[가-힣A-Za-z0-9]{2,10}", n["title"]) if not is_noise_term(w)][:4],
-                    "suggestedSlot": "시의성 검토",
-                    "sourceLabel": n["source"],
-                    "url": n["url"],
-                    "updatedDate": now_dt.strftime("%Y-%m-%d"),
-                })
+        for idx_t, gt in enumerate(fetch_google_trends_kr_rich(limit=8)):
+            title = f"{gt['keyword']} · {gt['newsTitle']}" if gt["newsTitle"] else gt["keyword"]
+            traf_s = f" ({gt['traffic']})" if gt["traffic"] else ""
+            summary = f"실시간 검색 급상승{traf_s} · {gt['source']} 보도 기준 잡지사 관점 검토"
+            kws = [gt["keyword"]] + [w for w in re.findall(r"[가-힣A-Za-z0-9]{2,10}", gt["newsTitle"]) if not is_noise_term(w)][:3]
+            push_card(f"lt-gt-{idx_t}", title, summary, kws, url=gt["url"], source_label=gt["source"], tag=f"급상승 {gt['traffic']}".strip())
 
-    for card in curated:
+        news_beats = [
+            ("트렌드·문화", "요즘 유행 OR 품절 대란 OR SNS 화제"),
+            ("과학·우주", "과학계 발견 OR 우주 탐사 OR 신기술 화제"),
+            ("기후·자연", "이상기후 OR 기상 이변 OR 생태계 화제"),
+            ("세계·역사", "국제 이슈 OR 세계사 OR 고고학 발굴"),
+        ]
+        for b_idx, (b_cat, q) in enumerate(news_beats):
+            for n_idx, n in enumerate(fetch_google_news_rss(q, limit=2)):
+                if ECONOMY_POLITICS_RE.search(n["title"]):
+                    continue
+                kws = [w for w in re.findall(r"[가-힣A-Za-z0-9]{2,10}", n["title"]) if not is_noise_term(w)][:4]
+                push_card(
+                    f"lt-news-{b_idx}-{n_idx}",
+                    n["title"],
+                    f"{n['source']} 최신 보도 · 역사·과학·문화 앵글로 확장 검토",
+                    kws,
+                    url=n["url"],
+                    source_label=n["source"],
+                    tag="실시간 뉴스",
+                    cat_override=b_cat,
+                )
+
+    # 2) 오프라인(--rebuild-only) 또는 수집 카드가 6개 미만일 때: 최근 14일 유튜브 화제 교양 영상에서 동적 보강
+    if len(cards) < 6 and comp_recs:
+        d_14 = (now_dt - timedelta(days=14)).strftime("%Y-%m-%d")
+        recent_hot = sorted(
+            [r for r in comp_recs if (r.get("publishedDate") or "") >= d_14 and is_deep_editorial_video(r)],
+            key=lambda x: (float(x.get("breakoutScore") or 0), int(x.get("viewCount") or 0)),
+            reverse=True,
+        )
+        seen_topic = set()
+        for idx_r, r in enumerate(recent_hot):
+            if len(cards) >= 6:
+                break
+            ct = (r.get("canonicalTopics") or [""])[0]
+            if not ct or ct in seen_topic or ct in SHALLOW_OR_FINANCE_TOPICS:
+                continue
+            seen_topic.add(ct)
+            vc_txt = format_compact_num(r.get("viewCount") or 0)
+            br_val = float(r.get("breakoutRatio") or 1.0)
+            push_card(
+                f"lt-vid-{idx_r}",
+                f"{ct} · {r['title'][:52]}",
+                f"{r['channelName']} ({r['publishedDate']} · 조회 {vc_txt}{f' · 평소 {br_val:.1f}배' if br_val >= 1.5 else ''})",
+                [ct] + list(r.get("hashtags") or [])[:3],
+                url=f"https://www.youtube.com/watch?v={r['videoId']}",
+                source_label=r["channelName"],
+                tag="유튜브 화제",
+            )
+
+    cards = cards[:9]
+    for card in cards:
         hits = []
         for ep in full_episodes:
             hay = f"{ep.get('topic') or ''} {ep.get('title') or ''} {' '.join(ep.get('keywords') or [])}".lower()
@@ -1505,7 +1556,31 @@ def build_live_timeliness_cards(now_dt, full_episodes):
                 if len(hits) >= 3:
                     break
         card["relatedOwnEpisodes"] = hits
-    return curated
+    return cards
+
+
+def fetch_meeting_notes_text():
+    """ai_config.json에 등록된 구글 독스 회의록이 공개(링크 공유)되어 있으면 텍스트 자동 수집"""
+    cfg_path = os.path.join(os.path.dirname(GUESTS_PATH) or ".", "ai_config.json")
+    if not os.path.exists(cfg_path):
+        return "", ""
+    try:
+        with open(cfg_path, "r", encoding="utf-8") as f:
+            cfg = json.load(f)
+        doc_url = (cfg.get("meetingNotesUrl") or "").strip()
+        m = re.search(r"/document/d/([a-zA-Z0-9_-]{15,})", doc_url)
+        if not m:
+            return doc_url, ""
+        export_url = f"https://docs.google.com/document/d/{m.group(1)}/export?format=txt"
+        req = urllib.request.Request(export_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=8) as res:
+            ct = (res.headers.get("Content-Type") or "").lower()
+            txt = res.read().decode("utf-8", "ignore")
+            if "text/html" in ct or txt.lstrip().lower().startswith("<!doctype html"):
+                return doc_url, ""
+            return doc_url, txt.lstrip("\ufeff")
+    except Exception:
+        return "", ""
 
 
 def discover_hype_knowledge_videos(channels, vid_cache):
@@ -2200,7 +2275,8 @@ def build_analytics(
     }
     realtime_trends_top5 = realtime_by_period["surge"] or realtime_by_period["weekly"]
 
-    live_timeliness = build_live_timeliness_cards(now_dt, full_episodes)
+    live_timeliness = build_live_timeliness_cards(now_dt, full_episodes, comp_recs=comp_deep)
+    _mn_url, _mn_text = fetch_meeting_notes_text() if API_KEY else ('', '')
 
     upcoming_events = get_upcoming_calendar_events(now_dt, min_days_ahead=7, max_days_ahead=56)
     for ev in upcoming_events:
@@ -2412,6 +2488,7 @@ def build_analytics(
         "viewerQuestions": viewer_questions[:36],
         "upcomingEvents": upcoming_events,
         "liveTimeliness": live_timeliness,
+        "meetingNotesSync": {"url": _mn_url, "text": _mn_text[:8000], "syncedAt": now_iso if _mn_text else ""},
         "hypePicks": (hype_picks or [{
             "videoId": r["videoId"],
             "channelId": (ch_map.get(r["channelKey"]) or {}).get("channelId") or "",
