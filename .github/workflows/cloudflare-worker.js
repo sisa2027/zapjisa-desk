@@ -57,6 +57,103 @@ async function discoverModels(apiKey) {
   }
 }
 
+function extractGoogleDocId(raw) {
+  const s = String(raw || '').trim();
+  const m = s.match(/\/document\/d\/([a-zA-Z0-9_-]{15,})/);
+  if (m) return m[1];
+  if (/^[a-zA-Z0-9_-]{20,}$/.test(s)) return s;
+  return '';
+}
+
+async function handleGoogleDocFetch(reqUrl, corsHeaders) {
+  const rawTarget = reqUrl.searchParams.get('url') || reqUrl.searchParams.get('docId') || '';
+  const docId = extractGoogleDocId(rawTarget);
+  if (!docId) {
+    return new Response(
+      JSON.stringify({ ok: false, error: '올바른 구글 독스 URL 또는 문서 ID가 필요합니다.' }),
+      { status: 400, headers: corsHeaders }
+    );
+  }
+
+  const exportUrl = `https://docs.google.com/document/d/${docId}/export?format=txt`;
+  try {
+    const res = await fetch(exportUrl, {
+      redirect: 'follow',
+      headers: { 'User-Agent': 'Mozilla/5.0' },
+    });
+    const text = await res.text();
+    const ct = (res.headers.get('content-type') || '').toLowerCase();
+
+    if (!res.ok || ct.includes('text/html') || /^\s*<!doctype html/i.test(text) || /accounts\.google\.com/i.test(res.url || '')) {
+      return new Response(
+        JSON.stringify({
+          ok: false,
+          needShare: true,
+          error: '구글 독스 공유 설정이 비공개입니다. 문서 우측 상단 [공유]에서 "링크가 있는 모든 사용자(뷰어 또는 편집자)"로 변경해 주세요.',
+        }),
+        { status: 403, headers: corsHeaders }
+      );
+    }
+
+    return new Response(
+      JSON.stringify({
+        ok: true,
+        docId,
+        text: text.replace(/^\uFEFF/, ''),
+        fetchedAt: new Date().toISOString(),
+      }),
+      { status: 200, headers: corsHeaders }
+    );
+  } catch (err) {
+    return new Response(
+      JSON.stringify({ ok: false, error: `구글 독스 불러오기 실패: ${err?.message || '네트워크 오류'}` }),
+      { status: 502, headers: corsHeaders }
+    );
+  }
+}
+
+
+async function handleGoogleDocEdit(request, env, corsHeaders) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return new Response(JSON.stringify({ ok: false, error: '잘못된 JSON 요청입니다.' }), { status: 400, headers: corsHeaders });
+  }
+  const webhookUrl = String(body?.webhookUrl || env.DOC_SYNC_WEBHOOK_URL || '').trim();
+  if (!webhookUrl || !/^https:\/\/script\.google\.com\/macros\/s\//i.test(webhookUrl)) {
+    return new Response(
+      JSON.stringify({ ok: false, needWebhook: true, error: '구글 Apps Script 웹 앱 URL이 설정되지 않았습니다.' }),
+      { status: 400, headers: corsHeaders }
+    );
+  }
+  try {
+    const res = await fetch(webhookUrl, {
+      method: 'POST',
+      redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: body.action || '',
+        topic: body.topic || '',
+        rawLine: body.rawLine || '',
+        line: body.line || '',
+      }),
+    });
+    const txt = await res.text();
+    let parsed = {};
+    try { parsed = JSON.parse(txt); } catch { parsed = { ok: res.ok, raw: txt.slice(0, 200) }; }
+    return new Response(JSON.stringify({ ok: Boolean(parsed.ok !== false && res.ok), ...parsed }), {
+      status: res.ok ? 200 : 502,
+      headers: corsHeaders,
+    });
+  } catch (err) {
+    return new Response(
+      JSON.stringify({ ok: false, error: `구글 독스 수정 중계 실패: ${err?.message || '네트워크 오류'}` }),
+      { status: 502, headers: corsHeaders }
+    );
+  }
+}
+
 export default {
   async fetch(request, env) {
     const corsHeaders = {
@@ -70,6 +167,18 @@ export default {
       return new Response(null, { status: 204, headers: corsHeaders });
     }
 
+    const reqUrl = new URL(request.url);
+
+    // 1) 구글 독스 회의록 텍스트 실시간 중계: GET /doc?url=...
+    if (request.method === 'GET' && reqUrl.pathname.replace(/\/+$/, '') === '/doc') {
+      return handleGoogleDocFetch(reqUrl, corsHeaders);
+    }
+
+    // 1-2) 구글 독스 회의록 양방향 수정 중계 (주제 추가 / × 삭제): POST /doc-edit
+    if (request.method === 'POST' && reqUrl.pathname.replace(/\/+$/, '') === '/doc-edit') {
+      return handleGoogleDocEdit(request, env, corsHeaders);
+    }
+
     const apiKey = (env.GEMINI_API_KEY || '').trim();
 
     if (request.method === 'GET') {
@@ -79,9 +188,10 @@ export default {
           ok: true,
           service: 'zapzisa-ai-proxy',
           hasKey: Boolean(apiKey),
+          supportsDocSync: true,
           detectedModels,
           message: apiKey
-            ? '관리자 Gemini API 중계 서버가 정상 작동 중입니다.'
+            ? '관리자 Gemini API · 회의록 연동 중계 서버가 정상 작동 중입니다.'
             : 'GEMINI_API_KEY 환경변수가 아직 설정되지 않았습니다.',
         }),
         { status: 200, headers: corsHeaders }
