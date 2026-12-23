@@ -2126,6 +2126,186 @@ def fetch_kyobo_bestsellers(now_dt, known_own_guests, full_episodes, prev_kyobo=
         "books": enriched[:20],
     }
 
+
+# =========================================================================
+# TODAY'S SWEDEN NEWS (스웨덴 친화 방송 · 오늘의 스웨덴 1건 제목+링크)
+# =========================================================================
+def _fetch_rss_items_generic(url, source_label, lang="sv", limit=8):
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/126.0 Safari/537.36",
+                "Accept-Language": "sv-SE,sv;q=0.9,ko-KR;q=0.8,en;q=0.7",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=7) as res:
+            xml_text = res.read().decode("utf-8", "ignore")
+        items = re.findall(r"<item>(.*?)</item>", xml_text, re.S)
+        out = []
+        sv_skip_re = re.compile(
+            r"(fotboll|hockey|SHL|Allsvenskan|Premier League|Champions League|skjutning|mord|rån|börsen|aktier|väder\s*idag)",
+            re.IGNORECASE,
+        )
+        for it in items:
+            tm = re.search(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", it, re.S)
+            lm = re.search(r"<link>(.*?)</link>", it, re.S)
+            sm = re.search(r"<source[^>]*>(.*?)</source>", it, re.S)
+            title = re.sub(r"\s*-\s*[^-]+$", "", _clean_html_text(tm.group(1) if tm else "")).strip()
+            link = (lm.group(1) if lm else "").strip()
+            src = _clean_html_text(sm.group(1)) if sm else source_label
+            if not title or len(title) < 8 or not link:
+                continue
+            if TIMELINESS_EXCLUDE_RE.search(title) or ECONOMY_POLITICS_RE.search(title) or sv_skip_re.search(title):
+                continue
+            out.append({
+                "title": title[:110],
+                "url": link,
+                "source": src or source_label,
+                "lang": lang,
+            })
+            if len(out) >= limit:
+                break
+        return out
+    except Exception:
+        return []
+
+
+def fetch_sweden_news_pick(now_dt, prev_sweden=None):
+    """스웨덴 친화 방송용 오늘의 스웨덴 뉴스 1건 선별 (한국 기사 또는 스웨덴 현지 기사 번역)"""
+    prev_obj = prev_sweden if isinstance(prev_sweden, dict) else {}
+    prev_at = prev_obj.get("updatedAt") or ""
+    if (not API_KEY) or (prev_obj.get("title") and prev_obj.get("url") and _hours_since(prev_at, now_dt) < 6.0):
+        return prev_obj
+
+    cands = []
+    # 1) 한국어 스웨덴 교양/사회/문화/과학 기사
+    for r in fetch_google_news_rss("스웨덴 문화 OR 사회 OR 역사 OR 과학 OR 일상 OR 노벨", limit=6):
+        cands.append({"title": r["title"], "url": r["url"], "source": r["source"], "lang": "ko"})
+    # 2) 스웨덴 공영방송 SVT Nyheter & Google News Sweden
+    cands.extend(_fetch_rss_items_generic("https://www.svt.se/nyheter/rss.xml", "SVT Nyheter", lang="sv", limit=6))
+    cands.extend(_fetch_rss_items_generic("https://news.google.com/rss?hl=sv&gl=SE&ceid=SE:sv", "Google News SE", lang="sv", limit=6))
+
+    if not cands:
+        return prev_obj
+
+    if GEMINI_API_KEY:
+        compact = [{"idx": i, "lang": c["lang"], "source": c["source"], "title": c["title"]} for i, c in enumerate(cands[:18])]
+        sys_prompt = """당신은 스웨덴 친화 교양 라디오 〈이강민의 잡지사〉 기획 PD입니다.
+아래 스웨덴 관련 기사 후보(한국어 + 스웨덴어) 중에서 오늘 라디오 오프닝·브리핑에서 한 줄로 소개하면 가장 흥미롭고 교양미 있는 기사 **딱 1건**을 고르세요.
+[제외] 단순 범죄·총격 사건, 스포츠 경기 결과, 단순 주식/환율 시황
+[규칙]
+- 스웨덴어 기사라면 자연스럽고 깔끔한 한국어 기사 제목(42자 이내)으로 번역하세요.
+- 한국어 기사라면 원제 핵심을 살려 깔끔하게 다듬으세요.
+- 반드시 아래 JSON 객체 1개만 출력하세요:
+{"idx": 0, "koTitle": "자연스러운 한국어 제목"}"""
+        raw = call_gemini_server(sys_prompt, {"today": now_dt.strftime("%Y-%m-%d"), "candidates": compact}, use_search=False)
+        parsed = _extract_json_payload(raw)
+        if isinstance(parsed, dict) and isinstance(parsed.get("idx"), int) and 0 <= parsed["idx"] < len(cands):
+            chosen = cands[parsed["idx"]]
+            ko_title = _clean_html_text(parsed.get("koTitle") or chosen["title"])[:90]
+            log(f"  - 오늘의 스웨덴 뉴스 선별 완료: {ko_title}")
+            return {
+                "title": ko_title,
+                "originalTitle": chosen["title"] if chosen["lang"] != "ko" else "",
+                "url": chosen["url"],
+                "source": f"{chosen['source']} (번역)" if chosen["lang"] == "sv" else chosen["source"],
+                "lang": chosen["lang"],
+                "publishedDate": now_dt.strftime("%Y-%m-%d"),
+                "updatedAt": now_dt.isoformat(),
+            }
+
+    # Gemini 미사용/실패 시 한국어 기사 우선 폴백
+    ko_first = [c for c in cands if c["lang"] == "ko"]
+    chosen = ko_first[0] if ko_first else cands[0]
+    return {
+        "title": chosen["title"][:90],
+        "originalTitle": chosen["title"] if chosen["lang"] != "ko" else "",
+        "url": chosen["url"],
+        "source": chosen["source"],
+        "lang": chosen["lang"],
+        "publishedDate": now_dt.strftime("%Y-%m-%d"),
+        "updatedAt": now_dt.isoformat(),
+    }
+
+
+# =========================================================================
+# RADIO CLOSING NOTES (유튜브 미송출 · 라디오 전용 이강민 편집장 클로징 멘트)
+# =========================================================================
+def build_radio_closing_notes(schedule_data, now_dt, prev_closing=None):
+    """확정된 방송·녹화 주제를 바탕으로 이강민 편집장 톤의 라디오 클로징 짤막 정보 멘트 자동 생성"""
+    prev_map = {}
+    if isinstance(prev_closing, list):
+        for item in prev_closing:
+            if isinstance(item, dict) and item.get("key") and item.get("script"):
+                prev_map[item["key"]] = item
+
+    today_cut = (now_dt - timedelta(days=2)).strftime("%Y-%m-%d")
+    items = (schedule_data or {}).get("items") or []
+    confirmed = []
+    seen_keys = set()
+    for it in sorted(items, key=lambda x: x.get("date") or ""):
+        if it.get("type") != "broadcast":
+            continue
+        dt_str = (it.get("date") or "").strip()
+        topic = (it.get("topic") or "").strip()
+        guest = (it.get("guest") or "").strip()
+        if not dt_str or dt_str < today_cut or not topic or "섭외 예정" in topic or "미정" in topic:
+            continue
+        k = f"{dt_str}|{guest}|{topic}"
+        if k in seen_keys:
+            continue
+        seen_keys.add(k)
+        confirmed.append({"key": k, "date": dt_str, "guest": guest, "topic": topic, "slot": it.get("slot") or ""})
+
+    if not confirmed:
+        return list(prev_map.values())[:14]
+
+    results = []
+    to_generate = []
+    for c in confirmed[:14]:
+        if c["key"] in prev_map:
+            results.append(prev_map[c["key"]])
+        else:
+            to_generate.append(c)
+
+    if to_generate and GEMINI_API_KEY and API_KEY:
+        sys_prompt = """당신은 CBS 표준FM 〈이강민의 잡지사〉 라디오 작가입니다.
+유튜브에는 나가지 않고 **라디오 본방송 엔딩에서만 이강민 편집장이 직접 읽는 20~35초 분량의 짧은 클로징 멘트**를 써주세요.
+[스타일 규칙]
+- 그날 다룬 주제와 관련된 **흥미롭고 정확한 짤막 정보(TMI/어원/역사적 비화/과학 상식) 1가지**를 담고, 자연스럽게 잡지사 라디오 마무리 인사로 끝맺으세요.
+- 3~4문장, 구어체 라디오 진행 톤("~하셨나요?", "~라고 합니다.", "지금까지 이강민의 잡지사였습니다.").
+- 억지 과장이나 확인되지 않은 사실은 절대 쓰지 마세요.
+- 아래 JSON 배열만 출력하세요:
+[
+  {
+    "key": "입력받은 key 그대로",
+    "triviaTitle": "짤막 정보 핵심 한 줄 제목 (20자 이내)",
+    "script": "이강민 편집장 낭독용 라디오 클로징 멘트 전문 (150~240자)"
+  }
+]"""
+        raw = call_gemini_server(sys_prompt, {"items": to_generate[:8]}, use_search=False)
+        parsed = _extract_json_payload(raw)
+        gen_map = {}
+        if isinstance(parsed, list):
+            for row in parsed:
+                if isinstance(row, dict) and row.get("key") and row.get("script"):
+                    gen_map[row["key"]] = row
+        for c in to_generate:
+            g = gen_map.get(c["key"])
+            if g:
+                results.append({
+                    **c,
+                    "triviaTitle": _clean_html_text(g.get("triviaTitle") or c["topic"])[:40],
+                    "script": str(g.get("script") or "").strip(),
+                    "updatedAt": now_dt.isoformat(),
+                })
+        if gen_map:
+            log(f"  - 라디오 클로징 멘트 자동 생성 완료: {len(gen_map)}건")
+
+    results.sort(key=lambda x: x.get("date") or "")
+    return results[:14]
+
 def fetch_meeting_notes_text():
     """ai_config.json에 등록된 구글 독스 회의록이 공개(링크 공유)되어 있으면 텍스트 자동 수집"""
     cfg_path = os.path.join(os.path.dirname(GUESTS_PATH) or ".", "ai_config.json")
@@ -2346,6 +2526,8 @@ def build_analytics(
     last_discovery_at="",
     last_backfill_date="",
     prev_kyobo_bestsellers=None,
+    prev_sweden_news=None,
+    prev_radio_closing=None,
 ):
     d_daily = (now_dt - timedelta(days=2)).strftime("%Y-%m-%d")
     d_week = (now_dt - timedelta(days=7)).strftime("%Y-%m-%d")
@@ -2850,6 +3032,8 @@ def build_analytics(
         full_episodes=full_episodes,
         prev_kyobo=prev_kyobo_bestsellers,
     )
+    sweden_news = fetch_sweden_news_pick(now_dt, prev_sweden=prev_sweden_news)
+    radio_closing_notes = build_radio_closing_notes(schedule_data, now_dt, prev_closing=prev_radio_closing)
     _mn_url, _mn_text = fetch_meeting_notes_text() if API_KEY else ('', '')
 
     upcoming_events = get_upcoming_calendar_events(now_dt, min_days_ahead=7, max_days_ahead=56)
@@ -3063,6 +3247,8 @@ def build_analytics(
         "upcomingEvents": upcoming_events,
         "liveTimeliness": live_timeliness,
         "kyoboBestsellers": kyobo_bestsellers,
+        "swedenNews": sweden_news,
+        "radioClosingNotes": radio_closing_notes,
         "meetingNotesSync": {"url": _mn_url, "text": _mn_text[:8000], "syncedAt": now_iso if _mn_text else ""},
         "hypePicks": (hype_picks or [{
             "videoId": r["videoId"],
@@ -3505,6 +3691,8 @@ def main():
     prev_topic_ranks = {}
     prev_ai_briefings = {}
     prev_kyobo_bestsellers = {}
+    prev_sweden_news = {}
+    prev_radio_closing = []
     last_discovery_at = ""
     last_backfill_date = ""
 
@@ -3522,6 +3710,8 @@ def main():
                     prev_topic_ranks = ((prev.get("trends") or {}).get("topicRanksMap")) or {}
                     prev_ai_briefings = prev.get("aiBriefings") if isinstance(prev.get("aiBriefings"), dict) else {}
                     prev_kyobo_bestsellers = prev.get("kyoboBestsellers") if isinstance(prev.get("kyoboBestsellers"), dict) else {}
+                    prev_sweden_news = prev.get("swedenNews") if isinstance(prev.get("swedenNews"), dict) else {}
+                    prev_radio_closing = prev.get("radioClosingNotes") if isinstance(prev.get("radioClosingNotes"), list) else []
                     last_discovery_at = prev.get("lastDiscoveryAt") or ""
                     last_backfill_date = prev.get("lastBackfillDate") or ""
         except Exception:
@@ -3676,6 +3866,8 @@ def main():
             last_discovery_at=last_discovery_at,
             last_backfill_date=last_backfill_date,
             prev_kyobo_bestsellers=prev_kyobo_bestsellers,
+            prev_sweden_news=prev_sweden_news,
+            prev_radio_closing=prev_radio_closing,
         )
     )
 
