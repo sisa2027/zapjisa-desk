@@ -1,0 +1,703 @@
+{
+  "updatedAt": "2026-12-24T00:52:00+09:00",
+  "source": "잡지사 Google 캘린더",
+  "regularLineup": [
+    {
+      "day": "월",
+      "guest": "썬킴",
+      "domain": "세계사",
+      "color": "amber"
+    },
+    {
+      "day": "화",
+      "guest": "박광일",
+      "domain": "한국사",
+      "color": "teal"
+    },
+    {
+      "day": "수",
+      "guest": "곽재식",
+      "domain": "과학",
+      "color": "emerald"
+    },
+    {
+      "day": "격주 목",
+      "guest": "지웅배 (우주먼지)",
+      "domain": "우주·천문",
+      "color": "indigo"
+    },
+    {
+      "day": "금 / 격주 목",
+      "guest": "초대 게스트",
+      "domain": "역사·인문·의학·자연·문화",
+      "color": "rose"
+    }
+  ],
+  "items": [
+    {
+      "date": "2026-12-24",
+      "type": "broadcast",
+      "guest": "고규홍",
+      "topic": "나무 2",
+      "raw": "고규홍 나무2",
+      "slot": "목 · 초대"
+    },
+    {
+      "date": "2026-12-24",
+      "type": "recording",
+      "time": "11:00~11:45",
+      "guest": "박광일",
+      "raw": "박광일"
+    },
+    {
+      "date": "2026-12-25",
+      "type": "broadcast",
+      "guest": "홍성윤",
+      "topic": "그거사전",
+      "raw": "그거사전 홍성윤",
+      "slot": "금 · 초대"
+    },
+    {
+      "date": "2026-12-28",
+      "type": "broadcast",
+      "guest": "썬킴",
+      "topic": "찰리 채플린",
+      "raw": "썬킴-찰리채플린",
+      "slot": "월 · 세계사"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "broadcast",
+      "guest": "박광일",
+      "topic": "벽란도",
+      "raw": "박광일-벽란도",
+      "slot": "화 · 한국사"
+    },
+    {
+      "date": "2026-12-29",
+      "type": "recording",
+      "time": "14:00~15:00",
+      "guest": "곽재식",
+      "raw": "1/6 곽재식"
+    },
+    {
+      "date": "2026-12-30",
+      "type": "broadcast",
+      "guest": "곽재식",
+      "topic": "노화",
+      "raw": "곽재식-노화",
+      "slot": "수 · 과학"
+    },
+    {
+      "date": "2026-12-30",
+      "type": "recording",
+      "time": "14:00~15:00",
+      "guest": "썬킴",
+      "raw": "1/4 썬킴"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "broadcast",
+      "guest": "지웅배",
+      "topic": "토성의 고리",
+      "raw": "우주먼지-토성의 고리",
+      "slot": "격주 목 · 우주"
+    },
+    {
+      "date": "2026-12-31",
+      "type": "recording",
+      "time": "11:00~11:45",
+      "guest": "박광일",
+      "raw": "박광일"
+    },
+    {
+      "date": "2027-01-01",
+      "type": "broadcast",
+      "guest": "이성원",
+      "topic": "양",
+      "raw": "이성원 - 양",
+      "slot": "금 · 초대"
+    },
+    {
+      "date": "2027-01-02",
+      "type": "note",
+      "guest": "박광일",
+      "topic": "박광일 생일",
+      "raw": "박광일 생일"
+    },
+    {
+      "date": "2027-01-04",
+      "type": "broadcast",
+      "guest": "썬킴",
+      "topic": "인클로저 운동",
+      "raw": "썬킴-인클로저 운동",
+      "slot": "월 · 세계사"
+    },
+    {
+      "date": "2027-01-04",
+      "type": "recording",
+      "time": "14:00~16:00",
+      "guest": "류상진",
+      "raw": "류상진 과학애니 2편"
+    },
+    {
+      "date": "2027-01-05",
+      "type": "broadcast",
+      "guest": "박광일",
+      "topic": "",
+      "raw": "박광일",
+      "slot": "화 · 한국사"
+    },
+    {
+      "date": "2027-01-06",
+      "type": "broadcast",
+      "guest": "곽재식",
+      "topic": "꿈",
+      "raw": "곽재식-꿈",
+      "slot": "수 · 과학"
+    },
+    {
+      "date": "2027-01-06",
+      "type": "recording",
+      "time": "14:30~15:30",
+      "guest": "곽한영",
+      "raw": "곽한영"
+    },
+    {
+      "date": "2027-01-07",
+      "type": "broadcast",
+      "guest": "류상진",
+      "topic": "과학애니 1",
+      "raw": "류상진1",
+      "slot": "목 · 초대"
+    },
+    {
+      "date": "2027-01-07",
+      "type": "recording",
+      "time": "11:00~11:45",
+      "guest": "박광일",
+      "raw": "박광일"
+    },
+    {
+      "date": "2027-01-08",
+      "type": "broadcast",
+      "guest": "곽한영",
+      "topic": "구룡성채",
+      "raw": "곽한영 - 구룡성채",
+      "slot": "금 · 초대"
+    },
+    {
+      "date": "2027-01-08",
+      "type": "recording",
+      "time": "11:00~12:00",
+      "guest": "썬킴",
+      "raw": "썬킴"
+    },
+    {
+      "date": "2027-01-08",
+      "type": "recording",
+      "time": "12:00~13:00",
+      "guest": "곽재식",
+      "raw": "곽재식"
+    },
+    {
+      "date": "2027-01-08",
+      "type": "note",
+      "time": "13:00~15:00",
+      "guest": "",
+      "topic": "잡지사 신년회식",
+      "raw": "잡지사 신년회식"
+    },
+    {
+      "date": "2027-01-11",
+      "type": "broadcast",
+      "guest": "썬킴",
+      "topic": "",
+      "raw": "썬킴",
+      "slot": "월 · 세계사"
+    },
+    {
+      "date": "2027-01-11",
+      "type": "recording",
+      "time": "14:00~15:00",
+      "guest": "칸",
+      "raw": "앞잘 2편"
+    },
+    {
+      "date": "2027-01-12",
+      "type": "broadcast",
+      "guest": "박광일",
+      "topic": "",
+      "raw": "박광일",
+      "slot": "화 · 한국사"
+    },
+    {
+      "date": "2027-01-12",
+      "type": "recording",
+      "time": "14:00~15:00",
+      "guest": "지웅배",
+      "raw": "우주먼지"
+    },
+    {
+      "date": "2027-01-13",
+      "type": "broadcast",
+      "guest": "곽재식",
+      "topic": "",
+      "raw": "곽재식",
+      "slot": "수 · 과학"
+    },
+    {
+      "date": "2027-01-13",
+      "type": "recording",
+      "time": "14:00~14:30",
+      "guest": "이성원",
+      "raw": "이성원 2편"
+    },
+    {
+      "date": "2027-01-14",
+      "type": "broadcast",
+      "guest": "지웅배",
+      "topic": "",
+      "raw": "우주먼지",
+      "slot": "격주 목 · 우주"
+    },
+    {
+      "date": "2027-01-14",
+      "type": "recording",
+      "time": "11:00~11:45",
+      "guest": "박광일",
+      "raw": "박광일"
+    },
+    {
+      "date": "2027-01-15",
+      "type": "broadcast",
+      "guest": "칸",
+      "topic": "무굴제국",
+      "raw": "앞잘 - 무굴제국",
+      "slot": "금 · 초대"
+    },
+    {
+      "date": "2027-01-15",
+      "type": "recording",
+      "time": "11:00~12:00",
+      "guest": "썬킴",
+      "raw": "썬킴"
+    },
+    {
+      "date": "2027-01-15",
+      "type": "recording",
+      "time": "12:00~13:00",
+      "guest": "곽재식",
+      "raw": "곽재식"
+    },
+    {
+      "date": "2027-01-18",
+      "type": "broadcast",
+      "guest": "썬킴",
+      "topic": "",
+      "raw": "썬킴",
+      "slot": "월 · 세계사"
+    },
+    {
+      "date": "2027-01-19",
+      "type": "broadcast",
+      "guest": "박광일",
+      "topic": "",
+      "raw": "박광일",
+      "slot": "화 · 한국사"
+    },
+    {
+      "date": "2027-01-20",
+      "type": "broadcast",
+      "guest": "곽재식",
+      "topic": "",
+      "raw": "곽재식",
+      "slot": "수 · 과학"
+    },
+    {
+      "date": "2027-01-21",
+      "type": "broadcast",
+      "guest": "류상진",
+      "topic": "과학애니 2",
+      "raw": "류상진2",
+      "slot": "목 · 초대"
+    },
+    {
+      "date": "2027-01-21",
+      "type": "recording",
+      "time": "11:00~11:45",
+      "guest": "박광일",
+      "raw": "박광일"
+    },
+    {
+      "date": "2027-01-22",
+      "type": "broadcast",
+      "guest": "칸",
+      "topic": "인도분단",
+      "raw": "앞잘 - 인도분단",
+      "slot": "금 · 초대"
+    },
+    {
+      "date": "2027-01-22",
+      "type": "recording",
+      "time": "11:00~12:00",
+      "guest": "썬킴",
+      "raw": "썬킴"
+    },
+    {
+      "date": "2027-01-22",
+      "type": "recording",
+      "time": "12:00~13:00",
+      "guest": "곽재식",
+      "raw": "곽재식"
+    },
+    {
+      "date": "2027-01-25",
+      "type": "broadcast",
+      "guest": "썬킴",
+      "topic": "",
+      "raw": "썬킴",
+      "slot": "월 · 세계사"
+    },
+    {
+      "date": "2027-01-26",
+      "type": "broadcast",
+      "guest": "박광일",
+      "topic": "",
+      "raw": "박광일",
+      "slot": "화 · 한국사"
+    },
+    {
+      "date": "2027-01-26",
+      "type": "note",
+      "guest": "곽재식",
+      "topic": "곽재식 생일",
+      "raw": "곽재식 생일"
+    },
+    {
+      "date": "2027-01-27",
+      "type": "broadcast",
+      "guest": "곽재식",
+      "topic": "",
+      "raw": "곽재식",
+      "slot": "수 · 과학"
+    },
+    {
+      "date": "2027-01-27",
+      "type": "recording",
+      "time": "14:00~16:00",
+      "guest": "곽민수",
+      "raw": "곽민수 소장 2편"
+    },
+    {
+      "date": "2027-01-28",
+      "type": "broadcast",
+      "guest": "지웅배",
+      "topic": "",
+      "raw": "우주먼지",
+      "slot": "격주 목 · 우주"
+    },
+    {
+      "date": "2027-01-28",
+      "type": "recording",
+      "time": "11:00~11:45",
+      "guest": "박광일",
+      "raw": "박광일"
+    },
+    {
+      "date": "2027-01-29",
+      "type": "broadcast",
+      "guest": "곽민수",
+      "topic": "이집트 1",
+      "raw": "곽민수",
+      "slot": "금 · 초대"
+    },
+    {
+      "date": "2027-01-29",
+      "type": "recording",
+      "time": "11:00~12:00",
+      "guest": "썬킴",
+      "raw": "썬킴"
+    },
+    {
+      "date": "2027-01-29",
+      "type": "recording",
+      "time": "12:00~13:00",
+      "guest": "곽재식",
+      "raw": "곽재식"
+    },
+    {
+      "date": "2027-02-01",
+      "type": "broadcast",
+      "guest": "썬킴",
+      "topic": "",
+      "raw": "썬킴",
+      "slot": "월 · 세계사"
+    },
+    {
+      "date": "2027-02-02",
+      "type": "broadcast",
+      "guest": "박광일",
+      "topic": "",
+      "raw": "박광일",
+      "slot": "화 · 한국사"
+    },
+    {
+      "date": "2027-02-02",
+      "type": "recording",
+      "time": "14:30~16:30",
+      "guest": "고관수",
+      "raw": "고관수 2편"
+    },
+    {
+      "date": "2027-02-03",
+      "type": "broadcast",
+      "guest": "곽재식",
+      "topic": "",
+      "raw": "곽재식",
+      "slot": "수 · 과학"
+    },
+    {
+      "date": "2027-02-04",
+      "type": "broadcast",
+      "guest": "고관수",
+      "topic": "1편",
+      "raw": "고관수1",
+      "slot": "목 · 초대"
+    },
+    {
+      "date": "2027-02-04",
+      "type": "recording",
+      "time": "11:00~11:45",
+      "guest": "박광일",
+      "raw": "박광일"
+    },
+    {
+      "date": "2027-02-05",
+      "type": "broadcast",
+      "guest": "곽민수",
+      "topic": "이집트 2",
+      "raw": "곽민수2",
+      "slot": "금 · 초대"
+    },
+    {
+      "date": "2027-02-05",
+      "type": "recording",
+      "time": "11:00~12:00",
+      "guest": "썬킴",
+      "raw": "썬킴"
+    },
+    {
+      "date": "2027-02-05",
+      "type": "recording",
+      "time": "12:00~13:00",
+      "guest": "곽재식",
+      "raw": "곽재식"
+    },
+    {
+      "date": "2027-02-06",
+      "type": "note",
+      "guest": "",
+      "topic": "설 연휴 (2/6~2/9)",
+      "raw": "설 연휴"
+    },
+    {
+      "date": "2027-02-08",
+      "type": "broadcast",
+      "guest": "썬킴",
+      "topic": "",
+      "raw": "썬킴",
+      "slot": "월 · 세계사"
+    },
+    {
+      "date": "2027-02-09",
+      "type": "broadcast",
+      "guest": "박광일",
+      "topic": "",
+      "raw": "박광일",
+      "slot": "화 · 한국사"
+    },
+    {
+      "date": "2027-02-10",
+      "type": "broadcast",
+      "guest": "곽재식",
+      "topic": "",
+      "raw": "곽재식",
+      "slot": "수 · 과학"
+    },
+    {
+      "date": "2027-02-11",
+      "type": "broadcast",
+      "guest": "지웅배",
+      "topic": "",
+      "raw": "우주먼지",
+      "slot": "격주 목 · 우주"
+    },
+    {
+      "date": "2027-02-11",
+      "type": "recording",
+      "time": "11:00~11:45",
+      "guest": "박광일",
+      "raw": "박광일"
+    },
+    {
+      "date": "2027-02-12",
+      "type": "broadcast",
+      "guest": "",
+      "topic": "수사학 (섭외 예정)",
+      "raw": "수사학(약속잡아야)",
+      "slot": "금 · 초대"
+    },
+    {
+      "date": "2027-02-12",
+      "type": "recording",
+      "time": "11:00~12:00",
+      "guest": "썬킴",
+      "raw": "썬킴"
+    },
+    {
+      "date": "2027-02-12",
+      "type": "recording",
+      "time": "12:00~13:00",
+      "guest": "곽재식",
+      "raw": "곽재식"
+    },
+    {
+      "date": "2027-02-15",
+      "type": "broadcast",
+      "guest": "썬킴",
+      "topic": "",
+      "raw": "썬킴",
+      "slot": "월 · 세계사"
+    },
+    {
+      "date": "2027-02-16",
+      "type": "broadcast",
+      "guest": "박광일",
+      "topic": "",
+      "raw": "박광일",
+      "slot": "화 · 한국사"
+    },
+    {
+      "date": "2027-02-17",
+      "type": "broadcast",
+      "guest": "곽재식",
+      "topic": "",
+      "raw": "곽재식",
+      "slot": "수 · 과학"
+    },
+    {
+      "date": "2027-02-17",
+      "type": "recording",
+      "time": "14:00~14:30",
+      "guest": "이기쁨",
+      "raw": "이기쁨 (소세포암 협찬)"
+    },
+    {
+      "date": "2027-02-18",
+      "type": "broadcast",
+      "guest": "고관수",
+      "topic": "2편",
+      "raw": "고관수2",
+      "slot": "목 · 초대"
+    },
+    {
+      "date": "2027-02-18",
+      "type": "recording",
+      "time": "11:00~11:45",
+      "guest": "박광일",
+      "raw": "박광일"
+    },
+    {
+      "date": "2027-02-19",
+      "type": "broadcast",
+      "guest": "이성원",
+      "topic": "갑골문자",
+      "raw": "이성원-갑골문자",
+      "slot": "금 · 초대"
+    },
+    {
+      "date": "2027-02-19",
+      "type": "recording",
+      "time": "11:00~12:00",
+      "guest": "썬킴",
+      "raw": "썬킴"
+    },
+    {
+      "date": "2027-02-19",
+      "type": "recording",
+      "time": "12:00~13:00",
+      "guest": "곽재식",
+      "raw": "곽재식"
+    },
+    {
+      "date": "2027-02-20",
+      "type": "broadcast",
+      "guest": "이기쁨",
+      "topic": "소세포폐암 협찬",
+      "raw": "소세폐암 협찬",
+      "slot": "토 · 협찬"
+    },
+    {
+      "date": "2027-02-22",
+      "type": "broadcast",
+      "guest": "썬킴",
+      "topic": "",
+      "raw": "썬킴",
+      "slot": "월 · 세계사"
+    },
+    {
+      "date": "2027-02-23",
+      "type": "broadcast",
+      "guest": "박광일",
+      "topic": "",
+      "raw": "박광일",
+      "slot": "화 · 한국사"
+    },
+    {
+      "date": "2027-02-24",
+      "type": "broadcast",
+      "guest": "곽재식",
+      "topic": "",
+      "raw": "곽재식",
+      "slot": "수 · 과학"
+    },
+    {
+      "date": "2027-02-25",
+      "type": "broadcast",
+      "guest": "지웅배",
+      "topic": "",
+      "raw": "우주먼지",
+      "slot": "격주 목 · 우주"
+    },
+    {
+      "date": "2027-02-25",
+      "type": "recording",
+      "time": "11:00~11:45",
+      "guest": "박광일",
+      "raw": "박광일"
+    },
+    {
+      "date": "2027-02-26",
+      "type": "broadcast",
+      "guest": "이성원",
+      "topic": "청동기",
+      "raw": "이성원2-청동기",
+      "slot": "금 · 초대"
+    },
+    {
+      "date": "2027-02-26",
+      "type": "recording",
+      "time": "11:00~12:00",
+      "guest": "썬킴",
+      "raw": "썬킴"
+    },
+    {
+      "date": "2027-02-26",
+      "type": "recording",
+      "time": "12:00~13:00",
+      "guest": "곽재식",
+      "raw": "곽재식"
+    }
+  ]
+}
