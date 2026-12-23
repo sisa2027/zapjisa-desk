@@ -2153,6 +2153,54 @@ def _match_server_calendar(topic, upcoming_events):
     return hits[:2]
 
 
+_CACHED_SERVER_GEMINI_MODELS = None
+
+
+def discover_server_gemini_models():
+    global _CACHED_SERVER_GEMINI_MODELS
+    if _CACHED_SERVER_GEMINI_MODELS is not None:
+        return _CACHED_SERVER_GEMINI_MODELS
+    fallback = [
+        "gemini-3.5-flash-lite",
+        "gemini-3.5-flash-lite-preview",
+        "gemini-2.5-flash-lite",
+        "gemini-3.8-flash",
+        "gemini-3.8-flash-preview",
+        "gemini-2.5-flash",
+    ]
+    if not GEMINI_API_KEY:
+        return fallback
+    try:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key={urllib.parse.quote(GEMINI_API_KEY)}"
+        with urllib.request.urlopen(url, timeout=12) as res:
+            data = json.loads(res.read().decode("utf-8"))
+        exclude_re = re.compile(r"embedding|imagen|veo|tts|audio|live|vision|aqa|robotics|computer-use|deep-research|learnlm|gemma|pro", re.IGNORECASE)
+        models = []
+        for m in data.get("models") or []:
+            if "generateContent" not in (m.get("supportedGenerationMethods") or []):
+                continue
+            mid = re.sub(r"^models/", "", str(m.get("name") or ""))
+            if re.match(r"^gemini-", mid, re.IGNORECASE) and "flash" in mid.lower() and not exclude_re.search(mid):
+                models.append(mid)
+        if models:
+            def _score(mid):
+                low = mid.lower()
+                mv = re.search(r"gemini-(\d+(?:\.\d+)?)", low)
+                ver = float(mv.group(1)) if mv else 0.0
+                sc = ver * 10.0 + (1000.0 if ("flash-lite" in low or "lite" in low) else 500.0)
+                if "exp" in low or "thinking" in low:
+                    sc -= 20.0
+                if re.fullmatch(r"gemini-3(?:\.0)?-flash(?:-preview)?", low):
+                    sc -= 120.0
+                return sc
+            _CACHED_SERVER_GEMINI_MODELS = sorted(list(dict.fromkeys(models)), key=_score, reverse=True)[:6]
+            return _CACHED_SERVER_GEMINI_MODELS
+    except Exception:
+        pass
+    _CACHED_SERVER_GEMINI_MODELS = fallback
+    return fallback
+
+
 def call_gemini_server(system_prompt, payload_obj):
     if not GEMINI_API_KEY:
         return ""
@@ -2160,34 +2208,30 @@ def call_gemini_server(system_prompt, payload_obj):
         "systemInstruction": {"parts": [{"text": system_prompt}]},
         "contents": [{"parts": [{"text": json.dumps(payload_obj, ensure_ascii=False)}]}],
     }
-    attempts = [
-        ("gemini-2.5-flash", True),
-        ("gemini-2.5-flash", False),
-        ("gemini-3-flash-preview", False),
-    ]
-    for model_name, grounded in attempts:
-        req_obj = {**base_payload, "tools": [{"google_search": {}}]} if grounded else base_payload
-        body = json.dumps(req_obj).encode("utf-8")
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(GEMINI_API_KEY)}"
-        req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
-        try:
-            with urllib.request.urlopen(req, timeout=40) as res:
-                data = json.loads(res.read().decode("utf-8"))
-            parts = (((data.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
-            text = "".join(p.get("text") or "" for p in parts).strip()
-            if text:
-                return text
-        except urllib.error.HTTPError as e:
-            if e.code in (400, 404):
+    models = discover_server_gemini_models()
+    for model_name in models:
+        for grounded in (True, False):
+            req_obj = {**base_payload, "tools": [{"google_search": {}}]} if grounded else base_payload
+            body = json.dumps(req_obj).encode("utf-8")
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={urllib.parse.quote(GEMINI_API_KEY)}"
+            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+            try:
+                with urllib.request.urlopen(req, timeout=40) as res:
+                    data = json.loads(res.read().decode("utf-8"))
+                parts = (((data.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
+                text = "".join(p.get("text") or "" for p in parts).strip()
+                if text:
+                    return text
+            except urllib.error.HTTPError as e:
+                if e.code == 404:
+                    break
+                if e.code in (400, 429):
+                    continue
+                log(f"⚠️ Gemini 호출 실패 ({model_name} HTTP {e.code})")
                 continue
-            if e.code == 429:
-                log(f"⚠️ Gemini 할당량 제한 ({model_name} HTTP 429) — 기존 브리핑 유지")
-                return ""
-            log(f"⚠️ Gemini 호출 실패 ({model_name} HTTP {e.code})")
-            return ""
-        except Exception as e:
-            log(f"⚠️ Gemini 네트워크 오류 ({model_name}): {e}")
-            return ""
+            except Exception as e:
+                log(f"⚠️ Gemini 네트워크 오류 ({model_name}): {e}")
+                continue
     return ""
 
 

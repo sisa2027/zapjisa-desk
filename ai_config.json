@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T01:19:58.652Z",
-  "note": "팀 공용 AI 중계 서버 주소 (비밀 API 키는 Cloudflare Secrets에 보관)",
+  "updatedAt": "2026-12-23T10:28:00+09:00",
+  "note": "팀 공용 AI 중계 서버 주소 (Cloudflare Worker URL만 저장 · 비밀 API 키는 Cloudflare Secrets에 보관)",
   "aiProxyUrl": "https://dry-paper-8c35.yechan5181.workers.dev"
 }

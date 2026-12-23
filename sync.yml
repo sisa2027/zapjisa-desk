@@ -1,0 +1,43 @@
+name: Sync Zapzisa Desk
+
+on:
+  schedule:
+    # KST 09:00, 15:00, 21:00 (하루 3회 실행 -> 24개 정예 채널 + AI 브리핑 자동 사전 생성)
+    - cron: '0 0,6,12 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-zapzisa-desk
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Update channels.json & analytics.json (with AI Briefings)
+        env:
+          YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python update_zapzisa.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [[ -n "$(git status --porcelain channels.json analytics.json zapzisa_guests.json)" ]]; then
+            git add channels.json analytics.json zapzisa_guests.json
+            git commit -m "chore: auto sync zapzisa channels & analytics"
+            git pull --rebase origin main || true
+            git push
+          fi
