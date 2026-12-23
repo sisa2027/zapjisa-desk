@@ -636,7 +636,7 @@
               <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">🎙️ 라디오 클로징 멘트 · 확정 주제 짤막 정보</h2>
               <span class="px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 text-[10.5px] font-bold">라디오 전용 · 유튜브 미송출</span>
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">녹화·방송 확정 주제를 바탕으로 이강민 편집장 톤의 20~35초 마무리 짤막 정보를 준비했습니다.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">이미 녹화가 끝난 회차는 자동 제외하고, 앞으로 녹화할 확정 주제의 이강민 편집장 클로징 짤막 정보만 보여줍니다.</p>
           </div>
           <span id="radioClosingCount" class="text-[11px] font-mono text-slate-400"></span>
         </div>
@@ -2691,24 +2691,87 @@
       const untapped = filterByCat((analyticsData?.guestRadar?.untapped || []).filter(g => !ownGuestSet.has(g.name)));
       const trending = filterByCat(analyticsData?.guestRadar?.trending || []);
 
-      const renderGuestRow = (g, idx, isUntapped) => `
-        <div class="p-3 rounded-xl bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 hover:border-teal-400 transition flex items-start justify-between gap-3">
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <button type="button" onclick="triggerRadarSearch('${escapeJsSingle(g.name)}')" class="text-[13px] font-extrabold text-slate-950 dark:text-white hover:text-teal-700 hover:underline">${idx + 1}. ${escapeHtml(g.name)}</button>
-              ${isUntapped ? '<span class="px-1.5 py-0.5 rounded bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 text-[10px] font-bold">미출연</span>' : (ownGuestSet.has(g.name) ? '<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 text-[10px] font-semibold">기출연</span>' : '')}
-              ${g.avgBreakout >= 1.5 ? `<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-mono font-bold">평균 ${g.avgBreakout.toFixed(1)}배</span>` : ''}
+      const renderGuestRow = (g, idx, isUntapped) => {
+        const prof = getGuestProfileInfo(g.name, g);
+        const appearances = getGuestAppearancesList(g.name, g);
+        const books = getEnrichedGuestBooks(g.name, prof);
+        const naverUrl = prof.naverUrl || `https://search.naver.com/search.naver?query=${encodeURIComponent(g.name + ' 프로필')}`;
+        const kyoboAuthorUrl = prof.kyoboAuthorUrl || `https://search.kyobobook.co.kr/search?keyword=${encodeURIComponent(g.name)}&gbCode=TOT&target=kyobo`;
+        const avColors = ['bg-teal-700', 'bg-indigo-600', 'bg-slate-800', 'bg-amber-600', 'bg-emerald-700'];
+        const initialBg = avColors[idx % avColors.length];
+        const avatarHtml = prof.photoUrl
+          ? `<img src="${escapeHtml(prof.photoUrl)}" onerror="this.outerHTML='<div class=\\'w-12 h-12 rounded-full ${initialBg} text-white text-sm font-extrabold flex items-center justify-center shrink-0 shadow-sm\\'>${escapeHtml((g.name || '?').slice(0, 1))}</div>'" alt="${escapeHtml(g.name)}" loading="lazy" class="w-12 h-12 rounded-full object-cover shrink-0 border border-slate-200 dark:border-slate-700 bg-slate-100" />`
+          : `<div class="w-12 h-12 rounded-full ${initialBg} text-white text-sm font-extrabold flex items-center justify-center shrink-0 shadow-sm">${escapeHtml((g.name || '?').slice(0, 1))}</div>`;
+
+        const bookBadgeCls = (tag) => {
+          if (tag === '베스트셀러') return 'bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300';
+          if (tag === '신간') return 'bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300';
+          return 'bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+        };
+
+        return `
+        <div class="p-3.5 rounded-xl bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 hover:border-teal-400 transition space-y-2.5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0 flex-1">
+              ${avatarHtml}
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <button type="button" onclick="triggerRadarSearch('${escapeJsSingle(g.name)}')" class="text-[14px] font-extrabold text-slate-950 dark:text-white hover:text-teal-700 hover:underline">${idx + 1}. ${escapeHtml(g.name)}</button>
+                  ${isUntapped ? '<span class="px-1.5 py-0.5 rounded bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 text-[10px] font-bold">미출연</span>' : (ownGuestSet.has(g.name) ? '<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 text-[10px] font-semibold">기출연</span>' : '')}
+                  ${g.avgBreakout >= 1.5 ? `<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-mono font-bold">평균 ${g.avgBreakout.toFixed(1)}배</span>` : ''}
+                </div>
+                ${prof.affiliation ? `<div class="text-[11.5px] font-semibold text-teal-800 dark:text-teal-300 mt-0.5 leading-snug">${escapeHtml(prof.affiliation)}</div>` : ''}
+                ${prof.bio ? `<p class="text-[11.5px] text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">${escapeHtml(prof.bio)}</p>` : ''}
+                <div class="text-[11px] text-slate-500 mt-1">${escapeHtml((g.channelNames || []).join(' · '))} (${g.videoCount}편 · 평균 ${escapeHtml(formatViewCount(g.avgViews))})</div>
+              </div>
             </div>
-            <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml((g.channelNames || []).join(' · '))} (${g.videoCount}편 · 평균 ${escapeHtml(formatViewCount(g.avgViews))})</div>
-            ${(g.recentTopics || []).length ? `<div class="flex flex-wrap gap-1 mt-1.5">${g.recentTopics.map(t => `<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-medium text-slate-600 dark:text-slate-300">#${escapeHtml(t)}</span>`).join('')}</div>` : ''}
-            ${g.bestVideo ? `<a href="https://www.youtube.com/watch?v=${escapeHtml(g.bestVideo.videoId)}" target="_blank" rel="noopener noreferrer" class="block text-xs text-slate-600 dark:text-slate-300 hover:underline truncate mt-1.5">대표작: ${escapeHtml(g.bestVideo.title)}</a>` : ''}
+            <div class="flex flex-col gap-1 shrink-0">
+              <button type="button" onclick="openGuestPitchModal('${escapeJsSingle(g.name)}')" class="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-teal-600 hover:opacity-90 text-[11px] font-bold text-white transition">✨ 기획안</button>
+              <a href="${escapeHtml(naverUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-[10px] font-semibold text-slate-600 dark:text-slate-300 text-center transition">네이버 ↗</a>
+              <a href="${escapeHtml(kyoboAuthorUrl)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-indigo-500 text-[10px] font-semibold text-slate-600 dark:text-slate-300 text-center transition">교보 ↗</a>
+              ${isUntapped ? `<button data-admin-only type="button" onclick="markGuestAsAppeared('${escapeJsSingle(g.name)}')" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 text-[10px] font-semibold text-slate-500 transition">출연함</button>` : ''}
+            </div>
           </div>
-          <div class="flex flex-col gap-1 shrink-0">
-            <button type="button" onclick="openAiPitchModal('${escapeJsSingle(g.name + ' 섭외 기획')}')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-teal-700 hover:text-white text-[11px] font-bold text-slate-700 dark:text-slate-200 transition">기획안</button>
-            ${isUntapped ? `<button data-admin-only type="button" onclick="markGuestAsAppeared('${escapeJsSingle(g.name)}')" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 text-[10px] font-semibold text-slate-500 transition">출연함</button>` : ''}
-          </div>
+
+          ${(prof.specialty || []).length || (g.recentTopics || []).length ? `
+            <div class="flex flex-wrap items-center gap-1">
+              ${(prof.specialty || []).map(sp => `<span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 text-[10.5px] font-bold">${escapeHtml(sp)}</span>`).join('')}
+              ${(g.recentTopics || []).slice(0, 3).map(t => `<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-medium text-slate-600 dark:text-slate-300">#${escapeHtml(t)}</span>`).join('')}
+            </div>
+          ` : ''}
+
+          ${books.length ? `
+            <div class="p-2.5 rounded-lg bg-indigo-50/40 dark:bg-indigo-950/20 border border-indigo-200/60 dark:border-indigo-900/50 space-y-1">
+              <div class="flex items-center justify-between text-[10.5px] font-bold text-indigo-900 dark:text-indigo-300">
+                <span>📚 저서 · 교보문고 연결</span>
+                <a href="${escapeHtml(kyoboAuthorUrl)}" target="_blank" rel="noopener noreferrer" class="font-semibold hover:underline opacity-80">전체 보기 ↗</a>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${books.map(bk => `
+                  <a href="${escapeHtml(bk.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white dark:bg-[#131922] border border-indigo-200/80 dark:border-indigo-800/70 hover:border-teal-500 text-[11px] font-semibold text-slate-800 dark:text-slate-200 transition max-w-full">
+                    <span class="px-1 py-0.2 rounded text-[9.5px] font-bold shrink-0 ${bookBadgeCls(bk.tag)}">${bk.tag === '베스트셀러' ? '🔥 베스트' : escapeHtml(bk.tag)}</span>
+                    <span class="truncate max-w-[180px]">${escapeHtml(bk.title)}</span>
+                    ${bk.pubYear ? `<span class="font-mono text-[9.5px] text-slate-400 shrink-0">${escapeHtml(bk.pubYear)}</span>` : ''}
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          ${appearances.length ? `
+            <div class="p-2.5 rounded-lg bg-slate-50/90 dark:bg-[#0D1117] border border-slate-200/70 dark:border-slate-800 space-y-1">
+              <div class="text-[10.5px] font-bold text-slate-500 dark:text-slate-400">🎬 최근 출연작 (${appearances.length}편)</div>
+              ${appearances.slice(0, 3).map(v => `
+                <a href="https://www.youtube.com/watch?v=${escapeHtml(v.videoId)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 text-[11.5px] text-slate-700 dark:text-slate-300 hover:text-teal-700 dark:hover:text-teal-300 transition group/vid">
+                  <span class="truncate group-hover/vid:underline">· [${escapeHtml(v.channelName || '')}] ${escapeHtml(v.title || '')}</span>
+                  <span class="font-mono text-[10px] text-slate-400 shrink-0 tabular-nums">${escapeHtml(formatCompactNum(v.viewCount))}</span>
+                </a>
+              `).join('')}
+            </div>
+          ` : ''}
         </div>
-      `;
+        `;
+      };
 
       document.getElementById('untappedGuestsList').innerHTML = untapped.length
         ? untapped.slice(0, 7).map((g, i) => renderGuestRow(g, i, true)).join('')
@@ -3275,6 +3338,44 @@
       }).join('');
     }
 
+    function getHelpfulCommentsForVideo(v, limit = 3) {
+      if (!v || !v.videoId) return [];
+      const fullRec = analyticsData?.archive?.[v.videoId] || analyticsData?.ownArchive?.[v.videoId] || null;
+      const topList = (Array.isArray(v.topComments) && v.topComments.length)
+        ? v.topComments
+        : (Array.isArray(fullRec?.topComments) && fullRec.topComments.length ? fullRec.topComments : []);
+      if (topList.length) return topList.slice(0, limit);
+      // 아직 새 싱크 전이면 기존에 수집된 질문/반응 댓글을 임시 표시
+      const qList = (Array.isArray(fullRec?.questionComments) && fullRec.questionComments.length)
+        ? fullRec.questionComments
+        : (Array.isArray(v.questionComments) ? v.questionComments : []);
+      return qList.slice(0, limit).map(q => ({ author: q.author || '시청자', text: q.text || '', likes: Number(q.likes || 0) }));
+    }
+
+    function renderMonitorCommentsBlock(v, limit = 3) {
+      const comments = getHelpfulCommentsForVideo(v, limit);
+      if (!comments.length) return '';
+      return `
+        <div class="mb-2.5 p-2.5 rounded-xl bg-slate-50/90 dark:bg-[#151C26] border border-slate-200/75 dark:border-slate-800/80 space-y-1.5">
+          <div class="flex items-center justify-between text-[10.5px] font-bold text-slate-500 dark:text-slate-400">
+            <span>💬 인기 시청자 후기</span>
+            <span class="font-mono text-[10px] opacity-80">${comments.length}건</span>
+          </div>
+          <div class="space-y-1.5">
+            ${comments.map(c => `
+              <a href="https://www.youtube.com/watch?v=${escapeHtml(v.videoId)}" target="_blank" rel="noopener noreferrer" class="block px-2 py-1.5 rounded-lg bg-white/90 dark:bg-[#0E131A] border border-slate-200/60 dark:border-slate-800 hover:border-teal-500 transition">
+                <p class="text-[11.5px] text-slate-700 dark:text-slate-200 line-clamp-2 leading-snug">“${escapeHtml(c.text)}”</p>
+                <div class="mt-1 flex items-center justify-between text-[10px] text-slate-400">
+                  <span class="truncate max-w-[130px]">${escapeHtml(c.author || '시청자')}</span>
+                  ${Number(c.likes || 0) > 0 ? `<span class="font-mono font-semibold text-teal-700 dark:text-teal-400 shrink-0 tabular-nums">👍 ${formatCompactNum(c.likes)}</span>` : ''}
+                </div>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
     function buildChannelCardHtml(ch) {
       const isPinned = pinnedIds.has(ch.id);
       const lv = ch.latestVideo || (ch.recentVideos && ch.recentVideos[0]) || null;
@@ -3331,6 +3432,8 @@
               </div>
             ` : `<p class="text-xs text-slate-500 dark:text-slate-400 mb-3">${escapeHtml(ch.note || '동기화 대기 중')}</p>`}
 
+            ${lv?.videoId ? renderMonitorCommentsBlock(lv, 3) : ''}
+
             ${showBestPill ? `
               <a href="https://www.youtube.com/watch?v=${escapeHtml(bv.videoId)}" target="_blank" rel="noopener noreferrer" class="mt-auto mb-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-[#151C26] border border-slate-200/80 dark:border-slate-800 block hover:border-teal-500 transition">
                 <div class="flex items-center justify-between text-[11px] font-bold text-teal-700 dark:text-teal-400 mb-0.5">
@@ -3374,6 +3477,7 @@
               ${highlightText(v.title, searchQuery)}
             </h3>
             ${v.breakoutReason ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 mb-2">${escapeHtml(v.breakoutReason)}</p>` : ''}
+            ${v.videoId ? renderMonitorCommentsBlock(v, 2) : ''}
             <div class="mt-auto flex items-center justify-between text-[11px] text-slate-400 font-mono">
               <span>${escapeHtml(formatShortDate(v.publishedDate))}</span>
               ${(v.guests || []).length ? `<span class="font-sans truncate max-w-[130px]">${escapeHtml(v.guests.slice(0, 2).join(', '))}</span>` : ''}
@@ -3468,9 +3572,13 @@
       }
 
       const qWrap = document.getElementById('detailQuestionsWrap');
-      if ((rec.questionComments || []).length) {
+      const mergedComments = [
+        ...(rec.topComments || []).map(c => ({ ...c, _tag: '인기 후기' })),
+        ...(rec.questionComments || []).map(q => ({ ...q, _tag: '질문·요청' }))
+      ];
+      if (mergedComments.length) {
         qWrap.classList.remove('hidden');
-        document.getElementById('detailQuestions').innerHTML = rec.questionComments.map(q => `<li class="p-3 rounded-xl bg-slate-50 dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-2"><span>“${escapeHtml(q.text)}”</span>${q.likes ? `<span class="font-mono text-[11px] text-slate-400 shrink-0">공감 ${q.likes}</span>` : ''}</li>`).join('');
+        document.getElementById('detailQuestions').innerHTML = mergedComments.slice(0, 6).map(q => `<li class="p-3 rounded-xl bg-slate-50 dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-800 flex items-start justify-between gap-2"><div class="min-w-0"><span class="inline-block mr-1.5 px-1.5 py-0.2 rounded bg-teal-50 dark:bg-teal-950 text-teal-800 dark:text-teal-300 text-[10px] font-bold">${escapeHtml(q._tag)}</span><span>“${escapeHtml(q.text)}”</span></div>${q.likes ? `<span class="font-mono text-[11px] text-slate-400 shrink-0">👍 ${formatCompactNum(q.likes)}</span>` : ''}</li>`).join('');
       } else {
         qWrap.classList.add('hidden');
       }
@@ -3886,23 +3994,56 @@
       let payloadData, systemPrompt;
 
       if (cleanTopic) {
-        const matchedCal = matchCalendarForTopic(cleanTopic);
-        const matchedExperts = matchTopicExperts(cleanTopic);
-        const matchedOwnVideos = findOwnArchiveForShorts(cleanTopic);
-        const compRefs = getSearchIndexPool()
-          .filter(r => !r.isOwn && `${r.title} ${(r.keywords || []).join(' ')}`.toLowerCase().includes(cleanTopic.toLowerCase()))
-          .slice(0, 5);
+        const guestCtx = resolveGuestPitchContext(cleanTopic);
+        const searchKey = guestCtx ? guestCtx.name : cleanTopic;
+        const matchedCal = matchCalendarForTopic(searchKey);
+        const matchedExperts = guestCtx ? [] : matchTopicExperts(cleanTopic);
+        const matchedOwnVideos = findOwnArchiveForShorts(searchKey);
+        const compRefs = guestCtx
+          ? guestCtx.appearances.slice(0, 6)
+          : getSearchIndexPool()
+              .filter(r => !r.isOwn && `${r.title} ${(r.guests || []).join(' ')} ${(r.keywords || []).join(' ')}`.toLowerCase().includes(cleanTopic.toLowerCase()))
+              .slice(0, 5);
 
-        payloadData = {
-          mainTopic: cleanTopic,
-          todayKst: nowStamp,
-          relatedCalendarEvents: matchedCal,
-          matchedDomainExperts: matchedExperts,
-          relatedOwnVideosForShortsRepackaging: matchedOwnVideos,
-          competitorReferences: compRefs
-        };
+        if (guestCtx) {
+          payloadData = {
+            mode: 'guest_booking_pitch',
+            guestName: guestCtx.name,
+            todayKst: nowStamp,
+            verifiedProfile: guestCtx.profile,
+            recentYoutubeAppearances: guestCtx.appearances.slice(0, 6),
+            recentTopicsFromVideos: guestCtx.recentTopics,
+            booksOnKyobo: guestCtx.books,
+            relatedOwnVideosForShortsRepackaging: matchedOwnVideos,
+            relatedCalendarEvents: matchedCal
+          };
 
-        systemPrompt = `CBS 라디오·유튜브 교양 프로그램 〈이강민의 잡지사〉 실무 기획 메모를 작성하세요.
+          systemPrompt = `CBS 라디오·유튜브 교양 프로그램 〈이강민의 잡지사〉 게스트 섭외 기획안을 작성하세요.
+[절대 준수 규칙 — 동명이인·환각 방지]
+1. 인사말("반갑습니다", "안녕하세요"), 자기소개, 직함 사칭, 서론/마무리 멘트를 쓰지 말고 바로 첫 줄부터 시작하세요.
+2. **사실 고정(Strict Grounding):** 반드시 입력 데이터에 제공된 '${guestCtx.name}' 님의 \`verifiedProfile\`(소속·약력·전문 분야), \`recentYoutubeAppearances\`(실제 최근 유튜브 출연작), \`booksOnKyobo\`(실제 저서)를 기준으로만 기획안을 작성하세요.
+3. 제공된 출연작·전문 분야와 무관한 주제(예: 언론 비평, 정치 평론, 동명이인의 경력 등)를 추측해서 지어내는 것은 절대 금지입니다. Google 검색 시에도 반드시 \`${guestCtx.name} ${guestCtx.profile.affiliation || (guestCtx.recentTopics || [])[0] || ''}\`처럼 소속/분야를 함께 검색해 동명이인을 배제하세요.
+4. 모든 근거 영상에는 {{출처: 채널명 · 날짜 · "영상제목" | https://www.youtube.com/watch?v=VIDEO_ID}} 형식으로 출처를 붙이세요.
+5. 3번 섹션은 반드시 잡지사 기존 풀영상 아카이브 중 쇼츠 재가공 후보만 적고, 없으면 "직접 일치하는 기존 풀영상 없음"으로 표기하세요.
+
+맨 첫 줄 형식: > ${nowStamp} · ‘${guestCtx.name}’ 섭외 기획 메모 (${guestCtx.profile.affiliation || (guestCtx.profile.specialty || []).join(' · ') || '전문가'})
+## 1. 인물 핵심 프로필 & 왜 지금 섭외할까?
+- verifiedProfile(소속·약력·전문분야) + booksOnKyobo(저서/신간) + recentYoutubeAppearances(타 채널 검증 반응) 3줄 요약
+## 2. ‘${guestCtx.name}’ 맞춤 잡지사 방송 기획 앵글 3안
+- 반드시 이 인물의 실제 전문 분야와 최근 출연작·저서에서 뻗어 나오는 깊이 있는 40분 토크 기획 3안 (핵심 질문 + 스토리 전개 + 유튜브 제목 시안 포함)
+## 3. 잡지사 기존 연계 아카이브 · 쇼츠 재가공 포인트
+- relatedOwnVideosForShortsRepackaging 활용 (없으면 신규 녹화 후 핵심 구간 쇼츠화 포인트만 1줄 기재)`;
+        } else {
+          payloadData = {
+            mainTopic: cleanTopic,
+            todayKst: nowStamp,
+            relatedCalendarEvents: matchedCal,
+            matchedDomainExperts: matchedExperts,
+            relatedOwnVideosForShortsRepackaging: matchedOwnVideos,
+            competitorReferences: compRefs
+          };
+
+          systemPrompt = `CBS 라디오·유튜브 교양 프로그램 〈이강민의 잡지사〉 실무 기획 메모를 작성하세요.
 [절대 준수 규칙]
 1. 인사말("반갑습니다", "안녕하세요"), 자기소개, 직함 사칭("수석 PD입니다" 등), 서론/마무리 멘트를 절대 쓰지 말고 바로 첫 줄부터 시작하세요.
 2. Google 검색 도구를 적극 활용해 '${cleanTopic}'에 관한 최신 이슈, 흥미로운 역사·과학적 팩트, 국내 관련 저자·교수·전문가를 실시간으로 찾아 깊이 있게 정리하세요.
@@ -3918,6 +4059,7 @@
 - 반드시 '${cleanTopic}' 분야에 전문성이 있는 실존 인물만 추천 (저서·소속·추천 이유 1줄)
 ## 3. 잡지사 기존 영상 재가공 · 쇼츠 포인트
 - relatedOwnVideosForShortsRepackaging에 있는 잡지사 구작의 챕터 타임스탬프 활용 (출처 형식: {{출처: 이강민의 잡지사 · 날짜 · "영상제목" | https://www.youtube.com/watch?v=VIDEO_ID}})`;
+        }
       } else {
         const ownRepackage = findOwnArchiveForShorts('');
         payloadData = {
@@ -3984,11 +4126,30 @@
         // Fallback when Gemini key is absent or API call fails
         let fallback = '';
         if (cleanTopic) {
+          const guestFallbackCtx = resolveGuestPitchContext(cleanTopic);
           const exps = payloadData.matchedDomainExperts || [];
           const owns = payloadData.relatedOwnVideosForShortsRepackaging || [];
           const hasDirectOwn = owns.some(o => !o._similarOnly);
           if (subEl) subEl.textContent = hasLiveKey ? 'API 응답 오류로 기본 메모 표시 · 잠시 후 [새로 찾아서 정리]를 눌러주세요' : '기본 아카이브 메모 · 위 입력창에 Gemini 키를 저장하면 실시간 웹 검색으로 정리됩니다';
-          fallback = `> ${nowStamp} · ‘${cleanTopic}’ 기획 검토 메모
+
+          if (guestFallbackCtx) {
+            const p = guestFallbackCtx.profile || {};
+            const apps = guestFallbackCtx.appearances || [];
+            const bks = guestFallbackCtx.books || [];
+            fallback = `> ${nowStamp} · ‘${guestFallbackCtx.name}’ 섭외 기획 메모 (${p.affiliation || '전문가'})
+
+## 1. 인물 프로필 & 타 채널 검증 근거
+- **소속 · 약력:** ${p.affiliation || '확인 필요'}${p.bio ? ` — ${p.bio}` : ''}
+- **핵심 전문 분야:** ${(p.specialty || guestFallbackCtx.recentTopics || []).join(' · ') || '출연작 참고'}
+${bks.length ? `- **주요 저서(교보문고):** ${bks.map(b => `《${b.title}》(${b.tag}${b.pubYear ? ' · ' + b.pubYear : ''})`).join(', ')}` : '- **주요 저서:** 교보문고 저자 페이지에서 확인 권장'}
+
+## 2. 최근 타 채널 출연작 기반 잡지사 기획 포인트
+${apps.length ? apps.slice(0, 4).map(v => `- **${v.channelName}:** ${v.title} (${formatViewCount(v.viewCount)}) {{출처: ${v.channelName} · ${v.publishedDate || ''} · "${(v.title || '').slice(0, 32)}" | https://www.youtube.com/watch?v=${v.videoId}}}`).join('\n') : '- 수집된 최근 출연작이 없습니다.'}
+
+## 3. 잡지사 기존 연계 아카이브
+${owns.length ? owns.map(o => `- **${o.title}** (${formatShortDate(o.publishedDate)}) {{출처: 이강민의 잡지사 · ${o.publishedDate} · "${o.title.slice(0, 32)}" | https://www.youtube.com/watch?v=${o.videoId}}}`).join('\n') : '- 직접 겹치는 잡지사 기방송이 없어 신규 섭외 시 신선도가 높습니다.'}`;
+          } else {
+            fallback = `> ${nowStamp} · ‘${cleanTopic}’ 기획 검토 메모
 
 ## 1. ‘${cleanTopic}’ 중심 차별화 앵글
 - **기원·역사 앵글:** ‘${cleanTopic}’이 언제 어디서 시작되어 오늘날의 형태가 되었는지 시대별 변천사 추적
@@ -4005,6 +4166,7 @@ ${owns.length
   ? (hasDirectOwn ? '' : '- *(직접 일치하는 구작은 없으며, 유사 분야 잡지사 기존 방송 참고)*\n') +
     owns.map(o => `- **${o.title}** (${formatShortDate(o.publishedDate)} · ${formatViewCount(o.viewCount)})${(o.chapters || []).length ? ` — 추천 챕터: ${o.chapters.slice(1, 3).join(' / ')}` : ''} {{출처: 이강민의 잡지사 · ${o.publishedDate} · "${o.title.slice(0, 32)}" | https://www.youtube.com/watch?v=${o.videoId}}}`).join('\n')
   : `- 잡지사 아카이브에 ‘${cleanTopic}’과 직접 겹치는 기존 영상이 없습니다. 별도 쇼츠 촬영 없이, 추후 해당 주제의 본편 풀영상이 업로드된 뒤 핵심 설명 구간을 잘라 재가공하는 방향을 권장합니다.`}`;
+          }
         } else {
           const fresh = (payloadData.freshBlueOceanTopics || []).slice(0, 3);
           const untapped = (payloadData.untappedGuests || []).slice(0, 3);
@@ -5922,84 +6084,54 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
 
 
     // =========================================================================
-    // 18. RADIO CLOSING NOTES (라디오 전용 · 이강민 편집장 확정 주제 클로징 멘트)
+    // 18. RADIO CLOSING NOTES (라디오 전용 · 앞으로 녹화할 확정 주제만 표시)
     // =========================================================================
     const DEFAULT_RADIO_CLOSING_NOTES = [
       {
-        key: '2026-12-24|고규홍|나무2',
-        date: '2026-12-24',
-        guest: '고규홍',
-        topic: '나무2',
-        triviaTitle: '나무가 서로를 돕는 지하 통신망',
-        script: '우리가 숲을 걸을 때 발밑에서는 나무들이 균근이라는 곰팡이 실을 통해 영양분과 위험 신호를 주고받고 있다고 합니다. 오늘 고규홍 선생님과 나무 이야기를 나누다 보니, 올겨울 가로수 한 그루도 괜히 한 번 더 눈길이 가네요. 서로 뿌리를 맞대고 추위를 버티는 나무들처럼 따뜻한 크리스마스이브 보내시길 바랍니다. 지금까지 이강민의 잡지사였습니다.'
-      },
-      {
-        key: '2026-12-25|홍성윤|그거사전',
-        date: '2026-12-25',
-        guest: '홍성윤',
-        topic: '그거사전',
-        triviaTitle: '운동화 끈 끝 플라스틱의 진짜 이름',
-        script: '오늘 ‘그거사전’ 이야기 들으시면서 무릎 치신 분들 많으시죠? 참고로 운동화 끈 끝이 풀리지 않게 감싸둔 작은 플라스틱 팁은 ‘애글릿(aglet)’, 샴페인 병 바닥의 움푹 들어간 홈은 ‘펀트(punt)’라고 부른다고 합니다. 이름 하나 알고 나면 평범한 물건도 갑자기 친해지는 기분이 들죠. 오늘 하루 주변의 ‘그거’들을 찾아보며 즐거운 성탄절 보내세요. 지금까지 이강민의 잡지사였습니다.'
-      },
-      {
-        key: '2026-12-28|썬킴|찰리채플린',
-        date: '2026-12-28',
-        guest: '썬킴',
-        topic: '찰리채플린',
-        triviaTitle: '채플린 닮은꼴 대회 3등 일화',
-        script: '찰리 채플린이 전성기 시절, 장난삼아 ‘찰리 채플린 닮은꼴 대회’에 몰래 나갔다가 본인이 3등에 그쳤다는 일화는 유명하죠. 정작 채플린의 트레이드마크인 중절모와 콧수염, 큰 구두는 무성영화 촬영 직전 소품실에서 즉흥적으로 주워 입은 조합이었다고 합니다. 우연이 빚어낸 시대의 아이콘처럼, 여러분의 이번 한 주도 기분 좋은 우연으로 채워지길 바랍니다. 지금까지 이강민의 잡지사였습니다.'
-      },
-      {
         key: '2026-12-29|박광일|벽란도',
         date: '2026-12-29',
+        recordingDate: '2026-12-24',
+        recordingTime: '11:00',
         guest: '박광일',
         topic: '벽란도',
         triviaTitle: '‘코리아(Korea)’를 세계에 알린 관문',
         script: '오늘 박광일 선생님과 다녀온 고려의 국제항 벽란도는 사실 섬이 아니라 예성강 어귀의 포구였습니다. 당시 이곳을 드나들던 아라비아 상인들이 고려를 ‘꼬레아’라고 부르며 서방에 전한 것이 오늘날 영문 국호 ‘코리아(Korea)’의 뿌리가 됐죠. 천 년 전 세계와 통하던 열린 바다처럼, 내일도 시야가 트이는 이야기로 찾아뵙겠습니다. 지금까지 이강민의 잡지사였습니다.'
       },
       {
-        key: '2026-12-30|곽재식|노화',
-        date: '2026-12-30',
-        guest: '곽재식',
-        topic: '노화',
-        triviaTitle: '늙지 않는 동물, 벌거숭이두더지쥐',
-        script: '오늘 곽재식 교수님과 노화의 과학을 짚어봤는데요. 자연계에는 나이가 들어도 사망률이 거의 올라가지 않고 암에도 잘 걸리지 않는 ‘벌거숭이두더지쥐’ 같은 독특한 포유류가 있어 노화 연구자들의 단골 연구 대상이라고 합니다. 한 해의 끝자락, 나이 한 살 더 먹는 게 아쉽기만 하다면 오늘 밤은 푹 주무시며 세포에 휴식을 선물해 보시죠. 지금까지 이강민의 잡지사였습니다.'
-      },
-      {
-        key: '2026-12-31|우주먼지|토성의 고리',
-        date: '2026-12-31',
-        guest: '지웅배(우주먼지)',
-        topic: '토성의 고리',
-        triviaTitle: '공룡보다 젊은 토성의 얼음 고리',
-        script: '지름이 수십만 킬로미터에 달하는 토성의 고리는 놀랍게도 두께가 10미터 남짓으로, 종잇장보다 훨씬 얇은 비율이라고 합니다. 게다가 나이가 약 1억~4억 년 정도로 추정돼, 지구에 공룡이 살던 시절엔 토성에 지금 같은 고리가 없었을 수도 있다네요. 2026년의 마지막 날, 우주의 시간 앞에서는 우리의 고민도 조금은 가벼워지는 것 같습니다. 한 해 감사했습니다. 지금까지 이강민의 잡지사였습니다.'
-      },
-      {
-        key: '2027-01-01|이성원|양',
-        date: '2027-01-01',
-        guest: '이성원',
-        topic: '양',
-        triviaTitle: '‘아름다울 미(美)’에 담긴 양의 흔적',
-        script: '한자 ‘아름다울 미(美)’ 자는 ‘양 양(羊)’ 자 아래 ‘큰 대(大)’ 자가 합쳐진 글자입니다. 고대 동아시아에서 크고 살찐 양은 풍요와 복, 그리고 가장 보기 좋은 것의 상징이었기 때문이죠. 새해 첫날 이성원 선생님과 나눈 양의 역사처럼, 올 한 해 여러분의 식탁과 일상에도 풍요롭고 아름다운 일이 가득하시길 바랍니다. 새해 복 많이 받으세요. 지금까지 이강민의 잡지사였습니다.'
-      },
-      {
-        key: '2027-01-04|썬킴|인클로저 운동',
-        date: '2027-01-04',
-        guest: '썬킴',
-        topic: '인클로저 운동',
-        triviaTitle: '토머스 모어 『유토피아』의 한탄',
-        script: '16세기 영국에서 인클로저 운동이 거세지자, 사상가 토머스 모어는 『유토피아』에서 “온순하던 양들이 이제는 사람까지 잡아먹는다”고 꼬집었습니다. 양모 산업이 커지며 농민들이 일터와 땅에서 밀려난 현실을 빗댄 말이었죠. 오늘날 거대한 산업 전환기에도 되새겨볼 만한 역사적 장면이 아닌가 싶습니다. 지금까지 이강민의 잡지사였습니다.'
-      },
-      {
         key: '2027-01-06|곽재식|꿈',
         date: '2027-01-06',
+        recordingDate: '2026-12-29',
+        recordingTime: '14:00',
         guest: '곽재식',
         topic: '꿈',
         triviaTitle: '꿈을 깬 뒤 5분이면 절반이 사라지는 이유',
         script: '우리가 밤새 생생한 꿈을 꾸고도 눈을 뜬 지 5분만 지나면 절반 이상을 잊어버리는 건, 렘수면 동안 단기 기억을 장기 기억으로 옮기는 뇌의 회로가 잠시 쉬기 때문이라고 합니다. 그래서 재미있는 꿈을 기억하고 싶다면 일어나자마자 휴대폰 메모장에 키워드 하나만 적어두는 게 가장 확실하다네요. 오늘 밤은 기분 좋은 꿈 꾸시길 바랍니다. 지금까지 이강민의 잡지사였습니다.'
       },
       {
+        key: '2027-01-04|썬킴|인클로저 운동',
+        date: '2027-01-04',
+        recordingDate: '2026-12-30',
+        recordingTime: '14:00',
+        guest: '썬킴',
+        topic: '인클로저 운동',
+        triviaTitle: '토머스 모어 『유토피아』의 한탄',
+        script: '16세기 영국에서 인클로저 운동이 거세지자, 사상가 토머스 모어는 『유토피아』에서 “온순하던 양들이 이제는 사람까지 잡아먹는다”고 꼬집었습니다. 양모 산업이 커지며 농민들이 일터와 땅에서 밀려난 현실을 빗댄 말이었죠. 오늘날 거대한 산업 전환기에도 되새겨볼 만한 역사적 장면이 아닌가 싶습니다. 지금까지 이강민의 잡지사였습니다.'
+      },
+      {
+        key: '2027-01-07|류상진|과학애니',
+        date: '2027-01-07',
+        recordingDate: '2027-01-04',
+        recordingTime: '14:00',
+        guest: '류상진',
+        topic: '과학애니',
+        triviaTitle: '‘로봇’과 ‘우주정거장’을 앞당긴 상상력',
+        script: '오늘 과학 애니메이션 이야기 들으시면서 어린 시절 만화 속 장면이 떠오르신 분들 많으시죠? 실제로 휴대폰 폴더폰 디자인은 공상과학 드라마 ‘스타트렉’의 통신기에서 영감을 받았고, 많은 로봇 공학자들이 어릴 적 보던 ‘아톰’과 ‘건담’을 계기로 연구자의 길에 들어섰다고 합니다. 오늘의 엉뚱한 상상이 내일의 과학이 되듯, 내일도 호기심 가득한 이야기로 돌아오겠습니다. 지금까지 이강민의 잡지사였습니다.'
+      },
+      {
         key: '2027-01-08|곽한영|구룡성채',
         date: '2027-01-08',
+        recordingDate: '2027-01-06',
+        recordingTime: '14:30',
         guest: '곽한영',
         topic: '구룡성채',
         triviaTitle: '철거 전까지 남은 마지막 흔적, 공원',
@@ -6008,6 +6140,8 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
       {
         key: '2027-01-15|앞잘|무굴제국',
         date: '2027-01-15',
+        recordingDate: '2027-01-11',
+        recordingTime: '14:00',
         guest: '앞잘',
         topic: '무굴제국',
         triviaTitle: '영어 단어 ‘모굴(Mogul)’의 유래',
@@ -6016,6 +6150,8 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
       {
         key: '2027-01-22|앞잘|인도분단',
         date: '2027-01-22',
+        recordingDate: '2027-01-11',
+        recordingTime: '14:00',
         guest: '앞잘',
         topic: '인도분단',
         triviaTitle: '단 5주 만에 그어진 래드클리프 선',
@@ -6025,25 +6161,116 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
 
     const radioClosingOverrides = {};
 
-    function getMergedRadioClosingNotes() {
-      const map = new Map();
-      DEFAULT_RADIO_CLOSING_NOTES.forEach(item => map.set(`${item.date}|${item.topic}`, { ...item }));
-      (analyticsData?.radioClosingNotes || []).forEach(item => {
-        if (item && item.date && item.topic && item.script) {
-          map.set(`${item.date}|${item.topic}`, { ...item });
+    function getKstNowParts() {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false
+      }).formatToParts(new Date());
+      const g = (t) => (parts.find(p => p.type === t) || {}).value || '';
+      return {
+        dateIso: `${g('year')}-${g('month')}-${g('day')}`,
+        minutesOfDay: Number(g('hour') || 0) * 60 + Number(g('minute') || 0)
+      };
+    }
+
+    function isRecordingStillUpcoming(recDate, recTime, bcastDate) {
+      const now = getKstNowParts();
+      if (recDate) {
+        if (recDate > now.dateIso) return true;
+        if (recDate < now.dateIso) return false;
+        // 오늘 녹화: 시작 시각 + 60분(녹화 완료 추정) 전까지만 노출
+        const m = String(recTime || '').trim().match(/^(\d{1,2}):(\d{2})/);
+        if (!m) return true;
+        const endMins = Number(m[1]) * 60 + Number(m[2]) + 60;
+        return now.minutesOfDay <= endMins;
+      }
+      // 녹화일이 비어 있으면 7일 넘게 남은 미래 방송분만 유지 (7일 이내는 이미 사전녹화 완료로 간주)
+      if (!bcastDate) return false;
+      const bDt = new Date(bcastDate + 'T00:00:00Z');
+      const nDt = new Date(now.dateIso + 'T00:00:00Z');
+      const diffDays = Math.round((bDt - nDt) / 86400000);
+      return diffDays > 7;
+    }
+
+    function normSchedGuestJs(g) {
+      const s = String(g || '').replace(/\([^)]*\)/g, '').trim();
+      return (s.includes('우주먼지') || s.includes('지웅배')) ? '지웅배' : s;
+    }
+
+    function matchRecordingForBroadcastJs(bcast, recordings) {
+      const bDate = String(bcast?.date || '').trim();
+      const bGuest = normSchedGuestJs(bcast?.guest || '');
+      if (!bDate || !bGuest) return null;
+      const bDt = new Date(bDate + 'T00:00:00Z');
+      if (isNaN(bDt)) return null;
+      const mdTag = `${bDt.getUTCMonth() + 1}/${bDt.getUTCDate()}`;
+
+      for (const rec of recordings) {
+        const raw = String(rec.raw || '');
+        const rGuest = normSchedGuestJs(rec.guest || raw);
+        if ((bGuest.includes(rGuest) || rGuest.includes(bGuest) || raw.includes(bGuest)) && new RegExp(`(?<!\\d)${escapeRegExp(mdTag)}(?!\\d)`).test(raw)) {
+          return rec;
         }
+      }
+      let best = null, bestDiff = 999;
+      for (const rec of recordings) {
+        const rDate = String(rec.date || '').trim();
+        const raw = String(rec.raw || '');
+        const rGuest = normSchedGuestJs(rec.guest || raw);
+        if (!rDate || !(bGuest.includes(rGuest) || rGuest.includes(bGuest) || raw.includes(bGuest))) continue;
+        const otherM = raw.match(/(?<!\d)(\d{1,2})\/(\d{1,2})(?!\d)/);
+        if (otherM && `${Number(otherM[1])}/${Number(otherM[2])}` !== mdTag) continue;
+        const rDt = new Date(rDate + 'T00:00:00Z');
+        const diff = Math.round((bDt - rDt) / 86400000);
+        if (diff >= 0 && diff <= 18 && diff < bestDiff) {
+          bestDiff = diff;
+          best = rec;
+        }
+      }
+      return best;
+    }
+
+    function getMergedRadioClosingNotes() {
+      const recordings = (scheduleData?.items || []).filter(x => x.type === 'recording' && x.date);
+      const map = new Map();
+
+      const upsert = (item) => {
+        if (!item || !item.date || !item.topic) return;
+        const k = `${item.date}|${item.topic}`;
+        const prev = map.get(k) || {};
+        let recDate = item.recordingDate || prev.recordingDate || '';
+        let recTime = item.recordingTime || prev.recordingTime || '';
+        if (!recDate && recordings.length) {
+          const matched = matchRecordingForBroadcastJs(item, recordings);
+          if (matched) {
+            recDate = matched.date || '';
+            recTime = matched.time || '';
+          }
+        }
+        map.set(k, { ...prev, ...item, recordingDate: recDate, recordingTime: recTime });
+      };
+
+      DEFAULT_RADIO_CLOSING_NOTES.forEach(upsert);
+      (analyticsData?.radioClosingNotes || []).forEach(item => {
+        if (item && item.date && item.topic && item.script) upsert(item);
       });
-      // scheduleData에 새로 확정된 주제가 있으면 카드 자동 추가
-      const todayCut = new Date(getKstTodayDateObj().getTime() - 2 * 86400000).toISOString().slice(0, 10);
+
+      // scheduleData에 새로 확정된 주제가 있으면 녹화 예정분만 자동 추가
+      const todayIso = getKstNowParts().dateIso;
       (scheduleData?.items || []).forEach(it => {
         if (it.type !== 'broadcast') return;
         const t = String(it.topic || '').trim();
-        if (!t || t.includes('섭외 예정') || t.includes('미정') || (it.date || '') < todayCut) return;
+        if (!t || t.includes('섭외 예정') || t.includes('미정') || (it.date || '') < todayIso) return;
+        const matched = matchRecordingForBroadcastJs(it, recordings);
+        const recDate = matched?.date || '';
+        const recTime = matched?.time || '';
+        if (!isRecordingStillUpcoming(recDate, recTime, it.date)) return;
         const k = `${it.date}|${t}`;
         if (!map.has(k)) {
           map.set(k, {
             key: `${it.date}|${it.guest || ''}|${t}`,
             date: it.date,
+            recordingDate: recDate,
+            recordingTime: recTime,
             guest: it.guest || '초대',
             topic: t,
             triviaTitle: `${t} 짤막 클로징`,
@@ -6051,16 +6278,26 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
           });
         }
       });
+
       Object.entries(radioClosingOverrides).forEach(([k, v]) => {
         if (map.has(k)) map.set(k, { ...map.get(k), ...v });
       });
-      return [...map.values()].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+
+      // 이미 녹화가 끝난 날짜/시간은 모두 자동 제거하고, 앞으로 녹화할 순서대로 정렬!
+      return [...map.values()]
+        .filter(item => isRecordingStillUpcoming(item.recordingDate, item.recordingTime, item.date))
+        .sort((a, b) => {
+          const da = a.recordingDate || a.date || '';
+          const db = b.recordingDate || b.date || '';
+          return da.localeCompare(db) || String(a.recordingTime || '').localeCompare(String(b.recordingTime || ''));
+        });
     }
 
     function copyRadioClosingScript(date, topic) {
       const item = getMergedRadioClosingNotes().find(x => x.date === date && x.topic === topic);
       if (!item || !item.script) return showToast('복사할 클로징 멘트가 없습니다.');
-      copyToClipboard(`[${item.date} ${item.guest} - ${item.topic}] 라디오 클로징 (${item.triviaTitle})\n${item.script}`);
+      const recLabel = item.recordingDate ? `녹화 ${item.recordingDate}${item.recordingTime ? ' ' + item.recordingTime : ''} / ` : '';
+      copyToClipboard(`[${recLabel}방송 ${item.date} · ${item.guest} - ${item.topic}] 라디오 클로징 (${item.triviaTitle})\n${item.script}`);
       showToast(`‘${item.topic}’ 라디오 클로징 멘트가 복사되었습니다.`);
     }
 
@@ -6104,21 +6341,35 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
       const cntEl = document.getElementById('radioClosingCount');
       if (!grid) return;
       const list = getMergedRadioClosingNotes();
-      if (cntEl) cntEl.textContent = `확정 주제 ${list.length}편`;
+      if (cntEl) cntEl.textContent = `녹화 예정 ${list.length}편`;
+      if (!list.length) {
+        grid.innerHTML = '<p class="text-xs text-slate-400 col-span-full py-4 text-center">앞으로 녹화 예정인 확정 주제가 없습니다.</p>';
+        return;
+      }
       const dows = ['일', '월', '화', '수', '목', '금', '토'];
+      const todayIso = getKstNowParts().dateIso;
+      const fmtMd = (iso) => {
+        if (!iso) return '';
+        const dt = new Date(iso + 'T00:00:00Z');
+        return isNaN(dt) ? iso : `${dt.getUTCMonth() + 1}/${dt.getUTCDate()}(${dows[dt.getUTCDay()]})`;
+      };
       grid.innerHTML = list.map(item => {
-        const dt = new Date(item.date + 'T00:00:00Z');
-        const dLbl = isNaN(dt) ? item.date : `${dt.getUTCMonth() + 1}/${dt.getUTCDate()}(${dows[dt.getUTCDay()]})`;
+        const isTodayRec = item.recordingDate === todayIso;
+        const recLbl = item.recordingDate
+          ? `${isTodayRec ? '오늘' : fmtMd(item.recordingDate)}${item.recordingTime ? ' ' + item.recordingTime : ''} 녹화`
+          : '녹화 예정';
+        const bcastLbl = fmtMd(item.date);
         const k = `${item.date}|${item.topic}`;
         const safeId = btoa(unescape(encodeURIComponent(k))).replace(/[^a-zA-Z0-9]/g, '');
         return `
-          <article class="p-4 rounded-xl bg-slate-50/80 dark:bg-[#0D1117] border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 transition flex flex-col justify-between gap-2.5">
+          <article class="p-4 rounded-xl bg-slate-50/80 dark:bg-[#0D1117] border ${isTodayRec ? 'border-teal-500 ring-1 ring-teal-500/25' : 'border-slate-200/80 dark:border-slate-800 hover:border-indigo-400'} transition flex flex-col justify-between gap-2.5">
             <div class="space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-2 py-0.5 rounded-md bg-slate-900 dark:bg-indigo-600 text-white font-mono text-[10.5px] font-bold">${escapeHtml(dLbl)}</span>
-                  <span class="text-xs font-extrabold text-slate-900 dark:text-white">${escapeHtml(item.guest)} · ${escapeHtml(item.topic)}</span>
+                  <span class="px-2 py-0.5 rounded-md ${isTodayRec ? 'bg-teal-600' : 'bg-slate-900 dark:bg-indigo-600'} text-white font-mono text-[10.5px] font-bold">🎙️ ${escapeHtml(recLbl)}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-[10px] font-semibold">방송 ${escapeHtml(bcastLbl)}</span>
                 </div>
+                <span class="text-xs font-extrabold text-slate-900 dark:text-white">${escapeHtml(item.guest)} · ${escapeHtml(item.topic)}</span>
               </div>
               <div class="text-[11.5px] font-bold text-indigo-700 dark:text-indigo-300">💡 ${escapeHtml(item.triviaTitle || item.topic)}</div>
               ${item.script
@@ -6132,6 +6383,248 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
           </article>
         `;
       }).join('');
+    }
+
+    // =========================================================================
+    // 19. GUEST PROFILE SEEDS & HALLUCINATION-PROOF GUEST PITCH HELPER
+    // =========================================================================
+    const GUEST_PROFILE_SEEDS = {
+      '채승병': {
+        affiliation: '한양대 기술경영전문대학원 겸임교수 · KAIST 물리학 박사',
+        specialty: ['복잡계 물리학', '현대 군사기술·K-방산', '제2차 세계대전·독소전쟁'],
+        bio: '전 삼성글로벌리서치 수석연구원. 물리학 박사 출신으로 2차대전 전쟁사와 드론·AI·핵잠수함 등 현대 군사기술 해설로 유명.',
+        books: [
+          { title: '빅데이터, 경영을 바꾸다', pubYear: '2012', tag: '대표작' },
+          { title: '복잡계 개론', pubYear: '2005', tag: '대표작' },
+          { title: '독소전쟁사 (감수)', pubYear: '2016', tag: '대표작' }
+        ]
+      },
+      '김난도': {
+        affiliation: '서울대 소비자학과 교수 · 소비트렌드분석센터장',
+        specialty: ['소비 트렌드', '현대사회 문화심리', '세대 분석'],
+        bio: '매년 대한민국 소비·생활문화 흐름을 짚는 〈트렌드 코리아〉 시리즈 대표 저자.',
+        books: [
+          { title: '트렌드 코리아 2027', pubYear: '2026', tag: '신간' },
+          { title: '트렌드 코리아 2026', pubYear: '2025', tag: '베스트셀러' }
+        ]
+      },
+      '최준영': {
+        affiliation: '법무법인 율촌 전문위원 · 지구본연구소장',
+        specialty: ['국제정세·지정학', '글로벌 산업·공급망', '경제지리'],
+        bio: '세계 지정학과 에너지·반도체·자원 공급망을 알기 쉽게 풀어내는 산업·국제정세 전문가.',
+        books: [{ title: '지구본 연구소', pubYear: '2024', tag: '대표작' }]
+      },
+      '궤도': {
+        affiliation: '과학 커뮤니케이터 · 안될과학 멤버',
+        specialty: ['우주·천문학', '대중과학', '인공위성·로켓'],
+        bio: '연세대 천문우주학 석사 출신 과학 커뮤니케이터. 과학 대중화 및 우주 이슈 해설.',
+        books: [{ title: '궤도의 과학 허세', pubYear: '2019', tag: '대표작' }]
+      },
+      '장홍제': {
+        affiliation: '광운대 화학과 교수',
+        specialty: ['원소·주기율표', '일상 화학', '화학사'],
+        bio: '원소와 일상 속 화학 반응을 스토리텔링으로 풀어내는 화학자.',
+        books: [
+          { title: '원소의 세계사', pubYear: '2021', tag: '대표작' },
+          { title: '화학이 나를 부를 때', pubYear: '2023', tag: '대표작' }
+        ]
+      },
+      '김기범': {
+        affiliation: '경상국립대 지질과학과 교수',
+        specialty: ['지질학', '석유·자원', '지구 내부 구조'],
+        bio: '한반도 지질 구조, 지하세계, 석유·광물 자원 탐사를 생생하게 해설하는 지질학자.',
+        books: []
+      },
+      '항성': {
+        affiliation: '과학 커뮤니케이터 · 안될과학 멤버 (강성주 박사)',
+        specialty: ['천문학', '우주탐사·로켓', '첨단과학'],
+        bio: '천문학 박사 출신 과학 커뮤니케이터. 스페이스X·우주탐사 및 최신 과학 뉴스 해설.',
+        books: []
+      },
+      '지웅배': {
+        affiliation: '세종대 자유전공학부 교수 · 천문학자 (우주먼지)',
+        specialty: ['은하 진화', '외계행성', '우주망원경·천문학'],
+        bio: '유튜브 〈우주먼지의 현자타임즈〉 운영 및 〈이강민의 잡지사〉 고정 천문 패널.',
+        books: [{ title: '우주먼지의 우주 이야기', pubYear: '2023', tag: '대표작' }]
+      },
+      '권석준': {
+        affiliation: '성균관대 화학공학부 교수',
+        specialty: ['반도체 산업·기술', '첨단소재', '글로벌 기술패권'],
+        bio: '전 KIST 책임연구원. 반도체 공정과 글로벌 기술 패권 경쟁 분석 전문가.',
+        books: [{ title: '반도체 삼국지', pubYear: '2023', tag: '베스트셀러' }]
+      },
+      '강인욱': {
+        affiliation: '경희대 사학과 교수 · 고고학자',
+        specialty: ['유라시아 고고학', '고대 한반도·북방사', '고대 문명'],
+        bio: '시베리아·만주·한반도 고대 유적을 직접 발굴해 온 현장 고고학자.',
+        books: [{ title: '강인욱의 고고학 여행', pubYear: '2022', tag: '대표작' }]
+      },
+      '김승주': {
+        affiliation: '고려대 정보보호대학원 교수',
+        specialty: ['사이버 보안·해킹', '암호학', 'AI 보안'],
+        bio: '국내 대표 정보보호·암호학 전문가. 국가 사이버 안보와 해킹 이슈 해설.',
+        books: []
+      },
+      '백승만': {
+        affiliation: '경상국립대 약학대학 교수',
+        specialty: ['의약화학', '약의 역사', '질병과 신약'],
+        bio: '진통제·항생제·마약성 약물 등 인류를 바꾼 약물의 역사와 화학 원리 해설.',
+        books: [{ title: '분자 조각가들', pubYear: '2021', tag: '대표작' }]
+      },
+      '이대한': {
+        affiliation: '성균관대 생명과학과 교수',
+        specialty: ['유전학', '진화생물학', '예쁜꼬마선충'],
+        bio: '유전자와 생명 진화의 원리를 연구하는 생물학자.',
+        books: []
+      },
+      '조한범': {
+        affiliation: '통일연구원 석좌연구위원',
+        specialty: ['북한 정세', '한반도 안보', '러시아·유라시아'],
+        bio: '북한 권력 구조와 한반도·유라시아 지정학 분석 전문가.',
+        books: []
+      },
+      '이일규': {
+        affiliation: '전 주쿠바 북한대사관 정무참사',
+        specialty: ['북한 외교', '북한 내부 정세'],
+        bio: '쿠바 주재 북한 외교관 출신으로 북한 외교가와 권력층 실상 증언.',
+        books: []
+      },
+      '오건영': {
+        affiliation: '신한 프리미어 패스파인더 단장',
+        specialty: ['거시경제', '금리·환율', '글로벌 금융사'],
+        bio: '복잡한 중앙은행 통화정책과 환율·인플레이션 흐름을 쉽게 풀어내는 금융 전문가.',
+        books: [{ title: '환율의 대전환', pubYear: '2024', tag: '베스트셀러' }]
+      },
+      '김상욱': {
+        affiliation: '경희대 물리학과 교수',
+        specialty: ['양자역학', '물리학 인문', '과학철학'],
+        bio: '양자역학과 물리학의 언어로 인간과 우주를 설명하는 물리학자.',
+        books: [
+          { title: '하늘과 바람과 별과 인간', pubYear: '2023', tag: '베스트셀러' },
+          { title: '김상욱의 떨림과 울림', pubYear: '2018', tag: '베스트셀러' }
+        ]
+      }
+    };
+
+    function getGuestProfileInfo(name, guestObj = null) {
+      const clean = String(name || '').trim();
+      const serverProf = guestObj?.profile || analyticsData?.guestProfiles?.[clean] || {};
+      const seedProf = GUEST_PROFILE_SEEDS[clean] || {};
+      return {
+        name: clean,
+        photoUrl: serverProf.photoUrl || seedProf.photoUrl || '',
+        affiliation: serverProf.affiliation || seedProf.affiliation || '',
+        specialty: (serverProf.specialty && serverProf.specialty.length) ? serverProf.specialty : (seedProf.specialty || []),
+        bio: serverProf.bio || seedProf.bio || '',
+        books: (serverProf.books && serverProf.books.length) ? serverProf.books : (seedProf.books || []),
+        naverUrl: serverProf.naverUrl || `https://search.naver.com/search.naver?query=${encodeURIComponent(clean + (seedProf.affiliation ? ' ' + seedProf.affiliation.split(' ')[0] : ' 프로필'))}`,
+        kyoboAuthorUrl: serverProf.kyoboAuthorUrl || `https://search.kyobobook.co.kr/search?keyword=${encodeURIComponent(clean)}&gbCode=TOT&target=kyobo`
+      };
+    }
+
+    function getEnrichedGuestBooks(name, prof) {
+      const clean = String(name || '').trim();
+      const kbBooks = analyticsData?.kyoboBestsellers?.books || [];
+      const bsByTitle = new Set(kbBooks.map(b => String(b.title || '').replace(/\s+/g, '').toLowerCase()));
+      const out = [];
+      const seen = new Set();
+
+      // 1) 현재 교보문고 베스트셀러 탭에 이 게스트의 책이 올라와 있으면 최우선 추가
+      kbBooks.forEach(b => {
+        const pa = String(b.primaryAuthor || b.author || '').trim();
+        if (clean && pa && (pa === clean || pa.includes(clean))) {
+          const nt = String(b.title || '').replace(/\s+/g, '').toLowerCase();
+          if (nt && !seen.has(nt)) {
+            seen.add(nt);
+            out.push({
+              title: b.title,
+              pubYear: (b.pubDate || '').slice(0, 4),
+              tag: '베스트셀러',
+              url: b.url || `https://search.kyobobook.co.kr/search?keyword=${encodeURIComponent(b.title + ' ' + clean)}`
+            });
+          }
+        }
+      });
+
+      // 2) 프로필/시드에 등록된 저서
+      (prof?.books || []).forEach(b => {
+        const title = String(b?.title || '').trim();
+        const nt = title.replace(/\s+/g, '').toLowerCase();
+        if (!title || seen.has(nt)) return;
+        seen.add(nt);
+        const tag = bsByTitle.has(nt) ? '베스트셀러' : (b.tag || '대표작');
+        out.push({
+          title,
+          pubYear: b.pubYear || '',
+          tag,
+          url: b.url || `https://search.kyobobook.co.kr/search?keyword=${encodeURIComponent(title + ' ' + clean)}`
+        });
+      });
+
+      return out.slice(0, 4);
+    }
+
+    function getGuestAppearancesList(name, guestObj = null) {
+      const clean = String(name || '').trim();
+      const map = new Map();
+      const pushV = (v) => {
+        if (!v || !v.videoId || map.has(v.videoId)) return;
+        map.set(v.videoId, {
+          videoId: v.videoId,
+          channelName: v.channelName || '',
+          title: v.title || '',
+          viewCount: Number(v.viewCount || 0),
+          publishedDate: v.publishedDate || ''
+        });
+      };
+      (guestObj?.appearances || []).forEach(pushV);
+      if (guestObj?.bestVideo) pushV(guestObj.bestVideo);
+      if (clean) {
+        getSearchIndexPool().forEach(r => {
+          if (r.isOwn) return;
+          const inGuests = (r.guests || []).includes(clean);
+          const inTitle = (r.title || '').includes(clean);
+          if (inGuests || inTitle) pushV(r);
+        });
+      }
+      return [...map.values()]
+        .sort((a, b) => String(b.publishedDate || '').localeCompare(String(a.publishedDate || '')) || b.viewCount - a.viewCount)
+        .slice(0, 5);
+    }
+
+    function resolveGuestPitchContext(rawTopic) {
+      const clean = String(rawTopic || '').trim();
+      if (!clean) return null;
+      const candName = clean.replace(/\s*(섭외\s*기획|섭외|기획안|프로필)\s*$/i, '').trim();
+      if (!candName || candName.length < 2 || candName.length > 6) return null;
+
+      const allGuests = [
+        ...(analyticsData?.guestRadar?.untapped || []),
+        ...(analyticsData?.guestRadar?.trending || [])
+      ];
+      const matchedGuest = allGuests.find(g => g.name === candName) || null;
+      const hasSeedOrProfile = Boolean(analyticsData?.guestProfiles?.[candName] || GUEST_PROFILE_SEEDS[candName]);
+      const isExplicitGuestPrompt = /섭외/.test(clean);
+
+      if (!matchedGuest && !(hasSeedOrProfile && (isExplicitGuestPrompt || clean === candName))) {
+        return null;
+      }
+      const profile = getGuestProfileInfo(candName, matchedGuest);
+      const appearances = getGuestAppearancesList(candName, matchedGuest);
+      const books = getEnrichedGuestBooks(candName, profile);
+      return {
+        name: candName,
+        profile,
+        appearances,
+        books,
+        recentTopics: matchedGuest?.recentTopics || []
+      };
+    }
+
+    function openGuestPitchModal(guestName) {
+      const clean = String(guestName || '').trim();
+      if (!clean) return;
+      openAiPitchModal(`${clean} 섭외 기획`);
     }
 
   </script>

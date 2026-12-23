@@ -1017,24 +1017,62 @@ def extract_question_keyword(text, fallback_keywords=None):
     return ""
 
 
-def fetch_question_comments(video_id, fallback_keywords=None, max_items=3, channel_name=""):
+HELPFUL_REVIEW_NOISE_RE = re.compile(
+    r"(고정\s*댓글|협찬|유료\s*광고|할인\s*코드|구매\s*링크|쿠폰|구독\s*이벤트|당첨자|타임\s*스탬프|타임라인|"
+    r"^\d{1,2}:\d{2}\s+|출석\s*체크|1등|일등|선댓|알림\s*받고|조회수\s*없을\s*때)",
+    re.IGNORECASE,
+)
+HELPFUL_REVIEW_SIGNAL_RE = re.compile(
+    r"(설명|이해|유익|덕분|몰랐|흥미|재밌|재미있|깊이|시각|정리|관점|배웠|인상|공감|소름|명강의|"
+    r"교양|역사|과학|우주|현실|진짜|최고|추천|알게\s*됐|알게\s*되|와닿|생각하게|궁금|핵심|퀄리티|대단)",
+    re.IGNORECASE,
+)
+
+
+def is_helpful_review_comment(text, author="", channel_name="", likes=0):
+    t = re.sub(r"\s+", " ", str(text or "")).strip()
+    if len(t) < 16 or len(t) > 260:
+        return False
+    if author and channel_name:
+        al = re.sub(r"[^가-힣a-z0-9]", "", author.lower())
+        cl = re.sub(r"[^가-힣a-z0-9]", "", channel_name.lower())
+        if al and (al in cl or cl in al or al in {"sebasi15", "klab", "unclefree"}):
+            return False
+    if SPAM_COMMENT_RE.search(t) or HELPFUL_REVIEW_NOISE_RE.search(t):
+        return False
+    # 타임스탬프가 2개 이상 들어간 목차 댓글 제외
+    if len(re.findall(r"\b\d{1,2}:\d{2}\b", t)) >= 2:
+        return False
+    # 순수 욕설/비속어/단순 초성 도배 제외
+    if re.search(r"(미친놈|야랄|개뿔|ㅈ됐|ㅈ까|쓰레기|병신|씨발|시발)", t):
+        return False
+    if re.fullmatch(r"[ㅋㅎㅠㅜㄷ\s!?.~]+", t):
+        return False
+    return True
+
+
+def fetch_video_comments_bundle(video_id, fallback_keywords=None, max_questions=3, max_top=3, channel_name=""):
+    """단일 YouTube commentThreads 호출로 (질문/요청 댓글, 인기 도움 후기 댓글 Top 3) 동시 추출"""
     if not video_id:
-        return []
+        return [], []
     q = urllib.parse.urlencode({
         "part": "snippet",
         "videoId": video_id,
         "order": "relevance",
-        "maxResults": 35,
+        "maxResults": 40,
         "textFormat": "plainText",
         "key": API_KEY,
     })
     try:
         data = api_get(f"https://www.googleapis.com/youtube/v3/commentThreads?{q}")
     except Exception:
-        return []
+        return [], []
 
     questions = []
-    seen = set()
+    seen_q = set()
+    review_cands = []
+    seen_r = set()
+
     for item in data.get("items") or []:
         top = ((item.get("snippet") or {}).get("topLevelComment") or {}).get("snippet") or {}
         raw = (top.get("textDisplay") or "").strip()
@@ -1042,26 +1080,47 @@ def fetch_question_comments(video_id, fallback_keywords=None, max_items=3, chann
             continue
         clean = re.sub(r"\s+", " ", raw).strip()
         author = (top.get("authorDisplayName") or "시청자").lstrip("@").strip()[:18]
-        qtype = classify_viewer_question(clean, author=author, channel_name=channel_name)
-        if not qtype:
-            continue
-        key = clean[:32]
-        if key in seen:
-            continue
-        seen.add(key)
         likes = int(top.get("likeCount") or 0)
-        kw = extract_question_keyword(clean, fallback_keywords=fallback_keywords)
-        questions.append({
-            "type": qtype,
-            "author": author,
-            "text": clean[:170] + ("…" if len(clean) > 170 else ""),
-            "likes": likes,
-            "suggestedKeyword": kw,
-        })
-        if len(questions) >= max_items:
-            break
-    return questions
+        key = clean[:32]
 
+        # 1) 질문/주제요청/게스트요청 추출
+        if len(questions) < max_questions and key not in seen_q:
+            qtype = classify_viewer_question(clean, author=author, channel_name=channel_name)
+            if qtype:
+                seen_q.add(key)
+                kw = extract_question_keyword(clean, fallback_keywords=fallback_keywords)
+                questions.append({
+                    "type": qtype,
+                    "author": author,
+                    "text": clean[:170] + ("…" if len(clean) > 170 else ""),
+                    "likes": likes,
+                    "suggestedKeyword": kw,
+                })
+
+        # 2) 인기 많고 도움 될만한 시청자 후기/반응 추출
+        if key not in seen_r and is_helpful_review_comment(clean, author=author, channel_name=channel_name, likes=likes):
+            seen_r.add(key)
+            has_signal = 1 if HELPFUL_REVIEW_SIGNAL_RE.search(clean) else 0
+            len_bonus = 1 if 24 <= len(clean) <= 180 else 0
+            score = likes * 2.0 + has_signal * 15.0 + len_bonus * 5.0
+            review_cands.append({
+                "author": author,
+                "text": clean[:140] + ("…" if len(clean) > 140 else ""),
+                "likes": likes,
+                "_score": score,
+            })
+
+    review_cands.sort(key=lambda x: (x["likes"] >= 3, x["_score"], x["likes"]), reverse=True)
+    top_comments = [
+        {"author": r["author"], "text": r["text"], "likes": r["likes"]}
+        for r in review_cands[:max_top]
+    ]
+    return questions, top_comments
+
+
+def fetch_question_comments(video_id, fallback_keywords=None, max_items=3, channel_name=""):
+    qs, _ = fetch_video_comments_bundle(video_id, fallback_keywords=fallback_keywords, max_questions=max_items, max_top=0, channel_name=channel_name)
+    return qs
 
 def compute_smart_baseline(recs):
     long_vs = sorted([int(r.get("viewCount") or 0) for r in recs if int(r.get("viewCount") or 0) > 0 and int(r.get("durationSec") or 0) >= 300])
@@ -2232,17 +2291,87 @@ def fetch_sweden_news_pick(now_dt, prev_sweden=None):
 # =========================================================================
 # RADIO CLOSING NOTES (유튜브 미송출 · 라디오 전용 이강민 편집장 클로징 멘트)
 # =========================================================================
+def _norm_schedule_guest(g):
+    s = re.sub(r"\([^)]*\)", "", str(g or "")).strip()
+    if "우주먼지" in s or "지웅배" in s:
+        return "지웅배"
+    return s
+
+
+def _is_recording_upcoming(rec_date, rec_time, now_dt):
+    """녹화 예정일시가 아직 지나지 않았으면 True, 이미 녹화가 끝났으면 False"""
+    if not rec_date:
+        return False
+    today_str = now_dt.strftime("%Y-%m-%d")
+    if rec_date > today_str:
+        return True
+    if rec_date < today_str:
+        return False
+    # 오늘 녹화인 경우: 시작 시간 + 60분(녹화 종료 추정) 전까지만 노출
+    m = re.match(r"^(\d{1,2}):(\d{2})", str(rec_time or "").strip())
+    if not m:
+        return True
+    rec_end = now_dt.replace(hour=int(m.group(1)), minute=int(m.group(2)), second=0, microsecond=0) + timedelta(minutes=60)
+    return now_dt <= rec_end
+
+
+def _match_recording_for_broadcast(bcast, recordings):
+    """확정 방송 항목(date, guest, topic)에 해당하는 녹화 일정(date, time) 매칭"""
+    b_date = (bcast.get("date") or "").strip()
+    b_guest = _norm_schedule_guest(bcast.get("guest") or "")
+    if not b_date or not b_guest:
+        return None
+    try:
+        b_dt = datetime.strptime(b_date, "%Y-%m-%d").date()
+    except Exception:
+        return None
+    md_tag = f"{b_dt.month}/{b_dt.day}"
+
+    # 1순위: 녹화 제목(raw)에 방송일 'M/D'가 명시되어 있고 같은 출연진인 경우 (예: '1/4 썬킴', '1/6 곽재식')
+    for rec in recordings:
+        r_guest = _norm_schedule_guest(rec.get("guest") or rec.get("raw") or "")
+        raw_t = str(rec.get("raw") or "")
+        if (b_guest in r_guest or r_guest in b_guest or b_guest in raw_t) and re.search(rf"(?<!\d){re.escape(md_tag)}(?!\d)", raw_t):
+            return rec
+
+    # 2순위: 같은 출연진의 녹화 중 방송일 이전(0~18일 전) 가장 가까운 녹화
+    cands = []
+    for rec in recordings:
+        r_date = (rec.get("date") or "").strip()
+        r_guest = _norm_schedule_guest(rec.get("guest") or rec.get("raw") or "")
+        raw_t = str(rec.get("raw") or "")
+        if not r_date or not (b_guest in r_guest or r_guest in b_guest or b_guest in raw_t):
+            continue
+        # 다른 방송 날짜가 명시된 녹화(예: '1/6 곽재식'을 12/30 방송에 매칭 방지) 제외
+        m_other = re.search(r"(?<!\d)(\d{1,2})/(\d{1,2})(?!\d)", raw_t)
+        if m_other and f"{int(m_other.group(1))}/{int(m_other.group(2))}" != md_tag:
+            continue
+        try:
+            r_dt = datetime.strptime(r_date, "%Y-%m-%d").date()
+        except Exception:
+            continue
+        diff = (b_dt - r_dt).days
+        if 0 <= diff <= 18:
+            cands.append((diff, rec))
+    if cands:
+        cands.sort(key=lambda x: x[0])
+        return cands[0][1]
+    return None
+
+
 def build_radio_closing_notes(schedule_data, now_dt, prev_closing=None):
-    """확정된 방송·녹화 주제를 바탕으로 이강민 편집장 톤의 라디오 클로징 짤막 정보 멘트 자동 생성"""
+    """이미 녹화가 끝난 날짜는 제외하고, 앞으로 녹화할 확정 주제만 이강민 편집장 라디오 클로징 멘트 생성"""
     prev_map = {}
     if isinstance(prev_closing, list):
         for item in prev_closing:
             if isinstance(item, dict) and item.get("key") and item.get("script"):
                 prev_map[item["key"]] = item
 
-    today_cut = (now_dt - timedelta(days=2)).strftime("%Y-%m-%d")
+    today_str = now_dt.strftime("%Y-%m-%d")
     items = (schedule_data or {}).get("items") or []
-    confirmed = []
+    recordings = [it for it in items if it.get("type") == "recording" and it.get("date")]
+
+    upcoming_confirmed = []
     seen_keys = set()
     for it in sorted(items, key=lambda x: x.get("date") or ""):
         if it.get("type") != "broadcast":
@@ -2250,22 +2379,55 @@ def build_radio_closing_notes(schedule_data, now_dt, prev_closing=None):
         dt_str = (it.get("date") or "").strip()
         topic = (it.get("topic") or "").strip()
         guest = (it.get("guest") or "").strip()
-        if not dt_str or dt_str < today_cut or not topic or "섭외 예정" in topic or "미정" in topic:
+        if not dt_str or dt_str < today_str or not topic or "섭외 예정" in topic or "미정" in topic:
             continue
+
+        matched_rec = _match_recording_for_broadcast(it, recordings)
+        if matched_rec:
+            rec_date = (matched_rec.get("date") or "").strip()
+            rec_time = (matched_rec.get("time") or "").strip()
+            # 이미 녹화가 끝난 날짜/시간이면 제외!
+            if not _is_recording_upcoming(rec_date, rec_time, now_dt):
+                continue
+        else:
+            # 녹화 일정이 매칭되지 않은 경우, 7일 이내 방송분은 이미 사전녹화가 끝난 것으로 보고 제외
+            try:
+                days_to_bcast = (datetime.strptime(dt_str, "%Y-%m-%d").date() - now_dt.date()).days
+            except Exception:
+                days_to_bcast = 0
+            if days_to_bcast <= 7:
+                continue
+            rec_date = ""
+            rec_time = ""
+
         k = f"{dt_str}|{guest}|{topic}"
         if k in seen_keys:
             continue
         seen_keys.add(k)
-        confirmed.append({"key": k, "date": dt_str, "guest": guest, "topic": topic, "slot": it.get("slot") or ""})
+        upcoming_confirmed.append({
+            "key": k,
+            "date": dt_str,
+            "recordingDate": rec_date,
+            "recordingTime": rec_time,
+            "guest": guest,
+            "topic": topic,
+            "slot": it.get("slot") or "",
+        })
 
-    if not confirmed:
-        return list(prev_map.values())[:14]
+    if not upcoming_confirmed:
+        # 이전 데이터에서도 녹화 예정일이 아직 지나지 않은 항목만 유지
+        kept_prev = [
+            v for v in prev_map.values()
+            if v.get("recordingDate") and _is_recording_upcoming(v.get("recordingDate"), v.get("recordingTime") or "", now_dt)
+        ]
+        kept_prev.sort(key=lambda x: (x.get("recordingDate") or x.get("date") or "", x.get("recordingTime") or ""))
+        return kept_prev[:14]
 
     results = []
     to_generate = []
-    for c in confirmed[:14]:
+    for c in upcoming_confirmed[:14]:
         if c["key"] in prev_map:
-            results.append(prev_map[c["key"]])
+            results.append({**prev_map[c["key"]], "recordingDate": c["recordingDate"], "recordingTime": c["recordingTime"]})
         else:
             to_generate.append(c)
 
@@ -2301,10 +2463,402 @@ def build_radio_closing_notes(schedule_data, now_dt, prev_closing=None):
                     "updatedAt": now_dt.isoformat(),
                 })
         if gen_map:
-            log(f"  - 라디오 클로징 멘트 자동 생성 완료: {len(gen_map)}건")
+            log(f"  - 라디오 클로징 멘트 자동 생성 완료(녹화 예정분): {len(gen_map)}건")
 
-    results.sort(key=lambda x: x.get("date") or "")
+    results.sort(key=lambda x: (x.get("recordingDate") or x.get("date") or "", x.get("recordingTime") or ""))
     return results[:14]
+
+# =========================================================================
+# GUEST PROFILE ENRICHMENT (네이버 인물 사진·약력 + 전문 분야 + 교보문고 저서)
+# =========================================================================
+KNOWN_GUEST_PROFILE_SEEDS = {
+    "채승병": {
+        "affiliation": "한양대 기술경영전문대학원 겸임교수 · KAIST 물리학 박사",
+        "specialty": ["복잡계 물리학", "현대 군사기술·K-방산", "제2차 세계대전·독소전쟁"],
+        "bio": "전 삼성글로벌리서치(삼성경제연구소) 수석연구원. 물리학 박사 출신으로 2차대전 전쟁사와 드론·AI·핵잠수함 등 현대 군사기술 해설로 유명.",
+        "books": [
+            {"title": "빅데이터, 경영을 바꾸다", "pubYear": "2012", "tag": "대표작"},
+            {"title": "복잡계 개론", "pubYear": "2005", "tag": "대표작"},
+            {"title": "독소전쟁사 (감수)", "pubYear": "2016", "tag": "대표작"},
+        ],
+    },
+    "김난도": {
+        "affiliation": "서울대 소비자학과 교수 · 소비트렌드분석센터장",
+        "specialty": ["소비 트렌드", "현대사회 문화심리", "세대 분석"],
+        "bio": "매년 대한민국 소비·생활문화 흐름을 짚는 〈트렌드 코리아〉 시리즈 대표 저자.",
+        "books": [
+            {"title": "트렌드 코리아 2027", "pubYear": "2026", "tag": "신간"},
+            {"title": "트렌드 코리아 2026", "pubYear": "2025", "tag": "베스트셀러"},
+        ],
+    },
+    "최준영": {
+        "affiliation": "법무법인 율촌 전문위원 · 지구본연구소장",
+        "specialty": ["국제정세·지정학", "글로벌 산업·공급망", "경제지리"],
+        "bio": "세계 지정학과 에너지·반도체·자원 공급망을 알기 쉽게 풀어내는 산업·국제정세 전문가.",
+        "books": [
+            {"title": "지구본 연구소", "pubYear": "2024", "tag": "대표작"},
+        ],
+    },
+    "궤도": {
+        "affiliation": "과학 커뮤니케이터 · 안될과학 멤버",
+        "specialty": ["우주·천문학", "대중과학", "인공위성·로켓"],
+        "bio": "연세대 천문우주학 석사 출신 과학 커뮤니케이터. 과학 대중화 및 우주 이슈 해설.",
+        "books": [
+            {"title": "궤도의 과학 허세", "pubYear": "2019", "tag": "대표작"},
+        ],
+    },
+    "장홍제": {
+        "affiliation": "광운대 화학과 교수",
+        "specialty": ["원소·주기율표", "일상 화학", "화학사"],
+        "bio": "원소와 일상 속 화학 반응을 스토리텔링으로 풀어내는 화학자.",
+        "books": [
+            {"title": "원소의 세계사", "pubYear": "2021", "tag": "대표작"},
+            {"title": "화학이 나를 부를 때", "pubYear": "2023", "tag": "대표작"},
+        ],
+    },
+    "김기범": {
+        "affiliation": "경상국립대 지질과학과 교수",
+        "specialty": ["지질학", "석유·자원", "지구 내부 구조"],
+        "bio": "한반도 지질 구조, 지하세계, 석유·광물 자원 탐사를 쉽고 생생하게 해설하는 지질학자.",
+        "books": [],
+    },
+    "항성": {
+        "affiliation": "과학 커뮤니케이터 · 안될과학 멤버 (강성주 박사)",
+        "specialty": ["천문학", "우주탐사·로켓", "첨단과학"],
+        "bio": "천문학 박사 출신 과학 커뮤니케이터. 스페이스X·우주탐사 및 최신 과학 뉴스 해설.",
+        "books": [],
+    },
+    "지웅배": {
+        "affiliation": "세종대 자유전공학부 교수 · 천문학자 (우주먼지)",
+        "specialty": ["은하 진화", "외계행성", "우주망원경·천문학"],
+        "bio": "유튜브 〈우주먼지의 현자타임즈〉 운영 및 〈이강민의 잡지사〉 고정 천문 패널.",
+        "books": [
+            {"title": "우주먼지의 우주 이야기", "pubYear": "2023", "tag": "대표작"},
+        ],
+    },
+    "권석준": {
+        "affiliation": "성균관대 화학공학부 교수",
+        "specialty": ["반도체 산업·기술", "첨단소재", "글로벌 기술패권"],
+        "bio": "전 KIST 책임연구원. 반도체 공정과 글로벌 기술 패권 경쟁 분석 전문가.",
+        "books": [
+            {"title": "반도체 삼국지", "pubYear": "2023", "tag": "베스트셀러"},
+        ],
+    },
+    "강인욱": {
+        "affiliation": "경희대 사학과 교수 · 고고학자",
+        "specialty": ["유라시아 고고학", "고대 한반도·북방사", "고대 문명"],
+        "bio": "시베리아·만주·한반도 고대 유적을 직접 발굴해 온 현장 고고학자.",
+        "books": [
+            {"title": "강인욱의 고고학 여행", "pubYear": "2022", "tag": "대표작"},
+        ],
+    },
+    "김승주": {
+        "affiliation": "고려대 정보보호대학원 교수",
+        "specialty": ["사이버 보안·해킹", "암호학", "AI 보안"],
+        "bio": "국내 대표 정보보호·암호학 전문가. 국가 사이버 안보와 해킹 이슈 해설.",
+        "books": [],
+    },
+    "이다지": {
+        "affiliation": "역사 강사 · 역사 스토리텔러",
+        "specialty": ["세계사", "한국사", "근현대사"],
+        "bio": "역사적 사건을 인물과 맥락 중심으로 풀어내는 역사 강사.",
+        "books": [],
+    },
+    "백승만": {
+        "affiliation": "경상국립대 약학대학 교수",
+        "specialty": ["의약화학", "약의 역사", "질병과 신약"],
+        "bio": "진통제·항생제·마약성 약물 등 인류를 바꾼 약물의 역사와 화학 원리 해설.",
+        "books": [
+            {"title": "분자 조각가들", "pubYear": "2021", "tag": "대표작"},
+        ],
+    },
+    "이대한": {
+        "affiliation": "성균관대 생명과학과 교수",
+        "specialty": ["유전학", "진화생물학", "예쁜꼬마선충"],
+        "bio": "유전자와 생명 진화의 원리를 연구하는 생물학자.",
+        "books": [],
+    },
+    "조한범": {
+        "affiliation": "통일연구원 석좌연구위원",
+        "specialty": ["북한 정세", "한반도 안보", "러시아·유라시아"],
+        "bio": "북한 권력 구조와 한반도·유라시아 지정학 분석 전문가.",
+        "books": [],
+    },
+    "이일규": {
+        "affiliation": "전 주쿠바 북한대사관 정무참사",
+        "specialty": ["북한 외교", "북한 내부 정세"],
+        "bio": "쿠바 주재 북한 외교관 출신으로 북한 외교가와 권력층 실상 증언.",
+        "books": [],
+    },
+    "오건영": {
+        "affiliation": "신한 프리미어 패스파인더 단장",
+        "specialty": ["거시경제", "금리·환율", "글로벌 금융사"],
+        "bio": "복잡한 중앙은행 통화정책과 환율·인플레이션 흐름을 쉽게 풀어내는 금융 전문가.",
+        "books": [
+            {"title": "환율의 대전환", "pubYear": "2024", "tag": "베스트셀러"},
+        ],
+    },
+    "김상욱": {
+        "affiliation": "경희대 물리학과 교수",
+        "specialty": ["양자역학", "물리학 인문", "과학철학"],
+        "bio": "양자역학과 물리학의 언어로 인간과 우주를 설명하는 물리학자.",
+        "books": [
+            {"title": "하늘과 바람과 별과 인간", "pubYear": "2023", "tag": "베스트셀러"},
+            {"title": "김상욱의 떨림과 울림", "pubYear": "2018", "tag": "베스트셀러"},
+        ],
+    },
+}
+
+
+def _fetch_naver_and_wiki_photo(name, hint=""):
+    """네이버 인물정보 / 한국어 위키백과에서 공식 프로필 사진 URL 탐색 (실패 시 빈 문자열)"""
+    # 1) 네이버 검색 인물정보 카드 썸네일 시도
+    try:
+        q = f"{name} {hint}".strip() if hint else f"{name} 프로필"
+        url = f"https://search.naver.com/search.naver?query={urllib.parse.quote(q)}"
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+                "Accept-Language": "ko-KR,ko;q=0.9",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=6) as res:
+            page = res.read().decode("utf-8", "ignore")
+        # 인물정보 카드(cm_info_box / detail_info / profile) 안의 pstatic 이미지
+        m_box = re.search(r'(?:cm_info_box|sc_new\s+cs_common_module|profile_wrap)(.{0,4500})', page, re.S)
+        if m_box:
+            m_img = re.search(r'src="(https://search\.pstatic\.net/common/\?[^"]+)"', m_box.group(1))
+            if m_img:
+                return html.unescape(m_img.group(1))
+    except Exception:
+        pass
+
+    # 2) 한국어 위키백과 REST Summary API 썸네일 폴백
+    try:
+        wurl = f"https://ko.wikipedia.org/api/rest_v1/page/summary/{urllib.parse.quote(name)}"
+        req = urllib.request.Request(wurl, headers={"User-Agent": "ZapzisaDeskBot/1.0"})
+        with urllib.request.urlopen(req, timeout=5) as res:
+            wdata = json.loads(res.read().decode("utf-8", "ignore"))
+        thumb = (wdata.get("thumbnail") or {}).get("source") or ""
+        if thumb:
+            return thumb
+    except Exception:
+        pass
+    return ""
+
+
+def _fetch_kyobo_books_for_author(author_name, bestseller_titles_set=None, now_year=2026):
+    """교보문고 저자 도서 검색 시도 (신간/베스트셀러 자동 태깅)"""
+    if not author_name or len(author_name) < 2:
+        return []
+    bs_set = bestseller_titles_set or set()
+    books = []
+    # 교보문고 검색 페이지 파싱 (차단 시 빈 리스트 반환 -> Gemini/Seed 폴백)
+    try:
+        url = f"https://search.kyobobook.co.kr/search?keyword={urllib.parse.quote(author_name)}&gbCode=TOT&target=total"
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/126.0 Safari/537.36",
+                "Accept-Language": "ko-KR,ko;q=0.9",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=6) as res:
+            page = res.read().decode("utf-8", "ignore")
+        # 상품 상세 링크와 제목 추출
+        matches = re.findall(
+            r'href="(https://product\.kyobobook\.co\.kr/detail/[A-Z0-9]+)"[^>]*class="[^"]*prod_info[^"]*"[^>]*>(.*?)</a>',
+            page,
+            re.S,
+        )
+        seen = set()
+        for href, raw_t in matches:
+            title = _clean_html_text(raw_t)
+            if not title or len(title) < 2 or title in seen or KYOBO_SKIP_BOOK_RE.search(title):
+                continue
+            seen.add(title)
+            norm_t = re.sub(r"\s+", "", title.lower())
+            tag = "베스트셀러" if norm_t in bs_set else "저서"
+            books.append({
+                "title": title[:60],
+                "pubYear": "",
+                "tag": tag,
+                "url": href,
+            })
+            if len(books) >= 3:
+                break
+    except Exception:
+        pass
+    return books
+
+
+def _normalize_guest_books(books, author_name, bestseller_titles_set=None, now_year=2026):
+    bs_set = bestseller_titles_set or set()
+    out = []
+    seen = set()
+    for b in (books or []):
+        if isinstance(b, str):
+            b = {"title": b}
+        if not isinstance(b, dict):
+            continue
+        title = _clean_html_text(b.get("title") or "")
+        if not title or len(title) < 2:
+            continue
+        norm_t = re.sub(r"\s+", "", title.lower())
+        if norm_t in seen:
+            continue
+        seen.add(norm_t)
+        pub_year = str(b.get("pubYear") or "").strip()[:4]
+        tag = str(b.get("tag") or "").strip()
+        if norm_t in bs_set:
+            tag = "베스트셀러"
+        elif pub_year.isdigit() and int(pub_year) >= now_year - 1 and tag != "베스트셀러":
+            tag = "신간"
+        elif not tag:
+            tag = "대표작"
+        url = (b.get("url") or "").strip()
+        if not url or not url.startswith("http"):
+            url = f"https://search.kyobobook.co.kr/search?keyword={urllib.parse.quote(title + ' ' + author_name)}"
+        out.append({
+            "title": title[:64],
+            "pubYear": pub_year,
+            "tag": tag,
+            "url": url,
+        })
+        if len(out) >= 4:
+            break
+    return out
+
+
+def enrich_guest_profiles(untapped_guests, trending_guests, kyobo_bestsellers, now_dt, prev_guest_profiles=None):
+    """섭외 대세/미출연 게스트의 네이버 프로필 사진·약력·전문 분야·교보문고 저서(신간/베스트셀러) 자동 보강"""
+    prev_map = prev_guest_profiles if isinstance(prev_guest_profiles, dict) else {}
+    now_year = now_dt.year
+    bs_titles_set = {
+        re.sub(r"\s+", "", (b.get("title") or "").lower())
+        for b in ((kyobo_bestsellers or {}).get("books") or [])
+        if b.get("title")
+    }
+
+    # 대상 게스트 수집 (미출연 + 대세 중복 제거)
+    targets = []
+    seen_names = set()
+    for g in list(untapped_guests or []) + list(trending_guests or []):
+        nm = (g.get("name") or "").strip()
+        if not nm or nm in seen_names:
+            continue
+        seen_names.add(nm)
+        targets.append(g)
+
+    profiles = dict(prev_map)
+    need_ai = []
+
+    for g in targets[:22]:
+        nm = g["name"]
+        cached = profiles.get(nm) if isinstance(profiles.get(nm), dict) else None
+        fresh_cache = bool(cached and cached.get("bio") and _hours_since(cached.get("updatedAt"), now_dt) < 168.0)
+
+        if fresh_cache:
+            # 베스트셀러 태그만 최신화
+            cached["books"] = _normalize_guest_books(cached.get("books"), nm, bs_titles_set, now_year)
+            continue
+
+        seed = KNOWN_GUEST_PROFILE_SEEDS.get(nm)
+        if seed:
+            photo_url = (cached or {}).get("photoUrl") or ""
+            if API_KEY and not photo_url:
+                photo_url = _fetch_naver_and_wiki_photo(nm, hint=seed["affiliation"].split("·")[0].strip())
+            profiles[nm] = {
+                "name": nm,
+                "photoUrl": photo_url,
+                "affiliation": seed["affiliation"],
+                "specialty": list(seed["specialty"]),
+                "bio": seed["bio"],
+                "books": _normalize_guest_books(seed.get("books"), nm, bs_titles_set, now_year),
+                "naverUrl": f"https://search.naver.com/search.naver?query={urllib.parse.quote(nm + ' ' + seed['affiliation'].split()[0])}",
+                "kyoboAuthorUrl": f"https://search.kyobobook.co.kr/search?keyword={urllib.parse.quote(nm)}&gbCode=TOT&target=kyobo",
+                "updatedAt": now_dt.isoformat(),
+                "source": "verified_seed",
+            }
+        else:
+            need_ai.append(g)
+
+    # 온라인 실행 시 미등록 게스트(최대 10명/회)는 실제 출연작을 컨텍스트로 주고 Gemini 웹검색으로 정확히 프로필·저서 조회
+    if API_KEY and GEMINI_API_KEY and need_ai:
+        batch = []
+        for g in need_ai[:10]:
+            vids = [v.get("title") or "" for v in (g.get("appearances") or [])[:4]]
+            if not vids and g.get("bestVideo"):
+                vids = [g["bestVideo"].get("title") or ""]
+            batch.append({
+                "name": g["name"],
+                "channels": g.get("channelNames") or [],
+                "appearanceTitles": vids,
+            })
+        sys_prompt = f"""당신은 한국 방송 섭외 리서처입니다. 오늘({now_dt.strftime('%Y-%m-%d')}) 기준 아래 유튜브 출연 게스트들의 **정확한 실존 인물 정보**를 Google 검색으로 확인해 JSON 배열만 출력하세요.
+[절대 준수 규칙]
+- 반드시 함께 제공된 `channels`와 `appearanceTitles`(실제 유튜브 출연 영상 제목)에 나온 **바로 그 인물**만 조사하세요. 동명이인 혼동 금지!
+- 확인되지 않은 저서나 경력을 절대 지어내지 마세요. 저서가 없거나 확실치 않으면 `books`는 빈 배열 `[]`로 두세요.
+[JSON 형식]
+[
+  {{
+    "name": "입력받은 이름 그대로",
+    "affiliation": "소속 및 직함 1줄 (예: 한양대 기술경영전문대학원 겸임교수 · KAIST 물리학 박사)",
+    "specialty": ["전문분야1", "전문분야2", "전문분야3"],
+    "bio": "방송 섭외용 핵심 약력 1~2문장 (95자 이내)",
+    "books": [
+      {{"title": "실제 출간 도서명", "pubYear": "2025", "tag": "신간" | "베스트셀러" | "대표작"}}
+    ]
+  }}
+]
+JSON 배열 외 다른 설명 문장은 쓰지 마세요."""
+        raw = call_gemini_server(sys_prompt, {"guests": batch}, use_search=True)
+        parsed = _extract_json_payload(raw)
+        if isinstance(parsed, list):
+            ai_ok = 0
+            for row in parsed:
+                if not isinstance(row, dict):
+                    continue
+                nm = str(row.get("name") or "").strip()
+                if not nm:
+                    continue
+                aff = _clean_html_text(row.get("affiliation") or "")[:70]
+                bio = _clean_html_text(row.get("bio") or "")[:140]
+                specs = [_clean_html_text(s)[:22] for s in (row.get("specialty") or []) if _clean_html_text(s)][:4]
+                if not aff and not bio:
+                    continue
+                photo_url = _fetch_naver_and_wiki_photo(nm, hint=aff.split()[0] if aff else "")
+                kyobo_books = _fetch_kyobo_books_for_author(nm, bs_titles_set, now_year)
+                merged_books = _normalize_guest_books((row.get("books") or []) + kyobo_books, nm, bs_titles_set, now_year)
+                profiles[nm] = {
+                    "name": nm,
+                    "photoUrl": photo_url,
+                    "affiliation": aff,
+                    "specialty": specs,
+                    "bio": bio,
+                    "books": merged_books,
+                    "naverUrl": f"https://search.naver.com/search.naver?query={urllib.parse.quote(nm + (' ' + aff.split()[0] if aff else ' 프로필'))}",
+                    "kyoboAuthorUrl": f"https://search.kyobobook.co.kr/search?keyword={urllib.parse.quote(nm)}&gbCode=TOT&target=kyobo",
+                    "updatedAt": now_dt.isoformat(),
+                    "source": "gemini_search",
+                }
+                ai_ok += 1
+            if ai_ok:
+                log(f"  - 게스트 프로필·약력·교보 저서 보강 완료: {ai_ok}명")
+
+    # 각 게스트 레코드에 profile 필드 부착 (UI에서 즉시 사용 가능)
+    for g in list(untapped_guests or []) + list(trending_guests or []):
+        nm = g.get("name") or ""
+        if nm in profiles:
+            g["profile"] = profiles[nm]
+
+    # 오래된 미사용 프로필 정리 (최근 대상자 + 30일 이내만 유지)
+    pruned = {
+        k: v for k, v in profiles.items()
+        if k in seen_names or _hours_since((v or {}).get("updatedAt"), now_dt) < 720.0
+    }
+    return pruned
 
 def fetch_meeting_notes_text():
     """ai_config.json에 등록된 구글 독스 회의록이 공개(링크 공유)되어 있으면 텍스트 자동 수집"""
@@ -2528,6 +3082,7 @@ def build_analytics(
     prev_kyobo_bestsellers=None,
     prev_sweden_news=None,
     prev_radio_closing=None,
+    prev_guest_profiles=None,
 ):
     d_daily = (now_dt - timedelta(days=2)).strftime("%Y-%m-%d")
     d_week = (now_dt - timedelta(days=7)).strftime("%Y-%m-%d")
@@ -2724,6 +3279,7 @@ def build_analytics(
             "latestDate": b["latestDate"],
             "inJabjisa": in_own,
             "bestVideo": best_vid,
+            "appearances": sorted(b["videos"], key=lambda x: (x.get("publishedDate") or "", x.get("viewCount") or 0), reverse=True)[:5],
         })
 
     untapped_guests = sorted(
@@ -3034,6 +3590,13 @@ def build_analytics(
     )
     sweden_news = fetch_sweden_news_pick(now_dt, prev_sweden=prev_sweden_news)
     radio_closing_notes = build_radio_closing_notes(schedule_data, now_dt, prev_closing=prev_radio_closing)
+    guest_profiles = enrich_guest_profiles(
+        untapped_guests,
+        trending_guests,
+        kyobo_bestsellers,
+        now_dt,
+        prev_guest_profiles=prev_guest_profiles,
+    )
     _mn_url, _mn_text = fetch_meeting_notes_text() if API_KEY else ('', '')
 
     upcoming_events = get_upcoming_calendar_events(now_dt, min_days_ahead=7, max_days_ahead=56)
@@ -3206,6 +3769,7 @@ def build_analytics(
             "keywords": (r.get("keywords") or [])[:10],
             "hashtags": (r.get("hashtags") or [])[:6],
             "ytTags": (r.get("ytTags") or [])[:6],
+            "topComments": (r.get("topComments") or [])[:3],
         }
 
     return {
@@ -3232,6 +3796,7 @@ def build_analytics(
             "untapped": untapped_guests,
             "trending": trending_guests,
         },
+        "guestProfiles": guest_profiles,
         "repackageRecommendations": repackage_list[:15],
         "ownShortsIndex": [{
             "videoId": r["videoId"],
@@ -3693,6 +4258,7 @@ def main():
     prev_kyobo_bestsellers = {}
     prev_sweden_news = {}
     prev_radio_closing = []
+    prev_guest_profiles = {}
     last_discovery_at = ""
     last_backfill_date = ""
 
@@ -3712,6 +4278,7 @@ def main():
                     prev_kyobo_bestsellers = prev.get("kyoboBestsellers") if isinstance(prev.get("kyoboBestsellers"), dict) else {}
                     prev_sweden_news = prev.get("swedenNews") if isinstance(prev.get("swedenNews"), dict) else {}
                     prev_radio_closing = prev.get("radioClosingNotes") if isinstance(prev.get("radioClosingNotes"), list) else []
+                    prev_guest_profiles = prev.get("guestProfiles") if isinstance(prev.get("guestProfiles"), dict) else {}
                     last_discovery_at = prev.get("lastDiscoveryAt") or ""
                     last_backfill_date = prev.get("lastBackfillDate") or ""
         except Exception:
@@ -3796,35 +4363,50 @@ def main():
                     "keywords": keywords,
                     "rawDescription": desc.strip()[:2200],
                     "questionComments": prev_rec.get("questionComments") or [],
+                    "topComments": prev_rec.get("topComments") or [],
                     "commentsCheckedAt": prev_rec.get("commentsCheckedAt") or "",
                 }
 
         d_month = (now_dt - timedelta(days=30)).strftime("%Y-%m-%d")
-        comment_cands = [
+        # 타채널 모니터 최신 영상(채널당 1편)을 최우선으로 넣고, 나머지를 월간 조회수순으로 추가
+        latest_by_ch = {}
+        for r in list(archive_map.values()) + list(own_archive_map.values()):
+            ck = r.get("channelKey") or ""
+            prev_l = latest_by_ch.get(ck)
+            if not prev_l or (r.get("publishedDate") or "") > (prev_l.get("publishedDate") or ""):
+                latest_by_ch[ck] = r
+        priority_latest = list(latest_by_ch.values())
+        priority_vids = {r["videoId"] for r in priority_latest if r.get("videoId")}
+        monthly_rest = [
             r for r in list(archive_map.values()) + list(own_archive_map.values())
-            if (r.get("publishedDate") or "") >= d_month
+            if (r.get("publishedDate") or "") >= d_month and r.get("videoId") not in priority_vids
         ]
-        comment_cands.sort(key=lambda x: int(x.get("viewCount") or 0), reverse=True)
+        monthly_rest.sort(key=lambda x: int(x.get("viewCount") or 0), reverse=True)
+        comment_cands = priority_latest + monthly_rest
+
         fetched_c = 0
-        log("3단계: 시청자 질문·요청 댓글 수집")
-        for rec in ([] if quota_hit else comment_cands[:75]):
-            if fetched_c >= 50:
+        log("3단계: 시청자 질문·요청 및 타채널 인기 후기 댓글 수집")
+        for rec in ([] if quota_hit else comment_cands[:85]):
+            if fetched_c >= 60:
                 break
             last_c = rec.get("commentsCheckedAt") or ""
-            need_c = not last_c
-            if last_c:
+            need_c = (not last_c) or ("topComments" not in rec)
+            if not need_c and last_c:
                 try:
                     if (now_dt - datetime.fromisoformat(last_c.replace("Z", "+00:00"))).total_seconds() >= 12 * 3600:
                         need_c = True
                 except Exception:
                     need_c = True
             if need_c:
-                rec["questionComments"] = fetch_question_comments(
+                qs, top_c = fetch_video_comments_bundle(
                     rec["videoId"],
                     fallback_keywords=rec.get("keywords"),
-                    max_items=3,
+                    max_questions=3,
+                    max_top=3,
                     channel_name=rec.get("channelName") or "",
                 )
+                rec["questionComments"] = qs
+                rec["topComments"] = top_c
                 rec["commentsCheckedAt"] = now_iso
                 fetched_c += 1
 
@@ -3868,6 +4450,7 @@ def main():
             prev_kyobo_bestsellers=prev_kyobo_bestsellers,
             prev_sweden_news=prev_sweden_news,
             prev_radio_closing=prev_radio_closing,
+            prev_guest_profiles=prev_guest_profiles,
         )
     )
 
