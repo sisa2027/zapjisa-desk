@@ -1559,7 +1559,7 @@ def discover_hype_knowledge_videos(channels, vid_cache):
             continue
 
     if extra_vids:
-        vmap = fetch_videos_details(extra_vids[:30], vid_cache)
+        vmap = fetch_videos_by_ids(extra_vids[:30], vid_cache)
         for vid in extra_vids[:30]:
             v = vmap.get(vid)
             if not v:
