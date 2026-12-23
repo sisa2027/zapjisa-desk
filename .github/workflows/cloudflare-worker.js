@@ -141,6 +141,17 @@ async function handleGoogleDocEdit(request, env, corsHeaders) {
       }),
     });
     const txt = await res.text();
+    const ct = (res.headers.get('content-type') || '').toLowerCase();
+    if (/accounts\.google\.com/i.test(res.url || '') || (ct.includes('text/html') && /<!doctype html|<html/i.test(txt))) {
+      return new Response(
+        JSON.stringify({
+          ok: false,
+          needAuth: true,
+          error: 'Apps Script 웹 앱이 로그인을 요구합니다. 배포 설정에서 [액세스 권한이 있는 사용자]를 "모든 사용자"로 변경해 새 배포해 주세요.'
+        }),
+        { status: 403, headers: corsHeaders }
+      );
+    }
     let parsed = {};
     try { parsed = JSON.parse(txt); } catch { parsed = { ok: res.ok, raw: txt.slice(0, 200) }; }
     return new Response(JSON.stringify({ ok: Boolean(parsed.ok !== false && res.ok), ...parsed }), {
@@ -190,6 +201,7 @@ export default {
           service: 'zapzisa-ai-proxy',
           hasKey: Boolean(apiKey),
           supportsDocSync: true,
+          supportsDocEdit: true,
           detectedModels,
           message: apiKey
             ? '관리자 Gemini API · 회의록 연동 중계 서버가 정상 작동 중입니다.'
