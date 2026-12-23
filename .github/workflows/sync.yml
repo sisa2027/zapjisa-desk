@@ -2,7 +2,7 @@ name: Sync Zapzisa Desk
 
 on:
   schedule:
-    # KST 09:00, 15:00, 21:00 (하루 3회 실행 -> 41개 채널 기준 일일 할당량 약 5% 사용)
+    # KST 09:00, 15:00, 21:00 (하루 3회 실행 -> 24개 정예 채널 + AI 브리핑 자동 사전 생성)
     - cron: '0 0,6,12 * * *'
   workflow_dispatch:
 
@@ -25,9 +25,10 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Update channels.json & analytics.json
+      - name: Update channels.json & analytics.json (with AI Briefings)
         env:
           YT_API_KEY: ${{ secrets.YT_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python update_zapzisa.py
 
       - name: Commit and push if changed
