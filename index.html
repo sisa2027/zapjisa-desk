@@ -359,7 +359,7 @@
       <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">조회수 · 체급 대비 급상승 TOP 10</h2>
+            <h2 id="top10Title" class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">체급 대비 급상승 · 기간별 조회수 베스트 TOP 10</h2>
             <p id="top10Desc" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">구독자 수와 평소 평균 대비 성과를 함께 표시합니다.</p>
           </div>
           <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 text-xs">
@@ -416,7 +416,6 @@
           <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-extrabold text-slate-950 dark:text-white">놓친 급상승 지식·교양 채널</h3>
-              <span class="text-[11px] text-slate-400">자동 편입 후보 · 핵심 26개 보호</span>
             </div>
             <div id="trendRisingChannels" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
           </div>
@@ -1993,7 +1992,7 @@
     // =========================================================================
     // 9. TAB 2: TOP 10 & TRENDS
     // =========================================================================
-    function renderRankedVideoCard(item, idx, showAnalysis) {
+    function renderRankedVideoCard(item, idx, isBreakoutMode) {
       const subMap = getChannelSubMap();
       const subs = Number(item.subscriberCount || subMap.get(item.channelKey) || 0);
       const chObj = channels.find(c => c.id === item.channelKey);
@@ -2004,9 +2003,9 @@
           ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white'
           : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
 
-      const subsBadge = subs ? `구독 ${formatCompactNum(subs)}` : '';
-      const subsRatioBadge = Number(item.subsRatio || 0) >= 1.0 ? `체급 ${Number(item.subsRatio).toFixed(1)}배` : '';
-      const brBadge = Number(item.breakoutRatio || 0) >= 1.5 ? `평소 ${Number(item.breakoutRatio).toFixed(1)}배` : '';
+      const subsBadge = (isBreakoutMode && subs) ? `구독 ${formatCompactNum(subs)}` : '';
+      const subsRatioBadge = (isBreakoutMode && Number(item.subsRatio || 0) >= 1.0) ? `체급 ${Number(item.subsRatio).toFixed(1)}배` : '';
+      const brBadge = (isBreakoutMode && Number(item.breakoutRatio || 0) >= 1.5) ? `평소 ${Number(item.breakoutRatio).toFixed(1)}배` : '';
 
       return `
         <div class="group p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-[#0D1117] hover:bg-white dark:hover:bg-[#161D27] hover:border-teal-500 transition space-y-2">
@@ -2035,7 +2034,7 @@
               </div>
             </div>
           </div>
-          ${showAnalysis && item.breakoutReason ? `
+          ${isBreakoutMode && item.breakoutReason ? `
             <div class="pl-9 text-[11.5px] text-slate-600 dark:text-slate-300 bg-white/80 dark:bg-[#131922] border border-slate-200/70 dark:border-slate-800/80 rounded-lg px-2.5 py-1.5 leading-relaxed">
               <span class="font-bold text-teal-700 dark:text-teal-400 mr-1">분석</span>${escapeHtml(item.breakoutReason)}
             </div>
@@ -2043,7 +2042,6 @@
         </div>
       `;
     }
-
     function summarizeTimelinessHeadline(title) {
       let s = String(title || '').trim();
       s = s.replace(/\[[^\]]{1,20}\]/g, ' ').replace(/\([^)]{1,18}\)/g, ' ');
@@ -2055,7 +2053,7 @@
       return s.length > 34 ? s.slice(0, 34).trim() + '…' : s;
     }
 
-    function sendTimelinessToMeeting(title, summary, slot, url) {
+    async function sendTimelinessToMeeting(title, summary, slot, url) {
       const shortTitle = summarizeTimelinessHeadline(title);
       const shortNote = String(summary || '').replace(/\s+/g, ' ').trim().slice(0, 56);
       const slotPrefix = slot ? `[${slot.split('·')[0].trim()}] ` : '';
@@ -2076,8 +2074,13 @@
       }
       analyzeMeetingNotesInput();
       copyToClipboard(`- ${line}${url ? `\n  (${url})` : ''}`);
-      syncMeetingDocChange('add', { line, topic: shortTitle });
-      showToast(`‘${shortTitle}’ 기사를 요약해 회의록 연동에 추가했습니다.`);
+      if (getDocWebhookUrl()) {
+        const r = await syncMeetingDocChange('add', { line, topic: shortTitle });
+        if (r && r.ok) showToast(r.opaque ? `‘${shortTitle}’ 추가 요청을 구글 독스로 전송했습니다.` : `‘${shortTitle}’ 기사를 구글 독스 회의록에도 추가했습니다.`);
+        else showToast(`화면 추가 완료 · 구글 독스 반영 실패(${r?.error || '웹훅 확인'})`);
+      } else {
+        showToast(`‘${shortTitle}’ 기사를 요약해 회의록 연동에 추가했습니다.`);
+      }
     }
 
     function renderLiveTimelinessCards() {
@@ -2307,28 +2310,39 @@
           : 'px-3 py-1.5 rounded-lg font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
       });
 
-      const descMap = {
-        breakout: '구독자 체급과 평소 본편 평균 조회수를 함께 보정해, 진짜 화력이 터진 영상 순으로 정렬했습니다.',
-        daily: '최근 1~2일간 경쟁 채널 조회수 TOP 10 (주식·부동산·시황 제외, 잡지사 결 선별)',
-        weekly: '최근 7일간 경쟁 채널 조회수 TOP 10 (구독자 수 및 체급 배수 병기)',
-        monthly: '최근 30일간 경쟁 채널 조회수 TOP 10',
-        quarterly: '최근 90일간 경쟁 채널 조회수 TOP 10'
+      const titleMap = {
+        breakout: '체급 대비 급상승 TOP 10',
+        daily: '일간 조회수 베스트 TOP 10',
+        weekly: '주간 조회수 베스트 TOP 10',
+        monthly: '월간 조회수 베스트 TOP 10',
+        quarterly: '3개월 조회수 베스트 TOP 10'
       };
+      const descMap = {
+        breakout: '구독자 체급과 평소 본편 평균 조회수를 보정해, 화력이 터진 영상 순으로 정렬했습니다.',
+        daily: '최근 1~2일간 경쟁 채널 순수 조회수 베스트 10편입니다.',
+        weekly: '최근 7일간 경쟁 채널 순수 조회수 베스트 10편입니다.',
+        monthly: '최근 30일간 경쟁 채널 순수 조회수 베스트 10편입니다.',
+        quarterly: '최근 90일간 경쟁 채널 순수 조회수 베스트 10편입니다.'
+      };
+      const titleEl = document.getElementById('top10Title');
+      if (titleEl) titleEl.textContent = titleMap[top10Period] || '조회수 베스트 TOP 10';
       const descEl = document.getElementById('top10Desc');
       if (descEl) descEl.textContent = descMap[top10Period] || '';
 
-      const items = top10Period === 'breakout'
+      const isBreakout = top10Period === 'breakout';
+      const items = isBreakout
         ? (analyticsData?.breakoutTop || []).slice(0, 10)
-        : (analyticsData?.top10?.[top10Period] || []);
+        : [...(analyticsData?.top10?.[top10Period] || [])]
+            .sort((a, b) => Number(b.viewCount || 0) - Number(a.viewCount || 0))
+            .slice(0, 10);
 
       const listEl = document.getElementById('top10List');
       if (!items.length) {
         listEl.innerHTML = '<p class="text-xs text-slate-400 col-span-full py-4">동기화 후 TOP 10이 표시됩니다.</p>';
         return;
       }
-      listEl.innerHTML = items.map((item, idx) => renderRankedVideoCard(item, idx, top10Period === 'breakout')).join('');
+      listEl.innerHTML = items.map((item, idx) => renderRankedVideoCard(item, idx, isBreakout)).join('');
     }
-
     function renderTrends() {
       const tr = analyticsData?.trends || {};
       const topics = tr.highTopics || [];
@@ -5401,7 +5415,7 @@ ${owns.length ? owns.map(o => `- **${o.title}** (${formatShortDate(o.publishedDa
       if (btn) btn.textContent = meetingRawVisible ? '원문 접기 ▲' : '원문 보기/편집 ▼';
     }
 
-    function addQuickMeetingTopic() {
+    async function addQuickMeetingTopic() {
       const inp = document.getElementById('meetingQuickTopicInput');
       const val = (inp?.value || '').trim();
       if (!val) return;
@@ -5419,16 +5433,27 @@ ${owns.length ? owns.map(o => `- **${o.title}** (${formatShortDate(o.publishedDa
       }
       inp.value = '';
       analyzeMeetingNotesInput();
-      syncMeetingDocChange('add', { line: val, topic: val });
-      showToast(`‘${val}’ 주제를 회의록 연동에 추가했습니다.`);
+
+      if (getDocWebhookUrl()) {
+        const r = await syncMeetingDocChange('add', { line: val, topic: val });
+        if (r && r.ok) {
+          showToast(r.opaque
+            ? `‘${val}’ 추가 요청을 구글 독스로 전송했습니다.`
+            : `‘${val}’ 주제를 구글 독스에도 추가했습니다.`);
+        } else {
+          showToast(`화면 추가 완료 · 구글 독스 반영 실패(${r?.error || '웹훅 확인'})`);
+        }
+      } else {
+        showToast(`‘${val}’ 주제를 화면에 추가했습니다. (구글 독스 반영은 API 설정에 웹훅 URL 등록 필요)`);
+      }
     }
 
     async function syncMeetingDocChange(action, payload = {}) {
       const webhookUrl = getDocWebhookUrl();
       const proxyUrl = getAiProxyUrl();
-      if (!webhookUrl) return { ok: false, skipped: true };
+      if (!webhookUrl) return { ok: false, skipped: true, error: '웹훅 URL 미등록' };
 
-      // 1순위: Cloudflare Worker(/doc-edit) 서버 중계 (CORS 없음 + 정확한 응답 확인)
+      // 1순위: Cloudflare Worker(/doc-edit) 서버 중계 (CORS 없음 + 실제 삭제/추가 개수 검증)
       if (proxyUrl) {
         try {
           const res = await fetch(`${proxyUrl}/doc-edit`, {
@@ -5437,14 +5462,16 @@ ${owns.length ? owns.map(o => `- **${o.title}** (${formatShortDate(o.publishedDa
             body: JSON.stringify({ webhookUrl, action, ...payload })
           });
           const data = await res.json().catch(() => ({}));
-          if (res.ok && data?.ok) return { ...data, ok: true, via: 'proxy' };
-          if (data?.needAuth) return { ok: false, needAuth: true, error: data.error };
+          // Worker가 /doc-edit을 정상 처리해 응답을 준 경우 (성공이든 권한/스크립트 오류든 그대로 반환!)
+          if (res.status !== 404 && res.status !== 405 && (typeof data.ok === 'boolean' || data.needAuth || data.error)) {
+            return { ...data, ok: Boolean(res.ok && data.ok), via: 'proxy' };
+          }
         } catch {
-          // Worker 미배포/네트워크 오류 시 아래 브라우저 직결 no-cors로 자동 폴백
+          // Worker 자체가 구버전이거나 네트워크 단절일 때만 아래 직결 폴백
         }
       }
 
-      // 2순위: Google Apps Script 웹 앱 직결 POST (mode: 'no-cors'로 302 리다이렉트 CORS 차단 회피)
+      // 2순위: Google Apps Script 웹 앱 직결 POST (mode: 'no-cors')
       try {
         await fetch(webhookUrl, {
           method: 'POST',
@@ -5484,26 +5511,27 @@ ${owns.length ? owns.map(o => `- **${o.title}** (${formatShortDate(o.publishedDa
             resEl.textContent = `권한 오류: ${d.error}`;
             return;
           }
-          if (r.status === 200 || (d && typeof d.error === 'string' && d.error.includes('지원하지 않는'))) {
+          if (r.ok && d?.ok) {
+            const titleHint = d.docTitle ? ` (${d.docTitle})` : '';
+            const verHint = d.version >= 2 ? ' · 글머리목록(v2) 지원 확인' : ' · ⚠️ 구버전 스크립트(글머리목록 삭제 위해 v2로 업데이트 권장)';
             resEl.className = 'p-2 rounded-lg text-[11px] bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-semibold';
-            resEl.textContent = '✓ Cloudflare 중계 + 구글 독스 Apps Script 웹훅 정상 연결 확인!';
+            resEl.textContent = `✓ 구글 독스 웹훅 정상 연결${titleHint}${verHint}`;
+            return;
+          }
+          if (d?.error) {
+            if (String(d.error).includes('지원하지 않는')) {
+              resEl.className = 'p-2 rounded-lg text-[11px] bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 font-semibold';
+              resEl.textContent = '⚠️ 웹훅 연결은 됐으나 구버전 Apps Script입니다. 새 v2 코드(ListItem 삭제 지원)로 업데이트 후 새 버전 배포해 주세요.';
+              return;
+            }
+            resEl.className = 'p-2 rounded-lg text-[11px] bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300';
+            resEl.textContent = `연결 실패: ${d.error}`;
             return;
           }
         } catch {}
       }
-      try {
-        await fetch(webhookUrl, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'ping' })
-        });
-        resEl.className = 'p-2 rounded-lg text-[11px] bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 font-semibold';
-        resEl.textContent = '✓ 브라우저 직결 전송 성공! (Cloudflare Worker도 최신 코드로 업데이트하면 상세 응답까지 확인할 수 있습니다.)';
-      } catch (e) {
-        resEl.className = 'p-2 rounded-lg text-[11px] bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300';
-        resEl.textContent = `연결 실패: ${e?.message || 'URL을 다시 확인해 주세요.'}`;
-      }
+      resEl.className = 'p-2 rounded-lg text-[11px] bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300';
+      resEl.textContent = 'Cloudflare Worker(/doc-edit)가 아직 최신 배포되지 않았습니다. cloudflare-worker.js를 먼저 Deploy하면 정확한 연결 상태를 확인할 수 있습니다.';
     }
 
     async function dismissMeetingItem(normKey) {
@@ -5531,9 +5559,13 @@ ${owns.length ? owns.map(o => `- **${o.title}** (${formatShortDate(o.publishedDa
         if (getDocWebhookUrl()) {
           const r = await syncMeetingDocChange('delete', { topic: target.topic, rawLine: target.rawLine || '' });
           if (r && r.ok) {
-            showToast(r.opaque
-              ? `‘${target.topic}’ 삭제 요청을 구글 독스로 전송했습니다.`
-              : `‘${target.topic}’ 주제를 구글 독스에서도 삭제했습니다.`);
+            if (r.opaque) {
+              showToast(`‘${target.topic}’ 삭제 요청 전송됨 (Cloudflare Worker 최신 배포 시 실제 반영 여부 확인 가능)`);
+            } else if (typeof r.deleted === 'number' && r.deleted === 0) {
+              showToast(`화면 삭제 완료 · 구글 독스에서 ‘${target.topic}’ 항목을 찾지 못했습니다 (Apps Script v2 배포 확인)`);
+            } else {
+              showToast(`‘${target.topic}’ 주제를 구글 독스에서도 삭제했습니다.`);
+            }
           } else {
             showToast(`화면에서 삭제 완료 · 구글 독스 반영 실패(${r?.error || '웹훅 확인'})`);
           }

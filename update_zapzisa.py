@@ -1205,14 +1205,17 @@ def get_upcoming_calendar_events(now_dt, min_days_ahead=7, max_days_ahead=56):
     return upcoming
 
 
-def discover_rising_knowledge_channels(existing_channels, vid_cache):
-    existing_cids = {c.get("channelId") for c in existing_channels if c.get("channelId")}
+def discover_rising_knowledge_channels(existing_channels, vid_cache, extra_hype_picks=None):
+    existing_cids = {(c.get("channelId") or "").strip() for c in existing_channels if c.get("channelId")}
     existing_names = {re.sub(r"\s+", "", c.get("name") or "").lower() for c in existing_channels}
-    published_after = (datetime.now(timezone.utc) - timedelta(days=14)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    published_after = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
+    # YouTube Search API는 공백을 AND로 처리하므로 반드시 2어절 핵심 교양 키워드로 검색 (4~20분 제한도 해제해 20분+ 다큐/강연 포함)
     queries = [
-        "과학 역사 지식 교양 인터뷰 OR 해설",
-        "우주 뇌과학 세계사 인문 다큐",
+        "역사 해설",
+        "과학 다큐",
+        "우주 천문학",
+        "세계사 이야기",
     ]
     cand_vids = []
     seen_vids = set()
@@ -1223,10 +1226,9 @@ def discover_rising_knowledge_channels(existing_channels, vid_cache):
             "q": q_text,
             "order": "viewCount",
             "publishedAfter": published_after,
-            "videoDuration": "medium",
             "regionCode": "KR",
             "relevanceLanguage": "ko",
-            "maxResults": 25,
+            "maxResults": 20,
             "key": API_KEY,
         })
         try:
@@ -1242,27 +1244,41 @@ def discover_rising_knowledge_channels(existing_channels, vid_cache):
                     continue
                 seen_vids.add(vid)
                 cand_vids.append(vid)
+        except QuotaExceededError:
+            raise
         except Exception:
             continue
 
+    # 하입(Hype) 탐색에서 포착된 미등록 교양 채널 영상도 보너스 후보로 합류
+    for h in (extra_hype_picks or []):
+        vid = (h.get("videoId") or "").strip()
+        cid = (h.get("channelId") or "").strip()
+        if vid and cid and cid not in existing_cids and vid not in seen_vids:
+            seen_vids.add(vid)
+            cand_vids.append(vid)
+
     if not cand_vids:
+        log("  - 미등록 급상승 채널 후보 영상 0건")
         return []
 
-    vmap = fetch_videos_by_ids(cand_vids[:50], vid_cache)
+    vmap = fetch_videos_by_ids(cand_vids[:80], vid_cache)
     by_ch = {}
     for vid, v in vmap.items():
         sn = v.get("snippet") or {}
-        cid = sn.get("channelId") or ""
+        cid = (sn.get("channelId") or "").strip()
         if not cid or cid in existing_cids:
             continue
         title = sn.get("title") or ""
-        if SHORTS_RE.search(title):
+        if SHORTS_RE.search(title) or OFFTONE_TITLE_RE.search(title) or ECONOMY_POLITICS_RE.search(title):
+            continue
+        # 한국어 제목이 아닌 해외 채널 제외
+        if not re.search(r"[가-힣]{2,}", title):
             continue
         sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
         if sec < 240:
             continue
         vc = int((v.get("statistics") or {}).get("viewCount") or 0)
-        if vc < 15000:
+        if vc < 10000:
             continue
         prev = by_ch.get(cid)
         if not prev or vc > prev["recentVideoViews"]:
@@ -1277,6 +1293,7 @@ def discover_rising_knowledge_channels(existing_channels, vid_cache):
             }
 
     if not by_ch:
+        log("  - 미등록 급상승 채널 필터 통과 0건")
         return []
 
     cids = list(by_ch.keys())[:50]
@@ -1286,6 +1303,8 @@ def discover_rising_knowledge_channels(existing_channels, vid_cache):
         cdata = api_get(f"https://www.googleapis.com/youtube/v3/channels?{cq}")
         for it in cdata.get("items") or []:
             ch_meta[it["id"]] = it
+    except QuotaExceededError:
+        raise
     except Exception:
         pass
 
@@ -1296,15 +1315,18 @@ def discover_rising_knowledge_channels(existing_channels, vid_cache):
         subs = int(mst.get("subscriberCount") or 0)
         vids_cnt = int(mst.get("videoCount") or 0)
         hidden = bool(mst.get("hiddenSubscriberCount"))
-        if vids_cnt < 5 or (not hidden and subs < 5000):
+        if vids_cnt < 3 or (not hidden and subs < 3000):
             continue
         msn = meta.get("snippet") or {}
+        cname = msn.get("title") or info["channelName"]
+        if re.sub(r"\s+", "", cname).lower() in existing_names:
+            continue
         thumb = ((msn.get("thumbnails") or {}).get("medium") or (msn.get("thumbnails") or {}).get("default") or {}).get("url") or ""
         breakout = info["recentVideoViews"] / max(subs, 10000) if subs > 0 else 1.0
         rank_score = info["recentVideoViews"] * (1.0 + min(breakout, 4.0) * 0.4)
         results.append({
             "channelId": cid,
-            "channelName": msn.get("title") or info["channelName"],
+            "channelName": cname,
             "thumbnail": thumb,
             "subscriberCount": 0 if hidden else subs,
             "recentVideoId": info["recentVideoId"],
@@ -1318,6 +1340,7 @@ def discover_rising_knowledge_channels(existing_channels, vid_cache):
     results.sort(key=lambda x: x["_rankScore"], reverse=True)
     for r in results:
         r.pop("_rankScore", None)
+    log(f"  - 미등록 급상승 지식·교양 채널 {len(results[:6])}곳 발굴 완료")
     return results[:6]
 
 
@@ -4971,14 +4994,13 @@ def main():
             need_disc = True
 
         if need_disc and not quota_hit:
-            log("4단계: 유튜브 하입(Hype) · 미등록 급상승 채널 탐색 & 비핵심 채널 자동 관리")
-            found_rising = discover_rising_knowledge_channels(channels, vid_cache)
-            if found_rising:
-                rising_channels = found_rising
+            log("4단계: 유튜브 하입(Hype) · 미등록 급상승 지식·교양 채널 탐색")
             found_hype = discover_hype_knowledge_videos(channels, vid_cache)
             if found_hype:
                 hype_picks = found_hype
-            auto_manage_discovered_channels(channels, rising_channels, hype_picks, archive_map, now_dt)
+            found_rising = discover_rising_knowledge_channels(channels, vid_cache, extra_hype_picks=hype_picks)
+            if found_rising:
+                rising_channels = found_rising
             last_discovery_at = now_iso
 
         if need_deep_backfill:
