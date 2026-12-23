@@ -910,7 +910,7 @@
       "primaryTopic": "토스",
       "subscriberCount": 1420000,
       "baselineViews": 160315,
-      "subsRatio": 0.0,
+      "subsRatio": 0,
       "breakoutScore": 0.02,
       "breakoutReason": "구독 142만 대형 채널 · 체급 대비 0% 도달 · 안희철 출연 · ‘토스’ 소재"
     },
@@ -973,7 +973,7 @@
         "duration": "1:28:08",
         "viewCount": 1955,
         "breakoutRatio": 0.01,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": [
           "안희철"
         ]
@@ -1393,7 +1393,7 @@
         "duration": "32:41",
         "viewCount": 9321,
         "breakoutRatio": 0.02,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": [
           "이대한",
           "항성",
@@ -1407,7 +1407,7 @@
         "duration": "1:13:57",
         "viewCount": 6771,
         "breakoutRatio": 0.01,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": [
           "이대한",
           "장홍제",
@@ -1770,7 +1770,7 @@
       "subscriberCount": 1420000,
       "baselineViews": 121308,
       "breakoutRatio": 0.03,
-      "subsRatio": 0.0,
+      "subsRatio": 0,
       "breakoutScore": 0.04,
       "breakoutReason": "구독 142만 대형 채널 · 체급 대비 0% 도달 · 항성 출연 · ‘스페이스X 스타십’ 소재"
     },
@@ -1827,7 +1827,7 @@
         "duration": "10:27",
         "viewCount": 6552,
         "breakoutRatio": 0.03,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": [
           "항성"
         ]
@@ -2067,7 +2067,7 @@
         "duration": "2:14",
         "viewCount": 5553,
         "breakoutRatio": 0.02,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -2848,7 +2848,7 @@
         "duration": "2:53",
         "viewCount": 3022,
         "breakoutRatio": 0.01,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       }
     ]
@@ -3889,7 +3889,7 @@
         "publishedDate": "2026-10-17",
         "duration": "23:32",
         "viewCount": 593264,
-        "breakoutRatio": 1.0,
+        "breakoutRatio": 1,
         "subsRatio": 0.42,
         "guests": []
       }
