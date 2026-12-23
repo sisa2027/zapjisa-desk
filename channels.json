@@ -989,7 +989,7 @@
         "duration": "1:28:08",
         "viewCount": 1955,
         "breakoutRatio": 0.01,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": [
           "안희철"
         ]
@@ -1226,7 +1226,7 @@
         "publishedDate": "2026-12-14",
         "duration": "29:51",
         "viewCount": 1079379,
-        "breakoutRatio": 1.0,
+        "breakoutRatio": 1,
         "subsRatio": 0.29,
         "guests": []
       }
@@ -1409,7 +1409,7 @@
         "duration": "32:41",
         "viewCount": 11276,
         "breakoutRatio": 0.02,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": [
           "항성",
           "이대한",
@@ -1423,7 +1423,7 @@
         "duration": "1:13:57",
         "viewCount": 7152,
         "breakoutRatio": 0.02,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": [
           "이대한",
           "김경일",
@@ -2093,7 +2093,7 @@
         "duration": "2:14",
         "viewCount": 5582,
         "breakoutRatio": 0.02,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -2888,7 +2888,7 @@
         "duration": "2:53",
         "viewCount": 3027,
         "breakoutRatio": 0.01,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       }
     ],
@@ -5362,7 +5362,7 @@
         "duration": "2:16",
         "viewCount": 4915,
         "breakoutRatio": 0.02,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
@@ -5382,7 +5382,7 @@
         "duration": "2:59",
         "viewCount": 3083,
         "breakoutRatio": 0.01,
-        "subsRatio": 0.0,
+        "subsRatio": 0,
         "guests": []
       },
       {
