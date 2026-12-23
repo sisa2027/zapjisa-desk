@@ -2062,14 +2062,7 @@
       switchWorkspaceTab('meeting');
       const ta = document.getElementById('meetingItemsTextarea');
       if (ta) {
-        const cur = ta.value.trim();
-        if (!cur) {
-          ta.value = `## [편집국 연동] 기획 주제\n- ${line}`;
-        } else if (/\[편집국\s*연동\]|기획\s*주제/.test(cur)) {
-          ta.value = cur.replace(/(##?\s*\[?편집국\s*연동\]?[^\n]*\n?)/, `$1- ${line}\n`);
-        } else {
-          ta.value = `- ${line}\n${cur}`;
-        }
+        appendMeetingLineToTextarea(ta, line);
         dismissedMeetingKeys.delete(shortTitle.toLowerCase());
       }
       analyzeMeetingNotesInput();
@@ -5415,20 +5408,54 @@ ${owns.length ? owns.map(o => `- **${o.title}** (${formatShortDate(o.publishedDa
       if (btn) btn.textContent = meetingRawVisible ? '원문 접기 ▲' : '원문 보기/편집 ▼';
     }
 
+    function appendMeetingLineToTextarea(ta, line) {
+      if (!ta) return;
+      const cleanLine = String(line || '').replace(/^[\s#*•·\-–—]+/, '').trim();
+      if (!cleanLine) return;
+      const cur = ta.value.trim();
+      if (!cur) {
+        ta.value = `## [편집국 연동] 기획 주제\n- ${cleanLine}`;
+        return;
+      }
+      const lines = ta.value.split(/\r?\n/);
+      const isSyncHeading = (s) => {
+        const t = s.replace(/^[\s#*•·\-–—]+/, '').trim();
+        return Boolean(t && t.length <= 35 && !/^사용법/.test(t) && /^\[?편집국\s*연동\]?/.test(t));
+      };
+      const isStopHeading = (s) => {
+        const t = s.replace(/^[\s#*•·\-–—]+/, '').trim();
+        return /^\[?연동\s*제외\]?|^(?:확정된\s*방송|확정\s*방송|일정\s*·?\s*기타\s*메모|기타\s*메모)/.test(t);
+      };
+
+      let headingIdx = -1;
+      for (let i = 0; i < lines.length; i++) {
+        if (isSyncHeading(lines[i])) {
+          headingIdx = i;
+          break;
+        }
+      }
+
+      if (headingIdx >= 0) {
+        let lastContentIdx = headingIdx;
+        for (let j = headingIdx + 1; j < lines.length; j++) {
+          const t = lines[j].trim();
+          if (isStopHeading(t)) break;
+          if (t) lastContentIdx = j;
+        }
+        lines.splice(lastContentIdx + 1, 0, `- ${cleanLine}`);
+        ta.value = lines.join('\n');
+      } else {
+        ta.value = `${cur}\n- ${cleanLine}`;
+      }
+    }
+
     async function addQuickMeetingTopic() {
       const inp = document.getElementById('meetingQuickTopicInput');
       const val = (inp?.value || '').trim();
       if (!val) return;
       const ta = document.getElementById('meetingItemsTextarea');
       if (ta) {
-        const cur = ta.value.trim();
-        if (!cur) {
-          ta.value = `## [편집국 연동] 기획 주제\n- ${val}`;
-        } else if (/\[편집국\s*연동\]|기획\s*주제/.test(cur)) {
-          ta.value = cur.replace(/(##?\s*\[?편집국\s*연동\]?[^\n]*\n?)/, `$1- ${val}\n`);
-        } else {
-          ta.value = `- ${val}\n${cur}`;
-        }
+        appendMeetingLineToTextarea(ta, val);
         dismissedMeetingKeys.delete(val.toLowerCase());
       }
       inp.value = '';
