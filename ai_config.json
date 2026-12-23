@@ -1,0 +1,5 @@
+{
+  "updatedAt": "",
+  "note": "팀 공용 AI 중계 서버 주소 (Cloudflare Worker URL만 저장 · 비밀 API 키는 Cloudflare Secrets에 보관)",
+  "aiProxyUrl": ""
+}
