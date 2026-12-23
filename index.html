@@ -23,407 +23,6 @@
       }
     };
 
-    // =========================================================================
-    // 16. MEETING NOTES SYNC MODAL (구글 독스 연동 · 타 채널 유사/참고 영상 자동 추천)
-    // =========================================================================
-    const MEETING_LOCAL_KEY = 'zapzisa_desk_meeting_items_v1';
-    let meetingItemsParsed = [];
-    let meetingInputCollapsed = false;
-
-    function openMeetingSyncModal() {
-      const modal = document.getElementById('meetingSyncModal');
-      if (!modal) return;
-      modal.classList.remove('hidden');
-
-      const ta = document.getElementById('meetingItemsTextarea');
-      const savedLocal = localStorage.getItem(MEETING_LOCAL_KEY) || '';
-      const serverSynced = analyticsData?.meetingNotesSync?.text || '';
-
-      if (ta && !ta.value.trim()) {
-        ta.value = savedLocal || serverSynced || '';
-      }
-      if (ta && ta.value.trim()) {
-        analyzeMeetingNotesInput();
-      }
-      // 자동으로 구글 독스 최신 내용 불러오기 시도
-      pullMeetingNotesFromGoogleDoc(false);
-    }
-
-    function closeMeetingSyncModal() {
-      const modal = document.getElementById('meetingSyncModal');
-      if (modal) modal.classList.add('hidden');
-    }
-
-    function toggleMeetingInputCollapse() {
-      meetingInputCollapsed = !meetingInputCollapsed;
-      const ta = document.getElementById('meetingItemsTextarea');
-      const btn = document.getElementById('btnToggleMeetingInput');
-      if (ta) ta.classList.toggle('hidden', meetingInputCollapsed);
-      if (btn) btn.textContent = meetingInputCollapsed ? '입력창 펼치기 ▼' : '입력창 접기 ▲';
-    }
-
-    async function pullMeetingNotesFromGoogleDoc(isManual = true) {
-      const docUrl = getMeetingNotesUrl();
-      const proxyUrl = getAiProxyUrl();
-      const statusEl = document.getElementById('meetingSyncStatus');
-      const guideEl = document.getElementById('meetingSyncGuide');
-      const btn = document.getElementById('btnPullGoogleDoc');
-      const ta = document.getElementById('meetingItemsTextarea');
-
-      if (guideEl) guideEl.classList.add('hidden');
-      if (!docUrl) {
-        if (isManual) showToast('관리자 [API 설정]에 구글 독스 회의록 주소를 먼저 등록해 주세요.');
-        return;
-      }
-      if (!proxyUrl) {
-        if (guideEl && isManual) {
-          guideEl.innerHTML = '구글 독스 실시간 연동은 <strong>Cloudflare Worker 중계 서버</strong>가 필요합니다. 우선 구글 독스 내용을 복사해 아래 입력창에 붙여넣고 <strong>[아이템 일괄 분석]</strong>을 눌러주세요.';
-          guideEl.classList.remove('hidden');
-        }
-        return;
-      }
-
-      if (btn) { btn.disabled = true; btn.textContent = '불러오는 중...'; }
-      if (statusEl) statusEl.textContent = '구글 독스 연결 중...';
-
-      try {
-        const res = await fetch(`${proxyUrl}/doc?url=${encodeURIComponent(docUrl)}`, { method: 'GET', cache: 'no-store' });
-        const data = await res.json().catch(() => ({}));
-
-        if (res.ok && data?.ok && typeof data.text === 'string') {
-          if (ta) ta.value = data.text.trim();
-          localStorage.setItem(MEETING_LOCAL_KEY, data.text.trim());
-          const ts = formatBriefTime(data.fetchedAt || new Date().toISOString());
-          if (statusEl) statusEl.textContent = `구글 독스 동기화 완료 (${ts})`;
-          analyzeMeetingNotesInput();
-          if (isManual) showToast('구글 독스 회의록을 불러와 참고 영상을 매칭했습니다.');
-          return;
-        }
-
-        if (data?.needShare) {
-          if (guideEl) {
-            guideEl.innerHTML = `<strong>구글 독스 공유 설정 안내:</strong> 구글 독스 우측 상단 <strong>[공유]</strong> → 일반 액세스를 <strong>"링크가 있는 모든 사용자 (뷰어 또는 편집자)"</strong>로 한 번만 바꿔두시면 버튼 한 번으로 실시간 연동됩니다. (변경 전에도 문서 내용을 복사해 아래에 붙여넣으면 바로 분석됩니다.)`;
-            guideEl.classList.remove('hidden');
-          }
-          if (statusEl) statusEl.textContent = '공유 설정 필요 (직접 붙여넣기 가능)';
-          return;
-        }
-
-        // Old worker without /doc route returns 405 or service JSON without text
-        if (guideEl && isManual) {
-          guideEl.innerHTML = `Cloudflare Worker에 최신 <code>cloudflare-worker.js</code>(<code>/doc</code> 연동 포함)를 덮어쓰고 Deploy하면 구글 독스 실시간 불러오기가 작동합니다. 지금 바로 쓰시려면 구글 독스 내용을 복사해 아래에 붙여넣고 <strong>[아이템 일괄 분석]</strong>을 눌러주세요.`;
-          guideEl.classList.remove('hidden');
-        }
-        if (statusEl) statusEl.textContent = 'Worker 업데이트 필요 (붙여넣기 즉시 분석 가능)';
-      } catch (err) {
-        if (statusEl) statusEl.textContent = '연결 대기 (직접 붙여넣기 가능)';
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = '🔄 구글 독스 바로 불러오기'; }
-      }
-    }
-
-    function parseMeetingNoteItems(rawText) {
-      const lines = String(rawText || '').split(/\r?\n/);
-      const items = [];
-      let currentSection = '논의 아이템';
-      let skipSection = false;
-      const seen = new Set();
-
-      const headerIgnoreRe = /^(?:〈?이강민의\s*잡지사〉?|고정\s*편성\s*:|사용법\s*:|팀원\s*공유|http|===|---)/i;
-
-      for (const rawLine of lines) {
-        const line = rawLine.trim();
-        if (!line) continue;
-
-        // Detect section headers
-        if (/^#{1,3}\s+/.test(line) || /^(?:이번\s*주\s*논의\s*아이템|아이템\s*보관함|확정된\s*방송|신규\s*주제)/.test(line)) {
-          const cleanSec = line.replace(/^#{1,3}\s+/, '').trim();
-          if (cleanSec.includes('확정된 방송') || cleanSec.includes('복사용') || cleanSec.includes('사용법')) {
-            skipSection = true;
-          } else {
-            skipSection = false;
-            currentSection = cleanSec.replace(/\([^)]*\)/g, '').trim();
-          }
-          continue;
-        }
-
-        if (skipSection || headerIgnoreRe.test(line)) continue;
-
-        // Strip leading bullets: -, *, •, 1., ·, ☐
-        const isBullet = /^[-*•·▪▫☐☑✔]|^\d+[.)]\s+/.test(line);
-        let cleaned = line.replace(/^(?:[-*•·▪▫☐☑✔]\s*|\d+[.)]\s+)/, '').trim();
-        if (!cleaned || cleaned.length < 2) continue;
-
-        // Skip obvious template placeholder lines that only say "발제" without a concrete subject
-        if (/^(?:주제|메모|예시|입력란)$/.test(cleaned)) continue;
-
-        // Extract optional bracket tag like [화 · 박광일] or [금 · 초대]
-        let slotTag = '';
-        const tagM = cleaned.match(/^\[([^\]]{1,24})\]\s*(.*)$/);
-        if (tagM) {
-          slotTag = tagM[1].trim();
-          cleaned = tagM[2].trim();
-        }
-        if (!cleaned || cleaned.length < 2) continue;
-
-        // Split topic vs memo on ' / ' or ' - ' or ' : '
-        let topic = cleaned;
-        let memo = '';
-        const splitM = cleaned.match(/^([^/:\-–—]{2,36}?)\s*(?:\/|:|—|–|\s-\s)\s*(.+)$/);
-        if (splitM) {
-          topic = splitM[1].trim();
-          memo = splitM[2].trim();
-        }
-
-        // Clean search query core (strip dates like 1/5(화), 2/12(금) and generic words like '방송 주제 발제')
-        let searchCore = topic
-          .replace(/\d{1,2}\/\d{1,2}\s*(?:\([월화수목금토일]\))?/g, '')
-          .replace(/(?:주간\s*)?방송\s*주제\s*발제/g, '')
-          .replace(/특집\s*게스트\s*및\s*방향\s*논의/g, '')
-          .replace(/게스트\s*및\s*방향\s*논의/g, '')
-          .replace(/논의\s*필요/g, '')
-          .trim();
-        if (!searchCore) searchCore = (slotTag || topic).trim();
-
-        const normKey = (searchCore + '|' + topic).toLowerCase();
-        if (seen.has(normKey)) continue;
-        seen.add(normKey);
-
-        items.push({
-          id: `mi-${items.length}`,
-          section: currentSection,
-          slotTag,
-          topic: topic,
-          memo,
-          searchCore,
-          raw: cleaned,
-          isBullet
-        });
-      }
-      return items.slice(0, 20);
-    }
-
-    function matchVideosForMeetingItem(item) {
-      const stopWords = new Set(['방송', '주제', '발제', '특집', '게스트', '방향', '논의', '아이템', '이야기', '역사', '과학', '고정', '초대', '주간', '관련', '추천']);
-      const rawQuery = `${item.searchCore} ${item.topic} ${item.memo}`;
-      const tokens = [...new Set(
-        rawQuery
-          .replace(/[^\w가-힣A-Za-z0-9\s]/g, ' ')
-          .split(/\s+/)
-          .map(t => t.trim().toLowerCase())
-          .filter(t => t.length >= 2 && !stopWords.has(t) && !/^\d+$/.test(t))
-      )];
-
-      const pool = getSearchIndexPool().filter(r => !r.isOwn);
-      const compScored = [];
-      pool.forEach(r => {
-        const hay = `${r.title || ''} ${r.primaryTopic || ''} ${(r.keywords || []).join(' ')} ${(r.hashtags || []).join(' ')} ${(r.guests || []).join(' ')}`.toLowerCase();
-        let hits = 0;
-        if (item.searchCore.length >= 2 && hay.includes(item.searchCore.toLowerCase())) hits += 3;
-        tokens.forEach(tok => { if (hay.includes(tok)) hits += 1; });
-        if (hits > 0) {
-          const score = hits * 100 + Math.min(Number(r.viewCount || 0) / 50000, 40) + Math.min(Number(r.breakoutRatio || 1) * 5, 25);
-          compScored.push({ ...r, _score: score, _matchType: 'direct' });
-        }
-      });
-      compScored.sort((a, b) => b._score - a._score);
-
-      // If no direct hits, find same-domain reference videos so user still gets useful reference videos!
-      let refMode = 'direct';
-      let compVideos = compScored.slice(0, 4);
-      if (!compVideos.length) {
-        const matchedDomains = DOMAIN_EXPERT_DIRECTORY.filter(d => d.regex.test(`${item.topic} ${item.memo} ${item.slotTag}`));
-        if (matchedDomains.length) {
-          refMode = 'similar';
-          const simList = pool.filter(r => matchedDomains.some(d => d.regex.test(`${r.title || ''} ${r.primaryTopic || ''}`)));
-          compVideos = simList
-            .sort((a, b) => Number(b.breakoutScore || b.breakoutRatio || 0) - Number(a.breakoutScore || a.breakoutRatio || 0) || Number(b.viewCount || 0) - Number(a.viewCount || 0))
-            .slice(0, 3)
-            .map(r => ({ ...r, _matchType: 'similar' }));
-        }
-      }
-
-      // Match against ALL 1,117 episodes in episodesArchive!
-      const ownMatches = [];
-      const seenOwn = new Set();
-      (episodesArchive || []).forEach(ep => {
-        const hay = `${ep.topic || ''} ${ep.title || ''} ${ep.cbs_title || ''} ${ep.guest || ''} ${(ep.keywords || []).join(' ')}`.toLowerCase();
-        let hits = 0;
-        if (item.searchCore.length >= 2 && hay.includes(item.searchCore.toLowerCase())) hits += 3;
-        tokens.forEach(tok => { if (hay.includes(tok)) hits += 1; });
-        if (hits > 0 && ep.video_id && !seenOwn.has(ep.video_id)) {
-          seenOwn.add(ep.video_id);
-          ownMatches.push({
-            videoId: ep.video_id,
-            episodeNo: ep.episode_no,
-            broadcastDate: ep.broadcast_date || ep.published_at || '',
-            guest: ep.guest || '',
-            topic: ep.topic || '',
-            title: ep.title || '',
-            viewCount: ep.view_count || 0,
-            _hits: hits
-          });
-        }
-      });
-      ownMatches.sort((a, b) => b._hits - a._hits || String(b.broadcastDate || '').localeCompare(String(a.broadcastDate || '')));
-
-      return { compVideos, refMode, ownMatches: ownMatches.slice(0, 4), tokens };
-    }
-
-    function analyzeMeetingNotesInput() {
-      const ta = document.getElementById('meetingItemsTextarea');
-      const raw = (ta?.value || '').trim();
-      if (raw) localStorage.setItem(MEETING_LOCAL_KEY, raw);
-
-      const items = parseMeetingNoteItems(raw);
-      meetingItemsParsed = items;
-
-      const hdr = document.getElementById('meetingResultsHeader');
-      const cntEl = document.getElementById('meetingParsedCount');
-      const listEl = document.getElementById('meetingResultsList');
-      if (!listEl) return;
-
-      if (!items.length) {
-        if (hdr) hdr.classList.add('hidden');
-        listEl.innerHTML = `<div class="p-8 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500">분석할 아이템이 없습니다. 입력창에 <code>- 토스트</code>처럼 한 줄에 하나씩 아이템을 입력해 보세요.</div>`;
-        return;
-      }
-
-      if (hdr) hdr.classList.remove('hidden');
-      if (cntEl) cntEl.textContent = `${items.length}개 아이템`;
-
-      listEl.innerHTML = items.map((it, idx) => {
-        const { compVideos, refMode, ownMatches } = matchVideosForMeetingItem(it);
-        const directCompCnt = refMode === 'direct' ? compVideos.length : 0;
-        const statusBadge = ownMatches.length > 0
-          ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-300 text-[10.5px] font-bold">잡지사 기방송 ${ownMatches.length}편</span>`
-          : `<span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 text-[10.5px] font-bold">잡지사 미방송</span>`;
-        const compBadge = directCompCnt > 0
-          ? `<span class="px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10.5px] font-semibold">타 채널 제작 ${directCompCnt}편</span>`
-          : `<span class="px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 text-[10.5px] font-bold">경쟁 채널 미제작</span>`;
-
-        const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(it.searchCore + ' 역사 과학 해설')}`;
-
-        return `
-          <div class="p-4 rounded-2xl bg-slate-50/70 dark:bg-[#0D1117] border border-slate-200/80 dark:border-slate-800 space-y-3">
-            <!-- Item Header -->
-            <div class="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-slate-200/70 dark:border-slate-800">
-              <div class="min-w-0 flex-1 space-y-1">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="w-5 h-5 rounded-md bg-slate-900 dark:bg-teal-600 text-white font-mono text-[11px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
-                  ${it.slotTag ? `<span class="px-2 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[10.5px] font-bold">${escapeHtml(it.slotTag)}</span>` : ''}
-                  <h4 class="text-[14px] font-extrabold text-slate-950 dark:text-white">${escapeHtml(it.topic)}</h4>
-                  ${statusBadge}
-                  ${compBadge}
-                </div>
-                ${it.memo ? `<p class="text-xs text-slate-500 dark:text-slate-400 pl-6.5">${escapeHtml(it.memo)}</p>` : ''}
-              </div>
-              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-                <button type="button" onclick="runAiRefineForMeetingItem(${idx})" id="btnAiRefine-${idx}" class="px-2.5 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-bold transition">✨ AI 참고영상·앵글 다듬기</button>
-                <a href="${ytSearchUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131922] text-slate-700 dark:text-slate-200 hover:border-teal-500 text-[11px] font-semibold transition">유튜브 검색 ↗</a>
-                <button type="button" onclick="closeMeetingSyncModal(); openAiPitchModal('${escapeJsSingle(it.searchCore)}');" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131922] text-slate-700 dark:text-slate-200 hover:border-teal-500 text-[11px] font-semibold transition">상세 기획안</button>
-              </div>
-            </div>
-
-            <!-- Two-column comparison: Competitor Reference Videos + Own Archive -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
-              <div class="lg:col-span-7 space-y-2">
-                <div class="text-[11px] font-bold text-slate-600 dark:text-slate-300">
-                  ${refMode === 'similar' ? '유사 결 참고 영상 (직접 일치 없음 · 동분야 추천)' : '다른 채널이 만든 유사 · 참고 영상'}
-                </div>
-                ${compVideos.length ? `
-                  <div class="space-y-2">
-                    ${compVideos.map(v => `
-                      <a href="https://www.youtube.com/watch?v=${escapeHtml(v.videoId)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2 rounded-xl bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 hover:border-teal-500 transition">
-                        <img src="https://i.ytimg.com/vi/${escapeHtml(v.videoId)}/mqdefault.jpg" alt="" loading="lazy" class="w-24 aspect-video rounded-lg object-cover shrink-0 bg-slate-800" />
-                        <div class="min-w-0 flex-1">
-                          <div class="flex items-center justify-between gap-2 text-[10.5px]">
-                            <span class="font-bold text-slate-700 dark:text-slate-200 truncate">${escapeHtml(v.channelName)}</span>
-                            <span class="font-mono font-bold text-teal-700 dark:text-teal-400 shrink-0">${escapeHtml(formatViewCount(v.viewCount))}${Number(v.breakoutRatio || 0) >= 1.5 ? ` · ${Number(v.breakoutRatio).toFixed(1)}배` : ''}</span>
-                          </div>
-                          <p class="text-xs font-semibold text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug mt-0.5">${escapeHtml(v.title)}</p>
-                          <div class="text-[10px] font-mono text-slate-400 mt-0.5">${escapeHtml(formatShortDate(v.publishedDate))}${v.duration ? ' · ' + escapeHtml(v.duration) : ''}</div>
-                        </div>
-                      </a>
-                    `).join('')}
-                  </div>
-                ` : `
-                  <div class="p-3 rounded-xl bg-white/70 dark:bg-[#131922] border border-dashed border-slate-200 dark:border-slate-800 text-xs text-slate-400">
-                    등록된 25개 경쟁 채널의 최근 6개월 아카이브에는 같은 주제 영상이 없습니다. 상단 <strong>[✨ AI 참고영상·앵글 다듬기]</strong>나 <strong>[유튜브 검색 ↗]</strong>으로 외부 레퍼런스를 바로 찾아보세요.
-                  </div>
-                `}
-              </div>
-
-              <div class="lg:col-span-5 space-y-2">
-                <div class="text-[11px] font-bold text-teal-800 dark:text-teal-300">잡지사 역대 방송 대조 (1,117편)</div>
-                ${ownMatches.length ? `
-                  <div class="space-y-1.5">
-                    ${ownMatches.map(oe => {
-                      const elapsed = formatElapsedSince(oe.broadcastDate);
-                      return `
-                        <a href="https://www.youtube.com/watch?v=${escapeHtml(oe.videoId)}" target="_blank" rel="noopener noreferrer" class="block p-2.5 rounded-xl bg-teal-50/50 dark:bg-teal-950/20 border border-teal-200/70 dark:border-teal-900/60 hover:border-teal-500 transition">
-                          <div class="flex items-center justify-between gap-2 text-[10.5px] font-mono text-slate-500">
-                            <span>${oe.episodeNo ? oe.episodeNo + '화 · ' : ''}${escapeHtml(formatShortDate(oe.broadcastDate))}${elapsed ? ` (${escapeHtml(elapsed)})` : ''}</span>
-                            <span class="font-sans font-bold text-teal-800 dark:text-teal-300">${escapeHtml(oe.guest || '')}</span>
-                          </div>
-                          <div class="text-xs font-bold text-slate-900 dark:text-slate-100 line-clamp-2 mt-0.5">${escapeHtml(oe.topic ? `[${oe.topic}] ${oe.title}` : oe.title)}</div>
-                        </a>
-                      `;
-                    }).join('')}
-                  </div>
-                ` : `
-                  <div class="p-3 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/50 text-xs text-emerald-900 dark:text-emerald-200">
-                    잡지사 역대 1,117편에 중복 이력이 없는 신규 소재입니다.
-                  </div>
-                `}
-              </div>
-            </div>
-
-            <!-- Inline AI Refined Reference & Angle Output Container -->
-            <div id="meetingAiOut-${idx}" class="hidden p-3.5 rounded-xl bg-white dark:bg-[#131922] border border-teal-200 dark:border-teal-800/80 text-xs leading-relaxed space-y-2"></div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function runAiRefineForMeetingItem(idx) {
-      const it = meetingItemsParsed[idx];
-      if (!it) return;
-      const outEl = document.getElementById(`meetingAiOut-${idx}`);
-      const btn = document.getElementById(`btnAiRefine-${idx}`);
-      if (!outEl) return;
-
-      outEl.classList.remove('hidden');
-      outEl.innerHTML = `<div class="flex items-center gap-2 text-slate-500"><span class="inline-block w-3.5 h-3.5 border-2 border-teal-600 border-t-transparent rounded-full animate-spin"></span><span>‘${escapeHtml(it.topic)}’ 관련 외부 참고 영상·기사·잡지사 맞춤 앵글을 실시간으로 다듬고 있습니다...</span></div>`;
-      if (btn) { btn.disabled = true; btn.textContent = '다듬는 중...'; }
-
-      const { compVideos, ownMatches } = matchVideosForMeetingItem(it);
-      const matchedExperts = matchTopicExperts(`${it.topic} ${it.memo}`);
-
-      const systemPrompt = `CBS 〈이강민의 잡지사〉 기획 회의 보조 AI입니다.
-인사말·서론 없이 바로 간결하게 정리하세요.
-팀원이 회의록에 적은 아이템 '${it.topic}'${it.slotTag ? ` (${it.slotTag})` : ''}${it.memo ? ` / 메모: ${it.memo}` : ''}을(를) 잡지사 방송에 맞게 다듬어 주세요.
-Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/해설 영상 키워드, 최신 이슈, 추천 게스트를 찾아 아래 3항목으로 짧고 실용적으로 정리하세요:
-## 1. 잡지사 방송용으로 다듬은 앵글 2안 (제목 시안 포함)
-## 2. 참고해 볼 만한 타 채널 영상 · 다큐 · 책 레퍼런스
-## 3. 어울리는 게스트 & 기존 방송과의 차별점 (기존 방송이 있다면 A/S 또는 다른 각도 제안)`;
-
-      try {
-        const res = await callGemini({
-          systemInstruction: { parts: [{ text: systemPrompt }] },
-          contents: [{ parts: [{ text: JSON.stringify({ item: it, existingCompRefs: compVideos.slice(0, 3), ownPastBroadcasts: ownMatches.slice(0, 3), candidateExperts: matchedExperts }) }] }]
-        }, true);
-
-        const webLinks = (res.webSources || []).length
-          ? `<div class="pt-2 mt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5">${res.webSources.map(w => `<a href="${escapeHtml(w.uri)}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10.5px] text-teal-800 dark:text-teal-300 hover:underline truncate max-w-[240px]">${escapeHtml(w.title || w.uri)} ↗</a>`).join('')}</div>`
-          : '';
-        outEl.innerHTML = `<div class="text-[10.5px] font-mono text-teal-700 dark:text-teal-400 font-bold mb-1">✨ AI 회의 아이템 다듬기 완료 (${escapeHtml(res.model || 'Gemini')})</div>` + renderSimpleMd(res.text) + webLinks;
-      } catch (err) {
-        outEl.innerHTML = `<div class="text-rose-600 dark:text-rose-400 font-semibold">AI 호출 실패 (${escapeHtml(err?.message || '오류')}). 상단 [유튜브 검색 ↗]으로 바로 참고 영상을 확인해 주세요.</div>`;
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = '✨ AI 참고영상·앵글 다듬기'; }
-      }
-    }
 
   </script>
 
@@ -524,10 +123,6 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
             팀 전체 반영
           </button>
 
-          <button type="button" onclick="openMeetingSyncModal()" id="meetingNotesBtn" class="px-3 py-1.5 rounded-lg border border-teal-200 dark:border-teal-800 bg-teal-50/70 dark:bg-teal-950/50 text-teal-800 dark:text-teal-300 hover:bg-teal-100 text-xs font-bold transition" title="구글 독스 회의록 연동 · 유사/참고 영상 자동 추천">
-            📝 회의록 연동
-          </button>
-
           <button onclick="openAiPitchModal()" class="px-3.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-teal-600 dark:hover:bg-teal-500 text-white text-xs font-semibold transition shadow-sm">
             주간 기획 브리핑
           </button>
@@ -548,24 +143,33 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
       </div>
 
       <!-- Primary Workspace Navigation Tabs -->
-      <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar -mb-px pt-0.5" aria-label="편집국 워크스페이스">
-        <button type="button" id="wsTab-briefing" onclick="switchWorkspaceTab('briefing')" class="ws-tab shrink-0 px-3.5 py-2.5 text-[13px] font-bold border-b-2 transition">
-          오늘의 브리핑
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2 border-t border-slate-100 dark:border-slate-800/70" aria-label="편집국 워크스페이스">
+        <button type="button" id="wsTab-briefing" onclick="switchWorkspaceTab('briefing')" class="ws-tab shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12.5px] sm:text-[13px] transition">
+          <span>📰</span><span>오늘의 브리핑</span>
         </button>
-        <button type="button" id="wsTab-rankings" onclick="switchWorkspaceTab('rankings')" class="ws-tab shrink-0 px-3.5 py-2.5 text-[13px] font-semibold border-b-2 transition">
-          순위 · 트렌드
+        <span class="text-slate-300 dark:text-slate-700 select-none text-xs shrink-0" aria-hidden="true">|</span>
+        <button type="button" id="wsTab-rankings" onclick="switchWorkspaceTab('rankings')" class="ws-tab shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12.5px] sm:text-[13px] transition">
+          <span>📊</span><span>순위 · 트렌드</span>
         </button>
-        <button type="button" id="wsTab-ideas" onclick="switchWorkspaceTab('ideas')" class="ws-tab shrink-0 px-3.5 py-2.5 text-[13px] font-semibold border-b-2 transition">
-          소재 · 질문 · 게스트
+        <span class="text-slate-300 dark:text-slate-700 select-none text-xs shrink-0" aria-hidden="true">|</span>
+        <button type="button" id="wsTab-ideas" onclick="switchWorkspaceTab('ideas')" class="ws-tab shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12.5px] sm:text-[13px] transition">
+          <span>💡</span><span>소재 · 질문 · 게스트</span>
         </button>
-        <button type="button" id="wsTab-calendar" onclick="switchWorkspaceTab('calendar')" class="ws-tab shrink-0 px-3.5 py-2.5 text-[13px] font-semibold border-b-2 transition">
-          방송·녹화 일정표
+        <span class="text-slate-300 dark:text-slate-700 select-none text-xs shrink-0" aria-hidden="true">|</span>
+        <button type="button" id="wsTab-calendar" onclick="switchWorkspaceTab('calendar')" class="ws-tab shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12.5px] sm:text-[13px] transition">
+          <span>📅</span><span>방송·녹화 일정표</span>
         </button>
-        <button type="button" id="wsTab-channels" onclick="switchWorkspaceTab('channels')" class="ws-tab shrink-0 px-3.5 py-2.5 text-[13px] font-semibold border-b-2 transition">
-          채널 모니터 <span id="wsTabChannelsCnt" class="ml-1 font-mono text-[11px] opacity-70">26</span>
+        <span class="text-slate-300 dark:text-slate-700 select-none text-xs shrink-0" aria-hidden="true">|</span>
+        <button type="button" id="wsTab-channels" onclick="switchWorkspaceTab('channels')" class="ws-tab shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12.5px] sm:text-[13px] transition">
+          <span>📺</span><span>타채널 모니터</span><span id="wsTabChannelsCnt" class="font-mono text-[10.5px] opacity-75">26</span>
         </button>
-        <button type="button" id="wsTab-archive" onclick="switchWorkspaceTab('archive')" class="ws-tab shrink-0 px-3.5 py-2.5 text-[13px] font-semibold border-b-2 transition">
-          역대 방송 <span id="wsTabArchiveCnt" class="ml-1 font-mono text-[11px] opacity-70">--</span>
+        <span class="text-slate-300 dark:text-slate-700 select-none text-xs shrink-0" aria-hidden="true">|</span>
+        <button type="button" id="wsTab-archive" onclick="switchWorkspaceTab('archive')" class="ws-tab shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12.5px] sm:text-[13px] transition">
+          <span>📚</span><span>역대 방송</span><span id="wsTabArchiveCnt" class="font-mono text-[10.5px] opacity-75">--</span>
+        </button>
+        <span class="text-slate-300 dark:text-slate-700 select-none text-xs shrink-0" aria-hidden="true">|</span>
+        <button type="button" id="wsTab-meeting" onclick="switchWorkspaceTab('meeting')" class="ws-tab shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12.5px] sm:text-[13px] transition">
+          <span>📝</span><span>회의록 연동</span>
         </button>
       </nav>
     </div>
@@ -1054,7 +658,7 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
               <span id="archiveTotalBadge" class="px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 text-[11px] font-mono font-bold tabular-nums">로딩 중...</span>
               <span id="archiveUpdatedBadge" class="text-[11px] font-mono text-slate-400 tabular-nums"></span>
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">매일 밤 10시 신규 본편 자동 동기화 · 유튜브 재생목록 및 CBS 초창기(2022~2025.09) 대조본</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">매일 밤 10시 신규 본편 자동 동기화 · 잡지사 역대 방송 전체 아카이브</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
@@ -1109,16 +713,10 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
               <option value="특집">특집 방송</option>
               <option value="라이브">라이브</option>
             </select>
-            <select id="archiveCbsSelect" onchange="setArchiveCbsFilter(this.value)" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0C1016] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-teal-600">
-              <option value="all">CBS 대조: 전체</option>
-              <option value="matched">CBS 매칭됨 (2022~2025.09)</option>
-              <option value="unmatched">유튜브 전용 · 미매칭</option>
-            </select>
             <select id="archiveSortSelect" onchange="setArchiveSort(this.value)" class="px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#0C1016] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium focus:outline-none focus:border-teal-600">
               <option value="date_desc">최신 방송순</option>
               <option value="date_asc">오래된 방송순</option>
               <option value="views_desc">조회수 높은순</option>
-              <option value="ep_desc">회차 높은순</option>
             </select>
             <button type="button" id="archiveResetBtn" onclick="resetArchiveFilters()" class="hidden px-2.5 py-1.5 rounded-lg text-teal-700 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-950/40 font-semibold transition">필터 초기화</button>
           </div>
@@ -1164,6 +762,83 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
         <p id="archiveEmptyDesc" class="text-xs text-slate-500 dark:text-slate-400"></p>
         <div class="pt-2">
           <button type="button" onclick="resetArchiveFilters()" class="px-4 py-1.5 rounded-lg bg-slate-900 dark:bg-teal-600 text-white text-xs font-semibold hover:opacity-90 transition">필터 초기화</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- WORKSPACE TAB 7: 📝 회의록 연동 (구글 독스 · 타 채널 참고 영상 자동 매칭) -->
+    <!-- ======================================================================= -->
+    <section id="wsPanel-meeting" class="hidden tab-fade space-y-5">
+      <!-- Top Control Card -->
+      <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-800">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">📝 회의록 연동 · 타 채널 참고 영상 자동 매칭</h2>
+              <span id="meetingSyncStatus" class="text-[11px] font-mono text-slate-500 dark:text-slate-400"></span>
+            </div>
+            <p id="meetingSyncSub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">구글 독스의 [편집국 연동] 기획 주제만 깔끔하게 불러와 타 채널 유사·참고 영상과 잡지사 기방송 여부를 한눈에 정리합니다.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="btnPullGoogleDoc" onclick="pullMeetingNotesFromGoogleDoc(true)" class="px-3.5 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition shadow-sm">
+              🔄 구글 독스 불러오기
+            </button>
+            <button type="button" onclick="openMeetingNotes()" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1117] text-slate-700 dark:text-slate-200 hover:border-teal-500 text-xs font-semibold transition">
+              구글 독스 열기 ↗
+            </button>
+            <button type="button" onclick="toggleMeetingInputCollapse()" id="btnToggleMeetingInput" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0D1117] text-slate-700 dark:text-slate-200 hover:border-teal-500 text-xs font-semibold transition">
+              원문 보기/편집 ▼
+            </button>
+          </div>
+        </div>
+
+        <div id="meetingSyncGuide" class="hidden p-3 rounded-xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-[11.5px] text-amber-900 dark:text-amber-200 leading-relaxed"></div>
+
+        <!-- 즉석 주제 1줄 추가 -->
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input
+            type="text"
+            id="meetingQuickTopicInput"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();addQuickMeetingTopic();}"
+            placeholder="회의 중 즉석 주제 테스트 (예: 머랭, 로마 수도교, 수사학) → Enter"
+            class="flex-1 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-[#0C1016] border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-teal-600"
+          />
+          <button type="button" onclick="addQuickMeetingTopic()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-teal-600 text-white text-xs font-bold shrink-0 hover:opacity-90 transition">+ 주제 추가</button>
+        </div>
+
+        <!-- 인식된 주제 칩 바 -->
+        <div id="meetingTopicChipsBar" class="hidden flex flex-wrap items-center gap-1.5 pt-0.5"></div>
+
+        <!-- 접힘 가능한 원문 편집창 -->
+        <div id="meetingRawEditWrap" class="hidden space-y-2 pt-3 border-t border-slate-200/70 dark:border-slate-800">
+          <div class="flex items-center justify-between text-[11px]">
+            <label for="meetingItemsTextarea" class="font-bold text-slate-700 dark:text-slate-300">회의록 원문 <span class="font-normal text-slate-400">([연동 제외] · 확정 일정 · 날짜 발제 메모는 자동 제외됩니다)</span></label>
+            <button type="button" onclick="analyzeMeetingNotesInput()" class="px-3 py-1 rounded-lg bg-teal-700 text-white font-bold hover:bg-teal-800 transition">원문 다시 분석</button>
+          </div>
+          <textarea
+            id="meetingItemsTextarea"
+            rows="6"
+            placeholder="- 뮤지컬 해밀턴&#10;- 와인&#10;- 디저트&#10;- 수사학"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0C1016] border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-teal-600 leading-relaxed"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Results Header -->
+      <div id="meetingResultsHeader" class="hidden flex flex-wrap items-center justify-between gap-2 px-1">
+        <div class="flex items-center gap-2">
+          <h3 class="text-sm font-extrabold text-slate-950 dark:text-white">주제별 타 채널 · 참고 영상 분석</h3>
+          <span id="meetingParsedCount" class="px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 text-[11px] font-mono font-bold"></span>
+        </div>
+        <span class="text-[11px] text-slate-400">정예 25개 채널 + 역대 1,117편 동시 대조 · 항목별 AI 참고영상 추천</span>
+      </div>
+
+      <!-- Per-item Analysis Cards -->
+      <div id="meetingResultsList" class="space-y-4">
+        <div class="bg-white dark:bg-[#131922] p-10 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2">
+          <p class="text-xs font-bold text-slate-700 dark:text-slate-200">상단 [🔄 구글 독스 불러오기]를 누르거나, 주제를 바로 입력해 보세요.</p>
+          <p class="text-[11px] text-slate-400">일정 메모·헤더는 자동으로 걸러내고 실제 기획 주제만 깔끔하게 분석합니다.</p>
         </div>
       </div>
     </section>
@@ -1445,7 +1120,7 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
         <div>
           <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1">팀 주간 회의록 링크 (구글 독스 / 노션 · 선택)</label>
           <input type="url" id="meetingNotesUrlInput" placeholder="https://docs.google.com/document/d/..." class="w-full px-3 py-2 rounded-lg bg-slate-50 dark:bg-[#0B0F14] border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:border-teal-600 font-mono text-[11px]" />
-          <p class="text-[10.5px] text-slate-400 mt-1">저장 후 [팀 전체 반영]을 누르면 상단 [📝 회의록] 버튼이 모든 팀원에게 연결됩니다.</p>
+          <p class="text-[10.5px] text-slate-400 mt-1">저장 후 [팀 전체 반영]을 누르면 상단 [📝 회의록 연동] 탭이 모든 팀원에게 연결됩니다.</p>
         </div>
 
         <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
@@ -1467,73 +1142,6 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
         <div class="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
           <button onclick="closeSettingsModal()" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold">닫기</button>
           <button onclick="saveSettings()" class="px-4 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-semibold transition">저장</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL 7: 구글 독스 회의록 연동 & 참고 영상 추천 ==================== -->
-  <div id="meetingSyncModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-[2px]" onclick="if(event.target===this) closeMeetingSyncModal()">
-    <div class="modal-in bg-white dark:bg-[#131922] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
-      <!-- Header -->
-      <div class="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 bg-slate-900 dark:bg-[#0B0F14] text-white border-b border-slate-800 shrink-0">
-        <div>
-          <h2 class="text-sm sm:text-base font-extrabold tracking-tight">📝 회의록 연동 · 타 채널 참고 영상 자동 매칭</h2>
-          <p id="meetingSyncSub" class="text-[11px] text-slate-300 mt-0.5">구글 독스에 적어둔 아이템을 불러와 타 채널 유사·참고 영상과 잡지사 기방송 여부를 한눈에 정리합니다.</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="openMeetingNotes()" class="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">구글 독스 열기 ↗</button>
-          <button type="button" onclick="closeMeetingSyncModal()" class="p-1.5 rounded-lg hover:bg-white/15 text-white">✕</button>
-        </div>
-      </div>
-
-      <!-- Body -->
-      <div class="p-5 overflow-y-auto space-y-4 flex-1">
-        <!-- Sync Bar & Editable Items Input -->
-        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#0D1117] border border-slate-200/80 dark:border-slate-800 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2 flex-wrap">
-              <button type="button" id="btnPullGoogleDoc" onclick="pullMeetingNotesFromGoogleDoc(true)" class="px-3.5 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition shadow-sm">
-                🔄 구글 독스 바로 불러오기
-              </button>
-              <button type="button" onclick="analyzeMeetingNotesInput()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:opacity-90 text-xs font-bold transition">
-                아이템 일괄 분석
-              </button>
-            </div>
-            <span id="meetingSyncStatus" class="text-[11px] font-mono text-slate-500 dark:text-slate-400"></span>
-          </div>
-
-          <div id="meetingSyncGuide" class="hidden p-3 rounded-xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-[11.5px] text-amber-900 dark:text-amber-200 leading-relaxed"></div>
-
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-[11px]">
-              <label for="meetingItemsTextarea" class="font-bold text-slate-700 dark:text-slate-300">회의록 아이템 목록 <span class="font-normal text-slate-400">(구글 독스에서 자동 불러오거나, 한 줄에 하나씩 직접 입력·붙여넣기)</span></label>
-              <button type="button" onclick="toggleMeetingInputCollapse()" id="btnToggleMeetingInput" class="text-teal-700 dark:text-teal-400 font-semibold hover:underline">입력창 접기 ▲</button>
-            </div>
-            <textarea
-              id="meetingItemsTextarea"
-              rows="4"
-              placeholder="- 토스트&#10;- 목성 탐사&#10;- 수사학 (2/12 초대 특집)&#10;- 삼성퇴 문명"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-[#131922] border border-slate-200 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-teal-600 leading-relaxed"
-            ></textarea>
-          </div>
-        </div>
-
-        <!-- Summary Bar -->
-        <div id="meetingResultsHeader" class="hidden flex flex-wrap items-center justify-between gap-2 px-1">
-          <div class="flex items-center gap-2">
-            <h3 class="text-sm font-extrabold text-slate-950 dark:text-white">아이템별 타 채널 · 참고 영상 분석</h3>
-            <span id="meetingParsedCount" class="px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 text-[11px] font-mono font-bold"></span>
-          </div>
-          <span class="text-[11px] text-slate-400">정예 25개 채널 + 역대 1,117편 동시 대조 · 항목별 AI 참고영상 추천 지원</span>
-        </div>
-
-        <!-- Per-item Analysis Cards -->
-        <div id="meetingResultsList" class="space-y-4">
-          <div class="p-8 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-2">
-            <p class="text-xs font-bold text-slate-700 dark:text-slate-200">상단 [🔄 구글 독스 바로 불러오기]를 누르거나, 입력창에 아이템을 적고 [아이템 일괄 분석]을 눌러주세요.</p>
-            <p class="text-[11px] text-slate-400">각 아이템마다 다른 채널의 유사 영상, 참고해 볼 만한 영상, 잡지사 역대 기방송 여부를 자동으로 정리해 드립니다.</p>
-          </div>
         </div>
       </div>
     </div>
@@ -1967,20 +1575,29 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
     // =========================================================================
     // 6. WORKSPACE TABS & FILTERS
     // =========================================================================
-    function switchWorkspaceTab(tabId) {
-      activeWorkspaceTab = tabId;
-      const tabs = ['briefing', 'rankings', 'ideas', 'calendar', 'channels', 'archive'];
-      tabs.forEach(t => {
+    const WORKSPACE_TABS = ['briefing', 'rankings', 'ideas', 'calendar', 'channels', 'archive', 'meeting'];
+    let meetingTabBootstrapped = false;
+
+    function applyWorkspaceTabStyles() {
+      WORKSPACE_TABS.forEach(t => {
         const panel = document.getElementById(`wsPanel-${t}`);
         const btn = document.getElementById(`wsTab-${t}`);
-        const isActive = t === tabId;
+        const isActive = t === activeWorkspaceTab;
         if (panel) panel.classList.toggle('hidden', !isActive);
         if (btn) {
           btn.className = isActive
-            ? 'ws-tab shrink-0 px-3.5 py-2.5 text-[13px] font-extrabold text-slate-950 dark:text-white border-b-2 border-slate-900 dark:border-teal-400 transition'
-            : 'ws-tab shrink-0 px-3.5 py-2.5 text-[13px] font-medium text-slate-500 dark:text-slate-400 border-b-2 border-transparent hover:text-slate-800 dark:hover:text-slate-200 transition';
+            ? 'ws-tab shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12.5px] sm:text-[13px] font-extrabold bg-slate-900 text-white dark:bg-teal-600 shadow-sm border border-slate-900 dark:border-teal-500 transition'
+            : 'ws-tab shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12.5px] sm:text-[13px] font-semibold bg-slate-50/90 dark:bg-slate-800/60 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700/80 hover:border-teal-500 hover:text-slate-950 dark:hover:text-white transition';
         }
       });
+    }
+
+    function switchWorkspaceTab(tabId) {
+      activeWorkspaceTab = tabId;
+      applyWorkspaceTabStyles();
+      if (tabId === 'meeting') {
+        initMeetingTabView();
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2049,17 +1666,10 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
     }
 
     function switchWorkspaceTabUiOnly() {
-      ['briefing', 'rankings', 'ideas', 'calendar', 'channels', 'archive'].forEach(t => {
-        const panel = document.getElementById(`wsPanel-${t}`);
-        const btn = document.getElementById(`wsTab-${t}`);
-        const isActive = t === activeWorkspaceTab;
-        if (panel) panel.classList.toggle('hidden', !isActive);
-        if (btn) {
-          btn.className = isActive
-            ? 'ws-tab shrink-0 px-3.5 py-2.5 text-[13px] font-extrabold text-slate-950 dark:text-white border-b-2 border-slate-900 dark:border-teal-400 transition'
-            : 'ws-tab shrink-0 px-3.5 py-2.5 text-[13px] font-medium text-slate-500 dark:text-slate-400 border-b-2 border-transparent hover:text-slate-800 dark:hover:text-slate-200 transition';
-        }
-      });
+      applyWorkspaceTabStyles();
+      if (activeWorkspaceTab === 'meeting' && meetingItemsParsed.length) {
+        renderMeetingAnalysisCards();
+      }
     }
 
     // =========================================================================
@@ -3811,7 +3421,7 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
 
     // 분야별 전문가 디렉토리 (주제에 맞는 실제 전문가만 선별 — 무관한 우주먼지/샤를세환 억지 매칭 차단!)
     const DOMAIN_EXPERT_DIRECTORY = [
-      { domain: '음식·식문화·요리사', regex: /(토스트|빵|베이커리|커피|차|술|와인|맥주|위스키|라면|면|국수|김치|치즈|초콜릿|설탕|소금|향신료|요리|음식|식문화|맛집|레시피|아침식사|디저트|버거|고기|생선|발효|밀가루|밥)/i,
+      { domain: '음식·식문화·요리사', regex: /(토스트|식빵|베이커리|커피|홍차|녹차|말차|술집|전통주|와인|샴페인|맥주|위스키|소주|라면|국수|파스타|김치|치즈|초콜릿|설탕|소금|향신료|요리|음식|식문화|맛집|레시피|아침식사|디저트|머랭|아이스크림|케이크|과자|버거|고기|생선|발효|밀가루|요식업)/i,
         experts: [
           { name: '장준우', role: '셰프·음식 저술가 (서양 식문화·유럽 음식사)', inJabjisa: true },
           { name: '이용재', role: '음식 평론가 (한국·미국 식문화 및 외식사)', inJabjisa: true },
@@ -3829,7 +3439,7 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
           { name: '권석준', role: '성균관대 화학공학부 교수 (반도체·첨단소재)', inJabjisa: false }
         ]
       },
-      { domain: '천문·우주·행성', regex: /(우주|목성|화성|금성|토성|태양|달|블랙홀|외계행성|보이저|망원경|제임스웹|스타십|유성우|천문|은하|다중우주|행성|위성|NASA|스페이스X)/i,
+      { domain: '천문·우주·행성', regex: /(우주|목성|화성|금성|토성|태양계|달착륙|달탐사|블랙홀|외계행성|보이저|망원경|제임스웹|스타십|유성우|천문|은하|다중우주|행성|위성|NASA|스페이스X)/i,
         experts: [
           { name: '지웅배 (우주먼지)', role: '천문학자 (태양계·외계행성·우주탐사)', inJabjisa: true },
           { name: '이명현', role: '천문학자 (외계지적생명체·우주사)', inJabjisa: true },
@@ -3868,7 +3478,7 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
           { name: '강인욱', role: '경희대 사학과 교수 (유라시아 고고학·고대문명)', inJabjisa: false }
         ]
       },
-      { domain: '의학·뇌과학·심리', regex: /(의학|질병|조현병|우울증|치매|알츠하이머|위고비|비만|진통제|마약|수면|잠|뇌과학|도파민|리플리|ADHD|심리|정신|노화|파킨슨|암|바이러스|전염병|건강|인체)/i,
+      { domain: '의학·뇌과학·심리', regex: /(의학|질병|조현병|우울증|치매|알츠하이머|위고비|마운자로|비만|진통제|마약|수면|불면증|뇌과학|도파민|리플리|ADHD|심리|정신과|노화|파킨슨|항암|폐암|바이러스|전염병|건강|인체)/i,
         experts: [
           { name: '이낙준', role: '이비인후과 전문의·작가 (의학사·질병 스토리)', inJabjisa: true },
           { name: '이인아', role: '서울대 뇌인지과학과 교수 (기억·해마·뇌과학)', inJabjisa: true },
@@ -3876,7 +3486,7 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
           { name: '장동선', role: '뇌과학자 (뇌과학·인간행동)', inJabjisa: false }
         ]
       },
-      { domain: '건축·도시·공간·예술·문학', regex: /(건축|도시|공간|도쿄|파리|뉴욕|집|아파트|박물관|미술|그림|화가|다빈치|모네|피카소|문학|소설|신화|그리스신화|책|출판|도서관|인쇄술|구텐베르크|뮤지컬|영화|디자인)/i,
+      { domain: '건축·도시·공간·예술·문학', regex: /(건축|도시계획|공간|도쿄|파리|뉴욕|주택|아파트|박물관|미술|명화|화가|다빈치|모네|피카소|문학|소설|신화|그리스신화|독서|출판|도서관|인쇄술|구텐베르크|뮤지컬|영화|디자인|수사학|철학)/i,
         experts: [
           { name: '유현준', role: '홍익대 건축도시대학 교수 (건축·도시 인문학)', inJabjisa: false },
           { name: '오영욱', role: '건축가·작가 (도시·공간·여행 인문학)', inJabjisa: true },
@@ -4729,7 +4339,7 @@ ${owns.length ? owns.map(o => `- **${o.title}** (${formatShortDate(o.publishedDa
     }
 
     function closeAllModals() {
-      ['detailModal', 'addChannelModal', 'manageModal', 'guestsRegistryModal', 'aiPitchModal', 'settingsModal', 'meetingSyncModal'].forEach(id => {
+      ['detailModal', 'addChannelModal', 'manageModal', 'guestsRegistryModal', 'aiPitchModal', 'settingsModal'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
       });
@@ -4940,7 +4550,6 @@ ${owns.length ? owns.map(o => `- **${o.title}** (${formatShortDate(o.publishedDa
     function populateArchiveDropdowns() {
       const guestSel = document.getElementById('archiveGuestSelect');
       const yearSel = document.getElementById('archiveYearSelect');
-      const cbsSel = document.getElementById('archiveCbsSelect');
       const sortSel = document.getElementById('archiveSortSelect');
 
       if (guestSel) {
@@ -4968,7 +4577,6 @@ ${owns.length ? owns.map(o => `- **${o.title}** (${formatShortDate(o.publishedDa
 
       const typeSel = document.getElementById('archiveTypeSelect');
       if (typeSel) typeSel.value = archiveTypeFilter;
-      if (cbsSel) cbsSel.value = archiveCbsFilter;
       if (sortSel) sortSel.value = archiveSort;
     }
 
@@ -4988,10 +4596,9 @@ ${owns.length ? owns.map(o => `- **${o.title}** (${formatShortDate(o.publishedDa
         ? 'px-3 py-1 rounded-lg font-bold bg-white dark:bg-[#131922] text-slate-950 dark:text-white shadow-sm transition'
         : 'px-3 py-1 rounded-lg font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white transition';
 
-      const cbsCount = episodesArchive.filter(e => e.cbs_matched).length;
       if (totalBadge) {
         totalBadge.textContent = episodesArchive.length
-          ? `총 ${episodesArchive.length.toLocaleString('ko-KR')}편 (CBS 대조 ${cbsCount.toLocaleString('ko-KR')}편)`
+          ? `총 ${episodesArchive.length.toLocaleString('ko-KR')}편`
           : (episodesLoadFailed ? 'data/episodes.json 미연동' : '불러오는 중...');
       }
       if (updatedBadge) {
@@ -5182,7 +4789,6 @@ ${owns.length ? owns.map(o => `- **${o.title}** (${formatShortDate(o.publishedDa
                 <td class="py-3 pl-4 pr-3 whitespace-nowrap">
                   <div class="font-mono font-bold text-slate-900 dark:text-white tabular-nums">${escapeHtml(epNoStr)}</div>
                   <div class="font-mono text-[11px] text-slate-400 mt-0.5 tabular-nums">${escapeHtml(bDate)}</div>
-                  ${ep.cbs_matched ? '<span class="inline-block mt-1 px-1.5 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-[9.5px] font-semibold text-slate-500 dark:text-slate-400">CBS 대조</span>' : ''}
                 </td>
                 <td class="py-3 px-3 min-w-[280px]">
                   <div class="flex items-start gap-2">
@@ -5247,7 +4853,6 @@ ${owns.length ? owns.map(o => `- **${o.title}** (${formatShortDate(o.publishedDa
                   <div class="mt-auto pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px]">
                     <div class="flex items-center gap-1.5 min-w-0">
                       ${ep.guest ? `<button type="button" onclick="filterByArchiveGuest('${escapeJsSingle(ep.guest)}')" class="font-bold text-slate-700 dark:text-slate-200 hover:underline truncate">${escapeHtml(ep.guest)}</button>` : '<span class="text-slate-400">출연진 미상</span>'}
-                      ${ep.cbs_matched ? '<span class="px-1 py-0.2 rounded bg-slate-100 dark:bg-slate-800 text-[9.5px] text-slate-500">CBS</span>' : ''}
                     </div>
                     <button type="button" onclick="openAiPitchModal('${escapeJsSingle(ep.topic || ep.title)}')" class="font-bold text-teal-700 dark:text-teal-400 hover:underline shrink-0">A/S 기획안</button>
                   </div>
@@ -5307,6 +4912,496 @@ ${owns.length ? owns.map(o => `- **${o.title}** (${formatShortDate(o.publishedDa
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast(`${rows.length.toLocaleString('ko-KR')}편을 CSV 파일로 내려받았습니다.`);
+    }
+
+
+    // =========================================================================
+    // 16. MEETING NOTES SYNC MODAL (주제 전용 파서 · 정밀 참고 영상 매칭)
+    // =========================================================================
+    const MEETING_LOCAL_KEY = 'zapzisa_desk_meeting_items_v2';
+    let meetingItemsParsed = [];
+    let meetingRawVisible = false;
+    let dismissedMeetingKeys = new Set();
+
+    // 유사 결 참고 영상 전용 정밀 도메인 사전 (2글자 이상 명확한 키워드만 매칭 — 오탐 원천 차단)
+    const STRICT_VIDEO_DOMAINS = [
+      { label: '음식·디저트·주류·식문화', rx: /(와인|샴페인|위스키|맥주|소주|전통주|디저트|케이크|쿠키|토스트|식빵|베이커리|커피|카페|아이스크림|초콜릿|치즈|라면|김치|요리|음식|식문화|향신료|설탕|소금|발효|과자|머랭|초코)/i },
+      { label: '뮤지컬·공연·문학·예술', rx: /(뮤지컬|해밀턴|오페라|연극|고전문학|소설|미술|명화|화가|전시|박물관|건축|도시|인쇄술|구텐베르크|신화)/i },
+      { label: '수사학·언어·철학·심리', rx: /(수사학|웅변|말하기|설득|언어학|어원|철학|논리학|심리학|인지심리|리플리|메타인지|도파민|ADHD|우울증|조현병|집단심리|악법|법철학)/i },
+      { label: '천문·우주·행성', rx: /(우주|목성|화성|금성|토성|수성|명왕성|태양계|블랙홀|외계행성|보이저|망원경|제임스웹|스타십|유성우|천문학|다중우주)/i },
+      { label: '한국사·고대사·동아시아사', rx: /(조선|고려|신라|고구려|백제|삼국시대|삼국유사|삼별초|연개소문|문무왕|광해군|세종대왕|이순신|임진왜란|독립운동|일제강점기|한국사|만리장성|단군)/i },
+      { label: '세계사·고대문명·전쟁사', rx: /(세계사|로마제국|그리스|이집트|피라미드|투탕카멘|람세스|미라|페르시아|삼성퇴|아즈텍|마야|잉카|폼페이|2차세계대전|태평양전쟁|히틀러|나치|홀로코스트|냉전|스위스|폴란드|우크라이나|러시아|미국사)/i },
+      { label: '생물·자연·기후·지구과학', rx: /(진화론|다윈|공룡|화석|대멸종|외래종|지렁이|달팽이|곤충|미생물|세균|나무|식물|동물|엘니뇨|슈퍼엘니뇨|빙하기|지진|화산|지하세계|만장굴)/i },
+      { label: '의학·약학·뇌과학', rx: /(의학|질병|위고비|마운자로|진통제|스테로이드|항생제|페니실린|백신|면역|바이러스|치매|알츠하이머|파킨슨|뇌과학|수면|불면증|역노화|인공망막|법의학)/i },
+      { label: '첨단기술·물리·화학', rx: /(양자컴퓨터|양자역학|반도체|인공지능|챗GPT|오픈AI|엔비디아|해킹|암호보안|전력망|원자력|방사능|희토류|주기율표|리만가설|페로브스카이트|에어택시|자율주행|전기차)/i }
+    ];
+
+    function initMeetingTabView() {
+      const ta = document.getElementById('meetingItemsTextarea');
+      const savedLocal = localStorage.getItem(MEETING_LOCAL_KEY) || '';
+      const serverSynced = analyticsData?.meetingNotesSync?.text || '';
+
+      if (ta && !ta.value.trim()) {
+        ta.value = savedLocal || serverSynced || '';
+      }
+      if (ta && ta.value.trim()) {
+        analyzeMeetingNotesInput();
+      }
+      if (!meetingTabBootstrapped) {
+        meetingTabBootstrapped = true;
+        pullMeetingNotesFromGoogleDoc(false);
+      }
+    }
+
+    function openMeetingSyncModal() {
+      switchWorkspaceTab('meeting');
+    }
+
+    function closeMeetingSyncModal() {}
+
+    function toggleMeetingInputCollapse(forceShow) {
+      meetingRawVisible = typeof forceShow === 'boolean' ? forceShow : !meetingRawVisible;
+      const wrap = document.getElementById('meetingRawEditWrap');
+      const btn = document.getElementById('btnToggleMeetingInput');
+      if (wrap) wrap.classList.toggle('hidden', !meetingRawVisible);
+      if (btn) btn.textContent = meetingRawVisible ? '원문 접기 ▲' : '원문 보기/편집 ▼';
+    }
+
+    function addQuickMeetingTopic() {
+      const inp = document.getElementById('meetingQuickTopicInput');
+      const val = (inp?.value || '').trim();
+      if (!val) return;
+      const ta = document.getElementById('meetingItemsTextarea');
+      if (ta) {
+        const cur = ta.value.trim();
+        if (!cur) {
+          ta.value = `## [편집국 연동] 기획 주제\n- ${val}`;
+        } else if (/\[편집국\s*연동\]|기획\s*주제/.test(cur)) {
+          ta.value = cur.replace(/(##?\s*\[?편집국\s*연동\]?[^\n]*\n?)/, `$1- ${val}\n`);
+        } else {
+          ta.value = `- ${val}\n${cur}`;
+        }
+        dismissedMeetingKeys.delete(val.toLowerCase());
+      }
+      inp.value = '';
+      analyzeMeetingNotesInput();
+      showToast(`‘${val}’ 주제를 분석 목록에 추가했습니다.`);
+    }
+
+    function dismissMeetingItem(normKey) {
+      dismissedMeetingKeys.add(normKey);
+      renderMeetingAnalysisCards();
+    }
+
+    async function pullMeetingNotesFromGoogleDoc(isManual = true) {
+      const docUrl = getMeetingNotesUrl();
+      const proxyUrl = getAiProxyUrl();
+      const statusEl = document.getElementById('meetingSyncStatus');
+      const guideEl = document.getElementById('meetingSyncGuide');
+      const btn = document.getElementById('btnPullGoogleDoc');
+      const ta = document.getElementById('meetingItemsTextarea');
+
+      if (guideEl) guideEl.classList.add('hidden');
+      if (!docUrl) {
+        if (isManual) showToast('관리자 [API 설정]에 구글 독스 회의록 주소를 먼저 등록해 주세요.');
+        return;
+      }
+      if (!proxyUrl) {
+        if (guideEl && isManual) {
+          guideEl.innerHTML = '구글 독스 실시간 연동은 <strong>Cloudflare Worker 중계 서버</strong>가 필요합니다. [원문 보기/편집]을 열어 직접 붙여넣어도 바로 분석됩니다.';
+          guideEl.classList.remove('hidden');
+        }
+        return;
+      }
+
+      if (btn) { btn.disabled = true; btn.textContent = '불러오는 중...'; }
+      if (statusEl) statusEl.textContent = '구글 독스 동기화 중...';
+
+      try {
+        const res = await fetch(`${proxyUrl}/doc?url=${encodeURIComponent(docUrl)}`, { method: 'GET', cache: 'no-store' });
+        const data = await res.json().catch(() => ({}));
+
+        if (res.ok && data?.ok && typeof data.text === 'string') {
+          if (ta) ta.value = data.text.trim();
+          localStorage.setItem(MEETING_LOCAL_KEY, data.text.trim());
+          dismissedMeetingKeys.clear();
+          const ts = formatBriefTime(data.fetchedAt || new Date().toISOString());
+          if (statusEl) statusEl.textContent = `구글 독스 연동 완료 (${ts})`;
+          analyzeMeetingNotesInput();
+          if (isManual) showToast('구글 독스에서 기획 주제만 깔끔하게 불러왔습니다.');
+          return;
+        }
+
+        if (data?.needShare) {
+          if (guideEl) {
+            guideEl.innerHTML = `<strong>구글 독스 공유 설정 안내:</strong> 구글 독스 우측 상단 <strong>[공유]</strong> → 일반 액세스를 <strong>"링크가 있는 모든 사용자 (뷰어 또는 편집자)"</strong>로 변경해 주세요.`;
+            guideEl.classList.remove('hidden');
+          }
+          if (statusEl) statusEl.textContent = '공유 설정 필요';
+          return;
+        }
+
+        if (guideEl && isManual) {
+          guideEl.innerHTML = `Cloudflare Worker에 최신 <code>cloudflare-worker.js</code>(<code>/doc</code> 연동 포함)를 배포하면 구글 독스 실시간 불러오기가 작동합니다.`;
+          guideEl.classList.remove('hidden');
+        }
+        if (statusEl) statusEl.textContent = 'Worker 업데이트 필요';
+      } catch (err) {
+        if (statusEl) statusEl.textContent = '연결 대기';
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🔄 구글 독스 불러오기'; }
+      }
+    }
+
+    function parseMeetingNoteItems(rawText) {
+      const lines = String(rawText || '').replace(/\uFEFF/g, '').split(/\r?\n/);
+      const items = [];
+      let skipSection = false;
+      const seen = new Set();
+
+      const stripDecor = (s) => String(s || '')
+        .replace(/^[\s\u00A0\u200B#*•·▪▫◦‣⁃\-–—☐☑✔■□▶▷📌💡📝📅🔥]+/, '')
+        .replace(/^\d+[.)]\s+/, '')
+        .replace(/\*\*/g, '')
+        .replace(/__+/g, '')
+        .trim();
+
+      const isExcludeHeader = (s) => /^(?:\[?연동\s*제외\]?|확정된\s*방송|확정\s*방송|방송\s*·?\s*녹화\s*메모|일정\s*·?\s*기타\s*메모|기타\s*메모|회의\s*메모|복사용|사용법|안내|참고\s*사항)/i.test(s);
+      const isIncludeHeader = (s) => /^(?:\[?편집국\s*연동\]?|기획\s*주제|이번\s*주\s*논의\s*아이템|논의\s*아이템|아이템\s*보관함|신규\s*주제|아이템\s*목록)/i.test(s);
+      const docMetaLineRe = /^(?:〈?이강민의\s*잡지사〉?|고정\s*편성\s*:|사용법\s*:|팀원\s*공유|확정\s*방송\s*:|녹화\s*일정\s*:|https?:\/\/|===|---)/i;
+      const multiDateScheduleRe = /\d{1,2}\/\d{1,2}\s*\([월화수목금토일]\).+\d{1,2}\/\d{1,2}\s*\([월화수목금토일]\)/;
+      const metaOnlyPhraseRe = /^(?:주간\s*)?(?:방송\s*)?(?:주제\s*)?(?:발제|논의|논의\s*필요|미정|주제\s*미정|게스트\s*및\s*방향\s*논의|방향\s*논의|특집\s*논의|아이템\s*보관함|이번\s*주\s*논의\s*아이템|확정된\s*방송|기획\s*주제|주제|메모|예시|입력란)$/;
+      const castOnlyRe = /^(?:썬킴|박광일|곽재식|지웅배|우주먼지|이강민|고정|초대|스페셜|월|화|수|목|금|월~목|격주\s*목)$/;
+
+      for (const rawLine of lines) {
+        const trimmed = rawLine.trim();
+        if (!trimmed) continue;
+
+        const cleanHead = stripDecor(trimmed);
+        if (!cleanHead) continue;
+
+        // 1) 섹션 헤더 판별 (Google Docs TXT export는 #, *, 공백, 굵게 등이 섞일 수 있으므로 cleanHead로 체크!)
+        if (isExcludeHeader(cleanHead)) {
+          skipSection = true;
+          continue;
+        }
+        if (isIncludeHeader(cleanHead)) {
+          skipSection = false;
+          continue;
+        }
+        if (skipSection || docMetaLineRe.test(cleanHead)) continue;
+        if (multiDateScheduleRe.test(cleanHead)) continue;
+
+        // 2) 대괄호 슬롯 태그([화 · 박광일], [금 · 초대] 등) 분리
+        let body = cleanHead;
+        let slotTag = '';
+        const tagM = body.match(/^\[([^\]]{1,24})\]\s*(.*)$/);
+        if (tagM) {
+          slotTag = tagM[1].trim();
+          body = tagM[2].trim();
+        }
+        if (!body || body.length < 2) continue;
+
+        // 3) 주제와 한 줄 메모 분리 (날짜 '12/28' 오분리 방지를 위해 앞뒤 공백 있는 ' / ', ' - ', ' : '만 분리!)
+        let rawTopic = body;
+        let memo = '';
+        const splitM = body.match(/^(.{2,36}?)\s+(?:\/|\||-|—|–|:)\s+(.+)$/);
+        if (splitM) {
+          rawTopic = splitM[1].trim();
+          memo = splitM[2].trim();
+        }
+
+        // 4) 날짜·회의용 메타 문구 제거하여 '순수 주제'만 추출
+        let pureTopic = rawTopic
+          .replace(/\d{1,2}\/\d{1,2}\s*(?:~\s*\d{1,2}\/\d{1,2})?\s*(?:\([월화수목금토일]\))?/g, '')
+          .replace(/(?:주간\s*)?방송\s*주제\s*(?:발제|논의\s*필요|논의|미정)/g, '')
+          .replace(/(?:특집\s*)?(?:게스트\s*및\s*)?방향\s*논의/g, '')
+          .replace(/(?:특집\s*)?(?:후보|논의\s*필요|발제\s*필요|발제)/g, '')
+          .replace(/^(?:썬킴|박광일|곽재식|지웅배|우주먼지)\s+(?:방송|주제|녹화)/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        // 순수 주제가 비었거나, 숫자만 남았거나, '박광일'/'주제 발제' 같은 빈칸·메타 문구면 제외!
+        if (!pureTopic || pureTopic.length < 2) continue;
+        if (/^[\d\s.,~\-/()]+$/.test(pureTopic)) continue;
+        if (metaOnlyPhraseRe.test(pureTopic) || castOnlyRe.test(pureTopic)) continue;
+        if (isExcludeHeader(pureTopic) || isIncludeHeader(pureTopic)) continue;
+
+        // 만약 rawTopic에 날짜/안내가 붙어 있었다면 원문을 memo로 보존
+        if (!memo && rawTopic !== pureTopic) {
+          memo = rawTopic;
+        }
+
+        const normKey = pureTopic.toLowerCase();
+        if (seen.has(normKey)) continue;
+        seen.add(normKey);
+
+        items.push({
+          id: `mi-${items.length}`,
+          normKey,
+          slotTag,
+          topic: pureTopic,
+          memo,
+          searchCore: pureTopic
+        });
+      }
+      return items.slice(0, 20);
+    }
+
+    function matchVideosForMeetingItem(item) {
+      const stopWords = new Set(['방송', '주제', '발제', '특집', '게스트', '방향', '논의', '아이템', '이야기', '역사', '과학', '고정', '초대', '주간', '관련', '추천', '후보', '특집']);
+      const coreLower = item.searchCore.toLowerCase();
+      const tokens = [...new Set(
+        item.searchCore
+          .replace(/[^\w가-힣A-Za-z0-9\s]/g, ' ')
+          .split(/\s+/)
+          .map(t => t.trim().toLowerCase())
+          .filter(t => t.length >= 2 && !stopWords.has(t) && !/^\d+$/.test(t))
+      )];
+
+      const hasBoundaryMatch = (hay, term) => {
+        if (!term || term.length < 2) return false;
+        if (/[가-힣]/.test(term)) {
+          // 2글자 한글은 단어 시작 경계 체크로 오탐 최소화 (예: '와인'이 무관한 단어 중간에 붙지 않게)
+          if (term.length === 2) {
+            return new RegExp(`(?:^|[^가-힣])${escapeRegExp(term)}`, 'i').test(hay);
+          }
+          return hay.includes(term);
+        }
+        return new RegExp(`(?:^|[^a-z0-9])${escapeRegExp(term)}(?:$|[^a-z0-9])`, 'i').test(hay);
+      };
+
+      const pool = getSearchIndexPool().filter(r => !r.isOwn);
+      const compScored = [];
+      pool.forEach(r => {
+        const hay = `${r.title || ''} ${r.primaryTopic || ''} ${(r.keywords || []).join(' ')} ${(r.hashtags || []).join(' ')}`.toLowerCase();
+        let hits = 0;
+        if (hasBoundaryMatch(hay, coreLower)) hits += 4;
+        tokens.forEach(tok => { if (hasBoundaryMatch(hay, tok)) hits += 2; });
+        if (hits > 0) {
+          const score = hits * 100 + Math.min(Number(r.viewCount || 0) / 50000, 40) + Math.min(Number(r.breakoutRatio || 1) * 5, 25);
+          compScored.push({ ...r, _score: score });
+        }
+      });
+      compScored.sort((a, b) => b._score - a._score);
+
+      // 직접 일치 영상이 없을 때만 STRICT_VIDEO_DOMAINS(2글자 이상 정밀 키워드)로 진짜 동분야 참고 영상 추천
+      let refMode = 'direct';
+      let matchedDomainLabel = '';
+      let compVideos = compScored.slice(0, 4);
+      if (!compVideos.length) {
+        const matchedDomains = STRICT_VIDEO_DOMAINS.filter(d => d.rx.test(item.searchCore));
+        if (matchedDomains.length) {
+          refMode = 'similar';
+          matchedDomainLabel = matchedDomains[0].label;
+          const simList = pool.filter(r => matchedDomains.some(d => d.rx.test(`${r.title || ''} ${r.primaryTopic || ''} ${(r.hashtags || []).join(' ')}`)));
+          compVideos = simList
+            .sort((a, b) => Number(b.breakoutScore || b.breakoutRatio || 0) - Number(a.breakoutScore || a.breakoutRatio || 0) || Number(b.viewCount || 0) - Number(a.viewCount || 0))
+            .slice(0, 3);
+        }
+      }
+
+      // 잡지사 역대 방송 1,117편 정밀 대조 (주제어만 대조 — 박광일 등 출연진 이름만으로 대조하지 않음!)
+      const ownMatches = [];
+      const seenOwn = new Set();
+      (episodesArchive || []).forEach(ep => {
+        const hay = `${ep.topic || ''} ${ep.title || ''} ${ep.cbs_title || ''} ${(ep.keywords || []).join(' ')}`.toLowerCase();
+        let hits = 0;
+        if (hasBoundaryMatch(hay, coreLower)) hits += 4;
+        tokens.forEach(tok => { if (hasBoundaryMatch(hay, tok)) hits += 2; });
+        if (hits > 0 && ep.video_id && !seenOwn.has(ep.video_id)) {
+          seenOwn.add(ep.video_id);
+          ownMatches.push({
+            videoId: ep.video_id,
+            episodeNo: ep.episode_no,
+            broadcastDate: ep.broadcast_date || ep.published_at || '',
+            guest: ep.guest || '',
+            topic: ep.topic || '',
+            title: ep.title || '',
+            viewCount: ep.view_count || 0,
+            _hits: hits
+          });
+        }
+      });
+      ownMatches.sort((a, b) => b._hits - a._hits || String(b.broadcastDate || '').localeCompare(String(a.broadcastDate || '')));
+
+      return { compVideos, refMode, matchedDomainLabel, ownMatches: ownMatches.slice(0, 4) };
+    }
+
+    function analyzeMeetingNotesInput() {
+      const ta = document.getElementById('meetingItemsTextarea');
+      const raw = (ta?.value || '').trim();
+      if (raw) localStorage.setItem(MEETING_LOCAL_KEY, raw);
+      meetingItemsParsed = parseMeetingNoteItems(raw);
+      renderMeetingAnalysisCards();
+    }
+
+    function renderMeetingAnalysisCards() {
+      const items = meetingItemsParsed.filter(it => !dismissedMeetingKeys.has(it.normKey));
+      const chipsBar = document.getElementById('meetingTopicChipsBar');
+      const hdr = document.getElementById('meetingResultsHeader');
+      const cntEl = document.getElementById('meetingParsedCount');
+      const listEl = document.getElementById('meetingResultsList');
+      if (!listEl) return;
+
+      if (chipsBar) {
+        if (items.length) {
+          chipsBar.classList.remove('hidden');
+          chipsBar.innerHTML = `<span class="text-[11px] font-bold text-slate-400 mr-0.5">연동된 주제</span>` + items.map(it => `
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white dark:bg-[#131922] border border-teal-200 dark:border-teal-800 text-[11.5px] font-bold text-teal-900 dark:text-teal-200">
+              <span>${escapeHtml(it.topic)}</span>
+              <button type="button" onclick="dismissMeetingItem('${escapeJsSingle(it.normKey)}')" class="text-slate-400 hover:text-rose-500 ml-0.5" title="분석에서 제외">×</button>
+            </span>
+          `).join('');
+        } else {
+          chipsBar.classList.add('hidden');
+        }
+      }
+
+      if (!items.length) {
+        if (hdr) hdr.classList.add('hidden');
+        listEl.innerHTML = `<div class="p-8 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center space-y-1.5 text-xs text-slate-500">
+          <p class="font-bold text-slate-700 dark:text-slate-200">추출된 기획 주제가 없습니다.</p>
+          <p class="text-[11px] text-slate-400">구글 독스의 <code>## [편집국 연동] 기획 주제</code> 아래에 <code>- 와인</code>처럼 주제를 적거나, 위 입력창에 주제를 바로 추가해 보세요.</p>
+        </div>`;
+        return;
+      }
+
+      if (hdr) hdr.classList.remove('hidden');
+      if (cntEl) cntEl.textContent = `${items.length}개 주제`;
+
+      listEl.innerHTML = items.map((it, idx) => {
+        const { compVideos, refMode, matchedDomainLabel, ownMatches } = matchVideosForMeetingItem(it);
+        const directCompCnt = refMode === 'direct' ? compVideos.length : 0;
+        const statusBadge = ownMatches.length > 0
+          ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-300 text-[10.5px] font-bold">잡지사 기방송 ${ownMatches.length}편</span>`
+          : `<span class="px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 text-[10.5px] font-bold">잡지사 미방송</span>`;
+        const compBadge = directCompCnt > 0
+          ? `<span class="px-2 py-0.5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10.5px] font-semibold">타 채널 제작 ${directCompCnt}편</span>`
+          : `<span class="px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 text-[10.5px] font-bold">경쟁 채널 미제작</span>`;
+
+        const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(it.searchCore + ' 역사 과학 해설')}`;
+
+        return `
+          <div class="p-5 rounded-2xl bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 shadow-[0_1px_2px_rgba(15,23,42,0.03)] space-y-3.5">
+            <!-- Item Header -->
+            <div class="flex flex-wrap items-start justify-between gap-2 pb-2.5 border-b border-slate-200/70 dark:border-slate-800">
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="w-5 h-5 rounded-md bg-slate-900 dark:bg-teal-600 text-white font-mono text-[11px] font-bold flex items-center justify-center shrink-0">${idx + 1}</span>
+                  ${it.slotTag ? `<span class="px-2 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-[10.5px] font-bold">${escapeHtml(it.slotTag)}</span>` : ''}
+                  <h4 class="text-[14.5px] font-extrabold text-slate-950 dark:text-white">${escapeHtml(it.topic)}</h4>
+                  ${statusBadge}
+                  ${compBadge}
+                </div>
+                ${it.memo ? `<p class="text-xs text-slate-500 dark:text-slate-400 pl-6.5">${escapeHtml(it.memo)}</p>` : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                <button type="button" onclick="runAiRefineForMeetingItem('${escapeJsSingle(it.normKey)}', ${idx})" id="btnAiRefine-${idx}" class="px-2.5 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-bold transition">✨ AI 참고영상·앵글 다듬기</button>
+                <a href="${ytSearchUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131922] text-slate-700 dark:text-slate-200 hover:border-teal-500 text-[11px] font-semibold transition">유튜브 검색 ↗</a>
+                <button type="button" onclick="openAiPitchModal('${escapeJsSingle(it.searchCore)}');" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#131922] text-slate-700 dark:text-slate-200 hover:border-teal-500 text-[11px] font-semibold transition">상세 기획안</button>
+                <button type="button" onclick="dismissMeetingItem('${escapeJsSingle(it.normKey)}')" class="p-1 rounded-lg text-slate-400 hover:text-rose-500 text-xs" title="이 항목 숨기기">✕</button>
+              </div>
+            </div>
+
+            <!-- Two-column comparison -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+              <div class="lg:col-span-7 space-y-2">
+                <div class="text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                  ${refMode === 'similar' ? `같은 분야 참고 영상 (${escapeHtml(matchedDomainLabel)})` : '다른 채널이 만든 유사 · 참고 영상'}
+                </div>
+                ${compVideos.length ? `
+                  <div class="space-y-2">
+                    ${compVideos.map(v => `
+                      <a href="https://www.youtube.com/watch?v=${escapeHtml(v.videoId)}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-2 rounded-xl bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 hover:border-teal-500 transition">
+                        <img src="https://i.ytimg.com/vi/${escapeHtml(v.videoId)}/mqdefault.jpg" alt="" loading="lazy" class="w-24 aspect-video rounded-lg object-cover shrink-0 bg-slate-800" />
+                        <div class="min-w-0 flex-1">
+                          <div class="flex items-center justify-between gap-2 text-[10.5px]">
+                            <span class="font-bold text-slate-700 dark:text-slate-200 truncate">${escapeHtml(v.channelName)}</span>
+                            <span class="font-mono font-bold text-teal-700 dark:text-teal-400 shrink-0">${escapeHtml(formatViewCount(v.viewCount))}${Number(v.breakoutRatio || 0) >= 1.5 ? ` · ${Number(v.breakoutRatio).toFixed(1)}배` : ''}</span>
+                          </div>
+                          <p class="text-xs font-semibold text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug mt-0.5">${escapeHtml(v.title)}</p>
+                          <div class="text-[10px] font-mono text-slate-400 mt-0.5">${escapeHtml(formatShortDate(v.publishedDate))}${v.duration ? ' · ' + escapeHtml(v.duration) : ''}</div>
+                        </div>
+                      </a>
+                    `).join('')}
+                  </div>
+                ` : `
+                  <div class="p-3 rounded-xl bg-white/70 dark:bg-[#131922] border border-dashed border-slate-200 dark:border-slate-800 text-xs text-slate-400">
+                    정예 25개 채널 최근 6개월 내 직접 겹치는 영상이 없는 신선한 주제입니다. <strong>[✨ AI 참고영상·앵글 다듬기]</strong>나 <strong>[유튜브 검색 ↗]</strong>으로 외부 레퍼런스를 확인해 보세요.
+                  </div>
+                `}
+              </div>
+
+              <div class="lg:col-span-5 space-y-2">
+                <div class="text-[11px] font-bold text-teal-800 dark:text-teal-300">잡지사 역대 방송 대조 (1,117편)</div>
+                ${ownMatches.length ? `
+                  <div class="space-y-1.5">
+                    ${ownMatches.map(oe => {
+                      const elapsed = formatElapsedSince(oe.broadcastDate);
+                      return `
+                        <a href="https://www.youtube.com/watch?v=${escapeHtml(oe.videoId)}" target="_blank" rel="noopener noreferrer" class="block p-2.5 rounded-xl bg-teal-50/50 dark:bg-teal-950/20 border border-teal-200/70 dark:border-teal-900/60 hover:border-teal-500 transition">
+                          <div class="flex items-center justify-between gap-2 text-[10.5px] font-mono text-slate-500">
+                            <span>${oe.episodeNo ? oe.episodeNo + '화 · ' : ''}${escapeHtml(formatShortDate(oe.broadcastDate))}${elapsed ? ` (${escapeHtml(elapsed)})` : ''}</span>
+                            <span class="font-sans font-bold text-teal-800 dark:text-teal-300">${escapeHtml(oe.guest || '')}</span>
+                          </div>
+                          <div class="text-xs font-bold text-slate-900 dark:text-slate-100 line-clamp-2 mt-0.5">${escapeHtml(oe.topic ? `[${oe.topic}] ${oe.title}` : oe.title)}</div>
+                        </a>
+                      `;
+                    }).join('')}
+                  </div>
+                ` : `
+                  <div class="p-3 rounded-xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/50 text-xs text-emerald-900 dark:text-emerald-200">
+                    잡지사 역대 1,117편에 중복 이력이 없는 신규 소재입니다.
+                  </div>
+                `}
+              </div>
+            </div>
+
+            <!-- Inline AI Refined Reference & Angle Output Container -->
+            <div id="meetingAiOut-${idx}" class="hidden p-3.5 rounded-xl bg-white dark:bg-[#131922] border border-teal-200 dark:border-teal-800/80 text-xs leading-relaxed space-y-2"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function runAiRefineForMeetingItem(normKey, idx) {
+      const it = meetingItemsParsed.find(x => x.normKey === normKey);
+      if (!it) return;
+      const outEl = document.getElementById(`meetingAiOut-${idx}`);
+      const btn = document.getElementById(`btnAiRefine-${idx}`);
+      if (!outEl) return;
+
+      outEl.classList.remove('hidden');
+      outEl.innerHTML = `<div class="flex items-center gap-2 text-slate-500"><span class="inline-block w-3.5 h-3.5 border-2 border-teal-600 border-t-transparent rounded-full animate-spin"></span><span>‘${escapeHtml(it.topic)}’ 관련 외부 참고 영상·기사·잡지사 맞춤 앵글을 실시간으로 다듬고 있습니다...</span></div>`;
+      if (btn) { btn.disabled = true; btn.textContent = '다듬는 중...'; }
+
+      const { compVideos, ownMatches } = matchVideosForMeetingItem(it);
+      const matchedExperts = matchTopicExperts(`${it.topic} ${it.memo}`);
+
+      const systemPrompt = `CBS 〈이강민의 잡지사〉 기획 회의 보조 AI입니다.
+인사말·서론 없이 바로 간결하게 정리하세요.
+팀원이 회의록에 적은 아이템 '${it.topic}'${it.slotTag ? ` (${it.slotTag})` : ''}${it.memo ? ` / 메모: ${it.memo}` : ''}을(를) 잡지사 방송에 맞게 다듬어 주세요.
+Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/해설 영상 키워드, 최신 이슈, 추천 게스트를 찾아 아래 3항목으로 짧고 실용적으로 정리하세요:
+## 1. 잡지사 방송용으로 다듬은 앵글 2안 (제목 시안 포함)
+## 2. 참고해 볼 만한 타 채널 영상 · 다큐 · 책 레퍼런스
+## 3. 어울리는 게스트 & 기존 방송과의 차별점 (기존 방송이 있다면 A/S 또는 다른 각도 제안)`;
+
+      try {
+        const res = await callGemini({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ parts: [{ text: JSON.stringify({ item: it, existingCompRefs: compVideos.slice(0, 3), ownPastBroadcasts: ownMatches.slice(0, 3), candidateExperts: matchedExperts }) }] }]
+        }, true);
+
+        const webLinks = (res.webSources || []).length
+          ? `<div class="pt-2 mt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-1.5">${res.webSources.map(w => `<a href="${escapeHtml(w.uri)}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10.5px] text-teal-800 dark:text-teal-300 hover:underline truncate max-w-[240px]">${escapeHtml(w.title || w.uri)} ↗</a>`).join('')}</div>`
+          : '';
+        outEl.innerHTML = `<div class="text-[10.5px] font-mono text-teal-700 dark:text-teal-400 font-bold mb-1">✨ AI 회의 아이템 다듬기 완료 (${escapeHtml(res.model || 'Gemini')})</div>` + renderSimpleMd(res.text) + webLinks;
+      } catch (err) {
+        outEl.innerHTML = `<div class="text-rose-600 dark:text-rose-400 font-semibold">AI 호출 실패 (${escapeHtml(err?.message || '오류')}). 상단 [유튜브 검색 ↗]으로 바로 참고 영상을 확인해 주세요.</div>`;
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '✨ AI 참고영상·앵글 다듬기'; }
+      }
     }
 
   </script>
