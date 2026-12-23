@@ -2,7 +2,7 @@ name: Sync Zapzisa Desk
 
 on:
   schedule:
-    # KST 09:00, 15:00, 21:00 (하루 3회 실행 -> 24개 정예 채널 + AI 브리핑 자동 사전 생성)
+    # KST 09:00, 15:00, 21:00 (하루 3회 실행 -> 26개 정예 채널 + 하입·트렌드·시의성 + AI 브리핑 자동 사전 생성)
     - cron: '0 0,6,12 * * *'
   workflow_dispatch:
 
