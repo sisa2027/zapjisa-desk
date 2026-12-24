@@ -2379,6 +2379,262 @@ def fetch_sweden_news_pick(now_dt, prev_sweden=None):
     }
 
 # =========================================================================
+# REGULAR PANELISTS MONITOR (고정 출연자 타방송 동향 · 중복 방지 레이더)
+# =========================================================================
+REGULAR_PANELISTS = [
+    {
+        "name": "썬킴",
+        "slot": "월 · 세계사",
+        "searchQuery": "썬킴",
+        "matchAliases": ["썬킴"],
+        "personalChannelHints": ["썬킴", "거침없는"],
+    },
+    {
+        "name": "박광일",
+        "slot": "화 · 한국사",
+        "searchQuery": "박광일 역사",
+        "matchAliases": ["박광일"],
+        "personalChannelHints": ["박광일", "여행이야기"],
+    },
+    {
+        "name": "곽재식",
+        "slot": "수 · 과학",
+        "searchQuery": "곽재식",
+        "matchAliases": ["곽재식"],
+        "personalChannelHints": ["곽재식"],
+    },
+    {
+        "name": "지웅배",
+        "slot": "격주 목 · 우주",
+        "searchQuery": "지웅배 우주먼지",
+        "matchAliases": ["지웅배", "우주먼지"],
+        "personalChannelHints": ["우주먼지", "현자타임즈", "지웅배"],
+    },
+]
+
+OWN_CHANNEL_ID = "UC1PqFAlePcXy419VNXVOqCA"
+
+
+def _summarize_video_snippet(title, desc, chapters):
+    """타방송 출연 영상에서 '무슨 내용을 했는지' 1~2줄 핵심 요약 추출"""
+    if chapters:
+        clean_chs = [re.sub(r"^\d{1,2}:\d{2}(?::\d{2})?\s*", "", c).strip() for c in chapters[:4]]
+        clean_chs = [c for c in clean_chs if len(c) >= 3 and not re.search(r"(오프닝|인트로|인사|마무리|아웃트로|구독|좋아요|광고)", c)]
+        if clean_chs:
+            return " · ".join(clean_chs[:3])[:125]
+    for raw_ln in (desc or "").splitlines()[:15]:
+        ln = re.sub(r"https?://\S+", "", raw_ln).strip()
+        ln = re.sub(r"#[가-힣A-Za-z0-9_]+", "", ln).strip()
+        ln = re.sub(r"^[\s\-•·*▶▷📌💡🔥]+", "", ln).strip()
+        if len(ln) < 16:
+            continue
+        if re.search(r"(구독|좋아요|알림|협찬|문의|이메일|비즈니스|인스타|멤버십|후원|제작진|광고|출연\s*문의|@)", ln, re.I):
+            continue
+        return ln[:125]
+    return ""
+
+
+def _is_own_zapzisa_video(channel_id, channel_name, title):
+    if (channel_id or "").strip() == OWN_CHANNEL_ID:
+        return True
+    cn = re.sub(r"\s+", "", str(channel_name or "")).lower()
+    if "이강민의잡지사" in cn or "잡지사" == cn or "zapzisa" in cn:
+        return True
+    if "이강민의 잡지사" in str(title or ""):
+        return True
+    return False
+
+
+def fetch_regular_panel_activity(archive_map, schedule_data, now_dt, vid_cache=None, prev_panel_activity=None):
+    """고정 출연자(썬킴·박광일·곽재식·지웅배) 타방송·타채널 최근 동향 수집 (중복 방지)"""
+    prev_obj = prev_panel_activity if isinstance(prev_panel_activity, dict) else {}
+    prev_items = prev_obj.get("items") if isinstance(prev_obj.get("items"), list) else []
+    prev_search_at = prev_obj.get("lastSearchAt") or ""
+    d_45 = (now_dt - timedelta(days=45)).strftime("%Y-%m-%d")
+
+    by_key = {}  # (panelist, videoId) -> item
+
+    # 이전 외부 검색 캐시 중 최근 45일 이내 항목 유지
+    for it in prev_items:
+        if not isinstance(it, dict):
+            continue
+        if (it.get("publishedDate") or "") < d_45:
+            continue
+        if _is_own_zapzisa_video(it.get("channelId"), it.get("channelName"), it.get("title")):
+            continue
+        pk = (it.get("panelist") or "", it.get("videoId") or "")
+        if pk[0] and pk[1]:
+            by_key[pk] = dict(it)
+
+    # 1) 이미 수집된 타채널 모니터 archive_map에서 고정 출연자 출연분 즉시 추출 (API 0유닛)
+    for r in (archive_map or {}).values():
+        if r.get("isOwn") or (r.get("publishedDate") or "") < d_45:
+            continue
+        if _is_own_zapzisa_video("", r.get("channelName"), r.get("title")):
+            continue
+        if int(r.get("durationSec") or 0) < 180:
+            continue
+        title = r.get("title") or ""
+        desc = r.get("rawDescription") or ""
+        guests = set(r.get("guests") or [])
+        cname = r.get("channelName") or ""
+        hay = f"{title} {cname} {desc[:500]}"
+        for p in REGULAR_PANELISTS:
+            if any(al in guests or match_keyword_boundary(al, hay) for al in p["matchAliases"]):
+                is_personal = any(h in cname for h in p["personalChannelHints"])
+                chs = extract_chapters_from_desc(desc)
+                canon = r.get("canonicalTopics") or []
+                topic = (canon[0] if canon else (r.get("primaryTopic") or "")).strip()
+                by_key[(p["name"], r["videoId"])] = {
+                    "panelist": p["name"],
+                    "slot": p["slot"],
+                    "videoId": r["videoId"],
+                    "channelId": "",
+                    "channelName": cname,
+                    "isPersonalChannel": is_personal,
+                    "title": title[:140],
+                    "publishedDate": r.get("publishedDate") or "",
+                    "duration": r.get("duration") or "",
+                    "viewCount": int(r.get("viewCount") or 0),
+                    "topic": topic,
+                    "summary": _summarize_video_snippet(title, desc, chs),
+                    "chapters": chs[:4],
+                    "source": "monitor",
+                }
+
+    # 2) 외부 프로그램·타방송사 출연분 YouTube 검색 (12시간 주기, 4쿼리 = 400유닛)
+    need_ext_search = bool(API_KEY) and (
+        (not prev_search_at)
+        or (_hours_since(prev_search_at, now_dt) >= 12.0)
+        or (len(by_key) < 4)
+    )
+    last_search_at = prev_search_at
+
+    if need_ext_search:
+        log("4-1단계: 고정 출연자(썬킴·박광일·곽재식·지웅배) 타방송 동향 탐색")
+        published_after = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        v_cache = vid_cache if vid_cache is not None else {}
+        cand_pairs = []  # (panelist_dict, videoId)
+        seen_pair = set()
+
+        for p in REGULAR_PANELISTS:
+            q = urllib.parse.urlencode({
+                "part": "snippet",
+                "type": "video",
+                "q": p["searchQuery"],
+                "order": "date",
+                "publishedAfter": published_after,
+                "regionCode": "KR",
+                "relevanceLanguage": "ko",
+                "maxResults": 15,
+                "key": API_KEY,
+            })
+            try:
+                res = api_get(f"https://www.googleapis.com/youtube/v3/search?{q}")
+                for it in res.get("items") or []:
+                    vid = (it.get("id") or {}).get("videoId")
+                    sn = it.get("snippet") or {}
+                    cid = sn.get("channelId") or ""
+                    cname = sn.get("channelTitle") or ""
+                    title = sn.get("title") or ""
+                    if not vid or _is_own_zapzisa_video(cid, cname, title):
+                        continue
+                    if SHORTS_RE.search(title):
+                        continue
+                    if (p["name"], vid) not in seen_pair:
+                        seen_pair.add((p["name"], vid))
+                        cand_pairs.append((p, vid))
+            except QuotaExceededError:
+                raise
+            except Exception:
+                continue
+
+        all_vids = list(dict.fromkeys([vid for _, vid in cand_pairs]))
+        vmap = fetch_videos_by_ids(all_vids[:80], v_cache) if all_vids else {}
+
+        ext_added = 0
+        for p, vid in cand_pairs:
+            v = vmap.get(vid)
+            if not v:
+                continue
+            sn = v.get("snippet") or {}
+            cid = sn.get("channelId") or ""
+            cname = sn.get("channelTitle") or ""
+            title = sn.get("title") or ""
+            desc = sn.get("description") or ""
+            if _is_own_zapzisa_video(cid, cname, title) or SHORTS_RE.search(title):
+                continue
+            sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
+            if sec < 180:
+                continue
+            hay = f"{title} {cname} {desc[:700]}"
+            if not any(match_keyword_boundary(al, hay) for al in p["matchAliases"]):
+                continue
+            is_personal = any(h in cname for h in p["personalChannelHints"])
+            chs = extract_chapters_from_desc(desc)
+            hashtags, yt_tags = extract_hashtags_and_tags(title, desc, api_tags=sn.get("tags") or [], channel_name=cname)
+            canon = extract_canonical_topics(title, hashtags, yt_tags, desc=desc)
+            kws = extract_topic_keywords(title, hashtags, yt_tags, guests=[p["name"]], channel_name=cname, desc=desc)
+            topic = canon[0] if canon else (kws[0] if kws else "")
+            by_key[(p["name"], vid)] = {
+                "panelist": p["name"],
+                "slot": p["slot"],
+                "videoId": vid,
+                "channelId": cid,
+                "channelName": cname,
+                "isPersonalChannel": is_personal,
+                "title": title[:140],
+                "publishedDate": get_video_kst_date(v),
+                "duration": format_duration(sec),
+                "viewCount": int((v.get("statistics") or {}).get("viewCount") or 0),
+                "topic": topic,
+                "summary": _summarize_video_snippet(title, desc, chs),
+                "chapters": chs[:4],
+                "source": "external_search",
+            }
+            ext_added += 1
+
+        last_search_at = now_dt.isoformat()
+        log(f"  - 고정 출연자 타방송 동향 수집 완료: 외부 {ext_added}편 포함 총 {len(by_key)}편")
+
+    # 3) 확정 일정표(schedule_data)와 주제 중복 주의 자동 표시
+    today_iso = now_dt.strftime("%Y-%m-%d")
+    upcoming_sched = [
+        it for it in ((schedule_data or {}).get("items") or [])
+        if it.get("type") == "broadcast" and (it.get("date") or "") >= today_iso and (it.get("topic") or "").strip()
+    ]
+
+    all_items = list(by_key.values())
+    for item in all_items:
+        item["conflictNote"] = ""
+        hay_item = f"{item.get('title') or ''} {item.get('topic') or ''} {item.get('summary') or ''}".lower()
+        for sc in upcoming_sched:
+            sc_topic = (sc.get("topic") or "").strip()
+            toks = [t for t in re.split(r"[\s·,/()]+", sc_topic) if len(t) >= 2 and not is_noise_term(t)]
+            if toks and any(t.lower() in hay_item for t in toks):
+                sc_md = (sc.get("date") or "")[5:].replace("-", "/")
+                item["conflictNote"] = f"예정 방송({sc_md} {sc.get('guest') or ''} · {sc_topic})과 주제 겹침 주의"
+                break
+
+    # 출연자별 최대 12편, 최신순 정렬
+    all_items.sort(key=lambda x: (x.get("publishedDate") or "", 0 if x.get("isPersonalChannel") else 1, int(x.get("viewCount") or 0)), reverse=True)
+    per_cnt = {}
+    final_items = []
+    for it in all_items:
+        pn = it.get("panelist") or ""
+        if per_cnt.get(pn, 0) >= 12:
+            continue
+        per_cnt[pn] = per_cnt.get(pn, 0) + 1
+        final_items.append(it)
+
+    return {
+        "updatedAt": now_dt.isoformat(),
+        "lastSearchAt": last_search_at,
+        "items": final_items[:48],
+    }
+
+
+# =========================================================================
 # RADIO CLOSING NOTES (유튜브 미송출 · 라디오 전용 이강민 편집장 클로징 멘트)
 # =========================================================================
 def _norm_schedule_guest(g):
@@ -2517,7 +2773,7 @@ def build_radio_closing_notes(schedule_data, now_dt, prev_closing=None):
     to_generate = []
     for c in upcoming_confirmed[:14]:
         prev_it = prev_map.get(c["key"])
-        if prev_it and prev_it.get("script") and prev_it.get("sources"):
+        if prev_it and prev_it.get("script") and prev_it.get("sources") and int(prev_it.get("styleVersion") or 0) >= 2:
             results.append({**prev_it, "recordingDate": c["recordingDate"], "recordingTime": c["recordingTime"]})
         else:
             to_generate.append(c)
@@ -2525,17 +2781,24 @@ def build_radio_closing_notes(schedule_data, now_dt, prev_closing=None):
     if to_generate and GEMINI_API_KEY and API_KEY:
         sys_prompt = """당신은 CBS 표준FM 〈이강민의 잡지사〉 라디오 작가입니다.
 방송 엔딩에서 이강민 편집장이 직접 읽는 20~35초 분량의 짧은 클로징 멘트를 작성하고, **반드시 Google 검색으로 팩트체크된 출처**를 함께 첨부하세요.
-[절대 준수 규칙 — 가짜뉴스 방지]
-- 확인되지 않은 수치·일화·어원은 절대 쓰지 마세요. 반드시 백과사전(한국민족문화대백과·브리태니커·위키백과)·학술/언론 보도로 교차 확인된 사실만 쓰세요.
-- 3~4문장, 구어체 라디오 진행 톤("~하셨나요?", "~라고 합니다.", "지금까지 이강민의 잡지사였습니다.").
-- 각 항목마다 검증 근거(sourceNote)와 실제 출처(sources: [{"label": "출처명", "url": "https://..."}])를 반드시 포함하세요.
+
+[핵심 원칙 — 본방에서 안 나올 법한 '연관 깨알 지식'만 고르기!]
+- 40분 본편 방송에서 해당 주제의 핵심 역사·대표 원리·교과서적 유명 일화는 이미 다 다뤘다고 가정하세요.
+- 본편 내용을 요약하거나 누구나 아는 대표 상식을 반복하지 말고, **본방에서 빠졌을 법한 의외의 사이드 트리비아·깨알 디저트 지식**만 발굴해 연결하세요.
+- 우선 발굴할 각도 4가지 중 하나를 택하세요:
+  ① 주제와 관련된 의외의 어원·단어·관용구 유래
+  ② 주제의 주변 소품·음식·숫자·습관에 얽힌 엉뚱하고 재미있는 비화
+  ③ 오늘날 일상이나 한국과의 뜻밖의 연결고리
+  ④ 같은 시대의 흥미로운 평행이론·비하인드
+- 확인되지 않은 수치·일화·어원은 절대 쓰지 마세요. 반드시 백과사전·학술/언론 보도로 교차 확인된 사실만 쓰세요.
+- 3~4문장, 구어체 라디오 진행 톤("~알고 계셨나요?", "~라고 합니다.", "지금까지 이강민의 잡지사였습니다.").
 - 아래 JSON 배열만 출력하세요:
 [
   {
     "key": "입력받은 key 그대로",
-    "triviaTitle": "짤막 정보 핵심 한 줄 제목 (20자 이내)",
+    "triviaTitle": "본방 외 깨알 지식 한 줄 제목 (20자 이내)",
     "script": "이강민 편집장 낭독용 라디오 클로징 멘트 전문 (150~240자)",
-    "sourceNote": "팩트 근거 1줄 요약 (예: 한국민족문화대백과사전 '벽란도' 항목)",
+    "sourceNote": "팩트 근거 1줄 요약 (예: 옥스퍼드 영어사전 / 한국민족문화대백과)",
     "sources": [{"label": "출처 기관/매체명", "url": "https://실제확인URL"}]
   }
 ]"""
@@ -2565,6 +2828,7 @@ def build_radio_closing_notes(schedule_data, now_dt, prev_closing=None):
                 "script": str(row.get("script") or "").strip(),
                 "sourceNote": _clean_html_text(row.get("sourceNote") or "")[:90],
                 "sources": srcs,
+                "styleVersion": 2,
                 "updatedAt": now_dt.isoformat(),
             })
             gen_ok += 1
@@ -3862,6 +4126,8 @@ def build_analytics(
     prev_sweden_news=None,
     prev_radio_closing=None,
     prev_guest_profiles=None,
+    prev_panel_activity=None,
+    vid_cache=None,
 ):
     d_daily = (now_dt - timedelta(days=2)).strftime("%Y-%m-%d")
     d_week = (now_dt - timedelta(days=7)).strftime("%Y-%m-%d")
@@ -4376,6 +4642,13 @@ def build_analytics(
         now_dt,
         prev_guest_profiles=prev_guest_profiles,
     )
+    regular_panel_activity = fetch_regular_panel_activity(
+        kept_comp,
+        schedule_data,
+        now_dt,
+        vid_cache=vid_cache,
+        prev_panel_activity=prev_panel_activity,
+    )
     _mn_url, _mn_text = fetch_meeting_notes_text() if API_KEY else ('', '')
 
     upcoming_events = get_upcoming_calendar_events(now_dt, min_days_ahead=7, max_days_ahead=56)
@@ -4403,75 +4676,214 @@ def build_analytics(
         ev["recentOwnVideo"] = recent_hit
         ev["coveredEpisodes"] = covered_eps
 
-    hot_concrete_topics = [t["label"] for t in high_topics[:10]]
-    repackage_list = []
+    # =========================================================================
+    # SHORTS RECOMMENDATIONS (디데이 기념일 제외 · ① 요즘 유행 편승 구작 역주행 + ② 최근 업로드 본편 쇼츠 컷)
+    # =========================================================================
+    hot_concrete_topics = [t["label"] for t in high_topics[:12]]
+    rt_labels = [t["label"] for t in (realtime_trends_top5 or []) if t.get("label")]
+    brk_topics = [r.get("primaryTopic") for r in (breakout_top or [])[:10] if r.get("primaryTopic") and not is_noise_term(r.get("primaryTopic"))]
+    trend_topic_pool = list(dict.fromkeys(rt_labels + hot_concrete_topics + brk_topics))
 
+    live_news_signals = []
+    for lt in (live_timeliness or []):
+        kws = [k for k in (lt.get("keywords") or []) if len(k) >= 2 and k.lower() not in BROAD_CATEGORY_TERMS and not is_noise_term(k)]
+        if kws:
+            live_news_signals.append({
+                "title": (lt.get("title") or "").split("·")[0].strip()[:26],
+                "keywords": kws[:4],
+            })
+
+    own_desc_map = {r["videoId"]: r for r in own_recs if r.get("videoId")}
+
+    # ① 요즘 유행 편승 · 구작 역주행 쇼츠 후보 (own_recs + 전체 1,117편 episodes.json 통합 탐색)
+    candidate_old_map = {}
     for r in own_recs:
+        vid = r.get("videoId") or ""
+        if not vid or int(r.get("durationSec") or 0) < 300:
+            continue
         pdate = r.get("publishedDate") or ""
         try:
             age_days = (now_dt.date() - datetime.strptime(pdate, "%Y-%m-%d").date()).days
         except Exception:
             age_days = 0
-        if age_days < 35:
+        if age_days < 21:
             continue
+        candidate_old_map[vid] = {
+            "videoId": vid,
+            "title": r.get("title") or "",
+            "topic": (r.get("primaryTopic") or ""),
+            "publishedDate": pdate,
+            "ageDays": age_days,
+            "duration": r.get("duration") or "",
+            "viewCount": int(r.get("viewCount") or 0),
+            "breakoutRatio": float(r.get("breakoutRatio") or 1.0),
+            "guests": r.get("guests") or [],
+            "canonicalTopics": r.get("canonicalTopics") or [],
+            "keywords": list(r.get("hashtags") or []) + list(r.get("keywords") or []),
+            "chapters": extract_chapters_from_desc(r.get("rawDescription") or "")[:6],
+            "episodeNo": None,
+        }
 
-        title_str = r.get("title") or ""
-        kw_pool_str = f"{title_str} {' '.join(r.get('canonicalTopics') or [])} {' '.join(r.get('hashtags') or [])}"
+    for ep in (full_episodes or []):
+        vid = ep.get("video_id") or ""
+        if not vid:
+            continue
+        pdate = ep.get("broadcast_date") or ep.get("published_at") or ""
+        try:
+            age_days = (now_dt.date() - datetime.strptime(pdate[:10], "%Y-%m-%d").date()).days
+        except Exception:
+            age_days = 90
+        if age_days < 21:
+            continue
+        if vid in candidate_old_map:
+            candidate_old_map[vid]["episodeNo"] = ep.get("episode_no")
+            if not candidate_old_map[vid]["topic"] and ep.get("topic"):
+                candidate_old_map[vid]["topic"] = ep.get("topic")
+            if not candidate_old_map[vid]["guests"] and ep.get("guest"):
+                candidate_old_map[vid]["guests"] = [g.strip() for g in str(ep.get("guest")).split(",") if g.strip()]
+            continue
+        sec_ep = int(ep.get("duration_sec") or 0)
+        if 0 < sec_ep < 300:
+            continue
+        candidate_old_map[vid] = {
+            "videoId": vid,
+            "title": ep.get("title") or "",
+            "topic": ep.get("topic") or "",
+            "publishedDate": pdate[:10],
+            "ageDays": age_days,
+            "duration": format_duration(sec_ep) if sec_ep else "",
+            "viewCount": int(ep.get("view_count") or 0),
+            "breakoutRatio": 1.0,
+            "guests": [g.strip() for g in str(ep.get("guest") or "").split(",") if g.strip()],
+            "canonicalTopics": extract_canonical_topics(ep.get("title") or "", ep.get("keywords") or [], [], desc=ep.get("topic") or ""),
+            "keywords": list(ep.get("keywords") or []) + ([ep.get("topic")] if ep.get("topic") else []),
+            "chapters": [],
+            "episodeNo": ep.get("episode_no"),
+        }
+
+    trend_riding_shorts = []
+    for item in candidate_old_map.values():
+        title_str = item["title"]
+        topic_str = item["topic"]
+        search_hay = f"{title_str} {topic_str} {' '.join(item['keywords'])}"
+        own_canon = set(item["canonicalTopics"])
         reasons = []
         matched_topics = []
         score = 0.0
 
-        for ev in upcoming_events:
-            title_hits = [kw for kw in ev["strictKeywords"] if match_keyword_boundary(kw, title_str)]
-            pool_hits = [kw for kw in ev["strictKeywords"] if match_keyword_boundary(kw, kw_pool_str)]
-            if title_hits or len(pool_hits) >= 2:
-                matched = title_hits if title_hits else pool_hits[:2]
-                urgency = 1.5 if ev["daysUntil"] <= 25 else 1.2
-                score += (38 if title_hits else 26) * urgency
-                ev_short = ev["title"].split("·")[0].strip()
-                reasons.append(f"📅 D-{ev['daysUntil']} {ev_short} ({', '.join(matched[:2])})")
-                matched_topics.extend(matched[:2])
-                if len(reasons) >= 2:
-                    break
-
-        own_canon = set(r.get("canonicalTopics") or [])
+        # A) 타채널 급상승·요즘 먹히는 교양 주제 편승 매칭
         hot_hits = []
-        for ht in hot_concrete_topics:
+        for ht in trend_topic_pool:
             if ht in own_canon:
                 hot_hits.append(ht)
             else:
                 for part in re.split(r"[·:/]", ht):
                     p = part.strip()
-                    if len(p) >= 2 and p.lower() not in BROAD_CATEGORY_TERMS and match_keyword_boundary(p, title_str):
+                    if len(p) >= 2 and p.lower() not in BROAD_CATEGORY_TERMS and match_keyword_boundary(p, f"{title_str} {topic_str}"):
                         hot_hits.append(ht)
                         break
         hot_hits = list(dict.fromkeys(hot_hits))
         if hot_hits:
-            score += len(hot_hits) * 34
-            reasons.append(f"🔥 경쟁작 급상승 소재 ({', '.join(hot_hits[:2])})")
+            score += len(hot_hits) * 38
+            reasons.append(f"🔥 타채널 유행 편승 ({', '.join(hot_hits[:2])})")
             matched_topics.extend(hot_hits[:2])
 
+        # B) 오늘 실시간 화제 뉴스 연관 매칭
+        for ns in live_news_signals:
+            hits_ns = [kw for kw in ns["keywords"] if match_keyword_boundary(kw, f"{title_str} {topic_str}")]
+            if hits_ns:
+                score += 32
+                reasons.append(f"📰 실시간 화제 연관 ({ns['title']})")
+                matched_topics.extend(hits_ns[:2])
+                break
+
         if reasons:
-            vc = int(r.get("viewCount") or 0)
-            br = float(r.get("breakoutRatio") or 1.0)
-            score += min(br, 3.5) * 10 + min(vc / 50000.0, 20.0)
-            repackage_list.append({
-                "videoId": r["videoId"],
-                "title": r["title"],
-                "publishedDate": pdate,
-                "ageDays": age_days,
-                "duration": r.get("duration") or "",
+            vc = int(item["viewCount"] or 0)
+            br = float(item["breakoutRatio"] or 1.0)
+            ch_bonus = 10 if len(item["chapters"]) >= 2 else 0
+            score += min(br, 3.5) * 10 + min(vc / 60000.0, 22.0) + ch_bonus
+            trend_riding_shorts.append({
+                "videoId": item["videoId"],
+                "episodeNo": item["episodeNo"],
+                "title": item["title"],
+                "topic": item["topic"],
+                "publishedDate": item["publishedDate"],
+                "ageDays": item["ageDays"],
+                "duration": item["duration"],
                 "viewCount": vc,
                 "breakoutRatio": br,
-                "guests": r.get("guests") or [],
+                "guests": item["guests"],
                 "matchedTopics": list(dict.fromkeys(matched_topics))[:3],
                 "reasons": reasons[:2],
+                "chapters": item["chapters"][:5],
                 "_score": score,
             })
 
-    repackage_list.sort(key=lambda x: x["_score"], reverse=True)
-    for item in repackage_list:
+    trend_riding_shorts.sort(key=lambda x: x["_score"], reverse=True)
+    for item in trend_riding_shorts:
         item.pop("_score", None)
+    trend_riding_shorts = trend_riding_shorts[:14]
+
+    # ② 잡지사 최근 업로드 본편 중 쇼츠로 뽑기 좋은 영상 추천 (최근 45일, 10분+ 본편)
+    d_45_own = (now_dt - timedelta(days=45)).strftime("%Y-%m-%d")
+    recent_own_shorts_picks = []
+    recent_own_pool = [
+        r for r in own_recs
+        if (r.get("publishedDate") or "") >= d_45_own
+        and int(r.get("durationSec") or 0) >= 600
+        and not SHORTS_RE.search(r.get("title") or "")
+    ]
+    if len(recent_own_pool) < 6:
+        recent_own_pool = [
+            r for r in sorted(own_recs, key=lambda x: x.get("publishedDate") or "", reverse=True)
+            if int(r.get("durationSec") or 0) >= 600 and not SHORTS_RE.search(r.get("title") or "")
+        ][:12]
+
+    for r in recent_own_pool:
+        chs = extract_chapters_from_desc(r.get("rawDescription") or "")
+        vc = int(r.get("viewCount") or 0)
+        br = float(r.get("breakoutRatio") or 1.0)
+        pdate = r.get("publishedDate") or ""
+        try:
+            age_d = max(0, (now_dt.date() - datetime.strptime(pdate, "%Y-%m-%d").date()).days)
+        except Exception:
+            age_d = 14
+        pick_reasons = []
+        if age_d <= 7:
+            pick_reasons.append("🆕 최신 업로드 (7일 이내)")
+        if br >= 1.2:
+            pick_reasons.append(f"📈 평소 대비 {br:.1f}배 반응")
+        elif vc >= 150000:
+            pick_reasons.append(f"👀 조회 {format_compact_num(vc)} 인기 본편")
+        if len(chs) >= 3:
+            pick_reasons.append(f"✂️ 챕터 {len(chs)}개 바로 컷 가능")
+        if not pick_reasons:
+            pick_reasons.append("🎙️ 최근 본편 쇼츠 파생 추천")
+
+        recency_bonus = 25 if age_d <= 7 else (15 if age_d <= 14 else 5)
+        score = recency_bonus + min(br, 3.0) * 18 + min(vc / 30000.0, 20.0) + min(len(chs), 6) * 3
+        recent_own_shorts_picks.append({
+            "videoId": r["videoId"],
+            "title": r["title"],
+            "publishedDate": pdate,
+            "ageDays": age_d,
+            "duration": r.get("duration") or "",
+            "viewCount": vc,
+            "breakoutRatio": br,
+            "guests": r.get("guests") or [],
+            "primaryTopic": r.get("primaryTopic") or "",
+            "chapters": chs[:6],
+            "reasons": pick_reasons[:2],
+            "summary": _summarize_video_snippet(r.get("title") or "", r.get("rawDescription") or "", chs),
+            "_score": score,
+        })
+
+    recent_own_shorts_picks.sort(key=lambda x: (x["_score"], x["publishedDate"]), reverse=True)
+    for item in recent_own_shorts_picks:
+        item.pop("_score", None)
+    recent_own_shorts_picks = recent_own_shorts_picks[:12]
+
+    repackage_list = trend_riding_shorts
 
     viewer_questions = []
     seen_q = set()
@@ -4509,7 +4921,7 @@ def build_analytics(
             })
         r["questionComments"] = cleaned_q_list
 
-    viewer_questions.sort(key=lambda x: (1 if x["type"] in ("request", "guest_req") else 0, x["likes"], x["publishedDate"]), reverse=True)
+    viewer_questions.sort(key=lambda x: (x["publishedDate"], 1 if x["type"] in ("request", "guest_req") else 0, x["likes"]), reverse=True)
 
     weekly_highlights = []
     ch_seen_w = {}
@@ -4576,7 +4988,12 @@ def build_analytics(
             "trending": trending_guests,
         },
         "guestProfiles": guest_profiles,
-        "repackageRecommendations": repackage_list[:15],
+        "repackageRecommendations": repackage_list[:14],
+        "shortsRecommendations": {
+            "trendRiding": trend_riding_shorts,
+            "recentUploads": recent_own_shorts_picks,
+        },
+        "regularPanelActivity": regular_panel_activity,
         "ownShortsIndex": [{
             "videoId": r["videoId"],
             "title": r["title"],
@@ -4587,7 +5004,7 @@ def build_analytics(
             "canonicalTopics": r.get("canonicalTopics") or [],
             "chapters": extract_chapters_from_desc(r.get("rawDescription") or ""),
         } for r in sorted(own_recs, key=lambda x: x.get("publishedDate") or "", reverse=True)[:160]],
-        "viewerQuestions": viewer_questions[:36],
+        "viewerQuestions": viewer_questions[:50],
         "upcomingEvents": upcoming_events,
         "liveTimeliness": live_timeliness,
         "kyoboBestsellers": kyobo_bestsellers,
@@ -5083,6 +5500,8 @@ def main():
     prev_sweden_news = {}
     prev_radio_closing = []
     prev_guest_profiles = {}
+    prev_panel_activity = {}
+    vid_cache = {}
     last_discovery_at = ""
     last_backfill_date = ""
 
@@ -5103,6 +5522,7 @@ def main():
                     prev_sweden_news = prev.get("swedenNews") if isinstance(prev.get("swedenNews"), dict) else {}
                     prev_radio_closing = prev.get("radioClosingNotes") if isinstance(prev.get("radioClosingNotes"), list) else []
                     prev_guest_profiles = prev.get("guestProfiles") if isinstance(prev.get("guestProfiles"), dict) else {}
+                    prev_panel_activity = prev.get("regularPanelActivity") if isinstance(prev.get("regularPanelActivity"), dict) else {}
                     last_discovery_at = prev.get("lastDiscoveryAt") or ""
                     last_backfill_date = prev.get("lastBackfillDate") or ""
         except Exception:
@@ -5205,7 +5625,8 @@ def main():
             r for r in list(archive_map.values()) + list(own_archive_map.values())
             if (r.get("publishedDate") or "") >= d_month and r.get("videoId") not in priority_vids
         ]
-        monthly_rest.sort(key=lambda x: int(x.get("viewCount") or 0), reverse=True)
+        d_14_c = (now_dt - timedelta(days=14)).strftime("%Y-%m-%d")
+        monthly_rest.sort(key=lambda x: (1 if (x.get("publishedDate") or "") >= d_14_c else 0, x.get("publishedDate") or "", int(x.get("viewCount") or 0)), reverse=True)
         comment_cands = priority_latest + monthly_rest
 
         fetched_c = 0
@@ -5279,6 +5700,8 @@ def main():
             prev_sweden_news=prev_sweden_news,
             prev_radio_closing=prev_radio_closing,
             prev_guest_profiles=prev_guest_profiles,
+            prev_panel_activity=prev_panel_activity,
+            vid_cache=vid_cache,
         )
     )
 

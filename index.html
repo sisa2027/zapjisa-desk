@@ -160,6 +160,10 @@
           <span>📅</span><span>방송·녹화 일정표</span>
         </button>
         <span class="text-slate-300 dark:text-slate-700 select-none text-xs shrink-0" aria-hidden="true">|</span>
+        <button type="button" id="wsTab-shorts" onclick="switchWorkspaceTab('shorts')" class="ws-tab shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12.5px] sm:text-[13px] transition">
+          <span>🎬</span><span>쇼츠 추천</span><span id="wsTabShortsCnt" class="font-mono text-[10.5px] opacity-75"></span>
+        </button>
+        <span class="text-slate-300 dark:text-slate-700 select-none text-xs shrink-0" aria-hidden="true">|</span>
         <button type="button" id="wsTab-channels" onclick="switchWorkspaceTab('channels')" class="ws-tab shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[12.5px] sm:text-[13px] transition">
           <span>📺</span><span>타채널 모니터</span><span id="wsTabChannelsCnt" class="font-mono text-[10.5px] opacity-75">26</span>
         </button>
@@ -183,88 +187,74 @@
   <main class="max-w-[1380px] mx-auto px-4 sm:px-6 py-6">
 
     <!-- ======================================================================= -->
-    <!-- WORKSPACE TAB 1: 오늘의 브리핑 (한눈에 보는 핵심 요약)                   -->
+    <!-- WORKSPACE TAB 1: 오늘의 브리핑 (중복 덜어낸 아침 3분 편집국 데스크)       -->
     <!-- ======================================================================= -->
-    <section id="wsPanel-briefing" class="tab-fade space-y-6">
-      <!-- KPI Strip (4 Visual Editorial Cards) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <!-- KPI 1: 체급 대비 급상승 1위 (썸네일 + 배수 게이지 바) -->
-        <button type="button" onclick="switchWorkspaceTab('rankings'); setTop10Period('breakout');" class="group text-left p-4 rounded-2xl bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 hover:border-teal-500 transition shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-col justify-between gap-2.5">
+    <section id="wsPanel-briefing" class="tab-fade space-y-5">
+      <!-- 1) 이번 주 방송 · 녹화 · 빈 슬롯 현황 (3-card compact bar) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+        <div class="p-4 rounded-2xl bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-2">
           <div class="flex items-center justify-between gap-2">
             <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-teal-700 dark:text-teal-400">
-              <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>체급 대비 급상승 1위
+              <span class="w-2 h-2 rounded-full bg-teal-500"></span>이번 주 확정 방송
             </span>
-            <span id="kpiBreakoutRatio" class="px-2 py-0.5 rounded-full bg-teal-600 text-white font-mono text-[11px] font-extrabold tabular-nums"></span>
+            <button type="button" onclick="switchWorkspaceTab('calendar')" class="text-[11px] font-semibold text-teal-700 dark:text-teal-400 hover:underline">일정표 →</button>
           </div>
-          <div class="flex items-center gap-3 min-w-0">
-            <div id="kpiBreakoutThumbWrap" class="w-16 aspect-video rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0 border border-slate-200/70 dark:border-slate-700 flex items-center justify-center text-sm">🔥</div>
-            <div class="min-w-0 flex-1">
-              <div id="kpiBreakoutVal" class="text-[13.5px] font-extrabold text-slate-950 dark:text-white line-clamp-2 leading-snug group-hover:text-teal-700 dark:group-hover:text-teal-300">집계 중</div>
-              <div id="kpiBreakoutSub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">구독자 대비 폭발력 기준</div>
-            </div>
-          </div>
-          <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-            <div id="kpiBreakoutBar" class="h-full rounded-full bg-gradient-to-r from-teal-500 to-emerald-400 transition-all duration-500" style="width: 72%"></div>
-          </div>
-        </button>
+          <div id="briefingWeekBroadcasts" class="space-y-1 text-xs"></div>
+        </div>
 
-        <!-- KPI 2: 잡지사 미방송 블루오션 (건수 + 미니 수평 막대 차트) -->
-        <button type="button" onclick="switchWorkspaceTab('ideas')" class="group text-left p-4 rounded-2xl bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 hover:border-teal-500 transition shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-col justify-between gap-2">
+        <div class="p-4 rounded-2xl bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-sky-700 dark:text-sky-400">
-              <span class="w-2 h-2 rounded-full bg-sky-500"></span>잡지사 미방송 블루오션
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-rose-700 dark:text-rose-400">
+              <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>주제 미정 · 섭외 필요 슬롯
             </span>
-            <span id="kpiFreshCount" class="font-mono text-sm font-black text-slate-900 dark:text-white tabular-nums"></span>
+            <span id="briefingOpenSlotCnt" class="font-mono text-[11px] font-bold text-slate-400"></span>
           </div>
-          <div id="kpiFreshBars" class="space-y-1.5">
-            <div id="kpiFreshVal" class="text-[13px] font-bold text-slate-950 dark:text-white truncate">--</div>
-          </div>
-          <div id="kpiFreshSub" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">구체 교양 주제 자동 발굴</div>
-        </button>
+          <div id="briefingOpenSlots" class="space-y-1 text-xs"></div>
+        </div>
 
-        <!-- KPI 3: 미출연 검증 게스트 (인물 이니셜 아바타 스택) -->
-        <button type="button" onclick="switchWorkspaceTab('ideas')" class="group text-left p-4 rounded-2xl bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 hover:border-teal-500 transition shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-col justify-between gap-2">
+        <div class="p-4 rounded-2xl bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 flex flex-col justify-between gap-2">
           <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-indigo-700 dark:text-indigo-400">
-              <span class="w-2 h-2 rounded-full bg-indigo-500"></span>미출연 검증 게스트
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-stone-700 dark:text-stone-300">
+              <span class="w-2 h-2 rounded-full bg-stone-500"></span>다가오는 녹화 · 클로징 준비
             </span>
-            <span id="kpiOwnGuestCount" class="text-[10.5px] font-mono text-slate-400"></span>
+            <button type="button" onclick="switchWorkspaceTab('calendar')" class="text-[11px] font-semibold text-slate-500 hover:text-teal-600 hover:underline">클로징 멘트 →</button>
           </div>
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div id="kpiGuestAvatars" class="flex -space-x-2 shrink-0"></div>
-            <div class="min-w-0 flex-1">
-              <div id="kpiGuestVal" class="text-[13.5px] font-extrabold text-slate-950 dark:text-white truncate">--</div>
-              <div id="kpiGuestSub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">잡지사 기출연 자동 제외</div>
-            </div>
-          </div>
-          <div id="kpiGuestTags" class="flex flex-wrap gap-1"></div>
-        </button>
-
-        <!-- KPI 4: 1~8주 뒤 시의성 일정 (미니 캘린더 날짜 배지 + D-day 바) -->
-        <button type="button" onclick="switchWorkspaceTab('calendar')" class="group text-left p-4 rounded-2xl bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 hover:border-teal-500 transition shadow-[0_1px_2px_rgba(15,23,42,0.03)] flex flex-col justify-between gap-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-700 dark:text-amber-400">
-              <span class="w-2 h-2 rounded-full bg-amber-500"></span>1~8주 뒤 시의성 일정
-            </span>
-            <span id="kpiCalDday" class="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/70 text-amber-900 dark:text-amber-300 font-mono text-[11px] font-extrabold tabular-nums"></span>
-          </div>
-          <div class="flex items-center gap-3 min-w-0">
-            <div id="kpiCalDateBox" class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 flex flex-col items-center justify-center shrink-0 leading-none">
-              <span id="kpiCalMonth" class="text-[9.5px] font-bold text-amber-700 dark:text-amber-400">--월</span>
-              <span id="kpiCalDay" class="text-base font-black font-mono text-slate-950 dark:text-white mt-0.5">--</span>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div id="kpiCalVal" class="text-[13.5px] font-extrabold text-slate-950 dark:text-white line-clamp-2 leading-snug">--</div>
-              <div id="kpiCalSub" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">월간 달력·구작 매칭 지원</div>
-            </div>
-          </div>
-          <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-            <div id="kpiCalBar" class="h-full rounded-full bg-amber-500 transition-all duration-500" style="width: 60%"></div>
-          </div>
-        </button>
+          <div id="briefingNextRecordings" class="space-y-1 text-xs"></div>
+        </div>
       </div>
 
-      <!-- 🇸🇪 오늘의 스웨덴 뉴스 (컴팩트 5건 리스트 · 썸네일 없음) -->
+      <!-- 2) 🎙️ 고정 출연자 타방송 동향 (중복 방지 레이더 요약) -->
+      <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">🎙️ 고정 출연자 타방송 동향</h2>
+              <span class="px-2 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[10px] font-bold">주제 중복 방지</span>
+              <span id="briefingPanelCnt" class="text-[11px] font-mono text-slate-400"></span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">썬킴·박광일·곽재식·지웅배가 최근 타 프로그램에서 다룬 주제를 모아 잡지사 기획과 겹치지 않게 확인합니다.</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <div id="briefingPanelTabs" class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-0.5 text-[11px]"></div>
+            <button type="button" onclick="switchWorkspaceTab('ideas')" class="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline shrink-0">전체 동향 →</button>
+          </div>
+        </div>
+        <div id="briefingPanelGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3"></div>
+      </div>
+
+      <!-- 3) 실시간 화제 · 시의성 레이더 -->
+      <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">실시간 화제 · 시의성 레이더</h2>
+            <span class="px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 text-[10px] font-bold">자동 탐색</span>
+          </div>
+          <button type="button" onclick="switchWorkspaceTab('shorts')" class="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline shrink-0">유행 편승 쇼츠 추천 →</button>
+        </div>
+        <div id="briefingLiveTimelinessGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- 4) 🇸🇪 오늘의 스웨덴 뉴스 (실시간 화제 아래 배치 · 컴팩트 5건 리스트) -->
       <div id="briefingSwedenStrip" class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl px-4 py-3 space-y-2">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
@@ -278,76 +268,16 @@
         <ul id="swedenNewsList" class="divide-y divide-slate-100 dark:divide-slate-800/70"></ul>
       </div>
 
-      <!-- Live Timeliness Radar (Community · Dessert · Weather · World) -->
-      <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <div class="flex items-center gap-2">
-              <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">실시간 화제 · 시의성 레이더</h2>
-              <span class="px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 text-[10px] font-bold">자동 탐색</span>
-            </div>
-          </div>
-          <button type="button" onclick="switchWorkspaceTab('calendar')" class="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline shrink-0">시의성 · 일정표 보기 →</button>
-        </div>
-        <div id="briefingLiveTimelinessGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
-      </div>
-
-      <!-- Recent 7 Days Viral Highlights (Thumbnail Grid) -->
+      <!-- 5) 오늘의 주목 영상 4편 (순위·트렌드 핵심 압축 1줄) -->
       <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-4">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">최근 7일 화제 영상</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">정예 지식·역사·과학 채널 최근 1주일 조회수·반응 상위작 (채널당 최대 2편)</p>
+            <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">오늘의 주목 영상 TOP 4</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">체급 대비 급상승 · 최근 7일 화제 · 유튜브 하입 핵심작 4편 요약 (전체 순위는 순위·트렌드 탭)</p>
           </div>
-          <button type="button" onclick="switchWorkspaceTab('rankings'); setTop10Period('weekly');" class="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline shrink-0">주간 TOP 10 보기 →</button>
+          <button type="button" onclick="switchWorkspaceTab('rankings')" class="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline shrink-0">순위 · 트렌드 전체 →</button>
         </div>
-        <div id="briefingWeeklyGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-      </div>
-
-      <!-- YouTube Hype & Algorithm Picks (잡지사 결) -->
-      <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">유튜브 하입(Hype) · 알고리즘 급상승 (잡지사 결)</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">한국 인기 급상승·중소 채널 체급 폭발 영상 중 경제·정치를 제외한 지식·교양 영상만 자동 선별</p>
-          </div>
-          <button type="button" onclick="switchWorkspaceTab('rankings')" class="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline shrink-0">순위 · 트렌드 보기 →</button>
-        </div>
-        <div id="briefingHypeGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
-      </div>
-
-      <!-- Two-Column Digest: Breakout Top 4 + Hot Concrete Topics -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-7 bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">체급 대비 급상승 하이라이트</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">구독자 수와 평소 본편 평균을 동시에 보정한 진짜 대박 영상</p>
-            </div>
-            <button type="button" onclick="switchWorkspaceTab('rankings'); setTop10Period('breakout');" class="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline shrink-0">전체 10편 보기 →</button>
-          </div>
-          <div id="briefingBreakoutList" class="space-y-3"></div>
-        </div>
-
-        <div class="lg:col-span-5 space-y-5">
-          <!-- Hot Topics Snapshot -->
-          <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-3.5">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">요즘 먹히는 교양 주제 TOP 6</h2>
-              <button type="button" onclick="switchWorkspaceTab('rankings')" class="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline">트렌드 상세 →</button>
-            </div>
-            <div id="briefingTopicsList" class="space-y-2.5"></div>
-          </div>
-
-          <!-- Upcoming Calendar Snapshot -->
-          <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">다가오는 시의성 기획 (D+7~)</h2>
-              <button type="button" onclick="switchWorkspaceTab('calendar'); setCalendarViewMode('month');" class="text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline">달력으로 보기 →</button>
-            </div>
-            <div id="briefingCalendarList" class="space-y-2"></div>
-          </div>
-        </div>
+        <div id="briefingSpotlightGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
       </div>
     </section>
 
@@ -427,6 +357,26 @@
     <!-- WORKSPACE TAB 3: 소재 · 질문 · 게스트                                    -->
     <!-- ======================================================================= -->
     <section id="wsPanel-ideas" class="hidden tab-fade space-y-6">
+      <!-- Regular Panelists External Activity Monitor -->
+      <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">🎙️ 고정 출연자 타방송 동향 · 중복 방지 레이더</h2>
+              <span id="ideasPanelCount" class="text-xs font-mono text-slate-400"></span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">썬킴·박광일·곽재식·지웅배가 최근 30~45일간 타 프로그램에서 다룬 주제를 모아 중복 기획을 사전에 막습니다.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11.5px] font-semibold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+              <input type="checkbox" id="panelExternalOnlyChk" onchange="togglePanelExternalOnly(this.checked)" class="accent-teal-600 rounded" />
+              <span>타방송 출연만</span>
+            </label>
+            <div id="ideasPanelFilterBar" class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 text-xs"></div>
+          </div>
+        </div>
+        <div id="ideasPanelGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
+      </div>
       <!-- Duplicate & Blue-Ocean Search Radar -->
       <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-4">
         <div>
@@ -498,11 +448,18 @@
             </div>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">단순 감탄·반어적 물음표·인사 댓글을 제외하고 실제 궁금증과 기획 요청만 엄선했습니다.</p>
           </div>
-          <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 text-xs">
-            <button type="button" id="qTabAll" onclick="setQuestionFilter('all')" class="px-3 py-1 rounded-lg font-semibold transition">전체</button>
-            <button type="button" id="qTabCuriosity" onclick="setQuestionFilter('curiosity')" class="px-3 py-1 rounded-lg font-medium transition">호기심 질문</button>
-            <button type="button" id="qTabRequest" onclick="setQuestionFilter('request')" class="px-3 py-1 rounded-lg font-medium transition">주제 요청</button>
-            <button type="button" id="qTabGuest" onclick="setQuestionFilter('guest_req')" class="px-3 py-1 rounded-lg font-medium transition">게스트 요청</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btnRestoreDismissedQ" onclick="restoreDismissedQuestions()" class="hidden text-[11px] font-semibold text-teal-700 dark:text-teal-400 hover:underline">숨긴 질문 복원</button>
+            <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 text-[11px]">
+              <button type="button" id="qSortRecent" onclick="setQuestionSort('recent')" class="px-2.5 py-1 rounded-lg font-bold transition">최신순</button>
+              <button type="button" id="qSortLikes" onclick="setQuestionSort('likes')" class="px-2.5 py-1 rounded-lg font-medium transition">공감순</button>
+            </div>
+            <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 text-xs">
+              <button type="button" id="qTabAll" onclick="setQuestionFilter('all')" class="px-3 py-1 rounded-lg font-semibold transition">전체</button>
+              <button type="button" id="qTabCuriosity" onclick="setQuestionFilter('curiosity')" class="px-3 py-1 rounded-lg font-medium transition">호기심 질문</button>
+              <button type="button" id="qTabRequest" onclick="setQuestionFilter('request')" class="px-3 py-1 rounded-lg font-medium transition">주제 요청</button>
+              <button type="button" id="qTabGuest" onclick="setQuestionFilter('guest_req')" class="px-3 py-1 rounded-lg font-medium transition">게스트 요청</button>
+            </div>
           </div>
         </div>
         <div id="viewerQuestionsList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
@@ -542,25 +499,23 @@
     </section>
 
     <!-- ======================================================================= -->
-    <!-- WORKSPACE TAB 4: 잡지사 방송·녹화 일정표 (시의성 통합) · 구작 재가공  -->
+    <!-- WORKSPACE TAB 4: 잡지사 방송·녹화 일정표 & 라디오 클로징 멘트             -->
     <!-- ======================================================================= -->
     <section id="wsPanel-calendar" class="hidden tab-fade space-y-6">
-      <!-- 통합 메인 카드: 잡지사 방송 · 녹화 일정표 (월간 달력 / 주간 보드 / 시의성 리스트 통합) -->
+      <!-- 통합 메인 카드: 잡지사 방송 · 녹화 일정표 (월간 달력 / 주간 일정) -->
       <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-800">
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">잡지사 방송 · 녹화 일정표</h2>
-              <span class="px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 text-[10.5px] font-bold">구글 캘린더 · 시의성 통합</span>
+              <span class="px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 text-[10.5px] font-bold">구글 캘린더 자동 연동</span>
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">방송 날짜·주제(컬러), 녹화 스케줄(회갈색), 시의성 기획 기념일(★)을 한 달력에서 보고 주간·리스트로 전환할 수 있습니다.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">방송 날짜·주제(컬러)와 녹화 스케줄(회갈색)을 월간 달력·주간 일정으로 한눈에 관리합니다.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button type="button" id="btnRestoreHiddenCal" onclick="restoreHiddenCalendarEvents()" class="hidden text-xs font-semibold text-teal-700 dark:text-teal-400 hover:underline mr-1">제외 일정 복원</button>
             <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 text-xs">
               <button type="button" id="calViewMonthBtn" onclick="setCalendarViewMode('month')" class="px-3 py-1 rounded-lg font-bold transition">월간 달력</button>
               <button type="button" id="calViewWeekBtn" onclick="setCalendarViewMode('week')" class="px-3 py-1 rounded-lg font-medium transition">주간 일정</button>
-              <button type="button" id="calViewListBtn" onclick="setCalendarViewMode('list')" class="px-3 py-1 rounded-lg font-medium transition">시의성 리스트</button>
             </div>
           </div>
         </div>
@@ -571,11 +526,10 @@
           <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300 font-bold"><span class="w-1.5 h-1.5 rounded-full bg-teal-600"></span>방송</span>
             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-stone-100 dark:bg-stone-800/80 border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 font-bold"><span class="w-1.5 h-1.5 rounded-full bg-stone-500"></span>녹화</span>
-            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/60 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 font-bold">★ 시의성</span>
           </div>
         </div>
 
-        <!-- Mode A (Default): 통합 월간 달력 -->
+        <!-- Mode A (Default): 월간 달력 -->
         <div id="calMonthWrap" class="grid grid-cols-1 xl:grid-cols-12 gap-5 pt-1">
           <div class="xl:col-span-8 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -587,7 +541,6 @@
               <div class="flex flex-wrap items-center gap-2">
                 <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-800 dark:text-teal-300 cursor-pointer"><input type="checkbox" id="calLayerBroadcast" checked onchange="renderMonthCalendarGrid()" class="accent-teal-600 rounded" /> 방송</label>
                 <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-stone-600 dark:text-stone-300 cursor-pointer"><input type="checkbox" id="calLayerRecording" checked onchange="renderMonthCalendarGrid()" class="accent-stone-600 rounded" /> 녹화</label>
-                <label class="inline-flex items-center gap-1 text-[11px] font-semibold text-amber-700 dark:text-amber-300 cursor-pointer"><input type="checkbox" id="calLayerTimely" checked onchange="renderMonthCalendarGrid()" class="accent-amber-600 rounded" /> 시의성</label>
                 <button type="button" onclick="jumpCalendarToUpcoming()" class="px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">이번 달</button>
               </div>
             </div>
@@ -611,55 +564,53 @@
         <div id="calWeekWrap" class="hidden space-y-3 pt-1">
           <div id="scheduleWeeksGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-3.5"></div>
         </div>
-
-        <!-- Mode C: 시의성 기획 리스트 -->
-        <div id="calListWrap" class="hidden space-y-4 pt-1">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span id="calListCount" class="text-xs font-mono text-slate-500"></span>
-            <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl p-1 text-xs">
-              <button type="button" id="calTabUpcoming" onclick="setCalendarFilter('upcoming')" class="px-2.5 py-1 rounded-lg font-semibold transition">1~8주 뒤</button>
-              <button type="button" id="calTabQ1" onclick="setCalendarFilter('q1')" class="px-2.5 py-1 rounded-lg font-medium transition">1~3월</button>
-              <button type="button" id="calTabQ2" onclick="setCalendarFilter('q2')" class="px-2.5 py-1 rounded-lg font-medium transition">4~6월</button>
-              <button type="button" id="calTabQ3" onclick="setCalendarFilter('q3')" class="px-2.5 py-1 rounded-lg font-medium transition">7~9월</button>
-              <button type="button" id="calTabQ4" onclick="setCalendarFilter('q4')" class="px-2.5 py-1 rounded-lg font-medium transition">10~12월</button>
-            </div>
-          </div>
-          <div id="calendarList" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
-        </div>
       </div>
 
-      <!-- 🎙️ 라디오 클로징 멘트 (확정 주제 · 이강민 편집장 짤막 정보) -->
+      <!-- 🎙️ 라디오 클로징 멘트 (확정 주제 · 본방 외 연관 깨알 지식) -->
       <div id="radioClosingSection" class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">🎙️ 라디오 클로징 멘트 · 확정 주제 짤막 정보</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">앞으로 녹화할 확정 주제의 클로징 멘트와 팩트체크 출처를 정리했습니다.</p>
+            <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">🎙️ 라디오 클로징 멘트 · 본방 외 연관 깨알 지식</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">40분 본편에서 안 나올 법한 의외의 어원·주변 소품·일상 연결 깨알 지식과 팩트체크 출처를 정리했습니다.</p>
           </div>
           <span id="radioClosingCount" class="text-[11px] font-mono text-slate-400"></span>
         </div>
         <div id="radioClosingGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
       </div>
+    </section>
 
-      <!-- 실시간 화제 · 시의성 이슈 -->
-      <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-3.5">
-        <div class="flex items-center justify-between gap-2">
+    <!-- ======================================================================= -->
+    <!-- WORKSPACE TAB 4-2: 🎬 쇼츠 추천 (유행 편승 구작 역주행 + 최근 본편 컷)   -->
+    <!-- ======================================================================= -->
+    <section id="wsPanel-shorts" class="hidden tab-fade space-y-6">
+      <!-- 1) 🔥 요즘 유행 편승 · 구작 역주행 쇼츠 추천 -->
+      <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">실시간 화제 · 시의성 이슈</h2>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">🔥 요즘 유행 편승 · 구작 재가공 쇼츠 추천</h2>
+              <span class="px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-[10.5px] font-bold">기념일 제외 · 트렌드 편승</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">지금 타채널에서 급상승 중인 교양 주제나 실시간 화제 이슈와 맞닿은 잡지사 구작(1,117편+)을 골라 역주행 쇼츠로 추천합니다.</p>
           </div>
+          <span id="shortsTrendCount" class="text-xs font-mono text-slate-400"></span>
         </div>
-        <div id="calLiveTimelinessGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+        <div id="shortsTrendGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
       </div>
 
-      <!-- Curated Repackage Section -->
+      <!-- 2) 🆕 잡지사 최근 업로드 본편 · 쇼츠 컷 추천 -->
       <div class="bg-white dark:bg-[#131922] border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 space-y-4">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">엄선된 잡지사 구작 재가공 추천</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">모호한 단어 매칭을 배제하고, 다가오는 시의성 일정이나 경쟁작 급상승 구체 주제와 직접 맞닿은 구작만 골랐습니다.</p>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-[15px] font-extrabold text-slate-950 dark:text-white tracking-tight">🆕 최근 업로드 본편 · 쇼츠 뽑기 추천</h2>
+              <span class="px-2 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 text-[10.5px] font-bold">최근 45일 본편</span>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">최근 잡지사에 올라온 풀영상 중 반응이 좋거나 챕터 구성이 탄탄해 바로 쇼츠로 잘라내기 좋은 본편을 추천합니다.</p>
           </div>
-          <span id="repackageCountBadge" class="text-xs font-mono text-slate-400"></span>
+          <span id="shortsRecentCount" class="text-xs font-mono text-slate-400"></span>
         </div>
-        <div id="repackageList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+        <div id="shortsRecentGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
       </div>
     </section>
 
@@ -1299,6 +1250,7 @@
       ownGuests: 'zapzisa_desk_v5_own_guests',
       hiddenCal: 'zapzisa_desk_v2_hidden_cal',
       pins: 'zapzisa_desk_v1_pins',
+      dismissedQ: 'zapzisa_desk_v1_dismissed_q',
       collapsedCats: 'zapzisa_desk_v1_collapsed_cats',
       theme: 'zapzisa_desk_v1_theme',
       ytKey: 'zapzisa_desk_ytkey_v1',
@@ -1374,6 +1326,10 @@
     let top10Period = 'breakout';
     let guestCategoryFilter = 'all';
     let questionFilter = 'all';
+    let questionSort = 'recent';
+    let dismissedQuestionKeys = new Set();
+    let panelFilter = 'all';
+    let panelExternalOnly = false;
     let isAdminMode = sessionStorage.getItem('zapzisa_desk_admin') === 'true';
 
     let currentDetailVideoId = '';
@@ -1485,6 +1441,10 @@
       try {
         const savedPins = JSON.parse(localStorage.getItem(STORE.pins) || '[]');
         if (Array.isArray(savedPins)) pinnedIds = new Set(savedPins);
+      } catch {}
+      try {
+        const savedDq = JSON.parse(localStorage.getItem(STORE.dismissedQ) || '[]');
+        if (Array.isArray(savedDq)) dismissedQuestionKeys = new Set(savedDq);
       } catch {}
 
       try {
@@ -1702,7 +1662,7 @@
     // =========================================================================
     // 6. WORKSPACE TABS & FILTERS
     // =========================================================================
-    const WORKSPACE_TABS = ['briefing', 'rankings', 'ideas', 'calendar', 'channels', 'archive', 'bestsellers', 'meeting'];
+    const WORKSPACE_TABS = ['briefing', 'rankings', 'ideas', 'calendar', 'shorts', 'channels', 'archive', 'bestsellers', 'meeting'];
     let meetingTabBootstrapped = false;
 
     function applyWorkspaceTabStyles() {
@@ -1781,9 +1741,10 @@
       renderGuestRadarAndQuestions();
       renderLiveTimelinessCards();
       renderHypePicks();
+      renderRegularPanelActivity();
       renderScheduleBoard();
       renderEditorialCalendar();
-      renderRepackageList();
+      renderShortsTab();
       renderCategoryTabs();
       renderViewButtons();
       renderActiveFilters();
@@ -1804,89 +1765,240 @@
     // =========================================================================
     // 8. TAB 1: 오늘의 브리핑
     // =========================================================================
+    const REGULAR_PANEL_META = [
+      { name: '썬킴', slot: '월 · 세계사', aliases: ['썬킴'], personalHints: ['썬킴', '거침없는'] },
+      { name: '박광일', slot: '화 · 한국사', aliases: ['박광일'], personalHints: ['박광일', '여행이야기'] },
+      { name: '곽재식', slot: '수 · 과학', aliases: ['곽재식'], personalHints: ['곽재식'] },
+      { name: '지웅배', slot: '격주 목 · 우주', aliases: ['지웅배', '우주먼지'], personalHints: ['우주먼지', '현자타임즈', '지웅배'] }
+    ];
+
+    function setPanelFilter(name) {
+      panelFilter = name;
+      renderRegularPanelActivity();
+    }
+
+    function togglePanelExternalOnly(checked) {
+      panelExternalOnly = Boolean(checked);
+      renderRegularPanelActivity();
+    }
+
+    function getRegularPanelActivityItems() {
+      const serverItems = analyticsData?.regularPanelActivity?.items;
+      let items = Array.isArray(serverItems) && serverItems.length ? serverItems.map(x => ({ ...x })) : [];
+
+      // 서버 수집 전에도 기존 searchIndex(타채널 모니터)에서 고정 출연자 출연분 즉시 추출 폴백
+      if (!items.length) {
+        const todayMs = getKstTodayDateObj().getTime();
+        const pool = getSearchIndexPool();
+        const seen = new Set();
+        pool.forEach(r => {
+          if (r.isOwn || r.channelKey === 'cbs-zapzisa') return;
+          if (r.publishedDate) {
+            const dt = new Date(r.publishedDate + 'T00:00:00Z');
+            if (!isNaN(dt) && (todayMs - dt.getTime()) > 45 * 86400000) return;
+          }
+          const gSet = new Set(r.guests || []);
+          const hay = `${r.title || ''} ${r.channelName || ''}`;
+          REGULAR_PANEL_META.forEach(pm => {
+            if (pm.aliases.some(al => gSet.has(al) || hay.includes(al))) {
+              const key = `${pm.name}|${r.videoId}`;
+              if (seen.has(key)) return;
+              seen.add(key);
+              const isPers = pm.personalHints.some(h => (r.channelName || '').includes(h));
+              items.push({
+                panelist: pm.name,
+                slot: pm.slot,
+                videoId: r.videoId,
+                channelName: r.channelName || '',
+                isPersonalChannel: isPers,
+                title: r.title || '',
+                publishedDate: r.publishedDate || '',
+                duration: r.duration || '',
+                viewCount: Number(r.viewCount || 0),
+                topic: r.primaryTopic || '',
+                summary: r.breakoutReason || '',
+                conflictNote: ''
+              });
+            }
+          });
+        });
+        items.sort((a, b) => String(b.publishedDate || '').localeCompare(String(a.publishedDate || '')) || Number(b.viewCount || 0) - Number(a.viewCount || 0));
+      }
+
+      // 클라이언트 실시간 중복 체크: 확정 일정표 + 회의록 연동 주제와 대조
+      const todayIso = getKstTodayDateObj().toISOString().slice(0, 10);
+      const upcomingSched = (scheduleData?.items || []).filter(it => it.type === 'broadcast' && (it.date || '') >= todayIso && (it.topic || '').trim());
+      const meetingTopics = (typeof meetingItemsParsed !== 'undefined' && Array.isArray(meetingItemsParsed)) ? meetingItemsParsed : [];
+
+      return items.map(it => {
+        let note = it.conflictNote || '';
+        const hay = `${it.title || ''} ${it.topic || ''} ${it.summary || ''}`.toLowerCase();
+        if (!note) {
+          for (const sc of upcomingSched) {
+            const toks = String(sc.topic || '').split(/[\s·,/()]+/).filter(t => t.length >= 2);
+            if (toks.length && toks.some(t => hay.includes(t.toLowerCase()))) {
+              note = `예정 방송(${(sc.date || '').slice(5).replace('-', '/')} ${sc.guest || ''} · ${sc.topic})과 주제 겹침 주의`;
+              break;
+            }
+          }
+        }
+        if (!note && meetingTopics.length) {
+          for (const mt of meetingTopics) {
+            const toks = String(mt.topic || '').split(/[\s·,/()]+/).filter(t => t.length >= 2);
+            if (toks.length && toks.some(t => hay.includes(t.toLowerCase()))) {
+              note = `회의록 안건(‘${mt.topic}’)과 주제 겹침 주의`;
+              break;
+            }
+          }
+        }
+        return { ...it, conflictNote: note };
+      });
+    }
+
+    function renderRegularPanelActivity() {
+      const allItems = getRegularPanelActivityItems();
+      const panelNames = ['all', ...REGULAR_PANEL_META.map(p => p.name)];
+
+      const makeTabsHtml = (compact) => panelNames.map(nm => {
+        const active = panelFilter === nm;
+        const lbl = nm === 'all' ? '전체' : nm;
+        return `<button type="button" onclick="setPanelFilter('${nm}')" class="${compact ? 'px-2 py-1' : 'px-2.5 py-1'} rounded-lg font-semibold transition ${
+          active
+            ? 'bg-white dark:bg-[#131922] text-slate-950 dark:text-white shadow-sm font-bold'
+            : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+        }">${lbl}</button>`;
+      }).join('');
+
+      const bTabs = document.getElementById('briefingPanelTabs');
+      const iTabs = document.getElementById('ideasPanelFilterBar');
+      if (bTabs) bTabs.innerHTML = makeTabsHtml(true);
+      if (iTabs) iTabs.innerHTML = makeTabsHtml(false);
+
+      const chk = document.getElementById('panelExternalOnlyChk');
+      if (chk) chk.checked = panelExternalOnly;
+
+      let filtered = panelFilter === 'all' ? allItems : allItems.filter(x => x.panelist === panelFilter);
+      if (panelExternalOnly) filtered = filtered.filter(x => !x.isPersonalChannel);
+
+      const bCnt = document.getElementById('briefingPanelCnt');
+      const iCnt = document.getElementById('ideasPanelCount');
+      if (bCnt) bCnt.textContent = filtered.length ? `${filtered.length}건` : '';
+      if (iCnt) iCnt.textContent = filtered.length ? `최근 ${filtered.length}건` : '';
+
+      const renderCard = (it, compact) => {
+        const badgeCls = getScheduleColorClass(it.panelist, 'broadcast');
+        const srcBadge = it.isPersonalChannel
+          ? '<span class="px-1.5 py-0.2 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[9.5px] font-semibold">개인채널</span>'
+          : '<span class="px-1.5 py-0.2 rounded bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-[9.5px] font-bold">타방송 출연</span>';
+        return `
+          <article class="p-3.5 rounded-xl bg-slate-50/75 dark:bg-[#0D1117] border ${it.conflictNote ? 'border-rose-400 ring-1 ring-rose-400/30' : 'border-slate-200/80 dark:border-slate-800 hover:border-teal-500'} transition flex flex-col justify-between gap-2">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-1.5 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-md border text-[10.5px] font-extrabold ${badgeCls}">${escapeHtml(it.panelist)}</span>
+                  ${srcBadge}
+                  ${it.topic ? `<span class="px-1.5 py-0.2 rounded bg-teal-50 dark:bg-teal-950/60 text-teal-800 dark:text-teal-300 text-[10px] font-bold truncate max-w-[110px]">#${escapeHtml(it.topic)}</span>` : ''}
+                </div>
+                <span class="font-mono text-[10.5px] text-slate-400 shrink-0">${escapeHtml(formatShortDate(it.publishedDate))}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-[11px]">
+                <span class="font-bold text-slate-700 dark:text-slate-300 truncate">${escapeHtml(it.channelName)}</span>
+                <span class="font-mono text-teal-700 dark:text-teal-400 font-bold shrink-0">${escapeHtml(formatViewCount(it.viewCount))}</span>
+              </div>
+              <a href="https://www.youtube.com/watch?v=${escapeHtml(it.videoId)}" target="_blank" rel="noopener noreferrer" class="block text-[13px] font-bold text-slate-950 dark:text-white hover:text-teal-700 dark:hover:text-teal-300 hover:underline line-clamp-2 leading-snug">
+                ${escapeHtml(it.title)}
+              </a>
+              ${!compact && it.summary ? `<p class="text-[11.5px] text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">${escapeHtml(it.summary)}</p>` : ''}
+              ${it.conflictNote ? `<div class="px-2 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-[11px] font-bold text-rose-800 dark:text-rose-200">⚠️ ${escapeHtml(it.conflictNote)}</div>` : ''}
+            </div>
+            <div class="pt-1.5 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-[10.5px] text-slate-400">
+              <span class="font-mono">${escapeHtml(it.duration || '')}</span>
+              <div class="flex items-center gap-2.5">
+                ${it.topic ? `<button type="button" onclick="triggerRadarSearch('${escapeJsSingle(it.topic)}')" class="font-semibold text-slate-600 dark:text-slate-300 hover:underline">중복체크</button>` : ''}
+                <a href="https://www.youtube.com/watch?v=${escapeHtml(it.videoId)}" target="_blank" rel="noopener noreferrer" class="font-bold text-teal-700 dark:text-teal-400 hover:underline">영상 ↗</a>
+              </div>
+            </div>
+          </article>
+        `;
+      };
+
+      // 브리핑용: 외부 타방송 출연 우선, 최대 4장 (필터가 전체면 4명 골고루 1장씩 우선 노출)
+      const bGrid = document.getElementById('briefingPanelGrid');
+      if (bGrid) {
+        let briefList = filtered;
+        if (panelFilter === 'all') {
+          const picked = [];
+          const usedVids = new Set();
+          // 각 출연자당 타방송 우선 1건씩
+          REGULAR_PANEL_META.forEach(pm => {
+            const hit = filtered.find(x => x.panelist === pm.name && !x.isPersonalChannel) || filtered.find(x => x.panelist === pm.name);
+            if (hit && !usedVids.has(hit.videoId)) {
+              picked.push(hit);
+              usedVids.add(hit.videoId);
+            }
+          });
+          filtered.forEach(x => {
+            if (picked.length < 4 && !usedVids.has(x.videoId)) {
+              picked.push(x);
+              usedVids.add(x.videoId);
+            }
+          });
+          briefList = picked;
+        }
+        bGrid.innerHTML = briefList.length
+          ? briefList.slice(0, 4).map(it => renderCard(it, true)).join('')
+          : '<p class="text-xs text-slate-400 col-span-full py-3">최근 30일 고정 출연자 타방송 출연 내역이 없습니다. (Actions 1회 실행 시 외부 방송까지 자동 수집)</p>';
+      }
+
+      const iGrid = document.getElementById('ideasPanelGrid');
+      if (iGrid) {
+        iGrid.innerHTML = filtered.length
+          ? filtered.slice(0, 18).map(it => renderCard(it, false)).join('')
+          : '<p class="text-xs text-slate-400 col-span-full py-4 text-center">조건에 맞는 고정 출연자 타방송 동향이 없습니다.</p>';
+      }
+    }
+
     function renderBriefingTab() {
       const subMap = getChannelSubMap();
-      const topBrk = analyticsData?.breakoutTop?.[0];
-      if (topBrk) {
-        const subs = Number(topBrk.subscriberCount || subMap.get(topBrk.channelKey) || 0);
-        const multVal = Number(topBrk.subsRatio || topBrk.breakoutRatio || 1);
-        document.getElementById('kpiBreakoutRatio').textContent = topBrk.subsRatio ? `체급 ${Number(topBrk.subsRatio).toFixed(1)}배` : `${Number(topBrk.breakoutRatio || 1).toFixed(1)}배`;
-        document.getElementById('kpiBreakoutVal').textContent = topBrk.title;
-        document.getElementById('kpiBreakoutSub').textContent = `${topBrk.channelName}${subs ? ` (${formatCompactNum(subs)})` : ''} · ${formatViewCount(topBrk.viewCount)}`;
-        const thumbWrap = document.getElementById('kpiBreakoutThumbWrap');
-        if (thumbWrap && topBrk.videoId) {
-          thumbWrap.innerHTML = `<img src="https://i.ytimg.com/vi/${escapeHtml(topBrk.videoId)}/mqdefault.jpg" alt="" class="w-full h-full object-cover group-hover:scale-105 transition" />`;
-        }
-        const barEl = document.getElementById('kpiBreakoutBar');
-        if (barEl) barEl.style.width = `${Math.min(100, Math.max(25, Math.round(multVal * 12)))}%`;
-      } else {
-        document.getElementById('kpiBreakoutRatio').textContent = '';
-        document.getElementById('kpiBreakoutVal').textContent = '동기화 대기 중';
-        document.getElementById('kpiBreakoutSub').textContent = '구독자 대비 폭발력 기준';
+      const todayIso = getKstTodayDateObj().toISOString().slice(0, 10);
+      const dows = ['일', '월', '화', '수', '목', '금', '토'];
+      const fmtMd = (iso) => {
+        if (!iso) return '';
+        const dt = new Date(iso + 'T00:00:00Z');
+        return isNaN(dt) ? iso : `${dt.getUTCMonth() + 1}/${dt.getUTCDate()}(${dows[dt.getUTCDay()]})`;
+      };
+
+      // 1) 이번 주 편성 현황 3단 바
+      const schedItems = (scheduleData?.items || []).filter(it => (it.date || '') >= todayIso).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      const bcasts = schedItems.filter(it => it.type === 'broadcast');
+      const confirmedB = bcasts.filter(it => it.topic && !it.topic.includes('섭외 예정') && !it.topic.includes('미정')).slice(0, 3);
+      const openSlots = bcasts.filter(it => !it.topic || it.topic.includes('섭외 예정') || it.topic.includes('미정')).slice(0, 3);
+      const nextRecs = schedItems.filter(it => it.type === 'recording').slice(0, 3);
+
+      const bWeekEl = document.getElementById('briefingWeekBroadcasts');
+      if (bWeekEl) {
+        bWeekEl.innerHTML = confirmedB.length
+          ? confirmedB.map(it => `<div class="flex items-center gap-1.5 truncate"><span class="font-mono text-[10.5px] font-bold text-teal-700 dark:text-teal-400 shrink-0">${fmtMd(it.date)}</span><strong class="shrink-0 text-slate-800 dark:text-slate-100">${escapeHtml(it.guest || '')}</strong><span class="text-slate-600 dark:text-slate-300 truncate">${escapeHtml(it.topic)}</span></div>`).join('')
+          : '<div class="text-slate-400">예정된 확정 방송이 없습니다.</div>';
       }
 
-      const fresh = analyticsData?.freshTopics || [];
-      document.getElementById('kpiFreshCount').textContent = fresh.length ? `${fresh.length}건` : '--';
-      const freshBarsEl = document.getElementById('kpiFreshBars');
-      if (freshBarsEl) {
-        if (fresh.length) {
-          const top2 = fresh.slice(0, 2);
-          const maxB = Math.max(...top2.map(x => Number(x.avgBreakout || 1)), 2);
-          freshBarsEl.innerHTML = top2.map((f, i) => {
-            const pct = Math.max(28, Math.round((Number(f.avgBreakout || 1) / maxB) * 100));
-            return `
-              <div class="space-y-0.5">
-                <div class="flex items-center justify-between text-[11.5px]">
-                  <span class="font-bold text-slate-900 dark:text-slate-100 truncate">#${escapeHtml(f.label)}</span>
-                  <span class="font-mono text-[10.5px] font-bold text-sky-700 dark:text-sky-400 shrink-0 ml-1">${Number(f.avgBreakout || 1).toFixed(1)}배</span>
-                </div>
-                <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                  <div class="h-full rounded-full ${i === 0 ? 'bg-sky-500' : 'bg-teal-500/80'}" style="width: ${pct}%"></div>
-                </div>
-              </div>`;
-          }).join('');
-        } else {
-          freshBarsEl.innerHTML = '<div class="text-xs text-slate-400">싱크 후 자동 발굴</div>';
-        }
-      }
-      document.getElementById('kpiFreshSub').textContent = fresh.length ? `${fresh[0].sampleVideo?.channelName || ''} 외 ${fresh.length}개 미방송 소재` : '잡지사 미방송 블루오션';
-
-      const ownGuestSet = getAllKnownOwnGuestsSet();
-      const untapped = (analyticsData?.guestRadar?.untapped || []).filter(g => !ownGuestSet.has(g.name));
-      document.getElementById('kpiOwnGuestCount').textContent = untapped.length ? `후보 ${untapped.length}명` : `기출연 ${ownGuestSet.size}명`;
-      document.getElementById('kpiGuestVal').textContent = untapped.length ? untapped.slice(0, 3).map(g => g.name).join(', ') : '싱크 후 추천';
-      document.getElementById('kpiGuestSub').textContent = untapped.length ? `기출연 ${ownGuestSet.size}명 제외 · 질문 ${(analyticsData?.viewerQuestions || []).length}건` : '잡지사 기출연 자동 제외';
-      const avWrap = document.getElementById('kpiGuestAvatars');
-      const avColors = ['bg-indigo-600', 'bg-teal-600', 'bg-amber-600'];
-      if (avWrap) {
-        avWrap.innerHTML = untapped.slice(0, 3).map((g, idx) => `
-          <span class="w-8 h-8 rounded-full ${avColors[idx % avColors.length]} text-white text-xs font-extrabold flex items-center justify-center ring-2 ring-white dark:ring-[#131922] shadow-sm">${escapeHtml((g.name || '?').slice(0, 1))}</span>
-        `).join('');
-      }
-      const gTags = document.getElementById('kpiGuestTags');
-      if (gTags) {
-        const topics = [...new Set(untapped.slice(0, 3).flatMap(g => g.recentTopics || []))].slice(0, 3);
-        gTags.innerHTML = topics.map(t => `<span class="px-1.5 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 text-[10px] font-semibold truncate max-w-[90px]">#${escapeHtml(t)}</span>`).join('');
+      const openCntEl = document.getElementById('briefingOpenSlotCnt');
+      if (openCntEl) openCntEl.textContent = openSlots.length ? `${openSlots.length}건` : '모두 확정';
+      const openEl = document.getElementById('briefingOpenSlots');
+      if (openEl) {
+        openEl.innerHTML = openSlots.length
+          ? openSlots.map(it => `<div class="flex items-center justify-between gap-2"><span class="truncate"><span class="font-mono text-[10.5px] font-bold text-rose-600 dark:text-rose-400 mr-1">${fmtMd(it.date)}</span><strong class="text-slate-800 dark:text-slate-100">${escapeHtml(it.guest || '초대')}</strong> <span class="text-slate-400">주제 미정</span></span><button type="button" onclick="openAiPitchModal('${escapeJsSingle((it.guest || '') + ' 신규 방송 주제')}')" class="text-[10.5px] font-bold text-teal-700 dark:text-teal-400 hover:underline shrink-0">추천</button></div>`).join('')
+          : '<div class="text-emerald-700 dark:text-emerald-400 font-semibold">당장 비어 있는 방송 슬롯이 없습니다.</div>';
       }
 
-      const upEvs = getCalendarEventsWithDays().filter(e => e.daysUntil >= 7 && e.daysUntil <= 56 && !hiddenCalIds.has(e.id)).sort((a, b) => a.daysUntil - b.daysUntil);
-      if (upEvs.length) {
-        const first = upEvs[0];
-        document.getElementById('kpiCalDday').textContent = `D-${first.daysUntil}`;
-        const mEl = document.getElementById('kpiCalMonth');
-        const dEl = document.getElementById('kpiCalDay');
-        if (mEl) mEl.textContent = `${first.month}월`;
-        if (dEl) dEl.textContent = String(first.day).padStart(2, '0');
-        document.getElementById('kpiCalVal').textContent = first.title.split('·')[0].trim();
-        document.getElementById('kpiCalSub').textContent = `예정 ${upEvs.length}건 · ${first.strictKeywords.slice(0, 3).map(k => '#' + k).join(' ')}`;
-        const cBar = document.getElementById('kpiCalBar');
-        if (cBar) {
-          const prox = Math.max(18, Math.min(100, Math.round(((56 - first.daysUntil) / 49) * 100)));
-          cBar.style.width = `${prox}%`;
-        }
+      const recEl = document.getElementById('briefingNextRecordings');
+      if (recEl) {
+        recEl.innerHTML = nextRecs.length
+          ? nextRecs.map(it => `<div class="flex items-center gap-1.5 truncate"><span class="font-mono text-[10.5px] font-bold text-stone-600 dark:text-stone-400 shrink-0">${fmtMd(it.date)} ${escapeHtml(it.time || '')}</span><span class="font-semibold text-slate-800 dark:text-slate-200 truncate">${escapeHtml(it.raw || it.guest)}</span></div>`).join('')
+          : '<div class="text-slate-400">예정된 녹화 일정이 없습니다.</div>';
       }
 
-      // 🇸🇪 오늘의 스웨덴 뉴스 (컴팩트 5건 리스트)
+      // 2) 🇸🇪 오늘의 스웨덴 뉴스 (실시간 화제 아래 컴팩트 5건 리스트)
       const sw = analyticsData?.swedenNews || {};
       const swItems = (Array.isArray(sw.items) && sw.items.length)
         ? sw.items.slice(0, 5)
@@ -1908,14 +2020,22 @@
           : `<li class="py-1.5 text-xs text-slate-400">스웨덴 최신 기사 5건 수집 대기 중 (Actions 1회 실행 시 자동 업데이트)</li>`;
       }
 
-      // Weekly Highlights (Recent 7 Days Viral Grid with guaranteed thumbnails)
-      const weeklyPool = (analyticsData?.weeklyHighlights && analyticsData.weeklyHighlights.length)
-        ? analyticsData.weeklyHighlights
-        : (analyticsData?.top10?.weekly || []);
-      const wkGrid = document.getElementById('briefingWeeklyGrid');
-      if (wkGrid) {
-        wkGrid.innerHTML = weeklyPool.length
-          ? weeklyPool.slice(0, 8).map(v => {
+      // 3) 오늘의 주목 영상 TOP 4 (체급 급상승 + 최근 7일 화제 + 하입 중복 제거 통합 4장)
+      const spotGrid = document.getElementById('briefingSpotlightGrid');
+      if (spotGrid) {
+        const picked = [];
+        const seenVid = new Set();
+        const pushSpot = (v, tagLabel, tagCls) => {
+          if (!v || !v.videoId || seenVid.has(v.videoId) || picked.length >= 4) return;
+          seenVid.add(v.videoId);
+          picked.push({ ...v, _spotTag: tagLabel, _spotCls: tagCls });
+        };
+        (analyticsData?.breakoutTop || []).slice(0, 2).forEach(v => pushSpot(v, v.subsRatio ? `체급 ${Number(v.subsRatio).toFixed(1)}배` : '급상승', 'bg-teal-600 text-white'));
+        (analyticsData?.weeklyHighlights || analyticsData?.top10?.weekly || []).slice(0, 4).forEach(v => pushSpot(v, '7일 화제', 'bg-slate-900/85 text-white'));
+        (analyticsData?.hypePicks || []).slice(0, 4).forEach(v => pushSpot(v, v.badge || '하입', 'bg-indigo-600 text-white'));
+
+        spotGrid.innerHTML = picked.length
+          ? picked.map(v => {
               const subs = Number(v.subscriberCount || subMap.get(v.channelKey) || 0);
               const chObj = channels.find(c => c.id === v.channelKey);
               const chThumb = chObj?.thumbnail || '';
@@ -1923,8 +2043,8 @@
                 <article class="group rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-[#0D1117] hover:border-teal-500 transition overflow-hidden flex flex-col">
                   <div onclick="openYoutubeNewTab('${escapeJsSingle(v.videoId)}')" class="relative aspect-video bg-slate-900 overflow-hidden cursor-pointer">
                     <img src="https://i.ytimg.com/vi/${escapeHtml(v.videoId)}/hqdefault.jpg" onerror="handleThumbError(this,'${escapeJsSingle(v.videoId)}','${escapeJsSingle(chThumb)}')" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
+                    <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md text-[10px] font-bold backdrop-blur-sm ${v._spotCls}">${escapeHtml(v._spotTag)}</span>
                     ${v.duration ? `<span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/80 text-[10px] font-mono text-white tabular-nums">${escapeHtml(v.duration)}</span>` : ''}
-                    ${v.primaryTopic ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-slate-950/75 text-white text-[10px] font-semibold backdrop-blur-sm">${escapeHtml(v.primaryTopic)}</span>` : ''}
                   </div>
                   <div class="p-3 flex-1 flex flex-col">
                     <div class="flex items-center justify-between gap-2 text-[11px] mb-1">
@@ -1936,56 +2056,13 @@
                     </h3>
                     <div class="mt-auto flex items-center justify-between text-[11px] text-slate-400 font-mono">
                       <span>${escapeHtml(formatShortDate(v.publishedDate))}</span>
-                      ${v.breakoutRatio >= 1.5 ? `<span class="text-slate-600 dark:text-slate-300 font-semibold">평소 ${Number(v.breakoutRatio).toFixed(1)}배</span>` : ''}
+                      ${v.primaryTopic ? `<span class="font-sans text-slate-500 truncate max-w-[110px]">#${escapeHtml(v.primaryTopic)}</span>` : ''}
                     </div>
                   </div>
                 </article>
               `;
             }).join('')
-          : '<p class="text-xs text-slate-400 col-span-full py-4">최근 7일 화제 영상을 집계 중입니다.</p>';
-      }
-
-      // Breakout Top 4 Digest with Subscriber Count + 1-line Analysis
-      const brkList = (analyticsData?.breakoutTop || []).slice(0, 4);
-      const brkWrap = document.getElementById('briefingBreakoutList');
-      if (brkWrap) {
-        brkWrap.innerHTML = brkList.length
-          ? brkList.map((item, idx) => renderRankedVideoCard(item, idx, true)).join('')
-          : '<p class="text-xs text-slate-400 py-4">급상승 데이터를 불러오는 중입니다.</p>';
-      }
-
-      // Hot Concrete Topics Top 6 Digest
-      const topTopics = (analyticsData?.trends?.highTopics || []).slice(0, 6);
-      const tWrap = document.getElementById('briefingTopicsList');
-      if (tWrap) {
-        tWrap.innerHTML = topTopics.length
-          ? topTopics.map((t, i) => `
-              <button type="button" onclick="triggerRadarSearch('${escapeJsSingle(t.label)}')" class="w-full flex items-center justify-between gap-3 px-3 py-2 rounded-xl bg-slate-50/80 dark:bg-[#0D1117] hover:bg-teal-50/60 dark:hover:bg-teal-950/30 border border-slate-200/70 dark:border-slate-800 hover:border-teal-400 transition text-left">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-5 h-5 rounded-md bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[11px] font-bold flex items-center justify-center shrink-0">${i + 1}</span>
-                  <span class="text-[13px] font-bold text-slate-900 dark:text-slate-100 truncate">${escapeHtml(t.label)}</span>
-                </div>
-                <span class="text-[11px] font-mono text-slate-500 shrink-0 tabular-nums">${t.channelCount}채널 · 최고 ${formatCompactNum(t.maxViews || t.avgViews)}</span>
-              </button>
-            `).join('')
-          : '<p class="text-xs text-slate-400 py-2">주제 순위 집계 대기 중</p>';
-      }
-
-      // Upcoming Calendar Digest (5 items)
-      const cWrap = document.getElementById('briefingCalendarList');
-      if (cWrap) {
-        cWrap.innerHTML = upEvs.slice(0, 5).map(ev => `
-          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50/80 dark:bg-[#0D1117] border border-slate-200/70 dark:border-slate-800">
-            <div class="min-w-0 flex items-center gap-2">
-              <span class="font-mono text-[11px] font-bold text-teal-700 dark:text-teal-400 shrink-0">${ev.dateLabel}</span>
-              <span class="text-xs font-semibold text-slate-800 dark:text-slate-200 truncate">${escapeHtml(ev.title.split('·')[0].trim())}</span>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span class="px-1.5 py-0.5 rounded bg-slate-200/70 dark:bg-slate-800 text-[10px] font-mono font-bold text-slate-600 dark:text-slate-300">D-${ev.daysUntil}</span>
-              <button type="button" onclick="openAiPitchModal('${escapeJsSingle(ev.title)}')" class="text-[11px] font-bold text-teal-700 dark:text-teal-400 hover:underline">기획안</button>
-            </div>
-          </div>
-        `).join('');
+          : '<p class="text-xs text-slate-400 col-span-full py-4">주목 영상을 집계 중입니다.</p>';
       }
     }
 
@@ -2795,7 +2872,7 @@
         ? trending.slice(0, 7).map((g, i) => renderGuestRow(g, i, false)).join('')
         : '<p class="text-xs text-slate-400 py-3">해당 분야의 다채널 출연 게스트가 없습니다.</p>';
 
-      // Viewer Questions
+      // Viewer Questions (최신순 기본 / 공감순 토글 / NEW 배지 / 확인·숨김 지원)
       const qTabMap = { all: 'qTabAll', curiosity: 'qTabCuriosity', request: 'qTabRequest', guest_req: 'qTabGuest' };
       Object.entries(qTabMap).forEach(([k, id]) => {
         const b = document.getElementById(id);
@@ -2804,9 +2881,30 @@
           ? 'px-3 py-1 rounded-lg font-bold bg-white dark:bg-[#131922] text-slate-950 dark:text-white shadow-sm transition'
           : 'px-3 py-1 rounded-lg font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
       });
+      const qSortMap = { recent: 'qSortRecent', likes: 'qSortLikes' };
+      Object.entries(qSortMap).forEach(([k, id]) => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.className = questionSort === k
+          ? 'px-2.5 py-1 rounded-lg font-bold bg-white dark:bg-[#131922] text-slate-950 dark:text-white shadow-sm transition'
+          : 'px-2.5 py-1 rounded-lg font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+      });
 
-      const allQs = analyticsData?.viewerQuestions || [];
-      const filteredQs = questionFilter === 'all' ? allQs : allQs.filter(q => (q.type || 'curiosity') === questionFilter);
+      const restoreQBtn = document.getElementById('btnRestoreDismissedQ');
+      if (restoreQBtn) {
+        restoreQBtn.classList.toggle('hidden', dismissedQuestionKeys.size === 0);
+        restoreQBtn.textContent = `숨긴 질문 ${dismissedQuestionKeys.size}건 복원`;
+      }
+
+      const makeQKey = (q) => `${q.videoId || ''}|${String(q.text || '').slice(0, 28)}`;
+      const allQs = (analyticsData?.viewerQuestions || []).filter(q => !dismissedQuestionKeys.has(makeQKey(q)));
+      let filteredQs = questionFilter === 'all' ? [...allQs] : allQs.filter(q => (q.type || 'curiosity') === questionFilter);
+      if (questionSort === 'recent') {
+        filteredQs.sort((a, b) => String(b.publishedDate || '').localeCompare(String(a.publishedDate || '')) || Number(b.likes || 0) - Number(a.likes || 0));
+      } else {
+        filteredQs.sort((a, b) => Number(b.likes || 0) - Number(a.likes || 0) || String(b.publishedDate || '').localeCompare(String(a.publishedDate || '')));
+      }
+
       const qCntEl = document.getElementById('questionCountBadge');
       if (qCntEl) qCntEl.textContent = filteredQs.length ? `${filteredQs.length}건` : '';
 
@@ -2816,7 +2914,8 @@
         return '<span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-800 dark:text-indigo-300 text-[10px] font-bold">호기심 질문</span>';
       };
 
-      const qLimit = showAllViewerQuestions ? 40 : 16;
+      const todayMsQ = getKstTodayDateObj().getTime();
+      const qLimit = showAllViewerQuestions ? 50 : 16;
       const moreWrap = document.getElementById('viewerQuestionsMoreWrap');
       const moreBtn = document.getElementById('viewerQuestionsMoreBtn');
       if (moreWrap && moreBtn) {
@@ -2826,15 +2925,26 @@
       document.getElementById('viewerQuestionsList').innerHTML = filteredQs.length
         ? filteredQs.slice(0, qLimit).map(q => {
             const kw = q.suggestedKeyword || '';
+            const qKey = makeQKey(q);
+            let isNewQ = false;
+            if (q.publishedDate) {
+              const dt = new Date(q.publishedDate + 'T00:00:00Z');
+              if (!isNaN(dt) && (todayMsQ - dt.getTime()) <= 4 * 86400000) isNewQ = true;
+            }
             return `
               <div class="p-4 rounded-xl bg-slate-50/70 dark:bg-[#0D1117] border border-slate-200/80 dark:border-slate-800 hover:border-teal-500 transition flex flex-col justify-between gap-2.5">
                 <div>
                   <div class="flex items-center justify-between gap-2 mb-2">
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+                      ${isNewQ ? '<span class="px-1.5 py-0.2 rounded bg-rose-600 text-white text-[9.5px] font-extrabold">NEW</span>' : ''}
                       ${qTypeBadge(q.type)}
-                      <span class="text-[11px] font-semibold text-slate-500 truncate max-w-[160px]">${escapeHtml(q.channelName)}</span>
+                      <span class="text-[11px] font-semibold text-slate-500 truncate max-w-[140px]">${escapeHtml(q.channelName)}</span>
+                      <span class="font-mono text-[10px] text-slate-400">${escapeHtml(formatShortDate(q.publishedDate))}</span>
                     </div>
-                    ${q.likes ? `<span class="font-mono text-[11px] text-slate-400 shrink-0">공감 ${q.likes}</span>` : ''}
+                    <div class="flex items-center gap-2 shrink-0">
+                      ${q.likes ? `<span class="font-mono text-[11px] text-slate-400">공감 ${q.likes}</span>` : ''}
+                      <button type="button" onclick="dismissViewerQuestion('${escapeJsSingle(qKey)}')" title="확인 완료 (목록에서 숨기기)" class="px-1.5 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-[10px] font-semibold text-slate-400 hover:text-teal-700 hover:border-teal-500 transition">✓ 확인</button>
+                    </div>
                   </div>
                   <a href="https://www.youtube.com/watch?v=${escapeHtml(q.videoId)}" target="_blank" rel="noopener noreferrer" class="block text-[13px] font-medium text-slate-900 dark:text-slate-100 hover:text-teal-700 dark:hover:text-teal-300 leading-relaxed">
                     “${escapeHtml(q.text)}”
@@ -2850,7 +2960,26 @@
               </div>
             `;
           }).join('')
-        : '<p class="text-xs text-slate-400 col-span-full py-4">해당 유형의 엄선된 시청자 질문이 없습니다.</p>';
+        : '<p class="text-xs text-slate-400 col-span-full py-4 text-center">표시할 시청자 질문이 없습니다.</p>';
+    }
+
+    function setQuestionSort(mode) {
+      questionSort = mode;
+      renderGuestRadarAndQuestions();
+    }
+
+    function dismissViewerQuestion(qKey) {
+      dismissedQuestionKeys.add(qKey);
+      try { localStorage.setItem(STORE.dismissedQ, JSON.stringify([...dismissedQuestionKeys])); } catch {}
+      renderGuestRadarAndQuestions();
+      showToast('확인한 질문을 목록에서 숨겼습니다.');
+    }
+
+    function restoreDismissedQuestions() {
+      dismissedQuestionKeys.clear();
+      try { localStorage.removeItem(STORE.dismissedQ); } catch {}
+      renderGuestRadarAndQuestions();
+      showToast('숨겼던 질문을 모두 복원했습니다.');
     }
 
     // =========================================================================
@@ -3003,55 +3132,24 @@
     function renderEditorialCalendar() {
       const monthBtn = document.getElementById('calViewMonthBtn');
       const weekBtn = document.getElementById('calViewWeekBtn');
-      const listBtn = document.getElementById('calViewListBtn');
       const monthWrap = document.getElementById('calMonthWrap');
       const weekWrap = document.getElementById('calWeekWrap');
-      const listWrap = document.getElementById('calListWrap');
+
+      if (calendarViewMode !== 'month' && calendarViewMode !== 'week') calendarViewMode = 'month';
 
       const activeCls = 'px-3 py-1 rounded-lg font-bold bg-white dark:bg-[#131922] text-slate-950 dark:text-white shadow-sm transition';
       const idleCls = 'px-3 py-1 rounded-lg font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white transition';
 
       if (monthBtn) monthBtn.className = calendarViewMode === 'month' ? activeCls : idleCls;
       if (weekBtn) weekBtn.className = calendarViewMode === 'week' ? activeCls : idleCls;
-      if (listBtn) listBtn.className = calendarViewMode === 'list' ? activeCls : idleCls;
-
       if (monthWrap) monthWrap.classList.toggle('hidden', calendarViewMode !== 'month');
       if (weekWrap) weekWrap.classList.toggle('hidden', calendarViewMode !== 'week');
-      if (listWrap) listWrap.classList.toggle('hidden', calendarViewMode !== 'list');
-
-      const restoreBtn = document.getElementById('btnRestoreHiddenCal');
-      if (restoreBtn) restoreBtn.classList.toggle('hidden', hiddenCalIds.size === 0);
 
       if (calendarViewMode === 'month') {
         renderMonthCalendarGrid();
-        return;
-      }
-      if (calendarViewMode === 'week') {
+      } else {
         renderScheduleBoard();
-        return;
       }
-
-      const tabMap = { upcoming: 'calTabUpcoming', q1: 'calTabQ1', q2: 'calTabQ2', q3: 'calTabQ3', q4: 'calTabQ4' };
-      Object.entries(tabMap).forEach(([k, id]) => {
-        const b = document.getElementById(id);
-        if (!b) return;
-        b.className = calendarFilter === k
-          ? 'px-2.5 py-1 rounded-lg font-bold bg-white dark:bg-[#131922] text-teal-700 dark:text-teal-300 shadow-sm transition'
-          : 'px-2.5 py-1 rounded-lg font-medium text-slate-500 hover:text-slate-900 dark:hover:text-white transition';
-      });
-
-      const allEv = getCalendarEventsWithDays().filter(e => !hiddenCalIds.has(e.id));
-      const upcomingSorted = [...allEv].filter(e => e.daysUntil >= 7 && e.daysUntil <= 56).sort((a, b) => a.daysUntil - b.daysUntil);
-      const list = calendarFilter === 'upcoming'
-        ? (upcomingSorted.length ? upcomingSorted : [...allEv].sort((a, b) => a.daysUntil - b.daysUntil).slice(0, 10))
-        : allEv.filter(e => e.q === calendarFilter);
-
-      const cntEl = document.getElementById('calListCount');
-      if (cntEl) cntEl.textContent = `총 ${list.length}개 일정`;
-
-      const pool = getSearchIndexPool();
-      const serverUpcomingMap = new Map((analyticsData?.upcomingEvents || []).map(e => [e.id, e]));
-      document.getElementById('calendarList').innerHTML = list.map(ev => buildCalendarEventCardHtml(ev, pool, serverUpcomingMap)).join('');
     }
 
     function renderMonthCalendarGrid() {
@@ -3060,16 +3158,6 @@
 
       const showB = document.getElementById('calLayerBroadcast')?.checked !== false;
       const showR = document.getElementById('calLayerRecording')?.checked !== false;
-      const showT = document.getElementById('calLayerTimely')?.checked !== false;
-
-      const allEv = getCalendarEventsWithDays().filter(e => !hiddenCalIds.has(e.id));
-      const monthEvs = showT ? allEv.filter(e => e.month === calViewMonth) : [];
-      const byDay = new Map();
-      monthEvs.forEach(ev => {
-        const arr = byDay.get(ev.day) || [];
-        arr.push(ev);
-        byDay.set(ev.day, arr);
-      });
 
       const ymPrefix = `${calViewYear}-${String(calViewMonth).padStart(2, '0')}-`;
       const monthSched = (scheduleData?.items || []).filter(it => (it.date || '').startsWith(ymPrefix));
@@ -3089,7 +3177,6 @@
       const isCurMonth = today.getUTCFullYear() === calViewYear && (today.getUTCMonth() + 1) === calViewMonth;
       const todayDay = today.getUTCDate();
 
-      // 모바일에서는 오늘(또는 해당 월 첫 일정일)을 기본 선택해 하단 일정 카드가 바로 보이게 개선
       if (!calSelectedDateKey && window.innerWidth < 768) {
         if (isCurMonth) {
           calSelectedDateKey = `${String(calViewMonth).padStart(2, '0')}-${String(todayDay).padStart(2, '0')}`;
@@ -3101,22 +3188,21 @@
 
       let cells = '';
       for (let i = 0; i < firstDow; i++) {
-        cells += `<div class="min-h-[56px] sm:min-h-[96px] rounded-xl bg-slate-50/40 dark:bg-[#0B0F14]/40 border border-transparent"></div>`;
+        cells += `<div class="min-h-[56px] sm:min-h-[92px] rounded-xl bg-slate-50/40 dark:bg-[#0B0F14]/40 border border-transparent"></div>`;
       }
       for (let d = 1; d <= daysInMonth; d++) {
         const mmdd = `${String(calViewMonth).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const evs = byDay.get(d) || [];
         const scs = schedByDay.get(d) || [];
         const bcasts = scs.filter(s => s.type === 'broadcast');
         const recs = scs.filter(s => s.type === 'recording');
-        const hasAny = evs.length > 0 || scs.length > 0;
+        const hasAny = scs.length > 0;
         const isToday = isCurMonth && d === todayDay;
         const isSel = calSelectedDateKey === mmdd;
         const dow = (firstDow + d - 1) % 7;
         const numColor = dow === 0 ? 'text-rose-500' : dow === 6 ? 'text-sky-500' : 'text-slate-700 dark:text-slate-300';
 
         cells += `
-          <button type="button" onclick="selectCalendarDay('${mmdd}')" class="min-h-[56px] sm:min-h-[96px] p-1 sm:p-1.5 rounded-xl border text-left flex flex-col justify-between sm:justify-start transition ${
+          <button type="button" onclick="selectCalendarDay('${mmdd}')" class="min-h-[56px] sm:min-h-[92px] p-1 sm:p-1.5 rounded-xl border text-left flex flex-col justify-between sm:justify-start transition ${
             isSel
               ? 'border-teal-600 bg-teal-50/80 dark:bg-teal-950/40 ring-2 ring-teal-500/35'
               : hasAny
@@ -3125,20 +3211,16 @@
           }">
             <div class="flex items-center justify-between w-full sm:mb-1">
               <span class="text-[12px] sm:text-xs font-mono font-bold ${isToday ? 'w-5 h-5 rounded-full bg-slate-900 dark:bg-teal-600 text-white flex items-center justify-center' : numColor}">${d}</span>
-              ${evs.length ? `<span class="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-amber-500"></span>` : ''}
             </div>
 
-            <!-- 모바일 전용 깔끔한 도트 + 2글자 출연진 요약 (찌그러짐 방지) -->
             <div class="sm:hidden w-full space-y-0.5 mt-1">
               <div class="flex items-center gap-1 flex-wrap">
                 ${bcasts.length ? `<span class="w-2 h-2 rounded-full bg-teal-500"></span>` : ''}
                 ${recs.length ? `<span class="w-2 h-2 rounded-full bg-stone-500"></span>` : ''}
-                ${evs.length ? `<span class="w-2 h-2 rounded-full bg-amber-500"></span>` : ''}
               </div>
               ${bcasts[0] ? `<div class="text-[9.5px] font-bold text-teal-800 dark:text-teal-300 truncate leading-tight">${escapeHtml((bcasts[0].guest || bcasts[0].topic || '방송').slice(0, 3))}</div>` : (recs[0] ? `<div class="text-[9px] font-medium text-stone-500 dark:text-stone-400 truncate leading-tight">녹화</div>` : '')}
             </div>
 
-            <!-- 데스크톱 전용 상세 배지 -->
             <div class="hidden sm:block space-y-0.5 w-full">
               ${bcasts.slice(0, 1).map(s => `
                 <div class="px-1.5 py-0.5 rounded border text-[9.5px] font-bold truncate ${getScheduleColorClass(s.guest, 'broadcast')}">
@@ -3150,33 +3232,23 @@
                   녹화 ${escapeHtml(s.raw || s.guest)}
                 </div>
               `).join('')}
-              ${evs.slice(0, 1).map(e => `
-                <div class="px-1.5 py-0.5 rounded bg-amber-100/80 dark:bg-amber-950/70 text-amber-900 dark:text-amber-200 text-[9.5px] font-semibold truncate">
-                  ★ ${escapeHtml(e.title.split('·')[0].trim())}
-                </div>
-              `).join('')}
             </div>
           </button>
         `;
       }
       document.getElementById('calMonthGrid').innerHTML = cells;
 
-      const pool = getSearchIndexPool();
-      const serverUpcomingMap = new Map((analyticsData?.upcomingEvents || []).map(e => [e.id, e]));
-      const detailEvs = calSelectedDateKey ? monthEvs.filter(e => e.mmdd === calSelectedDateKey) : monthEvs;
       const selDayNum = calSelectedDateKey ? Number(calSelectedDateKey.split('-')[1]) : null;
-      const detailSched = selDayNum ? (schedByDay.get(selDayNum) || []) : monthSched.filter(s => s.type === 'broadcast' && s.topic).slice(0, 8);
+      const detailSched = selDayNum ? (schedByDay.get(selDayNum) || []) : monthSched.filter(s => s.type === 'broadcast' && s.topic).slice(0, 10);
 
       const hdr = document.getElementById('calSelectedHeader');
       const cnt = document.getElementById('calSelectedCount');
-      if (hdr) hdr.textContent = calSelectedDateKey ? `${calSelectedDateKey.replace('-', '월 ')}일 방송·녹화·시의성` : `${calViewMonth}월 일정 요약`;
-      if (cnt) cnt.textContent = `${detailSched.length + detailEvs.length}건`;
+      if (hdr) hdr.textContent = calSelectedDateKey ? `${calSelectedDateKey.replace('-', '월 ')}일 방송·녹화 일정` : `${calViewMonth}월 확정 방송 요약`;
+      if (cnt) cnt.textContent = `${detailSched.length}건`;
 
       const detailEl = document.getElementById('calSelectedDetail');
-      const schedHtml = detailSched.length ? `
-        <div class="space-y-1.5">
-          <div class="text-[11px] font-bold text-slate-500">방송 · 녹화 스케줄</div>
-          ${detailSched.map(s => `
+      detailEl.innerHTML = detailSched.length
+        ? `<div class="space-y-2">${detailSched.map(s => `
             <div class="p-2.5 rounded-xl border text-xs flex items-center justify-between gap-2 ${getScheduleColorClass(s.guest, s.type)}">
               <div class="min-w-0">
                 <div class="font-mono text-[10px] opacity-75">${escapeHtml(s.date.slice(5))} · ${s.type === 'recording' ? '녹화 ' + escapeHtml(s.time || '') : (s.type === 'note' ? '메모' : '방송 ' + escapeHtml(s.slot || ''))}</div>
@@ -3184,41 +3256,173 @@
               </div>
               ${s.type === 'broadcast' && !s.topic ? `<button type="button" onclick="openAiPitchModal('${escapeJsSingle((s.guest || '') + ' 신규 방송 주제')}')" class="px-2 py-0.5 rounded bg-white/80 dark:bg-slate-900 text-[10.5px] font-bold shrink-0">추천</button>` : ''}
             </div>
-          `).join('')}
-        </div>
-      ` : '';
-      const evHtml = detailEvs.length ? detailEvs.map(ev => buildCalendarEventCardHtml(ev, pool, serverUpcomingMap)).join('') : '';
-      detailEl.innerHTML = (schedHtml || evHtml)
-        ? schedHtml + evHtml
-        : '<p class="text-xs text-slate-400 py-6 text-center">선택한 날짜에 등록된 일정이 없습니다.</p>';
+          `).join('')}</div>`
+        : '<p class="text-xs text-slate-400 py-6 text-center">선택한 날짜에 등록된 방송·녹화 일정이 없습니다.</p>';
     }
 
-    function renderRepackageList() {
-      const listEl = document.getElementById('repackageList');
-      const cntEl = document.getElementById('repackageCountBadge');
-      const items = analyticsData?.repackageRecommendations || [];
-      if (cntEl) cntEl.textContent = items.length ? `${items.length}편 엄선` : '';
+    function parseChapterTimestampToSec(chStr) {
+      const m = String(chStr || '').trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+      if (!m) return 0;
+      if (m[3] !== undefined) return Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]);
+      return Number(m[1]) * 60 + Number(m[2]);
+    }
 
-      if (!items.length) {
-        listEl.innerHTML = '<div class="col-span-full p-4 rounded-xl bg-slate-50 dark:bg-[#0D1117] border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500">다가오는 시의성 일정 또는 경쟁작 급상승 구체 주제와 직접 맞닿은 구작이 있을 때만 추천합니다.</div>';
-        return;
+    function getShortsTabData() {
+      const srv = analyticsData?.shortsRecommendations;
+      let trendRiding = Array.isArray(srv?.trendRiding) && srv.trendRiding.length
+        ? srv.trendRiding
+        : (analyticsData?.repackageRecommendations || []).filter(r => !(r.reasons || []).every(rs => rs.startsWith('📅')));
+
+      // 클라이언트 폴백: 유행 편승 구작이 비어 있으면 episodesArchive + highTopics/liveTimeliness로 즉석 매칭
+      if (!trendRiding.length && (episodesArchive.length || Object.keys(analyticsData?.ownArchive || {}).length)) {
+        const hotLabels = (analyticsData?.trends?.highTopics || []).slice(0, 10).map(t => t.label);
+        const rtLabels = (analyticsData?.trends?.realtimeTop5 || []).slice(0, 5).map(t => t.label);
+        const topicPool = [...new Set([...rtLabels, ...hotLabels])];
+        const todayMs = getKstTodayDateObj().getTime();
+        const ownList = Object.values(analyticsData?.ownArchive || {});
+        const cands = [];
+        const seenV = new Set();
+
+        const checkEntry = (vid, title, topic, pdate, dur, views, guests, chapters, epNo) => {
+          if (!vid || seenV.has(vid)) return;
+          const dt = pdate ? new Date(pdate + 'T00:00:00Z') : null;
+          const ageDays = dt && !isNaN(dt) ? Math.round((todayMs - dt.getTime()) / 86400000) : 60;
+          if (ageDays < 21) return;
+          const hay = `${title || ''} ${topic || ''}`.toLowerCase();
+          const hits = [];
+          for (const lbl of topicPool) {
+            const parts = String(lbl).split(/[·:/]/).map(s => s.trim()).filter(s => s.length >= 2);
+            if (parts.some(p => hay.includes(p.toLowerCase()))) hits.push(lbl);
+          }
+          if (hits.length) {
+            seenV.add(vid);
+            cands.push({
+              videoId: vid, episodeNo: epNo || null, title, topic, publishedDate: pdate, ageDays,
+              duration: dur, viewCount: Number(views || 0), guests: guests || [],
+              reasons: [`🔥 타채널 유행 편승 (${hits.slice(0, 2).join(', ')})`],
+              chapters: chapters || []
+            });
+          }
+        };
+        ownList.forEach(r => checkEntry(r.videoId, r.title, r.primaryTopic, r.publishedDate, r.duration, r.viewCount, r.guests, [], null));
+        episodesArchive.forEach(ep => checkEntry(ep.video_id, ep.title, ep.topic, ep.broadcast_date || ep.published_at, formatSecToDuration(ep.duration_sec), ep.view_count, ep.guest ? [ep.guest] : [], [], ep.episode_no));
+        trendRiding = cands.sort((a, b) => Number(b.viewCount || 0) - Number(a.viewCount || 0)).slice(0, 12);
       }
 
-      listEl.innerHTML = items.slice(0, 10).map(r => `
-        <a href="https://www.youtube.com/watch?v=${escapeHtml(r.videoId)}" target="_blank" rel="noopener noreferrer" class="group flex items-start gap-3 p-3 rounded-xl bg-slate-50/70 dark:bg-[#0D1117] border border-slate-200/80 dark:border-slate-800 hover:border-teal-500 transition">
-          <div class="relative w-28 aspect-video rounded-lg overflow-hidden shrink-0 bg-slate-800">
-            <img src="https://i.ytimg.com/vi/${escapeHtml(r.videoId)}/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition" />
-            ${r.duration ? `<span class="absolute bottom-1 right-1 px-1 rounded bg-black/80 text-[10px] font-mono text-white">${escapeHtml(r.duration)}</span>` : ''}
-          </div>
-          <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap gap-1 mb-1">
-              ${(r.reasons || []).map(rs => `<span class="px-1.5 py-0.5 rounded bg-teal-50 dark:bg-teal-950/60 border border-teal-200/70 dark:border-teal-800 text-[10px] font-semibold text-teal-800 dark:text-teal-300">${escapeHtml(rs)}</span>`).join('')}
+      let recentUploads = Array.isArray(srv?.recentUploads) && srv.recentUploads.length ? srv.recentUploads : [];
+      if (!recentUploads.length) {
+        const ownMap = analyticsData?.ownArchive || {};
+        const ownArr = Object.values(ownMap)
+          .filter(r => Number(r.durationSec || 0) >= 600 && !/#shorts|쇼츠/i.test(r.title || ''))
+          .sort((a, b) => String(b.publishedDate || '').localeCompare(String(a.publishedDate || '')))
+          .slice(0, 12);
+        const shortsIdxMap = new Map((analyticsData?.ownShortsIndex || []).map(o => [o.videoId, o]));
+        recentUploads = ownArr.map(r => {
+          const si = shortsIdxMap.get(r.videoId);
+          const chs = (si?.chapters || []).slice(0, 6);
+          const reasons = [];
+          if (Number(r.breakoutRatio || 0) >= 1.2) reasons.push(`📈 평소 대비 ${Number(r.breakoutRatio).toFixed(1)}배 반응`);
+          if (chs.length >= 3) reasons.push(`✂️ 챕터 ${chs.length}개 바로 컷 가능`);
+          if (!reasons.length) reasons.push('🆕 최근 업로드 본편');
+          return {
+            videoId: r.videoId,
+            title: r.title,
+            publishedDate: r.publishedDate,
+            duration: r.duration,
+            viewCount: Number(r.viewCount || 0),
+            breakoutRatio: Number(r.breakoutRatio || 1.0),
+            guests: r.guests || [],
+            primaryTopic: r.primaryTopic || '',
+            chapters: chs,
+            reasons
+          };
+        });
+      }
+      return { trendRiding, recentUploads };
+    }
+
+    function openShortsCutPitchModal(videoId, title, reason, chaptersStr) {
+      const chNote = chaptersStr ? ` (챕터: ${chaptersStr})` : '';
+      const promptTopic = `[쇼츠 컷·대본 추천] ${title}${reason ? ` / ${reason}` : ''}${chNote}`;
+      openAiPitchModal(promptTopic);
+    }
+
+    function renderShortsTab() {
+      const { trendRiding, recentUploads } = getShortsTabData();
+      const tabCnt = document.getElementById('wsTabShortsCnt');
+      if (tabCnt) tabCnt.textContent = (trendRiding.length + recentUploads.length) ? String(trendRiding.length + recentUploads.length) : '';
+
+      const tCnt = document.getElementById('shortsTrendCount');
+      const rCnt = document.getElementById('shortsRecentCount');
+      if (tCnt) tCnt.textContent = trendRiding.length ? `${trendRiding.length}편 추천` : '';
+      if (rCnt) rCnt.textContent = recentUploads.length ? `${recentUploads.length}편 추천` : '';
+
+      const renderShortsCard = (item, isRecent) => {
+        const chs = Array.isArray(item.chapters) ? item.chapters.slice(0, 4) : [];
+        const ageTxt = !isRecent && item.ageDays ? ` (${Math.max(1, Math.floor(item.ageDays / 30))}개월 전)` : '';
+        const badgeCls = isRecent
+          ? 'bg-teal-50 dark:bg-teal-950/60 border-teal-200/70 dark:border-teal-800 text-teal-800 dark:text-teal-300'
+          : 'bg-rose-50 dark:bg-rose-950/50 border-rose-200/70 dark:border-rose-800 text-rose-800 dark:text-rose-300';
+        const reasonText = (item.reasons || []).join(' · ');
+        const chJoined = chs.slice(0, 3).join(' / ');
+
+        return `
+          <article class="p-3.5 rounded-xl bg-slate-50/75 dark:bg-[#0D1117] border border-slate-200/80 dark:border-slate-800 hover:border-teal-500 transition flex flex-col justify-between gap-2.5">
+            <div class="flex items-start gap-3">
+              <a href="https://www.youtube.com/watch?v=${escapeHtml(item.videoId)}" target="_blank" rel="noopener noreferrer" class="relative w-32 aspect-video rounded-lg overflow-hidden shrink-0 bg-slate-900 group">
+                <img src="https://i.ytimg.com/vi/${escapeHtml(item.videoId)}/mqdefault.jpg" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition" />
+                ${item.duration ? `<span class="absolute bottom-1 right-1 px-1 rounded bg-black/80 text-[10px] font-mono text-white">${escapeHtml(item.duration)}</span>` : ''}
+              </a>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex flex-wrap gap-1">
+                  ${(item.reasons || []).map(rs => `<span class="px-1.5 py-0.5 rounded border text-[10px] font-bold ${badgeCls}">${escapeHtml(rs)}</span>`).join('')}
+                </div>
+                <a href="https://www.youtube.com/watch?v=${escapeHtml(item.videoId)}" target="_blank" rel="noopener noreferrer" class="block text-[13px] font-bold text-slate-950 dark:text-white hover:text-teal-700 dark:hover:text-teal-300 line-clamp-2 leading-snug">
+                  ${item.episodeNo ? `<span class="font-mono text-teal-700 dark:text-teal-400 mr-1">${item.episodeNo}화</span>` : ''}${escapeHtml(item.title)}
+                </a>
+                <div class="text-[11px] font-mono text-slate-500 tabular-nums flex flex-wrap items-center gap-1.5">
+                  <span>${escapeHtml(formatShortDate(item.publishedDate))}${ageTxt}</span>
+                  <span>·</span>
+                  <span class="font-bold text-teal-700 dark:text-teal-400">${escapeHtml(formatViewCount(item.viewCount))}</span>
+                  ${(item.guests || []).length ? `<span class="font-sans text-slate-500">· ${escapeHtml(item.guests.slice(0, 2).join(', '))}</span>` : ''}
+                </div>
+              </div>
             </div>
-            <p class="text-[13px] font-bold text-slate-900 dark:text-slate-100 line-clamp-2 group-hover:text-teal-700 dark:group-hover:text-teal-300 leading-snug">${escapeHtml(r.title)}</p>
-            <div class="mt-1 text-[11px] font-mono text-slate-500 tabular-nums">${escapeHtml(formatShortDate(r.publishedDate))} (${Math.max(1, Math.floor((r.ageDays || 0) / 30))}개월 전) · ${escapeHtml(formatViewCount(r.viewCount))}</div>
-          </div>
-        </a>
-      `).join('');
+
+            ${chs.length ? `
+              <div class="p-2 rounded-lg bg-white/80 dark:bg-[#131922] border border-slate-200/70 dark:border-slate-800 space-y-1">
+                <div class="text-[10px] font-bold text-slate-400">✂️ 바로 자르기 좋은 구간 (클릭 시 해당 시점 재생)</div>
+                <div class="flex flex-wrap gap-1">
+                  ${chs.map(ch => {
+                    const sec = parseChapterTimestampToSec(ch);
+                    const href = `https://www.youtube.com/watch?v=${encodeURIComponent(item.videoId)}${sec > 0 ? `&t=${sec}s` : ''}`;
+                    return `<a href="${href}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-teal-50 dark:hover:bg-teal-950/60 hover:text-teal-800 dark:hover:text-teal-300 text-[10.5px] font-medium text-slate-700 dark:text-slate-200 transition truncate max-w-full">${escapeHtml(ch)}</a>`;
+                  }).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <div class="pt-1.5 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-[11px]">
+              <button type="button" onclick="openVideoDetailById('${escapeJsSingle(item.videoId)}')" class="font-semibold text-slate-500 hover:text-slate-900 dark:hover:text-white">본편 설명 보기</button>
+              <button type="button" onclick="openShortsCutPitchModal('${escapeJsSingle(item.videoId)}','${escapeJsSingle(item.title)}','${escapeJsSingle(reasonText)}','${escapeJsSingle(chJoined)}')" class="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-teal-600 text-white font-bold hover:opacity-90 transition">✂️ 쇼츠 컷·제목 추천</button>
+            </div>
+          </article>
+        `;
+      };
+
+      const trendGrid = document.getElementById('shortsTrendGrid');
+      if (trendGrid) {
+        trendGrid.innerHTML = trendRiding.length
+          ? trendRiding.map(it => renderShortsCard(it, false)).join('')
+          : '<div class="col-span-full p-5 rounded-xl bg-slate-50 dark:bg-[#0D1117] border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 text-center">현재 타채널 급상승·실시간 화제와 직접 겹치는 잡지사 구작을 집계 중입니다.</div>';
+      }
+
+      const recGrid = document.getElementById('shortsRecentGrid');
+      if (recGrid) {
+        recGrid.innerHTML = recentUploads.length
+          ? recentUploads.map(it => renderShortsCard(it, true)).join('')
+          : '<div class="col-span-full p-5 rounded-xl bg-slate-50 dark:bg-[#0D1117] border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 text-center">최근 업로드된 잡지사 본편 영상을 불러오는 중입니다.</div>';
+      }
     }
 
     // =========================================================================
@@ -6449,17 +6653,27 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
         showToast('실시간 AI 생성을 위해 관리자 AI 중계 또는 Gemini 키가 필요합니다.');
         return;
       }
-      if (btn) { btn.disabled = true; btn.textContent = '팩트 검색 중…'; }
+      const curList = getMergedRadioClosingNotes();
+      const curItem = curList.find(x => x.date === date && x.topic === topic);
+      const prevTrivia = curItem?.triviaTitle || '';
+
+      if (btn) { btn.disabled = true; btn.textContent = '깨알 지식 찾는 중…'; }
       try {
         const sysPrompt = `당신은 CBS 표준FM 〈이강민의 잡지사〉 라디오 작가입니다.
 방송 엔딩에서 이강민 편집장이 읽는 20~35초 클로징 멘트 1편을 작성하고, **반드시 Google 검색으로 팩트체크된 출처**를 함께 첨부하세요.
-- 주제('${topic}', 출연진: '${guest}')와 관련된 흥미롭고 100% 사실로 검증된 짤막 정보(어원·역사적 비화·과학 상식) 1가지만 쓰고, “지금까지 이강민의 잡지사였습니다.”로 끝맺으세요.
-- 확인되지 않은 수치·가짜뉴스·과장 일화 절대 금지!
-- 3~4문장, 구어체 라디오 진행 톤. JSON만 출력:
-{"triviaTitle": "짤막 정보 핵심 한 줄 제목 (18자 이내)", "script": "낭독용 멘트 전문 (150~240자)", "sourceNote": "팩트 근거 1줄 요약", "sources": [{"label": "출처 기관/매체명", "url": "https://실제URL"}]}`;
+
+[핵심 원칙 — 본방에서 안 나올 법한 '연관 깨알 지식'만 고르기!]
+- 40분 본편('${topic}', 출연진: '${guest}')에서 핵심 역사·대표 원리·교과서적 유명 일화는 이미 다 다뤘다고 가정하세요.
+- 본편 내용을 요약하거나 뻔한 대표 상식을 반복하지 말고, **본방에서 빠졌을 법한 의외의 사이드 트리비아·깨알 지식**만 발굴해 연결하세요.
+- 우선 발굴 각도: ① 의외의 어원·단어 유래 ② 주변 소품·음식·숫자·습관에 얽힌 반전 비화 ③ 오늘날 일상·한국과의 뜻밖의 연결고리 ④ 같은 시대의 엉뚱한 평행이론.
+${prevTrivia ? `- 직전에 뽑았던 각도(‘${prevTrivia}’)는 피해서 완전히 다른 새로운 깨알 지식을 찾으세요.` : ''}
+- 확인되지 않은 수치·가짜뉴스·과장 일화 절대 금지! 반드시 검색으로 교차 확인된 사실만 쓰세요.
+- 3~4문장, 구어체 라디오 진행 톤. “지금까지 이강민의 잡지사였습니다.”로 끝맺으세요.
+- JSON만 출력:
+{"triviaTitle": "본방 외 깨알 지식 한 줄 제목 (20자 이내)", "script": "낭독용 멘트 전문 (150~240자)", "sourceNote": "팩트 근거 1줄 요약", "sources": [{"label": "출처 기관/매체명", "url": "https://실제URL"}]}`;
         const res = await callGemini({
           systemInstruction: { parts: [{ text: sysPrompt }] },
-          contents: [{ parts: [{ text: JSON.stringify({ date, guest, topic }) }] }]
+          contents: [{ parts: [{ text: JSON.stringify({ date, guest, topic, avoidTrivia: prevTrivia }) }] }]
         }, true);
         const m = String(res.text || '').match(/\{[\s\S]*\}/);
         const parsed = m ? JSON.parse(m[0]) : null;
@@ -6484,12 +6698,12 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
             sources: srcs
           };
           renderRadioClosingNotes();
-          showToast(`‘${topic}’ 새 클로징 멘트와 출처를 작성했습니다.`);
+          showToast(`‘${topic}’ 본방 외 새 깨알 지식 클로징 멘트를 작성했습니다.`);
         }
       } catch (e) {
         showToast(`클로징 멘트 생성 실패: ${e?.message || '오류'}`);
       } finally {
-        if (btn) { btn.disabled = false; btn.textContent = '✨ 새로 쓰기'; }
+        if (btn) { btn.disabled = false; btn.textContent = '↻ 다른 깨알 지식'; }
       }
     }
 
@@ -6545,7 +6759,7 @@ Google 검색을 활용해 실제로 참고할 만한 유튜브 다큐/강의/�
               ` : ''}
             </div>
             <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-end gap-2 text-[11px]">
-              <button type="button" id="rcGenBtn-${safeId}" onclick="regenerateRadioClosingWithAi('${escapeJsSingle(item.date)}','${escapeJsSingle(item.guest)}','${escapeJsSingle(item.topic)}')" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-500 font-semibold transition">✨ 새로 쓰기</button>
+              <button type="button" id="rcGenBtn-${safeId}" onclick="regenerateRadioClosingWithAi('${escapeJsSingle(item.date)}','${escapeJsSingle(item.guest)}','${escapeJsSingle(item.topic)}')" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-indigo-500 font-semibold transition">↻ 다른 깨알 지식</button>
               <button type="button" onclick="copyRadioClosingScript('${escapeJsSingle(item.date)}','${escapeJsSingle(item.topic)}')" class="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-indigo-600 text-white font-bold hover:opacity-90 transition">📋 복사</button>
             </div>
           </article>
