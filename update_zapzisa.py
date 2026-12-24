@@ -132,6 +132,7 @@ VAGUE_AND_STOP_WORDS = {
     "년간", "년째", "개월", "주일", "하루", "평생", "초마다", "수억", "수천", "수백억", "천만", "만주", "명의", "명씩", "개의", "분의", "세에", "세로", "세까지", "년전", "년만",
     "클래스", "파트", "회차", "오리지널", "가이드", "라인업", "현실판", "톱", "top", "best", "next", "vs", "don", "panic", "why", "real", "take", "the", "zip", "km",
     "쑥쑥", "반했다", "예술가", "그린", "같은", "모을", "좋아", "초저", "실력", "캐미", "유행", "숙제", "디테일", "키워드", "압도적", "놀랍지", "놀랍지만", "장난아니네", "사로잡", "심지어", "눈을", "척박한", "가톨릭", "반을", "띄울", "늙는", "이렇게", "그렇게", "저렇게", "동맹인건가요", "혼자서", "인천", "대형마트", "커피빈", "미국 중산층",
+    "오차", "허용", "첨단", "최첨단", "수준", "가능성", "현상", "효과", "영향", "특징", "요인", "핵심", "배경", "과정", "단계", "방식", "형태", "유형", "종류", "사례", "예시", "기준", "조건", "범위", "규모", "속도", "거리", "높이", "깊이", "크기", "무게", "온도", "수치", "비율", "확률", "통계", "단독", "속보", "긴급", "소름", "대박", "반전", "비하인드", "초정밀", "정밀", "극한", "거대", "초대형", "소형", "최신", "차세대", "신형", "구형", "원조", "들어간", "들어가", "사용한", "쓰이는", "보여준", "밝혀진", "드러난", "털어", "며칠", "교수님", "자라게", "되살리기",
 }
 
 GENERIC_TAGS = SPONSOR_AND_BOILERPLATE_TAGS | VAGUE_AND_STOP_WORDS
@@ -298,6 +299,35 @@ CANONICAL_TOPICS = [
     (r"미국의\s*동맹|동맹인건가요", "미국 외교·동맹"),
     (r"우리가\s*늙는\s*이유|노화.*뇌인지", "노화·뇌과학"),
     (r"전\s*세계의\s*반을\s*삼기려던\s*일본|대동아공영권", "일본 제국주의·태평양전쟁"),
+    (r"드론쇼|군집\s*드론|(?<![가-힣])드론", "드론"),
+    (r"휴머노이드|로봇\s*공학|(?<![가-힣])로봇", "로봇"),
+    (r"원자력|소형모듈원전|SMR|핵융합|원전", "원자력·핵융합"),
+    (r"초전도체", "초전도체"),
+    (r"누리호|아르테미스|우주발사체|(?<![가-힣])로켓", "로켓·우주발사체"),
+    (r"반도체|HBM|파운드리|TSMC", "반도체"),
+    (r"전고체\s*배터리|리튬\s*배터리|(?<![가-힣])배터리", "배터리"),
+    (r"화산\s*폭발|백두산.*화산|옐로스톤|폼페이|(?<![가-힣])화산", "화산"),
+    (r"난카이\s*대지진|대지진|쓰나미|(?<![가-힣])지진", "지진·쓰나미"),
+    (r"화성\s*탐사|화성\s*이주|(?<![가-힣])화성(?:[은는이가을를의에도]|(?![가-힣]))", "화성"),
+    (r"달\s*탐사|달\s*착륙|아폴로\s*11", "달 탐사"),
+    (r"공룡|대멸종|화석", "공룡·고생물"),
+    (r"임진왜란|이순신|거북선", "임진왜란·이순신"),
+    (r"세종대왕|훈민정음|한글\s*창제", "세종대왕·한글"),
+    (r"로마\s*제국|카이사르|콜로세움|고대\s*로마", "로마 제국"),
+    (r"나폴레옹|프랑스\s*대?혁명", "프랑스 혁명·나폴레옹"),
+    (r"베를린\s*장벽|쿠바\s*미사일|냉전", "냉전사"),
+    (r"에스프레소|카페인|(?<![가-힣])커피", "커피"),
+    (r"위스키|와인|맥주|전통주|막걸리", "술·식문화"),
+    (r"불면증|렘수면|수면\s*부족|수면의\s*과학", "수면·꿈"),
+    (r"치아\s*건강|충치|임플란트|구강", "치아·구강"),
+    (r"구룡성채|구룡채성", "구룡성채"),
+    (r"인클로저\s*운동|인클로저", "인클로저 운동"),
+    (r"무굴\s*제국", "무굴 제국"),
+    (r"벽란도", "벽란도"),
+    (r"온풍기|난방|보일러", "난방·온풍기"),
+    (r"인공위성|스타링크|GPS", "인공위성·GPS"),
+    (r"미생물|세균|박테리아|바이러스|항생제", "미생물·세균"),
+    (r"산타클로스|크리스마스", "크리스마스"),
 ]
 COMPILED_CANONICAL = [(re.compile(pat, re.IGNORECASE), lbl) for pat, lbl in CANONICAL_TOPICS]
 
@@ -1364,6 +1394,40 @@ def discover_rising_knowledge_channels(existing_channels, vid_cache, extra_hype_
     return results[:12]
 
 
+def choose_best_primary_topic(title, canon, keywords, hashtags=None, yt_tags=None):
+    """제목·태그에서 '오차/허용' 같은 수식어 대신 진짜 핵심 주제(야마) 1개를 점수로 선별"""
+    if canon:
+        return canon[0]
+    t = str(title or "")
+    tag_pool = " ".join([str(x) for x in (hashtags or [])] + [str(x) for x in (yt_tags or [])]).lower()
+    best_k = ""
+    best_sc = -999.0
+    for idx_k, k in enumerate(keywords or []):
+        if not k or is_noise_term(k) or k.lower() in BROAD_CATEGORY_TERMS or len(k) < 2:
+            continue
+        sc = 10.0 - idx_k * 0.6
+        kl = k.lower()
+        if kl in tag_pool:
+            sc += 35.0
+        pos = t.find(k)
+        if pos >= 0:
+            after = t[pos + len(k):pos + len(k) + 12]
+            # 바로 뒤에 숫자+단위가 오면 수식/수치 표현('오차 10cm', '단 3초') -> 크게 감점
+            if re.match(r"^\s*\d+", after):
+                sc -= 35.0
+            # 주제 핵심 맥락('~에 들어간', '~의 비밀', '~의 원리', '~의 역사', '~쇼', '~기술') -> 가산점
+            if re.search(r"^(?:쇼|기술|원리|역사|비밀|전쟁|사건|산업|문명|탐사|치료|구조|에\s*들어간|에\s*숨은|의\s)", after):
+                sc += 28.0
+        if 2 <= len(k) <= 5 and re.fullmatch(r"[가-힣]+", k):
+            sc += 8.0
+        if sc > best_sc:
+            best_sc = sc
+            best_k = k
+    if best_k and best_k.endswith("쇼") and len(best_k) >= 3:
+        best_k = best_k[:-1]
+    return best_k
+
+
 def refresh_record_nlp(r, ch_map):
     ch = ch_map.get(r.get("channelKey") or "") or {}
     title = r.get("title") or ""
@@ -1379,15 +1443,7 @@ def refresh_record_nlp(r, ch_map):
     r["ytTags"] = yt_tags
     r["canonicalTopics"] = canon
     r["keywords"] = keywords
-    primary = ""
-    if canon:
-        primary = canon[0]
-    else:
-        for k in keywords:
-            if not is_noise_term(k) and k.lower() not in BROAD_CATEGORY_TERMS and len(k) >= 2:
-                primary = k
-                break
-    r["primaryTopic"] = primary
+    r["primaryTopic"] = choose_best_primary_topic(title, canon, keywords, hashtags=hashtags, yt_tags=yt_tags)
 
 
 
@@ -1526,8 +1582,48 @@ def fetch_google_news_rss(query, limit=6):
         return []
 
 
+def _upgrade_naver_thumb(u):
+    u = html.unescape(str(u or "").strip())
+    if not u.startswith("http"):
+        return ""
+    u = re.sub(r"type=nf\d+_\d+", "type=nf440_300", u)
+    return u
+
+
+def _fetch_article_og_image(article_url):
+    """기사 페이지에서 og:image / twitter:image 1장 추출 (최종 6건 카드 중 이미지 누락 시 보강용)"""
+    u = str(article_url or "").strip()
+    if not u.startswith("http"):
+        return ""
+    try:
+        req = urllib.request.Request(
+            u,
+            headers={
+                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+                "Accept-Language": "ko-KR,ko;q=0.9",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=4) as res:
+            chunk = res.read(45000).decode("utf-8", "ignore")
+        for pat in (
+            r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image["\']',
+            r'<meta[^>]+name=["\']twitter:image["\'][^>]+content=["\']([^"\']+)["\']',
+        ):
+            m = re.search(pat, chunk, re.I)
+            if m:
+                img = html.unescape(m.group(1)).strip()
+                if img.startswith("//"):
+                    img = "https:" + img
+                if img.startswith("http") and not re.search(r"(favicon|logo|icon|default_og|blank|noimg)", img, re.I):
+                    return img
+    except Exception:
+        pass
+    return ""
+
+
 def fetch_naver_news_section(sid1, sid2=None, label="네이버 생활문화", limit=6):
-    """네이버 뉴스 섹션(생활/문화 103, IT/과학 105 및 세부 탭)에서 교양 기사 수집"""
+    """네이버 뉴스 섹션(생활/문화 103, IT/과학 105 및 세부 탭)에서 교양 기사 + 기사 사진 수집"""
     url = f"https://news.naver.com/breakingnews/section/{sid1}/{sid2}" if sid2 else f"https://news.naver.com/section/{sid1}"
     try:
         req = urllib.request.Request(
@@ -1540,23 +1636,17 @@ def fetch_naver_news_section(sid1, sid2=None, label="네이버 생활문화", li
         )
         with urllib.request.urlopen(req, timeout=7) as res:
             page = res.read().decode("utf-8", "ignore")
-        # 네이버 뉴스 카드 블록 단위 파싱 (sa_text)
-        blocks = re.findall(r'<div class="sa_text">(.*?)</div>\s*</div>', page, re.S)
-        if not blocks:
-            blocks = re.findall(r'<a[^>]*class="[^"]*sa_text_title[^"]*"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', page, re.S)
-            out = []
-            for href, raw_t in blocks:
-                title = _clean_html_text(raw_t)
-                if not title or len(title) < 8 or TIMELINESS_EXCLUDE_RE.search(title) or ECONOMY_POLITICS_RE.search(title):
-                    continue
-                out.append({"title": title[:95], "summary": "", "url": html.unescape(href), "source": f"네이버 {label}"})
-                if len(out) >= limit:
-                    break
-            return out
+
+        # <li class="sa_item ..."> 단위로 파싱해야 썸네일(sa_thumb) + 본문(sa_text)을 함께 추출 가능
+        item_blocks = re.findall(r'<li[^>]*class="[^"]*sa_item[^"]*"[^>]*>(.*?)</li>', page, re.S)
+        if not item_blocks:
+            item_blocks = re.findall(r'<div class="sa_item_inner">(.*?)</div>\s*</div>\s*</div>', page, re.S)
+        if not item_blocks:
+            item_blocks = re.findall(r'<div class="sa_text">(.*?)</div>\s*</div>', page, re.S)
 
         out = []
         seen = set()
-        for blk in blocks:
+        for blk in item_blocks:
             am = re.search(r'<a[^>]*class="[^"]*sa_text_title[^"]*"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', blk, re.S)
             if not am:
                 continue
@@ -1569,14 +1659,17 @@ def fetch_naver_news_section(sid1, sid2=None, label="네이버 생활문화", li
             seen.add(title)
             lede_m = re.search(r'<div class="sa_text_lede">(.*?)</div>', blk, re.S)
             press_m = re.search(r'<div class="sa_text_press">(.*?)</div>', blk, re.S)
+            img_m = re.search(r'<img[^>]+(?:data-src|src)="(https?://[^"]+)"', blk, re.S)
             lede = _clean_html_text(lede_m.group(1)) if lede_m else ""
             press = _clean_html_text(press_m.group(1)) if press_m else f"네이버 {label}"
+            img_url = _upgrade_naver_thumb(img_m.group(1)) if img_m else ""
             if lede and TIMELINESS_EXCLUDE_RE.search(lede):
                 continue
             out.append({
                 "title": title[:95],
                 "summary": lede[:130],
                 "url": href,
+                "imageUrl": img_url,
                 "source": f"{press} · {label}",
             })
             if len(out) >= limit:
@@ -1587,7 +1680,7 @@ def fetch_naver_news_section(sid1, sid2=None, label="네이버 생활문화", li
 
 
 def fetch_bbc_korea_rss(limit=8):
-    """BBC 뉴스 코리아 RSS에서 국제 교양·과학·역사·문화 해설 기사 수집"""
+    """BBC 뉴스 코리아 RSS에서 국제 교양·과학·역사·문화 해설 기사 + 썸네일 사진 수집"""
     url = "https://feeds.bbci.co.uk/korean/rss.xml"
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
@@ -1599,16 +1692,21 @@ def fetch_bbc_korea_rss(limit=8):
             tm = re.search(r"<title>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", it, re.S)
             dm = re.search(r"<description>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</description>", it, re.S)
             lm = re.search(r"<link>(.*?)</link>", it, re.S)
+            im = re.search(r'<media:thumbnail[^>]+url="([^"]+)"', it, re.S)
             title = _clean_html_text(tm.group(1) if tm else "")
             desc = _clean_html_text(dm.group(1) if dm else "")
             if not title or len(title) < 8:
                 continue
             if TIMELINESS_EXCLUDE_RE.search(f"{title} {desc}") or ECONOMY_POLITICS_RE.search(title):
                 continue
+            img_url = html.unescape(im.group(1)).strip() if im else ""
+            if img_url:
+                img_url = re.sub(r"/\d+/", "/640/", img_url, count=1)
             out.append({
                 "title": title[:95],
                 "summary": desc[:130],
                 "url": (lm.group(1) if lm else "").strip(),
+                "imageUrl": img_url,
                 "source": "BBC 뉴스 코리아",
             })
             if len(out) >= limit:
@@ -1716,6 +1814,7 @@ JSON 외 다른 설명 문장은 쓰지 마세요."""
             "suggestedSlot": slot,
             "sourceLabel": orig.get("source") or "뉴스",
             "url": orig.get("url") or "",
+            "imageUrl": orig.get("imageUrl") or "",
             "updatedDate": now_dt.strftime("%Y-%m-%d"),
         })
         if len(curated) >= 6:
@@ -1740,6 +1839,7 @@ def build_live_timeliness_cards(now_dt, full_episodes, comp_recs=None):
             "title": t,
             "summary": (item.get("summary") or "").strip(),
             "url": (item.get("url") or "").strip(),
+            "imageUrl": (item.get("imageUrl") or "").strip(),
             "source": (item.get("source") or beat).strip(),
         })
 
@@ -1821,6 +1921,7 @@ def build_live_timeliness_cards(now_dt, full_episodes, comp_recs=None):
                 "suggestedSlot": slot,
                 "sourceLabel": cand["source"],
                 "url": cand["url"],
+                "imageUrl": cand.get("imageUrl") or "",
                 "updatedDate": now_dt.strftime("%Y-%m-%d"),
             })
 
@@ -1853,11 +1954,14 @@ def build_live_timeliness_cards(now_dt, full_episodes, comp_recs=None):
                 "suggestedSlot": slot,
                 "sourceLabel": r["channelName"],
                 "url": f"https://www.youtube.com/watch?v={r['videoId']}",
+                "imageUrl": f"https://i.ytimg.com/vi/{r['videoId']}/hqdefault.jpg",
                 "updatedDate": now_dt.strftime("%Y-%m-%d"),
             })
 
     cards = cards[:6]
     for card in cards:
+        if API_KEY and not card.get("imageUrl") and card.get("url"):
+            card["imageUrl"] = _fetch_article_og_image(card["url"])
         hits = []
         for ep in full_episodes:
             hay = f"{ep.get('topic') or ''} {ep.get('title') or ''} {' '.join(ep.get('keywords') or [])}".lower()
@@ -2414,6 +2518,62 @@ REGULAR_PANELISTS = [
 
 OWN_CHANNEL_ID = "UC1PqFAlePcXy419VNXVOqCA"
 
+# 불펌·렉카·매불쇼/뉴스공장 2차 편집 짭채널 강력 차단
+FAKE_REUPLOAD_CHANNEL_RE = re.compile(
+    r"(김치전|시사김치|민주\s*회초리|회초리|매불\s*사랑|매운\s*한마디|매일쇼|또불쇼|"
+    r"매불\s*(?:클립|하이라이트|요약|팬|사이다|저장소|모음|다시보기|TV)|"
+    r"뉴스공장\s*(?:팬|클립|요약|모음)|겸손\s*(?:클립|팬|요약)|"
+    r"핵?사이다|팩트\s*폭격|참교육|시사\s*(?:요약|클립|하이라이트|맛집|창고|모음|한입|한스푼|썰|톡|TV\s*모음)|"
+    r"정치\s*(?:사이다|한입|요약|모음|클립|썰)|불펌|팬채널|팬\s*계정|"
+    r"레전드\s*모음|하이라이트\s*모음|다시보기\s*TV|짤방|쇼츠\s*모음|1분\s*(?:시사|정치|요약)|"
+    r"이슈\s*(?:왕|통|창고|모음|저장소))",
+    re.IGNORECASE,
+)
+
+# 공식 방송사·라디오·언론사·검증 대형 교양/팟캐스트 채널 화이트리스트 시그널
+OFFICIAL_VERIFIED_CHANNEL_RE = re.compile(
+    r"(KBS|MBC|SBS|EBS|CBS|YTN|JTBC|tvN|MBN|채널A|연합뉴스|TBS|아리랑|KTV|국회방송|국방TV|"
+    r"라디오|표준FM|FM4U|파워FM|러브FM|쿨FM|해피FM|뉴스쇼|시선집중|한판승부|정치인싸|배성재|"
+    r"매불쇼|팟빵|삼프로|언더스탠딩|보다|BODA|지식인사이드|안될과학|과학드림|과학쿠키|이과학\s*저과학|"
+    r"세바시|사피엔스|교양만두|역사를\s*보다|김지윤|조승연|슈카월드|알릴레오|겸손은힘들다|"
+    r"시사IN|한겨레|경향신문|한국일보|동아일보|조선일보|중앙일보|오마이|노컷뉴스|프레시안|뉴스타파|"
+    r"스브스뉴스|크랩|14F|닥터프렌즈|뇌부자들|최재천|우주먼지|현자타임즈|썬킴|박광일|곽재식|"
+    r"셜록현준|지식해적단|사물궁이|리뷰엉이|책그림|민음사|교보문고|예스24|알라딘|박물관|과학관|KAIST|서울대|연세대|고려대)",
+    re.IGNORECASE,
+)
+
+
+def _is_fake_reupload_channel(channel_name):
+    cn = str(channel_name or "").strip()
+    if not cn:
+        return True
+    if FAKE_REUPLOAD_CHANNEL_RE.search(cn):
+        return True
+    return False
+
+
+def _is_trusted_panel_channel(channel_id, channel_name, subs, vids_cnt, hidden, registered_cids):
+    """구독자 규모와 공식/라디오/등록 채널 여부로 찐채널만 통과"""
+    if _is_fake_reupload_channel(channel_name):
+        return False
+    cid = str(channel_id or "").strip()
+    if cid and cid in registered_cids:
+        return True
+    is_official = bool(OFFICIAL_VERIFIED_CHANNEL_RE.search(channel_name or ""))
+    if is_official:
+        # 공식 방송·라디오·언론·출연자 본인 채널: 최소 영상 5편 & (구독자 비공개 또는 5,000명 이상)
+        if vids_cnt and vids_cnt < 5:
+            return False
+        if not hidden and subs > 0 and subs < 5000:
+            return False
+        return True
+    # 일반 외부 채널: 구독자 공개 상태 + 3만 명 이상 + 업로드 15편 이상이어야 찐채널 인정
+    if hidden:
+        return False
+    if subs < 30000 or vids_cnt < 15:
+        return False
+    return True
+
 
 def _summarize_video_snippet(title, desc, chapters):
     """타방송 출연 영상에서 '무슨 내용을 했는지' 1~2줄 핵심 요약 추출"""
@@ -2445,52 +2605,78 @@ def _is_own_zapzisa_video(channel_id, channel_name, title):
     return False
 
 
-def fetch_regular_panel_activity(archive_map, schedule_data, now_dt, vid_cache=None, prev_panel_activity=None):
-    """고정 출연자(썬킴·박광일·곽재식·지웅배) 타방송·타채널 최근 동향 수집 (중복 방지)"""
+def fetch_regular_panel_activity(archive_map, schedule_data, now_dt, channels=None, vid_cache=None, prev_panel_activity=None):
+    """고정 출연자(썬킴·박광일·곽재식·지웅배) 찐채널 타방송 동향 수집 (불펌 짭채널 차단 + 핵심 야마 추출)"""
     prev_obj = prev_panel_activity if isinstance(prev_panel_activity, dict) else {}
     prev_items = prev_obj.get("items") if isinstance(prev_obj.get("items"), list) else []
     prev_search_at = prev_obj.get("lastSearchAt") or ""
     d_45 = (now_dt - timedelta(days=45)).strftime("%Y-%m-%d")
 
+    registered_cids = {(c.get("channelId") or "").strip() for c in (channels or []) if c.get("channelId")}
+    ch_sub_by_key = {(c.get("id") or ""): int(c.get("subscriberCount") or 0) for c in (channels or [])}
+    ch_cid_by_key = {(c.get("id") or ""): (c.get("channelId") or "") for c in (channels or [])}
+
     by_key = {}  # (panelist, videoId) -> item
 
-    # 이전 외부 검색 캐시 중 최근 45일 이내 항목 유지
+    # 이전 외부 검색 캐시 중 최근 45일 이내 + 찐채널 검증 통과 항목만 유지 (기존 불펌 짭채널 즉시 숙청!)
     for it in prev_items:
         if not isinstance(it, dict):
             continue
         if (it.get("publishedDate") or "") < d_45:
             continue
-        if _is_own_zapzisa_video(it.get("channelId"), it.get("channelName"), it.get("title")):
+        cid = it.get("channelId") or ""
+        cname = it.get("channelName") or ""
+        if _is_own_zapzisa_video(cid, cname, it.get("title")):
             continue
+        if _is_fake_reupload_channel(cname):
+            continue
+        subs = int(it.get("subscriberCount") or 0)
+        is_mon = (it.get("source") == "monitor") or (cid in registered_cids)
+        is_off = bool(OFFICIAL_VERIFIED_CHANNEL_RE.search(cname))
+        if not is_mon and not is_off and subs < 30000:
+            continue
+        # 기존 캐시 항목의 핵심 주제(야마)도 새 규칙으로 재계산 ('#오차' -> '#드론')
+        re_canon = extract_canonical_topics(it.get("title") or "", [], [], desc=it.get("summary") or "")
+        re_kws = extract_topic_keywords(it.get("title") or "", [], [], guests=[it.get("panelist") or ""], channel_name=cname, desc=it.get("summary") or "")
+        new_topic = choose_best_primary_topic(it.get("title") or "", re_canon, re_kws)
         pk = (it.get("panelist") or "", it.get("videoId") or "")
         if pk[0] and pk[1]:
-            by_key[pk] = dict(it)
+            by_key[pk] = {**it, "topic": new_topic or it.get("topic") or ""}
 
-    # 1) 이미 수집된 타채널 모니터 archive_map에서 고정 출연자 출연분 즉시 추출 (API 0유닛)
+    # 1) 이미 수집된 타채널 모니터 archive_map에서 고정 출연자 출연분 즉시 추출 (API 0유닛, 검증 완료 채널)
     for r in (archive_map or {}).values():
         if r.get("isOwn") or (r.get("publishedDate") or "") < d_45:
             continue
-        if _is_own_zapzisa_video("", r.get("channelName"), r.get("title")):
+        cname = r.get("channelName") or ""
+        if _is_own_zapzisa_video("", cname, r.get("title")) or _is_fake_reupload_channel(cname):
             continue
         if int(r.get("durationSec") or 0) < 180:
             continue
         title = r.get("title") or ""
         desc = r.get("rawDescription") or ""
         guests = set(r.get("guests") or [])
-        cname = r.get("channelName") or ""
         hay = f"{title} {cname} {desc[:500]}"
+        ck = r.get("channelKey") or ""
+        subs = int(r.get("subscriberCount") or ch_sub_by_key.get(ck) or 0)
+        cid = ch_cid_by_key.get(ck) or ""
         for p in REGULAR_PANELISTS:
             if any(al in guests or match_keyword_boundary(al, hay) for al in p["matchAliases"]):
                 is_personal = any(h in cname for h in p["personalChannelHints"])
                 chs = extract_chapters_from_desc(desc)
-                canon = r.get("canonicalTopics") or []
-                topic = (canon[0] if canon else (r.get("primaryTopic") or "")).strip()
+                topic = choose_best_primary_topic(
+                    title,
+                    r.get("canonicalTopics") or [],
+                    r.get("keywords") or [],
+                    hashtags=r.get("hashtags") or [],
+                    yt_tags=r.get("ytTags") or [],
+                )
                 by_key[(p["name"], r["videoId"])] = {
                     "panelist": p["name"],
                     "slot": p["slot"],
                     "videoId": r["videoId"],
-                    "channelId": "",
+                    "channelId": cid,
                     "channelName": cname,
+                    "subscriberCount": subs,
                     "isPersonalChannel": is_personal,
                     "title": title[:140],
                     "publishedDate": r.get("publishedDate") or "",
@@ -2502,16 +2688,17 @@ def fetch_regular_panel_activity(archive_map, schedule_data, now_dt, vid_cache=N
                     "source": "monitor",
                 }
 
-    # 2) 외부 프로그램·타방송사 출연분 YouTube 검색 (12시간 주기, 4쿼리 = 400유닛)
+    # 2) 외부 프로그램·라디오 공식 채널 출연분 YouTube 검색 (12시간 주기, 4쿼리 + 채널 메타 1회 검증)
     need_ext_search = bool(API_KEY) and (
         (not prev_search_at)
         or (_hours_since(prev_search_at, now_dt) >= 12.0)
         or (len(by_key) < 4)
+        or (int(prev_obj.get("filterVersion") or 0) < 2)
     )
     last_search_at = prev_search_at
 
     if need_ext_search:
-        log("4-1단계: 고정 출연자(썬킴·박광일·곽재식·지웅배) 타방송 동향 탐색")
+        log("4-1단계: 고정 출연자(썬킴·박광일·곽재식·지웅배) 공식/찐채널 타방송 동향 탐색")
         published_after = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
         v_cache = vid_cache if vid_cache is not None else {}
         cand_pairs = []  # (panelist_dict, videoId)
@@ -2522,11 +2709,11 @@ def fetch_regular_panel_activity(archive_map, schedule_data, now_dt, vid_cache=N
                 "part": "snippet",
                 "type": "video",
                 "q": p["searchQuery"],
-                "order": "date",
+                "order": "relevance",
                 "publishedAfter": published_after,
                 "regionCode": "KR",
                 "relevanceLanguage": "ko",
-                "maxResults": 15,
+                "maxResults": 18,
                 "key": API_KEY,
             })
             try:
@@ -2537,7 +2724,7 @@ def fetch_regular_panel_activity(archive_map, schedule_data, now_dt, vid_cache=N
                     cid = sn.get("channelId") or ""
                     cname = sn.get("channelTitle") or ""
                     title = sn.get("title") or ""
-                    if not vid or _is_own_zapzisa_video(cid, cname, title):
+                    if not vid or _is_own_zapzisa_video(cid, cname, title) or _is_fake_reupload_channel(cname):
                         continue
                     if SHORTS_RE.search(title):
                         continue
@@ -2552,7 +2739,27 @@ def fetch_regular_panel_activity(archive_map, schedule_data, now_dt, vid_cache=N
         all_vids = list(dict.fromkeys([vid for _, vid in cand_pairs]))
         vmap = fetch_videos_by_ids(all_vids[:80], v_cache) if all_vids else {}
 
+        # 후보 채널들의 구독자 수·영상 수 일괄 검증 (1~2유닛)
+        ext_cids = list(dict.fromkeys([
+            (v.get("snippet") or {}).get("channelId") or ""
+            for v in vmap.values()
+            if (v.get("snippet") or {}).get("channelId")
+        ]))
+        ch_meta_map = {}
+        for start in range(0, len(ext_cids), 50):
+            batch = ext_cids[start:start + 50]
+            try:
+                cq = urllib.parse.urlencode({"part": "snippet,statistics", "id": ",".join(batch), "key": API_KEY})
+                cdata = api_get(f"https://www.googleapis.com/youtube/v3/channels?{cq}")
+                for it in cdata.get("items") or []:
+                    ch_meta_map[it["id"]] = it
+            except QuotaExceededError:
+                raise
+            except Exception:
+                pass
+
         ext_added = 0
+        blocked_cnt = 0
         for p, vid in cand_pairs:
             v = vmap.get(vid)
             if not v:
@@ -2567,21 +2774,31 @@ def fetch_regular_panel_activity(archive_map, schedule_data, now_dt, vid_cache=N
             sec = parse_iso_duration_sec((v.get("contentDetails") or {}).get("duration"))
             if sec < 180:
                 continue
-            hay = f"{title} {cname} {desc[:700]}"
+            cmeta = ch_meta_map.get(cid) or {}
+            cst = cmeta.get("statistics") or {}
+            subs = int(cst.get("subscriberCount") or 0)
+            vids_cnt = int(cst.get("videoCount") or 0)
+            hidden = bool(cst.get("hiddenSubscriberCount"))
+            real_cname = (cmeta.get("snippet") or {}).get("title") or cname
+            if not _is_trusted_panel_channel(cid, real_cname, subs, vids_cnt, hidden, registered_cids):
+                blocked_cnt += 1
+                continue
+            hay = f"{title} {real_cname} {desc[:700]}"
             if not any(match_keyword_boundary(al, hay) for al in p["matchAliases"]):
                 continue
-            is_personal = any(h in cname for h in p["personalChannelHints"])
+            is_personal = any(h in real_cname for h in p["personalChannelHints"])
             chs = extract_chapters_from_desc(desc)
-            hashtags, yt_tags = extract_hashtags_and_tags(title, desc, api_tags=sn.get("tags") or [], channel_name=cname)
+            hashtags, yt_tags = extract_hashtags_and_tags(title, desc, api_tags=sn.get("tags") or [], channel_name=real_cname)
             canon = extract_canonical_topics(title, hashtags, yt_tags, desc=desc)
-            kws = extract_topic_keywords(title, hashtags, yt_tags, guests=[p["name"]], channel_name=cname, desc=desc)
-            topic = canon[0] if canon else (kws[0] if kws else "")
+            kws = extract_topic_keywords(title, hashtags, yt_tags, guests=[p["name"]], channel_name=real_cname, desc=desc)
+            topic = choose_best_primary_topic(title, canon, kws, hashtags=hashtags, yt_tags=yt_tags)
             by_key[(p["name"], vid)] = {
                 "panelist": p["name"],
                 "slot": p["slot"],
                 "videoId": vid,
                 "channelId": cid,
-                "channelName": cname,
+                "channelName": real_cname,
+                "subscriberCount": 0 if hidden else subs,
                 "isPersonalChannel": is_personal,
                 "title": title[:140],
                 "publishedDate": get_video_kst_date(v),
@@ -2595,7 +2812,7 @@ def fetch_regular_panel_activity(archive_map, schedule_data, now_dt, vid_cache=N
             ext_added += 1
 
         last_search_at = now_dt.isoformat()
-        log(f"  - 고정 출연자 타방송 동향 수집 완료: 외부 {ext_added}편 포함 총 {len(by_key)}편")
+        log(f"  - 고정 출연자 타방송 동향 수집 완료: 찐채널 {ext_added}편 통과 / 짭·미검증 {blocked_cnt}편 차단 (총 {len(by_key)}편)")
 
     # 3) 확정 일정표(schedule_data)와 주제 중복 주의 자동 표시
     today_iso = now_dt.strftime("%Y-%m-%d")
@@ -2630,6 +2847,7 @@ def fetch_regular_panel_activity(archive_map, schedule_data, now_dt, vid_cache=N
     return {
         "updatedAt": now_dt.isoformat(),
         "lastSearchAt": last_search_at,
+        "filterVersion": 2,
         "items": final_items[:48],
     }
 
@@ -4646,6 +4864,7 @@ def build_analytics(
         kept_comp,
         schedule_data,
         now_dt,
+        channels=channels,
         vid_cache=vid_cache,
         prev_panel_activity=prev_panel_activity,
     )
