@@ -12,7 +12,7 @@
     "channelUrl": "https://www.youtube.com/channel/UC1PqFAlePcXy419VNXVOqCA",
     "thumbnail": "https://yt3.ggpht.com/33cXAws3RyKFzf2TtzcNHAQWlJs3YVQ2Tl7JYX2uVgXjP6ohiRyQEjFm3piIFcC0dAyLPG61=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 391000,
-    "baselineViews": 249727,
+    "baselineViews": 257536,
     "videoCount": 314,
     "note": "기준 채널 · 아카이브 재가공 및 기출연 게스트 대조 기준",
     "latestVideo": {
@@ -25,7 +25,7 @@
       "publishedDate": "2026-12-25",
       "duration": "1:00:20",
       "durationSec": 3620,
-      "viewCount": 6233,
+      "viewCount": 83344,
       "guests": [],
       "hashtags": [
         "그거",
@@ -54,32 +54,32 @@
       "questionComments": [],
       "topComments": [
         {
-          "author": "December80",
-          "text": "영상 시작하자마자 뿜었어요!! 진짜 메리 크리스마스입니다^^",
-          "likes": 4
+          "author": "ManoMartian",
+          "text": "아니 진행자가 길리슈트를 입고 스튜디오에 오면 어떡합니까? ㅋㅋㅋ",
+          "likes": 24
         },
         {
           "author": "에밀황토팩",
           "text": "어제 고규홍 작가님이 나무는 살아있다며 끝맺음을 하셨는데 오늘 살아있는 나무로 돌아오신 편집장님,웃음 주셔서 감사합니다! 그리고 국중박 특별전 저도 가고 싶습니다. 부산 살지만 겨울 방학 때 아이랑 다녀오고 싶어요!",
-          "likes": 7
+          "likes": 22
         },
         {
-          "author": "imJuneK",
-          "text": "트리가 정말 화려하고 이쁘네요. 메리크리스마스.🎄",
-          "likes": 7
+          "author": "silver_sirius",
+          "text": "ㅋㅋㅋ이강민 기자님 넘 웃겨요😂😂😂😂😂😂",
+          "likes": 20
         }
       ],
-      "commentsCheckedAt": "2026-12-25T21:45:03.564805+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [
         "크리스마스"
       ],
       "primaryTopic": "크리스마스",
       "subscriberCount": 391000,
-      "baselineViews": 249727,
-      "breakoutRatio": 0.02,
-      "subsRatio": 0.02,
-      "breakoutScore": 0.03,
-      "breakoutReason": "구독 39.1만 중형 채널 · 체급 대비 2% 도달 · ‘크리스마스’ 소재"
+      "baselineViews": 257536,
+      "breakoutRatio": 0.32,
+      "subsRatio": 0.21,
+      "breakoutScore": 0.27,
+      "breakoutReason": "구독 39.1만 중형 채널 · 체급 대비 21% 도달 · ‘크리스마스’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "pwfJjLuOOOM",
@@ -91,7 +91,7 @@
       "publishedDate": "2026-11-30",
       "duration": "54:25",
       "durationSec": 3265,
-      "viewCount": 914926,
+      "viewCount": 917383,
       "guests": [
         "썬킴"
       ],
@@ -129,11 +129,11 @@
       ],
       "primaryTopic": "모텔과 미국사",
       "subscriberCount": 391000,
-      "baselineViews": 249727,
-      "breakoutRatio": 3.66,
-      "subsRatio": 2.34,
-      "breakoutScore": 3.4,
-      "breakoutReason": "구독 39.1만 중형 채널이 체급의 2.3배 조회수 폭발 · 평소(25만) 대비 3.7배 · 썬킴 출연 · ‘모텔과 미국사’ 소재"
+      "baselineViews": 257536,
+      "breakoutRatio": 3.56,
+      "subsRatio": 2.35,
+      "breakoutScore": 3.36,
+      "breakoutReason": "구독 39.1만 중형 채널이 체급의 2.4배 조회수 폭발 · 평소(25.8만) 대비 3.6배 · 썬킴 출연 · ‘모텔과 미국사’ 소재"
     },
     "recentVideos": [
       {
@@ -141,9 +141,9 @@
         "title": "호텔 침대 위에 왜 천을 깔아놨을까? 평생 이름조차 몰랐던 '그거'들의 역사 🎁",
         "publishedDate": "2026-12-25",
         "duration": "1:00:20",
-        "viewCount": 6233,
-        "breakoutRatio": 0.02,
-        "subsRatio": 0.02,
+        "viewCount": 83344,
+        "breakoutRatio": 0.32,
+        "subsRatio": 0.21,
         "guests": []
       },
       {
@@ -151,9 +151,9 @@
         "title": "소나무 전멸 직전이라는 일본의 숲… 다음은 한국 차례일까?",
         "publishedDate": "2026-12-24",
         "duration": "38:06",
-        "viewCount": 82414,
-        "breakoutRatio": 0.33,
-        "subsRatio": 0.21,
+        "viewCount": 104772,
+        "breakoutRatio": 0.41,
+        "subsRatio": 0.27,
         "guests": [
           "고규홍"
         ]
@@ -163,9 +163,9 @@
         "title": "이미 한 번 구운 식빵, 왜 또 구우면 더 맛있어질까? 🍞",
         "publishedDate": "2026-12-23",
         "duration": "51:26",
-        "viewCount": 94312,
+        "viewCount": 98789,
         "breakoutRatio": 0.38,
-        "subsRatio": 0.24,
+        "subsRatio": 0.25,
         "guests": [
           "곽재식"
         ]
@@ -175,9 +175,9 @@
         "title": "무신 정권을 무너뜨린 삼별초, 왜 고려 국왕에게까지 칼을 겨눴을까?",
         "publishedDate": "2026-12-22",
         "duration": "45:54",
-        "viewCount": 314268,
-        "breakoutRatio": 1.26,
-        "subsRatio": 0.8,
+        "viewCount": 326052,
+        "breakoutRatio": 1.27,
+        "subsRatio": 0.83,
         "guests": [
           "박광일"
         ]
@@ -187,9 +187,9 @@
         "title": "도박을 금지하는 중국, 왜 마카오의 카지노 산업은 오히려 키웠을까?",
         "publishedDate": "2026-12-21",
         "duration": "42:00",
-        "viewCount": 482635,
+        "viewCount": 496879,
         "breakoutRatio": 1.93,
-        "subsRatio": 1.23,
+        "subsRatio": 1.27,
         "guests": [
           "썬킴"
         ]
@@ -199,9 +199,9 @@
         "title": "평양 이남을 신라에 주겠다던 당나라, 왜 한반도 전체를 삼키려 했을까?",
         "publishedDate": "2026-12-18",
         "duration": "47:00",
-        "viewCount": 291169,
-        "breakoutRatio": 1.17,
-        "subsRatio": 0.74,
+        "viewCount": 293199,
+        "breakoutRatio": 1.14,
+        "subsRatio": 0.75,
         "guests": []
       },
       {
@@ -209,7 +209,7 @@
         "title": "인간이 숨 쉴 때마다 감사해야 하는 녀석",
         "publishedDate": "2026-12-18",
         "duration": "2:17",
-        "viewCount": 10312,
+        "viewCount": 10447,
         "breakoutRatio": 0.04,
         "subsRatio": 0.03,
         "guests": []
@@ -219,8 +219,8 @@
         "title": "외계행성 후보만 9,595개! 가이아 위성의 발견이 천문학계 통념을 흔드는 이유",
         "publishedDate": "2026-12-17",
         "duration": "39:31",
-        "viewCount": 286248,
-        "breakoutRatio": 1.15,
+        "viewCount": 287119,
+        "breakoutRatio": 1.11,
         "subsRatio": 0.73,
         "guests": [
           "우주먼지"
@@ -242,7 +242,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCoCvTlU0KpNYwnMIgs7MPrA",
     "thumbnail": "https://yt3.ggpht.com/69dt5VE91K6vriFrbpl2WdgSB7Qsr7k6AtmLN3chZzWLwTLvTeGl4cBmCm4Xv1ty04XU_hHAOHA=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 3260000,
-    "baselineViews": 1148927,
+    "baselineViews": 1145101,
     "videoCount": 90,
     "note": "전문가 인터뷰·지식 토크 핵심 경쟁군",
     "latestVideo": {
@@ -255,7 +255,7 @@
       "publishedDate": "2026-12-25",
       "duration": "3:21:27",
       "durationSec": 12087,
-      "viewCount": 101925,
+      "viewCount": 200417,
       "guests": [],
       "hashtags": [
         "미국",
@@ -280,30 +280,30 @@
         {
           "author": "lykken8164",
           "text": "무서운건 1, 2차 세계대전이라고 불리게 된건 나중에 시간이 지나서 그렇게 명명되었단게 무서웠음... 혹시 모를 일이죠. 나중에 사소하게 시작된 전쟁 하나가 갑자기 확 번지게 될지도...",
-          "likes": 6
+          "likes": 20
         },
         {
           "author": "진성jsj",
           "text": "어느 시대 어느 나라든 전쟁을 일으킨 악마들은 지옥에 가 있을거다",
-          "likes": 1
+          "likes": 5
         },
         {
-          "author": "jwoon2000",
-          "text": "1,2차 대전에 영국 상선을 무차별 선제 공격환게 독일인데 무슨 영국의 해상봉쇄가 잔인히다고 비난을 하나요? 어이가 없네요",
-          "likes": 1
+          "author": "생송파덜",
+          "text": "보다는 과학을보다로 입문 이제 그날을보다가 제 최애 컨텐츠 입니다",
+          "likes": 2
         }
       ],
-      "commentsCheckedAt": "2026-12-25T15:57:42.115243+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [
         "원자력·핵융합"
       ],
       "primaryTopic": "원자력·핵융합",
       "subscriberCount": 3260000,
-      "baselineViews": 1148927,
-      "breakoutRatio": 0.09,
-      "subsRatio": 0.03,
-      "breakoutScore": 0.07,
-      "breakoutReason": "구독 326만 대형 채널 · 체급 대비 3% 도달 · ‘원자력·핵융합’ 소재"
+      "baselineViews": 1145101,
+      "breakoutRatio": 0.18,
+      "subsRatio": 0.06,
+      "breakoutScore": 0.11,
+      "breakoutReason": "구독 326만 대형 채널 · 체급 대비 6% 도달 · ‘원자력·핵융합’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "t0bj6MtT25I",
@@ -315,11 +315,11 @@
       "publishedDate": "2026-12-13",
       "duration": "45:50",
       "durationSec": 2750,
-      "viewCount": 2103218,
+      "viewCount": 2120847,
       "guests": [
-        "강인욱",
         "곽민수",
-        "박현도"
+        "박현도",
+        "강인욱"
       ],
       "hashtags": [
         "일본"
@@ -358,11 +358,11 @@
       ],
       "primaryTopic": "일본 지리·인구",
       "subscriberCount": 3260000,
-      "baselineViews": 1148927,
-      "breakoutRatio": 1.83,
+      "baselineViews": 1145101,
+      "breakoutRatio": 1.85,
       "subsRatio": 0.65,
-      "breakoutScore": 1.51,
-      "breakoutReason": "구독 326만 대형 채널 · 체급 대비 65% 도달 · 평소(115만) 대비 1.8배 · 강인욱 출연 · ‘일본 지리·인구’ 소재"
+      "breakoutScore": 1.52,
+      "breakoutReason": "구독 326만 대형 채널 · 체급 대비 65% 도달 · 평소(115만) 대비 1.9배 · 곽민수 출연 · ‘일본 지리·인구’ 소재"
     },
     "recentVideos": [
       {
@@ -370,9 +370,9 @@
         "title": "인류 전쟁사를 뒤집어 놓은 처절한 전쟁의 현장, 그날의 이야기들 (전쟁사 ASMR 몰아보기) [EP. 31~36]",
         "publishedDate": "2026-12-25",
         "duration": "3:21:27",
-        "viewCount": 101925,
-        "breakoutRatio": 0.09,
-        "subsRatio": 0.03,
+        "viewCount": 200417,
+        "breakoutRatio": 0.18,
+        "subsRatio": 0.06,
         "guests": []
       },
       {
@@ -380,9 +380,9 @@
         "title": "안드로메다 별 하나가 인류의 우주관을 바꾼 이유 (세기의 논쟁..) | 보다특강 천문학 ep.3",
         "publishedDate": "2026-12-24",
         "duration": "1:17:10",
-        "viewCount": 402289,
-        "breakoutRatio": 0.35,
-        "subsRatio": 0.12,
+        "viewCount": 526772,
+        "breakoutRatio": 0.46,
+        "subsRatio": 0.16,
         "guests": [
           "우주먼지",
           "지웅배"
@@ -393,12 +393,12 @@
         "title": "지구가 돈다는 사실은 왜 위험했을까?ㅣ🥤콜라보다 (우주먼지X곽민수)",
         "publishedDate": "2026-12-23",
         "duration": "1:00:39",
-        "viewCount": 458620,
-        "breakoutRatio": 0.4,
-        "subsRatio": 0.14,
+        "viewCount": 503786,
+        "breakoutRatio": 0.44,
+        "subsRatio": 0.15,
         "guests": [
-          "우주먼지",
-          "곽민수"
+          "곽민수",
+          "우주먼지"
         ]
       },
       {
@@ -406,12 +406,12 @@
         "title": "과거 인류가 방사능을 만병통치약이라 믿었던 이유ㅣ광기의 과학자들 Ep.03",
         "publishedDate": "2026-12-21",
         "duration": "48:08",
-        "viewCount": 773546,
-        "breakoutRatio": 0.67,
+        "viewCount": 786489,
+        "breakoutRatio": 0.69,
         "subsRatio": 0.24,
         "guests": [
-          "최정모",
           "장홍제",
+          "최정모",
           "갈로아",
           "안주현"
         ]
@@ -421,13 +421,13 @@
         "title": "설계자의 광기가 느껴지는 고대 한반도 요새의 실체ㅣ역사를 보다 EP.179",
         "publishedDate": "2026-12-20",
         "duration": "50:36",
-        "viewCount": 909341,
-        "breakoutRatio": 0.79,
+        "viewCount": 924507,
+        "breakoutRatio": 0.81,
         "subsRatio": 0.28,
         "guests": [
-          "강인욱",
           "곽민수",
-          "박현도"
+          "박현도",
+          "강인욱"
         ]
       },
       {
@@ -435,13 +435,13 @@
         "title": "지구 곳곳에 포착된 초대형 지하세계의 실체 | 과학을 보다 EP.236",
         "publishedDate": "2026-12-19",
         "duration": "1:00:58",
-        "viewCount": 1443885,
-        "breakoutRatio": 1.26,
-        "subsRatio": 0.44,
+        "viewCount": 1475028,
+        "breakoutRatio": 1.29,
+        "subsRatio": 0.45,
         "guests": [
-          "권석준",
-          "김기범",
           "김범준",
+          "김기범",
+          "권석준",
           "지웅배"
         ]
       },
@@ -450,8 +450,8 @@
         "title": "전 세계의 반을 삼기려던 일본의 좌절된 계획(여기서 미국이..)ㅣ그날을 보다 EP.57",
         "publishedDate": "2026-12-16",
         "duration": "45:04",
-        "viewCount": 1037507,
-        "breakoutRatio": 0.9,
+        "viewCount": 1048123,
+        "breakoutRatio": 0.92,
         "subsRatio": 0.32,
         "guests": [
           "윤영휘"
@@ -462,7 +462,7 @@
         "title": "우주에 존재하지 않는 별의 색 | 보다특강 천문학 ep.2",
         "publishedDate": "2026-12-15",
         "duration": "54:28",
-        "viewCount": 247512,
+        "viewCount": 250394,
         "breakoutRatio": 0.22,
         "subsRatio": 0.08,
         "guests": [
@@ -486,7 +486,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCA_hgsFzmynpv1zkvA5A7jA",
     "thumbnail": "https://yt3.ggpht.com/Gw2zuRWuMBkEsp6A7DmJXhhmAKB2zp3dCjtI1Ob03rmRylRGOcXe-RJMK4m0SwUuFWKz7J2s=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 4270000,
-    "baselineViews": 1288032,
+    "baselineViews": 1276834,
     "videoCount": 96,
     "note": "사회·심리·과학·역사 인터뷰 (주식·경제 시황 제외)",
     "latestVideo": {
@@ -499,7 +499,7 @@
       "publishedDate": "2026-12-25",
       "duration": "46:06",
       "durationSec": 2766,
-      "viewCount": 580120,
+      "viewCount": 1157211,
       "guests": [
         "샤를세환"
       ],
@@ -531,30 +531,30 @@
         {
           "author": "yjmjsines-n5q",
           "text": "국방과학연구소는 우리나라의 자랑임. 국방과학연구소 화이팅!",
-          "likes": 114
-        },
-        {
-          "author": "김영민-c2n6i",
-          "text": "국방과학연구소 직원님들이 대한민국입니다 선조의 한 후손에게 희망을 감사합니다",
-          "likes": 47
+          "likes": 254
         },
         {
           "author": "설향-l2b",
           "text": "마지막 말. 멋찌네요, ADD 연구소 출신들 임금,복지,명예를 지켜줘야 합니다. 대학생들이 가고싶은곳으로 인식되게 정부에서 노력해야 함",
-          "likes": 42
+          "likes": 192
+        },
+        {
+          "author": "김영민-c2n6i",
+          "text": "국방과학연구소 직원님들이 대한민국입니다 선조의 한 후손에게 희망을 감사합니다",
+          "likes": 113
         }
       ],
-      "commentsCheckedAt": "2026-12-25T15:57:42.115243+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [
         "K-방산·핵잠수함"
       ],
       "primaryTopic": "K-방산·핵잠수함",
       "subscriberCount": 4270000,
-      "baselineViews": 1288032,
-      "breakoutRatio": 0.45,
-      "subsRatio": 0.14,
-      "breakoutScore": 0.29,
-      "breakoutReason": "구독 427만 대형 채널 · 체급 대비 14% 도달 · 샤를세환 출연 · ‘K-방산·핵잠수함’ 소재"
+      "baselineViews": 1276834,
+      "breakoutRatio": 0.91,
+      "subsRatio": 0.27,
+      "breakoutScore": 0.62,
+      "breakoutReason": "구독 427만 대형 채널 · 체급 대비 27% 도달 · 샤를세환 출연 · ‘K-방산·핵잠수함’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "W6oPoNsdaVg",
@@ -566,7 +566,7 @@
       "publishedDate": "2026-12-12",
       "duration": "41:24",
       "durationSec": 2484,
-      "viewCount": 3599694,
+      "viewCount": 3622047,
       "guests": [
         "오건영"
       ],
@@ -615,11 +615,11 @@
       ],
       "primaryTopic": "금리·연준",
       "subscriberCount": 4270000,
-      "baselineViews": 1288032,
-      "breakoutRatio": 2.79,
-      "subsRatio": 0.84,
-      "breakoutScore": 2.36,
-      "breakoutReason": "구독 427만 대형 채널 · 체급 대비 84% 도달 · 평소(129만) 대비 2.8배 · 오건영 출연 · ‘금리·연준’ 소재"
+      "baselineViews": 1276834,
+      "breakoutRatio": 2.84,
+      "subsRatio": 0.85,
+      "breakoutScore": 2.39,
+      "breakoutReason": "구독 427만 대형 채널 · 체급 대비 85% 도달 · 평소(128만) 대비 2.8배 · 오건영 출연 · ‘금리·연준’ 소재"
     },
     "recentVideos": [
       {
@@ -627,9 +627,9 @@
         "title": "\"이미 개발 끝?\" 한국이 핵잠수함을 갖는 순간 벌어지는 일ㅣ지식인초대석: 합석 EP.33 (샤를세환 X 지현진 1부)",
         "publishedDate": "2026-12-25",
         "duration": "46:06",
-        "viewCount": 580120,
-        "breakoutRatio": 0.45,
-        "subsRatio": 0.14,
+        "viewCount": 1157211,
+        "breakoutRatio": 0.91,
+        "subsRatio": 0.27,
         "guests": [
           "샤를세환"
         ]
@@ -639,9 +639,9 @@
         "title": "100년된 자동차 기업들도 흔들리는 시대, 한국차가 가진 진짜 무기ㅣ지식인초대석: 합석 EP.32 (권용주 X 김바비)",
         "publishedDate": "2026-12-24",
         "duration": "50:50",
-        "viewCount": 212165,
-        "breakoutRatio": 0.16,
-        "subsRatio": 0.05,
+        "viewCount": 259054,
+        "breakoutRatio": 0.2,
+        "subsRatio": 0.06,
         "guests": [
           "김바비"
         ]
@@ -651,8 +651,8 @@
         "title": "예일대 교수가 말하는 진짜 좋은 부모의 '3가지' 태도ㅣ 글로벌초대석 EP.18 『뉴욕 촬영 』",
         "publishedDate": "2026-12-23",
         "duration": "44:06",
-        "viewCount": 327755,
-        "breakoutRatio": 0.25,
+        "viewCount": 348792,
+        "breakoutRatio": 0.27,
         "subsRatio": 0.08,
         "guests": []
       },
@@ -661,8 +661,8 @@
         "title": "“떨어지면 온 가족 끝” 한국보다 심한 인도 학구열 수준ㅣ지식인 클래스 EP.47 (이다지 선생님 2부)",
         "publishedDate": "2026-12-22",
         "duration": "29:56",
-        "viewCount": 185507,
-        "breakoutRatio": 0.14,
+        "viewCount": 189042,
+        "breakoutRatio": 0.15,
         "subsRatio": 0.04,
         "guests": [
           "이다지"
@@ -673,8 +673,8 @@
         "title": "언론에 알려진 것보다 심각하다는 한국의 해킹 상황ㅣ지식인 클래스 EP.46 (김승주 교수)",
         "publishedDate": "2026-12-21",
         "duration": "29:00",
-        "viewCount": 584443,
-        "breakoutRatio": 0.45,
+        "viewCount": 606406,
+        "breakoutRatio": 0.47,
         "subsRatio": 0.14,
         "guests": [
           "김승주"
@@ -685,9 +685,9 @@
         "title": "이번주 출시된 GPT 업데이트가 압도적인 이유ㅣ테크인사이드 EP.3",
         "publishedDate": "2026-12-20",
         "duration": "27:50",
-        "viewCount": 1121943,
-        "breakoutRatio": 0.87,
-        "subsRatio": 0.26,
+        "viewCount": 1132339,
+        "breakoutRatio": 0.89,
+        "subsRatio": 0.27,
         "guests": [
           "권석준"
         ]
@@ -697,9 +697,9 @@
         "title": "김주애가 김정은보다 더 악랄한 '독재자'가 될 수밖에 없는 이유ㅣ지식인초대석: 합석 EP.31 (조한범 X 이일규 2부)",
         "publishedDate": "2026-12-19",
         "duration": "48:52",
-        "viewCount": 1641217,
-        "breakoutRatio": 1.27,
-        "subsRatio": 0.38,
+        "viewCount": 1690766,
+        "breakoutRatio": 1.32,
+        "subsRatio": 0.4,
         "guests": [
           "이일규",
           "조한범"
@@ -710,12 +710,12 @@
         "title": "\"월급이 30년째 안 오른다\" 일본에서 10년 산 경제학자가 밝힌 일본의 민낯ㅣ지식인초대석: 합석 EP.30 (이창민 X 최준영)",
         "publishedDate": "2026-12-18",
         "duration": "1:04:49",
-        "viewCount": 1611579,
-        "breakoutRatio": 1.25,
-        "subsRatio": 0.38,
+        "viewCount": 1650741,
+        "breakoutRatio": 1.29,
+        "subsRatio": 0.39,
         "guests": [
-          "이창민",
-          "최준영"
+          "최준영",
+          "이창민"
         ]
       }
     ],
@@ -735,156 +735,168 @@
     "channelUrl": "https://www.youtube.com/channel/UCvW8norVMTLt7QN-s2pS4Bw",
     "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_lXoW3ALo9m0kgpIq60EDChhqBRx4OE-i7gBWKDKENKYg=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 1950000,
-    "baselineViews": 291841,
-    "videoCount": 28,
+    "baselineViews": 280882,
+    "videoCount": 29,
     "note": "문화·언어·역사·트렌드 해설 토크",
     "latestVideo": {
-      "videoId": "9ZUOLgl3uOA",
+      "videoId": "AGutzuM62vU",
       "channelKey": "chosy-life",
       "channelName": "조승연의 탐구생활",
       "category": "talk",
       "isOwn": false,
-      "title": "번역? 공부? 젠틀몬스터 인텔리전트 아이웨어 실사용 후기",
-      "publishedDate": "2026-12-23",
-      "duration": "25:11",
-      "durationSec": 1511,
-      "viewCount": 84760,
+      "title": "고전 문학 [에덴의 동쪽]으로 보는 평생 착하게 살아도 인생을 망칠 수 있는 이유 | 존 스타인벡",
+      "publishedDate": "2026-12-26",
+      "duration": "29:07",
+      "durationSec": 1747,
+      "viewCount": 1080,
       "guests": [],
       "hashtags": [
-        "젠틀몬스터",
-        "AI글라스",
-        "인텔리전트아이웨어"
+        "에덴의동쪽",
+        "고전문학",
+        "스타인벡"
       ],
       "ytTags": [
         "조승연작가",
-        "AI",
-        "AI안경",
-        "젠몬",
-        "제니",
-        "카리나",
-        "젠틀몬스터안경",
-        "젠틀몬스터AI안경",
-        "gentlemonster",
-        "패션",
-        "AI패션",
-        "웨어러블AI"
+        "넷플릭스 추천",
+        "넷플릭스 에덴의 동쪽",
+        "넷플릭스 드라마추천",
+        "넷플릭스 영화 추천",
+        "넷플릭스 플로렌스 퓨",
+        "에덴의 동쪽 영화",
+        "에덴의 동쪽 드라마",
+        "에덴의 동쪽 원작",
+        "에덴의 동쪽 분석",
+        "고전문학 추천",
+        "고전소설 추천"
       ],
       "keywords": [
-        "젠틀몬스터",
-        "인텔리전트",
-        "아이웨어",
-        "실사용",
-        "후기",
-        "AI글라스",
-        "인텔리전트아이웨어",
+        "세계 고전문학",
+        "고전",
+        "문학",
+        "살아",
+        "망칠",
+        "스타인벡",
+        "에덴의동쪽",
+        "고전문학",
         "조승연작가",
-        "AI",
-        "AI안경",
-        "젠몬",
-        "제니",
-        "카리나",
-        "젠틀몬스터안경"
+        "넷플릭스 추천",
+        "넷플릭스 에덴의 동쪽",
+        "넷플릭스 드라마추천",
+        "넷플릭스 영화 추천",
+        "넷플릭스 플로렌스 퓨"
       ],
-      "rawDescription": "오늘은 웨어러블 AI의 미래, 젠틀몬스터의 인텔리전트 아이웨어를 체험해 봤습니다.\n도슨트 기능부터 실시간 번역까지 신기한 부분들이 많았는데요\n궁그미분들도 체험하고 싶으신가요?\n\n*이 영상에는 젠틀몬스터의 유료광고가 포함되어 있습니다\n\n👓 젠틀몬스터 공식 웹사이트 https://buly.kr/2UmHzka\n\n✔ 하우스 노웨어 서울/도산 팝업 스토어 체험 예약은 젠틀몬스터 공식 웹사이트를 확인하세요.\n✔ 28일부터 진행되는 더현대 서울 체험 팝업에서도 젠틀몬스터 인텔리전트 아이웨어를 경험할 수 있습니다.\n✔ 오프라인 판매 매장은 추후 확대될 예정입니다.\n\n\n채널에 가입하여 혜택을 누려보세요.\nhttps://www.youtube.com/channel/UCvW8norVMTLt7QN-s2pS4Bw/join\n\n배우는 즐거움이 있는 \n본격 취미 탐구 라이프 채널!\n조승연의 탐구생활 🕵🏻‍♂️\n  \n조승연 insta \n / totalintelli  \n\n#젠틀몬스터 #AI글라스 #인텔리전트아이웨어\n\nCopyright © 2026 Studio Episode - All Rights Reserved",
-      "questionComments": [
-        {
-          "type": "request",
-          "author": "Drballerina",
-          "text": "댄서 카니 초대하는 컨텐츠 해주세요. 둘이 불어로 수다 떨기",
-          "likes": 0,
-          "suggestedKeyword": "댄서"
-        }
-      ],
+      "rawDescription": "오늘은 성경의 카인과 아벨 이야기에서 모티브를 딴 소설 ‘에덴의 동쪽’을 읽고 느낀 점을 리뷰해 보았습니다\n행복과 불행은 대물림되는 것일까요? 궁그미 여러분은 어떻게 생각하시나요?\n\n채널에 가입하여 혜택을 누려보세요.\nhttps://www.youtube.com/channel/UCvW8norVMTLt7QN-s2pS4Bw/join\n\n배우는 즐거움이 있는 \n본격 취미 탐구 라이프 채널!\n조승연의 탐구생활 🕵🏻‍♂️\n  \n조승연 insta \n / totalintelli  \n\n#에덴의동쪽 #고전문학 #스타인벡\n\nCopyright © 2026 Studio Episode - All Rights Reserved",
+      "questionComments": [],
       "topComments": [
         {
-          "author": "yulururim",
-          "text": "역시 작가님은 ai 쓰시는 관점부터 다르군여 ,,🥹 쇼룸 현장 넘 궁그매요!",
-          "likes": 6
+          "author": "강다겸-p5f",
+          "text": "'다른 누구와도 구별되는, 자기 자신으로 살아갈 권리를 주었어요.'라는 문구 깊이 담아갑니다. 좋은 영상 감사합니다!",
+          "likes": 1
         },
         {
-          "author": "christina4465",
-          "text": "작가님~~ 안경 너무 잘 어울리세요! 젠몬에서 친구와 같이 구경하고 왔었는데, 영상이 때 마침 올라와서 덕분에 잘 보고 갑니다. 젠몬이 디스플레이도 그렇고, 꾸준히 눈에 띄는 브랜드가 아닌가 싶습니다. 작가님, 스태프 분들과 다른 궁그미 분들께서도 모…",
-          "likes": 4
+          "author": "QQ253VP",
+          "text": "에덴의 동쪽에 대한 해석 중 가장 명료하면서도 깊습니다. 채널의 정체성에 맞닿은 컨텐츠입니다. 감사합니다.",
+          "likes": 0
         },
         {
-          "author": "콕콕-bo1",
-          "text": "와 재밌었어요 헤헤 감사합니다",
-          "likes": 4
+          "author": "zjswl1404",
+          "text": "❣️아쉬운점이요!!! 고전영상들 올라오는거 잘 보고 있는데요~~ 한국원작이 아니고 외국원작이면 그 나라 언어로도 제목이나 캡션 어디에든 적어주셨으면 좋겠어요!!!",
+          "likes": 0
         }
       ],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
-      "canonicalTopics": [],
-      "primaryTopic": "젠틀몬스터",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
+      "canonicalTopics": [
+        "세계 고전문학"
+      ],
+      "primaryTopic": "세계 고전문학",
       "subscriberCount": 1950000,
-      "baselineViews": 291841,
-      "breakoutRatio": 0.29,
-      "subsRatio": 0.04,
-      "breakoutScore": 0.13,
-      "breakoutReason": "구독 195만 대형 채널 · 체급 대비 4% 도달 · ‘젠틀몬스터’ 소재"
+      "baselineViews": 280882,
+      "breakoutRatio": 0.0,
+      "subsRatio": 0.0,
+      "breakoutScore": 0.0,
+      "breakoutReason": "구독 195만 대형 채널 · 체급 대비 0% 도달 · ‘세계 고전문학’ 소재"
     },
     "bestRecentVideo": {
-      "videoId": "PRCkFQQB4hI",
+      "videoId": "OHY8srZtgXU",
       "channelKey": "chosy-life",
       "channelName": "조승연의 탐구생활",
       "category": "talk",
       "isOwn": false,
-      "title": "나를 아는 게 지능이야ㅋ 에 대한 솔직한 생각 털어보기",
-      "publishedDate": "2026-11-25",
-      "duration": "26:42",
-      "durationSec": 1602,
-      "viewCount": 668153,
+      "title": "고전 문학 [오만과 편견]으로 보는 200년 넘은 연애 스토리가 아직도 먹히는 이유",
+      "publishedDate": "2026-11-28",
+      "duration": "26:03",
+      "durationSec": 1563,
+      "viewCount": 513160,
       "guests": [],
       "hashtags": [
-        "메타인지",
-        "블랙프라이데이"
+        "오만과편견",
+        "고전문학",
+        "앳킨슨"
       ],
       "ytTags": [
         "조승연작가",
-        "메타인지",
-        "매타인지",
-        "MBTI",
-        "엠비티아이",
-        "장단점",
-        "테스트"
+        "넷플릭스 추천",
+        "넷플릭스 신작",
+        "넷플릭스 리뷰",
+        "넷플릭스 드라마",
+        "넷플릭스 영화",
+        "넷플릭스 고전 드라마",
+        "넷플릭스 오만과 편견",
+        "넷플릭스 에덴의 동쪽",
+        "프랑스 향수 추천",
+        "영국 향수 추천",
+        "오만과 편견 캐스팅"
       ],
       "keywords": [
-        "메타인지",
-        "나를",
-        "지능이야",
-        "솔직한",
-        "털어보기",
-        "블랙프라이데이",
+        "세계 고전문학",
+        "고전",
+        "문학",
+        "먹히",
+        "오만과편견",
+        "고전문학",
+        "앳킨슨",
         "조승연작가",
-        "매타인지",
-        "MBTI",
-        "엠비티아이",
-        "장단점",
-        "테스트"
+        "넷플릭스 추천",
+        "넷플릭스 신작",
+        "넷플릭스 리뷰",
+        "넷플릭스 드라마",
+        "넷플릭스 영화",
+        "넷플릭스 고전 드라마"
       ],
-      "rawDescription": "오늘은 메타인지에 관해 이야기를 해봤습니다! \n저도 저를 알기 어렵던데ㅋ 여러분들은 어떠신가요?\n\n*이 영상에는 오우라링의 유료광고가 포함되어 있습니다\n\n⭐️11/20(금)~11/30(월)⭐️\n오우라링5 세계 최초 블랙프라이데이 행사 중!\n\n*무려 15만 원 일괄 할인\n*단 5일 남은 기회!\n\n지금 바로 아래 링크를 확인해 보세요!\n📍블랙프라이데이 팝업 장소 및 혜택 안내: https://ourasalesch.co.kr/\n\n채널에 가입하여 혜택을 누려보세요.\nhttps://www.youtube.com/channel/UCvW8norVMTLt7QN-s2pS4Bw/join\n\n배우는 즐거움이 있는 \n본격 취미 탐구 라이프 채널!\n조승연의 탐구생활 🕵🏻‍♂️\n  \n조승연 insta \n / totalintelli  \n\n#메타인지 #오우라링 #블랙프라이데이\n\nCopyright © 2026 Studio Episode - All Rights Reserved",
+      "rawDescription": "올해 12월 넷플릭스에서 드라마 오만과 편견이 나오는데요!\n드라마를 기다리며 원작 소설을 다시 꺼내 읽어보았습니다 ㅎㅎ\n까칠한 남주 X 당찬 여주 조합은 언제 시작되었을까요?\n\n\n*이 영상은 앳킨슨1799의 유료광고가 포함되어 있습니다\n\n\n채널에 가입하여 혜택을 누려보세요.\nhttps://www.youtube.com/channel/UCvW8norVMTLt7QN-s2pS4Bw/join\n\n배우는 즐거움이 있는 \n본격 취미 탐구 라이프 채널!\n조승연의 탐구생활 🕵🏻‍♂️\n  \n조승연 insta \n / totalintelli  \n\n#오만과편견 #고전문학 #앳킨슨\n\nCopyright © 2026 Studio Episode - All Rights Reserved",
       "questionComments": [],
       "topComments": [],
       "commentsCheckedAt": "",
       "canonicalTopics": [
-        "메타인지"
+        "세계 고전문학"
       ],
-      "primaryTopic": "메타인지",
+      "primaryTopic": "세계 고전문학",
       "subscriberCount": 1950000,
-      "baselineViews": 291841,
-      "breakoutRatio": 2.28,
-      "subsRatio": 0.34,
-      "breakoutScore": 1.07,
-      "breakoutReason": "구독 195만 대형 채널 · 체급 대비 34% 도달 · 평소(29.2만) 대비 2.3배 · ‘메타인지’ 소재"
+      "baselineViews": 280882,
+      "breakoutRatio": 1.75,
+      "subsRatio": 0.26,
+      "breakoutScore": 0.8,
+      "breakoutReason": "구독 195만 대형 채널 · 체급 대비 26% 도달 · ‘세계 고전문학’ 소재"
     },
     "recentVideos": [
+      {
+        "videoId": "AGutzuM62vU",
+        "title": "고전 문학 [에덴의 동쪽]으로 보는 평생 착하게 살아도 인생을 망칠 수 있는 이유 | 존 스타인벡",
+        "publishedDate": "2026-12-26",
+        "duration": "29:07",
+        "viewCount": 1080,
+        "breakoutRatio": 0.0,
+        "subsRatio": 0.0,
+        "guests": []
+      },
       {
         "videoId": "9ZUOLgl3uOA",
         "title": "번역? 공부? 젠틀몬스터 인텔리전트 아이웨어 실사용 후기",
         "publishedDate": "2026-12-23",
         "duration": "25:11",
-        "viewCount": 84760,
-        "breakoutRatio": 0.29,
-        "subsRatio": 0.04,
+        "viewCount": 89396,
+        "breakoutRatio": 0.31,
+        "subsRatio": 0.05,
         "guests": []
       },
       {
@@ -892,9 +904,9 @@
         "title": "무앗딥? 리산 알 가입? [듄: 파트 3] 이름 속 숨겨진 진짜 의미",
         "publishedDate": "2026-12-19",
         "duration": "23:37",
-        "viewCount": 239385,
-        "breakoutRatio": 0.82,
-        "subsRatio": 0.12,
+        "viewCount": 244731,
+        "breakoutRatio": 0.84,
+        "subsRatio": 0.13,
         "guests": []
       },
       {
@@ -902,8 +914,8 @@
         "title": "외로움 없이는 발전도 없다 | 에릭남 초대석",
         "publishedDate": "2026-12-12",
         "duration": "29:00",
-        "viewCount": 252808,
-        "breakoutRatio": 0.86,
+        "viewCount": 253466,
+        "breakoutRatio": 0.87,
         "subsRatio": 0.13,
         "guests": []
       },
@@ -912,7 +924,7 @@
         "title": "AI랑 바람피우는 시대? AI시대의 연애와 결혼 | BBB @CuriousBrainLab",
         "publishedDate": "2026-12-05",
         "duration": "27:41",
-        "viewCount": 202939,
+        "viewCount": 203239,
         "breakoutRatio": 0.69,
         "subsRatio": 0.1,
         "guests": [
@@ -924,7 +936,7 @@
         "title": "고전 문학 [오만과 편견]으로 보는 200년 넘은 연애 스토리가 아직도 먹히는 이유",
         "publishedDate": "2026-11-28",
         "duration": "26:03",
-        "viewCount": 512057,
+        "viewCount": 513160,
         "breakoutRatio": 1.75,
         "subsRatio": 0.26,
         "guests": []
@@ -934,8 +946,8 @@
         "title": "나를 아는 게 지능이야ㅋ 에 대한 솔직한 생각 털어보기",
         "publishedDate": "2026-11-25",
         "duration": "26:42",
-        "viewCount": 668153,
-        "breakoutRatio": 2.28,
+        "viewCount": 668874,
+        "breakoutRatio": 2.29,
         "subsRatio": 0.34,
         "guests": []
       },
@@ -944,19 +956,9 @@
         "title": "고전 문학 [이방인]으로 보는 삶의 목표를 잃었을 때 의미를 찾는 법 | 알베르 카뮈",
         "publishedDate": "2026-11-21",
         "duration": "24:28",
-        "viewCount": 819318,
-        "breakoutRatio": 2.8,
+        "viewCount": 821558,
+        "breakoutRatio": 2.81,
         "subsRatio": 0.42,
-        "guests": []
-      },
-      {
-        "videoId": "y6BNpHjg0ms",
-        "title": "무기력? 절망? 밀턴의 [실낙원]으로 보는 삶에 의욕이 없을 때 필요한 것들",
-        "publishedDate": "2026-11-14",
-        "duration": "28:58",
-        "viewCount": 596842,
-        "breakoutRatio": 2.04,
-        "subsRatio": 0.31,
         "guests": []
       }
     ],
@@ -975,7 +977,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCIUni4ScRp4mqPXsxy62L5w",
     "thumbnail": "https://yt3.ggpht.com/3tb87e8MoRwETS2wd4gZpsE4DMWYILkGJwKdGHyMAL0wRV9bTsYNdbiDIh7-v2gaRM3Vdizg=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 1420000,
-    "baselineViews": 162740,
+    "baselineViews": 164452,
     "videoCount": 70,
     "note": "과학·지정학·사회 대담 (부동산·재테크 시황 제외)",
     "latestVideo": {
@@ -988,7 +990,7 @@
       "publishedDate": "2026-12-25",
       "duration": "2:39:56",
       "durationSec": 9596,
-      "viewCount": 585,
+      "viewCount": 72309,
       "guests": [
         "우주먼지",
         "지웅배"
@@ -1024,20 +1026,30 @@
         {
           "author": "걱정TOY",
           "text": "크리스미스에 우주 얘기라니 너무 좋잖아요",
-          "likes": 3
+          "likes": 12
+        },
+        {
+          "author": "user-si.r",
+          "text": "말씀을 너무 재미지게 하셨어요, 감사합니다. 읽다말다 읽다말댜 겨우 읽었었는데 재미있게 설명을 겯들여 주시니 숙연해 집니다",
+          "likes": 6
+        },
+        {
+          "author": "ohkyoung-ae70",
+          "text": "다시 들어도 너무 재밌어요 ㅣ",
+          "likes": 4
         }
       ],
-      "commentsCheckedAt": "2026-12-25T21:45:03.564805+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [
         "화성"
       ],
       "primaryTopic": "화성",
       "subscriberCount": 1420000,
-      "baselineViews": 162740,
-      "breakoutRatio": 0.0,
-      "subsRatio": 0.0,
-      "breakoutScore": 0.0,
-      "breakoutReason": "구독 142만 대형 채널 · 체급 대비 0% 도달 · 우주먼지 출연 · ‘화성’ 소재"
+      "baselineViews": 164452,
+      "breakoutRatio": 0.34,
+      "subsRatio": 0.05,
+      "breakoutScore": 0.15,
+      "breakoutReason": "구독 142만 대형 채널 · 체급 대비 5% 도달 · 우주먼지 출연 · ‘화성’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "WVe21W9arZk",
@@ -1049,7 +1061,7 @@
       "publishedDate": "2026-12-01",
       "duration": "1:08:02",
       "durationSec": 4082,
-      "viewCount": 1335294,
+      "viewCount": 1344902,
       "guests": [
         "박채근"
       ],
@@ -1109,11 +1121,11 @@
       "canonicalTopics": [],
       "primaryTopic": "최준영",
       "subscriberCount": 1420000,
-      "baselineViews": 162740,
-      "breakoutRatio": 6.27,
-      "subsRatio": 0.94,
-      "breakoutScore": 3.2,
-      "breakoutReason": "구독 142만 대형 채널 · 체급 대비 94% 도달 · 평소(16.3만) 대비 6.3배 · 박채근 출연 · ‘최준영’ 소재"
+      "baselineViews": 164452,
+      "breakoutRatio": 6.31,
+      "subsRatio": 0.95,
+      "breakoutScore": 3.23,
+      "breakoutReason": "구독 142만 대형 채널 · 체급 대비 95% 도달 · 평소(16.4만) 대비 6.3배 · 박채근 출연 · ‘최준영’ 소재"
     },
     "recentVideos": [
       {
@@ -1121,9 +1133,9 @@
         "title": "[우주먼지의 코스모스 몰아보기] 50년 과학 베스트셀러 160분에 완벽 이해. 빅뱅과 별의 일생부터 화성·외계 문명 탐사까지 | 북언더스탠딩 | 세종대학교 자유전공학부 지웅배 교수",
         "publishedDate": "2026-12-25",
         "duration": "2:39:56",
-        "viewCount": 585,
-        "breakoutRatio": 0.0,
-        "subsRatio": 0.0,
+        "viewCount": 72309,
+        "breakoutRatio": 0.34,
+        "subsRatio": 0.05,
         "guests": [
           "우주먼지",
           "지웅배"
@@ -1134,9 +1146,9 @@
         "title": "한국 제조업은 어떻게 살아남았나, 세계 경제 질서의 변화가 한국에 다시 기회가 된 이유 (압권 권순우 기자)",
         "publishedDate": "2026-12-24",
         "duration": "1:12:41",
-        "viewCount": 581994,
-        "breakoutRatio": 2.73,
-        "subsRatio": 0.41,
+        "viewCount": 675013,
+        "breakoutRatio": 3.17,
+        "subsRatio": 0.48,
         "guests": [
           "권순우"
         ]
@@ -1146,8 +1158,8 @@
         "title": "20만 호 공급하겠다더니 5년 만에 첫 착공… 정부가 직접 나서도 재개발이 어려운 이유 (언더스탠딩 장순원 기자)",
         "publishedDate": "2026-12-24",
         "duration": "32:14",
-        "viewCount": 53416,
-        "breakoutRatio": 0.25,
+        "viewCount": 62706,
+        "breakoutRatio": 0.29,
         "subsRatio": 0.04,
         "guests": []
       },
@@ -1156,8 +1168,8 @@
         "title": "10년 에너지 논쟁 뒤집은 합숙 공론화위. 2040년까지 원전 최소 7기 더 지어야 (언더스탠딩 김상훈 기자)",
         "publishedDate": "2026-12-23",
         "duration": "54:38",
-        "viewCount": 74695,
-        "breakoutRatio": 0.35,
+        "viewCount": 77419,
+        "breakoutRatio": 0.36,
         "subsRatio": 0.05,
         "guests": [
           "김상훈"
@@ -1168,9 +1180,9 @@
         "title": "65%가 돈 있어도 일 하겠다고 답해. 월급 걱정 사라진 시대의 직업 (해담경제연구소 어예진 소장)",
         "publishedDate": "2026-12-23",
         "duration": "41:23",
-        "viewCount": 103102,
-        "breakoutRatio": 0.48,
-        "subsRatio": 0.07,
+        "viewCount": 109610,
+        "breakoutRatio": 0.51,
+        "subsRatio": 0.08,
         "guests": [
           "어예진"
         ]
@@ -1192,8 +1204,8 @@
         "title": "혼자서 1조 버는 시대가 와도 회사가 사라지지 않는 경제학적 원리 (해담경제연구소 어예진 소장)",
         "publishedDate": "2026-12-22",
         "duration": "41:00",
-        "viewCount": 238869,
-        "breakoutRatio": 1.12,
+        "viewCount": 242360,
+        "breakoutRatio": 1.14,
         "subsRatio": 0.17,
         "guests": [
           "어예진"
@@ -1204,8 +1216,8 @@
         "title": "연말 고지서 쏟아지는 초과이익 환수제. 실거래가 4배 착시 논란 (언더스탠딩 장순원 기자)",
         "publishedDate": "2026-12-22",
         "duration": "48:07",
-        "viewCount": 71209,
-        "breakoutRatio": 0.33,
+        "viewCount": 72624,
+        "breakoutRatio": 0.34,
         "subsRatio": 0.05,
         "guests": []
       }
@@ -1226,7 +1238,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCsJ6RuBiTVWRX156FVbeaGg",
     "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kqf6MgVU6c8LWzVAVqpggLLS4bTxdKe_aiQzM17HsqRhk=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 3750000,
-    "baselineViews": 1056126,
+    "baselineViews": 1058351,
     "videoCount": 90,
     "note": "역사·산업·사회 교양 해설 (주식 시황 제외)",
     "latestVideo": {
@@ -1239,7 +1251,7 @@
       "publishedDate": "2026-12-25",
       "duration": "31:08",
       "durationSec": 1868,
-      "viewCount": 37459,
+      "viewCount": 230822,
       "guests": [],
       "hashtags": [],
       "ytTags": [
@@ -1258,30 +1270,30 @@
         {
           "author": "짜라투스트라-n4o",
           "text": "가족재단에 기부하는게 베스트임. 기부단체 실상을 알면 나라도 저렇게함.",
-          "likes": 83
+          "likes": 191
         },
         {
           "author": "tlstls123",
           "text": "기부한다고 하니 진짜 기부한 줄 알더라 ㅋㅋ 내 가족들이 알아서 정리한다고",
-          "likes": 67
+          "likes": 136
         },
         {
           "author": "날두더운데메시야",
           "text": "이미 살아생전에 수십조 기부하지 않았나 ㅋㅋ",
-          "likes": 36
+          "likes": 73
         }
       ],
-      "commentsCheckedAt": "2026-12-25T21:45:03.564805+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [
         "워런 버핏"
       ],
       "primaryTopic": "워런 버핏",
       "subscriberCount": 3750000,
-      "baselineViews": 1056126,
-      "breakoutRatio": 0.04,
-      "subsRatio": 0.01,
-      "breakoutScore": 0.04,
-      "breakoutReason": "구독 375만 대형 채널 · 체급 대비 1% 도달 · ‘워런 버핏’ 소재"
+      "baselineViews": 1058351,
+      "breakoutRatio": 0.22,
+      "subsRatio": 0.06,
+      "breakoutScore": 0.13,
+      "breakoutReason": "구독 375만 대형 채널 · 체급 대비 6% 도달 · ‘워런 버핏’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "AHBvh11v4-o",
@@ -1293,7 +1305,7 @@
       "publishedDate": "2026-12-04",
       "duration": "30:14",
       "durationSec": 1814,
-      "viewCount": 2122853,
+      "viewCount": 2124158,
       "guests": [],
       "hashtags": [],
       "ytTags": [
@@ -1333,7 +1345,7 @@
       ],
       "primaryTopic": "중국 내수·경제",
       "subscriberCount": 3750000,
-      "baselineViews": 1056126,
+      "baselineViews": 1058351,
       "breakoutRatio": 2.01,
       "subsRatio": 0.57,
       "breakoutScore": 1.5,
@@ -1345,9 +1357,9 @@
         "title": "버핏은 정말 210조원의 재산 중 99%를 기부했을까?",
         "publishedDate": "2026-12-25",
         "duration": "31:08",
-        "viewCount": 37459,
-        "breakoutRatio": 0.04,
-        "subsRatio": 0.01,
+        "viewCount": 230822,
+        "breakoutRatio": 0.22,
+        "subsRatio": 0.06,
         "guests": []
       },
       {
@@ -1355,9 +1367,9 @@
         "title": "위기의 영국 BBC , 세금으로 살려야 한다?",
         "publishedDate": "2026-12-24",
         "duration": "29:05",
-        "viewCount": 467251,
-        "breakoutRatio": 0.44,
-        "subsRatio": 0.12,
+        "viewCount": 500602,
+        "breakoutRatio": 0.47,
+        "subsRatio": 0.13,
         "guests": []
       },
       {
@@ -1365,8 +1377,8 @@
         "title": "??? : \" 우수한 경쟁력에도 주가는 역사적 저점에 가까운 수준\"",
         "publishedDate": "2026-12-23",
         "duration": "26:16",
-        "viewCount": 709924,
-        "breakoutRatio": 0.67,
+        "viewCount": 722455,
+        "breakoutRatio": 0.68,
         "subsRatio": 0.19,
         "guests": []
       },
@@ -1375,9 +1387,9 @@
         "title": "?? 누가 미국의 동맹인건가요?",
         "publishedDate": "2026-12-22",
         "duration": "26:52",
-        "viewCount": 948582,
-        "breakoutRatio": 0.9,
-        "subsRatio": 0.25,
+        "viewCount": 960962,
+        "breakoutRatio": 0.91,
+        "subsRatio": 0.26,
         "guests": []
       },
       {
@@ -1385,7 +1397,7 @@
         "title": "일제히 반등한 AI 주식들, 산타랠리가 오나?",
         "publishedDate": "2026-12-21",
         "duration": "33:48",
-        "viewCount": 586233,
+        "viewCount": 590047,
         "breakoutRatio": 0.56,
         "subsRatio": 0.16,
         "guests": []
@@ -1395,7 +1407,7 @@
         "title": "띄울 수록 손해다. 급속도로 어려워지는 저가항공사들",
         "publishedDate": "2026-12-18",
         "duration": "27:56",
-        "viewCount": 858125,
+        "viewCount": 860781,
         "breakoutRatio": 0.81,
         "subsRatio": 0.23,
         "guests": []
@@ -1405,7 +1417,7 @@
         "title": "AI 안경은 돌파구가 될 수 있을까?",
         "publishedDate": "2026-12-17",
         "duration": "34:23",
-        "viewCount": 720895,
+        "viewCount": 722121,
         "breakoutRatio": 0.68,
         "subsRatio": 0.19,
         "guests": []
@@ -1415,7 +1427,7 @@
         "title": "아시아 이민자 사망사건으로 도마 위에 오른 촉법소년 제도",
         "publishedDate": "2026-12-16",
         "duration": "29:49",
-        "viewCount": 1148169,
+        "viewCount": 1150836,
         "breakoutRatio": 1.09,
         "subsRatio": 0.31,
         "guests": []
@@ -1437,7 +1449,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCl_tB4AqPkkxuYcJQHz6dMw",
     "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nRo84wHIX9NhlqcW4f8Z4XptXjuHQD-xp3U_Dibgvxpn4=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 3110000,
-    "baselineViews": 12319,
+    "baselineViews": 16051,
     "videoCount": 8,
     "note": "과학자 패널 토크 · 잡지사 과학 기획 핵심 비교군",
     "latestVideo": {
@@ -1450,7 +1462,7 @@
       "publishedDate": "2026-12-25",
       "duration": "29:38",
       "durationSec": 1778,
-      "viewCount": 19735,
+      "viewCount": 54284,
       "guests": [
         "백승만"
       ],
@@ -1487,78 +1499,102 @@
         {
           "author": "이팔-v1s",
           "text": "편집 이상하게 됐어요 자르는 구간도 이상하고",
-          "likes": 2
+          "likes": 8
+        },
+        {
+          "author": "배작",
+          "text": "이거 보는 사람들은 1시간 쯤은 너끈히 볼 사람들인텐데, 너무 막 잘라 편집한거 아닌가요?",
+          "likes": 4
+        },
+        {
+          "author": "chocochaio",
+          "text": "너무 막 잘라서 편집했는데???? 내용을 앞뒤 가리지않고 조금씩 떼와서 무슨말인지 하나도 모르겠어요. 진짜 이건 아닌듯....... 본편 보고왔는데 기겁함",
+          "likes": 1
         }
       ],
-      "commentsCheckedAt": "2026-12-25T15:57:42.115243+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [
         "진통제·마약성 약물"
       ],
       "primaryTopic": "진통제·마약성 약물",
       "subscriberCount": 3110000,
-      "baselineViews": 12319,
-      "breakoutRatio": 0.04,
-      "subsRatio": 0.01,
-      "breakoutScore": 0.04,
-      "breakoutReason": "구독 311만 대형 채널 · 체급 대비 1% 도달 · 백승만 출연 · ‘진통제·마약성 약물’ 소재"
+      "baselineViews": 16051,
+      "breakoutRatio": 0.12,
+      "subsRatio": 0.02,
+      "breakoutScore": 0.08,
+      "breakoutReason": "구독 311만 대형 채널 · 체급 대비 2% 도달 · 백승만 출연 · ‘진통제·마약성 약물’ 소재"
     },
     "bestRecentVideo": {
-      "videoId": "8zCPf4h0KM4",
+      "videoId": "04pLgKdiIdo",
       "channelKey": "ebs-hobby-science",
       "channelName": "취미는 과학",
       "category": "science",
       "isOwn": false,
-      "title": "\"과학자들이 탐낼 만하네!\" 손톱보다 작은 벌레가 일냈다? 생명과학부터 화학까지, 과학계가 예쁜꼬마선충에 열광한 이유｜취미는 과학｜알고e즘",
-      "publishedDate": "2026-12-22",
-      "duration": "25:20",
-      "durationSec": 1520,
-      "viewCount": 44473,
+      "title": "\"더 좋은 진통제를 만들겠다\" 1960년 벨기에 제약회사가 만든 펜타닐, 말기암 환자의 약이 마약 중독자들의 표적이 되기까지｜취미는 과학｜알고e즘",
+      "publishedDate": "2026-12-25",
+      "duration": "29:38",
+      "durationSec": 1778,
+      "viewCount": 54284,
       "guests": [
-        "이대한",
-        "장홍제",
-        "항성"
+        "백승만"
       ],
       "hashtags": [
-        "예쁜꼬마선충",
-        "데프콘",
-        "이대한",
-        "장홍제",
-        "항성",
-        "이준호",
-        "선충",
-        "생명학"
+        "펜타닐",
+        "진통제",
+        "마약성진통제",
+        "모르핀",
+        "헤로인",
+        "통증",
+        "백승만",
+        "약학"
       ],
       "ytTags": [],
       "keywords": [
-        "예쁜꼬마선충",
-        "과학자",
-        "탐낼",
-        "만하네",
-        "손톱",
-        "벌레",
-        "일냈다",
-        "생명과학",
-        "화학",
-        "과학계",
-        "열광한",
-        "데프콘",
-        "이준호",
-        "선충"
+        "진통제·마약성 약물",
+        "진통제",
+        "벨기",
+        "제약회사",
+        "펜타닐",
+        "말기암",
+        "환자",
+        "약이",
+        "마약",
+        "중독자",
+        "표적",
+        "되기",
+        "마약성진통제",
+        "모르핀"
       ],
-      "rawDescription": "“사람이 곧 벌레다.” 이준호 교수는 ‘사람 유전자의 절반 이상이 선충과 공통된 것’이라고 말한다. 즉 선충을 연구하는 이유는 사람을 더 잘 이해하기 위함이며, 특히 ‘발생과 신경계’ 연구에서 그 진가를 발휘하고 있다고. 그렇다면 선충을 통해 밝혀낸 사람의 비밀은 무엇일까? 선충이 생명과학계 핵심 ‘모델 생물’이 된 이유부터, 노벨상을 4개나 수상한 비결까지! 한순간도 눈을 뗄 수 없는 선충 토크가 펼쳐질 예정이다.\n \n한편, 유전학의 과제는 ‘돌연변이’를 찾는 것이다. 예쁜꼬마선충 역시 돌연변이 유전자의 기능과 역할을 파악하는 것이 중요하다고. 이와 관련해 이준호 교수는 자신의 흥미로운 연구 결과를 하나 소개한다. 바로 술에 강한 ‘주당(JUDANG)’ 유전자를 선충에서 찾은 것! “선충에게 술을 권하셨다고요?!” 기발한(?) 연구 성과에 데프콘은 놀라움을 금치 못하는데. 스튜디오를 웃음바다로 만든 주당 유전자의 비밀은 방송을 통해 확인할 수 있다.\n\n풀버전 보기 : https://www.ebs.co.kr/\n📺방송정보\n📌프로그램명: 취미는 과학 - 예쁜꼬마선충, 왜 노벨상을 4개나 탔나?\n📌방송일자: 2025년 10월 31일\n\n\n#취미는과학 #알고e즘 #예쁜꼬마선충 #데프콘 #이대한 #장홍제 #항성 #이준호 #선충 #생물학 #생명학 #생명과학 #과학 #유전학 #돌연변이 #노벨상 #유전자",
+      "rawDescription": "—————————————————————————\n🎁 골라듄몰 연말 선물, 3만 원 이상 구매 시 5,000원 할인쿠폰 👉 https://buly.kr/DwHPkOf\n\n[연말 5,000원 할인쿠폰]\n✔ 골라듄몰 회원 전용 / 3만 원 이상 구매 시 사용\n✔ 선착순 1,000매, 1인 1매·1회 사용 (소진 시 조기 종료)\n✔ 발급 2026년 12월 31일까지 / 사용 2027년 1월 31일까지\n✔ 자세한 조건은 링크에서 확인해 주세요!\n\n🎁 골라듄몰 회원 전용, 자연산 다슬기 10% 할인 쿠폰(12/30까지) 👉 https://buly.kr/3jBVLif\n[자연산 다슬기 10% 할인 쿠폰]\n✔ 기간: 2026년 12월 30일(수)까지\n✔ 상품: 아빠랑 딸이 직접잡아서 보내드리는 자연산 다슬기\n✔ 가격: 다슬기세트(깐다슬기+다슬기육수) 19,000원 → 쿠폰가 17,100원\n✔ 골라듄몰 회원 전용 / 무료배송\n—————————————————————————\n\n아플 때 찾는 진통제, 자주 먹으면 내성이 생길까? 같은 약도 누군가에게는 고마운 존재, 누군가에게는 ‘독’인 이유는? 무작정 먹었던 해열진통제와 소염진통제의 차이부터 우리 몸의 통증과 진통의 원리, 마약성 진통제 이슈까지! 약사이자 의약화학자인 경상국립대학교 약학대학 백승만 교수와 함께, 진통제를 둘러싼 궁금증을 풀고 올바른 복용 방법을 알아본다.\n\n00:00 펜타닐에 무너진 거리\n00:53 약학자 백승만 교수 등장\n01:15 1960년, 더 좋은 진통제로 태어난 펜타닐\n02:37 마약성 진통제란\n03:39 통증을 지우는 아편\n04:06 모르핀의 원리와 엔도르핀\n08:26 약국에서 팔던 헤로인, 중독과 호흡 마비\n11:59 금단 증상과 도파민\n13:25 펜타닐은 언제 처방될까, 통증의 사다리\n14:09 우리가 먹는 진통제의 종류\n16:27 통증은 어떻게 생길까\n17:41 소염진통제의 작용 원리\n19:35 진통제를 자주 먹으면 내성이 생길까\n20:57 소염진통제와 위 부작용\n22:37 아세트아미노펜과 간 독성\n25:51 술 마신 다음 날 진통제\n26:55 올바른 복용 방법\n27:10 수술 환자에게 쓰는 펜타닐은 무엇이 다를까\n\n📺방송정보\n📌프로그램명: 취미는 과학 - 113화 진통제, 많이 먹어도 되나?\n📌방송일자: 2026년 12월 11일\n\n#취미는과학 #알고e즘 #펜타닐 #진통제 #마약성진통제 #모르핀 #헤로인 #통증 #백승만 #약학 #데프콘 #과학 #EBS #EBS교양",
       "questionComments": [],
-      "topComments": [],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
-      "canonicalTopics": [
-        "예쁜꼬마선충"
+      "topComments": [
+        {
+          "author": "이팔-v1s",
+          "text": "편집 이상하게 됐어요 자르는 구간도 이상하고",
+          "likes": 8
+        },
+        {
+          "author": "배작",
+          "text": "이거 보는 사람들은 1시간 쯤은 너끈히 볼 사람들인텐데, 너무 막 잘라 편집한거 아닌가요?",
+          "likes": 4
+        },
+        {
+          "author": "chocochaio",
+          "text": "너무 막 잘라서 편집했는데???? 내용을 앞뒤 가리지않고 조금씩 떼와서 무슨말인지 하나도 모르겠어요. 진짜 이건 아닌듯....... 본편 보고왔는데 기겁함",
+          "likes": 1
+        }
       ],
-      "primaryTopic": "예쁜꼬마선충",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
+      "canonicalTopics": [
+        "진통제·마약성 약물"
+      ],
+      "primaryTopic": "진통제·마약성 약물",
       "subscriberCount": 3110000,
-      "baselineViews": 12319,
-      "breakoutRatio": 0.1,
-      "subsRatio": 0.01,
-      "breakoutScore": 0.07,
-      "breakoutReason": "구독 311만 대형 채널 · 체급 대비 1% 도달 · 이대한 출연 · ‘예쁜꼬마선충’ 소재"
+      "baselineViews": 16051,
+      "breakoutRatio": 0.12,
+      "subsRatio": 0.02,
+      "breakoutScore": 0.08,
+      "breakoutReason": "구독 311만 대형 채널 · 체급 대비 2% 도달 · 백승만 출연 · ‘진통제·마약성 약물’ 소재"
     },
     "recentVideos": [
       {
@@ -1566,9 +1602,9 @@
         "title": "\"더 좋은 진통제를 만들겠다\" 1960년 벨기에 제약회사가 만든 펜타닐, 말기암 환자의 약이 마약 중독자들의 표적이 되기까지｜취미는 과학｜알고e즘",
         "publishedDate": "2026-12-25",
         "duration": "29:38",
-        "viewCount": 19735,
-        "breakoutRatio": 0.04,
-        "subsRatio": 0.01,
+        "viewCount": 54284,
+        "breakoutRatio": 0.12,
+        "subsRatio": 0.02,
         "guests": [
           "백승만"
         ]
@@ -1578,8 +1614,8 @@
         "title": "연간 40조 쓰는 미국과 베일에 싸인 중국, 우주 전력 격차의 민낯│취미는 과학 │알고e즘",
         "publishedDate": "2026-12-25",
         "duration": "39:04",
-        "viewCount": 1447,
-        "breakoutRatio": 0.0,
+        "viewCount": 8493,
+        "breakoutRatio": 0.02,
         "subsRatio": 0.0,
         "guests": []
       },
@@ -1588,7 +1624,7 @@
         "title": "짝 한 번 만나려고 집을 짓고 인테리어 색까지 맞춘 새, 최재천 교수가 들려주는 동물들의 구애 작전｜취미는 과학｜알고e즘",
         "publishedDate": "2026-12-24",
         "duration": "26:04",
-        "viewCount": 2669,
+        "viewCount": 2849,
         "breakoutRatio": 0.01,
         "subsRatio": 0.0,
         "guests": [
@@ -1600,7 +1636,7 @@
         "title": "지구에서 가장 거대한 동물, 고래는 어쩌다 이렇게 커졌을까? 알면 알수록 신비하고 경이로운 고래 이야기｜취미는 과학｜알고e즘",
         "publishedDate": "2026-12-24",
         "duration": "16:52",
-        "viewCount": 12373,
+        "viewCount": 15520,
         "breakoutRatio": 0.03,
         "subsRatio": 0.0,
         "guests": [
@@ -1617,8 +1653,8 @@
         "breakoutRatio": 0.1,
         "subsRatio": 0.01,
         "guests": [
-          "이대한",
           "장홍제",
+          "이대한",
           "항성"
         ]
       },
@@ -1631,8 +1667,8 @@
         "breakoutRatio": 0.03,
         "subsRatio": 0.0,
         "guests": [
-          "이대한",
           "장홍제",
+          "이대한",
           "항성"
         ]
       },
@@ -1645,8 +1681,8 @@
         "breakoutRatio": 0.02,
         "subsRatio": 0.0,
         "guests": [
-          "이대한",
           "장홍제",
+          "이대한",
           "김경일"
         ]
       },
@@ -1678,8 +1714,8 @@
     "channelId": "UCRHilHQbvpqogle4y8nTrEg",
     "channelUrl": "https://www.youtube.com/channel/UCRHilHQbvpqogle4y8nTrEg",
     "thumbnail": "https://yt3.ggpht.com/tpNQcTMIRRudR3wnLBJYgS0sPhMEZvTKwDx8ltxfrWz0gIGZtoTrWlisRGxwIXmh-g8vI4eTzQ=s240-c-k-c0x00ffffff-no-rj",
-    "subscriberCount": 34700,
-    "baselineViews": 77373,
+    "subscriberCount": 34800,
+    "baselineViews": 77432,
     "videoCount": 56,
     "note": "생활 밀착·호기심 과학 토크",
     "latestVideo": {
@@ -1692,7 +1728,7 @@
       "publishedDate": "2026-12-24",
       "duration": "55:03",
       "durationSec": 3303,
-      "viewCount": 3479,
+      "viewCount": 3501,
       "guests": [
         "곽재식"
       ],
@@ -1725,12 +1761,12 @@
         {
           "author": "WebberJames-u8t",
           "text": "진짜 재식이횽은 어딜가나 기본 50분이구나 끨끨..",
-          "likes": 1
+          "likes": 3
         },
         {
           "author": "젭제비91",
           "text": "곽작가님은 오아나하고 유독 케미가 좋으시네❣️",
-          "likes": 1
+          "likes": 2
         },
         {
           "author": "jungmunkim6011",
@@ -1738,16 +1774,16 @@
           "likes": 0
         }
       ],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [
         "드론"
       ],
       "primaryTopic": "드론",
-      "subscriberCount": 34700,
-      "baselineViews": 77373,
-      "breakoutRatio": 0.04,
+      "subscriberCount": 34800,
+      "baselineViews": 77432,
+      "breakoutRatio": 0.05,
       "subsRatio": 0.1,
-      "breakoutScore": 0.06,
+      "breakoutScore": 0.07,
       "breakoutReason": "구독 3.5만 소형 채널 · 체급 대비 10% 도달 · 곽재식 출연 · ‘드론’ 소재"
     },
     "bestRecentVideo": {
@@ -1760,7 +1796,7 @@
       "publishedDate": "2026-12-05",
       "duration": "45:47",
       "durationSec": 2747,
-      "viewCount": 841188,
+      "viewCount": 849021,
       "guests": [
         "우주먼지",
         "지웅배"
@@ -1812,12 +1848,12 @@
         "목성"
       ],
       "primaryTopic": "목성",
-      "subscriberCount": 34700,
-      "baselineViews": 77373,
-      "breakoutRatio": 10.87,
-      "subsRatio": 24.24,
-      "breakoutScore": 17.56,
-      "breakoutReason": "구독 3.5만 소형 채널이 체급의 24.2배 조회수 폭발 · 평소(7.7만) 대비 10.9배 · 우주먼지 출연 · ‘목성’ 소재"
+      "subscriberCount": 34800,
+      "baselineViews": 77432,
+      "breakoutRatio": 10.96,
+      "subsRatio": 24.4,
+      "breakoutScore": 17.71,
+      "breakoutReason": "구독 3.5만 소형 채널이 체급의 24.4배 조회수 폭발 · 평소(7.7만) 대비 11.0배 · 우주먼지 출연 · ‘목성’ 소재"
     },
     "recentVideos": [
       {
@@ -1825,8 +1861,8 @@
         "title": "‘전쟁 드론’부터 ‘농업 드론’까지.. 오차 10cm도 허용하지 않는 첨단 기술 | 곽재식 작가",
         "publishedDate": "2026-12-24",
         "duration": "55:03",
-        "viewCount": 3479,
-        "breakoutRatio": 0.04,
+        "viewCount": 3501,
+        "breakoutRatio": 0.05,
         "subsRatio": 0.1,
         "guests": [
           "곽재식"
@@ -1837,9 +1873,9 @@
         "title": "[헛소리 좀 하겠습니다] 초속 2,400km로 선물을 뿌리는 산타클로스, 그래서 안 보이나요? | 지웅배 교수 (우주먼지)",
         "publishedDate": "2026-12-22",
         "duration": "18:54",
-        "viewCount": 3282,
+        "viewCount": 3317,
         "breakoutRatio": 0.04,
-        "subsRatio": 0.09,
+        "subsRatio": 0.1,
         "guests": [
           "우주먼지",
           "지웅배"
@@ -1850,7 +1886,7 @@
         "title": "지구처럼 '눈'이 내리는 행성이 있다고?? | 지웅배 교수 (우주먼지)",
         "publishedDate": "2026-12-19",
         "duration": "20:35",
-        "viewCount": 27748,
+        "viewCount": 27848,
         "breakoutRatio": 0.36,
         "subsRatio": 0.8,
         "guests": [
@@ -1863,9 +1899,9 @@
         "title": "디카페인 커피.. 뭔가를 뺐다(de)는데 왜 더 비싼(bissa) 거야? | 곽재식 작가",
         "publishedDate": "2026-12-17",
         "duration": "44:58",
-        "viewCount": 29708,
-        "breakoutRatio": 0.38,
-        "subsRatio": 0.86,
+        "viewCount": 30797,
+        "breakoutRatio": 0.4,
+        "subsRatio": 0.88,
         "guests": [
           "곽재식"
         ]
@@ -1875,7 +1911,7 @@
         "title": "듣고 보면 귀엽고 인간(?)적이기까지 한 특이한 세균 모음.zip | 김응빈 교수",
         "publishedDate": "2026-12-15",
         "duration": "34:51",
-        "viewCount": 7740,
+        "viewCount": 7770,
         "breakoutRatio": 0.1,
         "subsRatio": 0.22,
         "guests": [
@@ -1887,7 +1923,7 @@
         "title": "어떻게 유성우는 매년 '비슷한' 시기에 찾아올까? 그런데 결국엔 '소멸'할 거라고요? | 지웅배 교수 (우주먼지)",
         "publishedDate": "2026-12-12",
         "duration": "32:01",
-        "viewCount": 28590,
+        "viewCount": 28647,
         "breakoutRatio": 0.37,
         "subsRatio": 0.82,
         "guests": [
@@ -1900,9 +1936,9 @@
         "title": "그 생물을 '우주'에 보냈더니, 우주 방사선을...? | 장홍제 교수",
         "publishedDate": "2026-12-10",
         "duration": "38:19",
-        "viewCount": 104186,
+        "viewCount": 104875,
         "breakoutRatio": 1.35,
-        "subsRatio": 3.0,
+        "subsRatio": 3.01,
         "guests": [
           "장홍제"
         ]
@@ -1912,12 +1948,12 @@
         "title": "수억 개의 '우주 쓰레기' 중에서 제일 '위험'한 건 뭔가요? | 과학커뮤니케이터 항성",
         "publishedDate": "2026-12-08",
         "duration": "28:26",
-        "viewCount": 21451,
+        "viewCount": 21520,
         "breakoutRatio": 0.28,
         "subsRatio": 0.62,
         "guests": [
-          "항성",
-          "궤도"
+          "궤도",
+          "항성"
         ]
       }
     ],
@@ -1936,7 +1972,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCMc4EmuDxnHPc6pgGW-QWvQ",
     "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_mfJU2V3f_mAORcKfyq-z7dPujl4aisAWyAQ9bJVeUDLw=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 1420000,
-    "baselineViews": 115971,
+    "baselineViews": 117629,
     "videoCount": 52,
     "note": "우주·물리·최신 과학 뉴스 트렌드 선도",
     "latestVideo": {
@@ -1949,7 +1985,7 @@
       "publishedDate": "2026-12-25",
       "duration": "53:40",
       "durationSec": 3220,
-      "viewCount": 54026,
+      "viewCount": 107985,
       "guests": [],
       "hashtags": [
         "삼체",
@@ -1978,30 +2014,30 @@
       "questionComments": [],
       "topComments": [
         {
-          "author": "jcmh74",
-          "text": "저 인간 컴퓨터는 정말 엉터리 오브 엉터리죠. 버스 딜레이가 누적되면 사실상 간단한 덧셈조차 제대로 할 수가 없습니다. 삼체 작가가 얼마나 과학적 소양도, 고증도 없이 줏어들은 지식만으로 소설을 썼는지 알 수 있는 대목입니다.",
+          "author": "로렌고",
+          "text": "진짜 삼체 작가는 경이로울정도로 천재인거 같다...",
+          "likes": 12
+        },
+        {
+          "author": "bk4995",
+          "text": "삼체1에 나오는 가상현실 게임은 정말 어느 드라마도 따라할 수 없을 정도로 놀라운 발상이었습니다(물론 원작인 책이 소름돋는 것이죠). 사실 삼체2부터는 아예 인간의 상상 가능한 범주를 아득히 뛰어넘었기도 하고 호흡도 너무 길어서 엄두를 못 내고 있는데…",
+          "likes": 8
+        },
+        {
+          "author": "나는나-k2m",
+          "text": "재밌고, 충격을 받으면서 봤는데 시즌2 나온다고 하니 기대 되네요",
           "likes": 4
-        },
-        {
-          "author": "velorb.4296",
-          "text": "삼체 읽으면서 가장 이해 안갔던 의문점이 왜 '거짓말'의 개념을 모르는가 였음. 끈이론에 기반한 양자역학을 마스터한 문명이 고작 거짓말을 모른다고? 처음엔 우리처럼 탄소기반이 아닌 다른 물질 기반의 생명체인가 했지만 거기도 물이있잖아? 인류랑 유사한 …",
-          "likes": 2
-        },
-        {
-          "author": "dhu3213",
-          "text": "인공지능 개발을 멈춰야 합니다",
-          "likes": 0
         }
       ],
-      "commentsCheckedAt": "2026-12-25T15:57:42.115243+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [],
       "primaryTopic": "삼체",
       "subscriberCount": 1420000,
-      "baselineViews": 115971,
-      "breakoutRatio": 0.25,
-      "subsRatio": 0.04,
-      "breakoutScore": 0.12,
-      "breakoutReason": "구독 142만 대형 채널 · 체급 대비 4% 도달 · ‘삼체’ 소재"
+      "baselineViews": 117629,
+      "breakoutRatio": 0.51,
+      "subsRatio": 0.08,
+      "breakoutScore": 0.23,
+      "breakoutReason": "구독 142만 대형 채널 · 체급 대비 8% 도달 · ‘삼체’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "LCjzBZS0bXc",
@@ -2050,11 +2086,11 @@
       "canonicalTopics": [],
       "primaryTopic": "데블스",
       "subscriberCount": 1420000,
-      "baselineViews": 115971,
+      "baselineViews": 117629,
       "breakoutRatio": 4.63,
       "subsRatio": 0.69,
       "breakoutScore": 2.26,
-      "breakoutReason": "구독 142만 대형 채널 · 체급 대비 69% 도달 · 평소(11.6만) 대비 4.6배 · ‘데블스’ 소재"
+      "breakoutReason": "구독 142만 대형 채널 · 체급 대비 69% 도달 · 평소(11.8만) 대비 4.6배 · ‘데블스’ 소재"
     },
     "recentVideos": [
       {
@@ -2062,9 +2098,9 @@
         "title": "삼체 시즌1 몰아보기 I 1화~8화 한 시간 완벽 총정리!",
         "publishedDate": "2026-12-25",
         "duration": "53:40",
-        "viewCount": 54026,
-        "breakoutRatio": 0.25,
-        "subsRatio": 0.04,
+        "viewCount": 107985,
+        "breakoutRatio": 0.51,
+        "subsRatio": 0.08,
         "guests": []
       },
       {
@@ -2072,8 +2108,8 @@
         "title": "환자와 의료진의 동선까지 계산한 병원 건축의 과학 (신원상 박사)",
         "publishedDate": "2026-12-24",
         "duration": "18:24",
-        "viewCount": 26568,
-        "breakoutRatio": 0.12,
+        "viewCount": 28253,
+        "breakoutRatio": 0.13,
         "subsRatio": 0.02,
         "guests": [
           "항성",
@@ -2085,9 +2121,9 @@
         "title": "균사체 컴퓨터? 버섯에 전기를 흘렸더니 기억하기 시작했다",
         "publishedDate": "2026-12-24",
         "duration": "12:47",
-        "viewCount": 64686,
-        "breakoutRatio": 0.3,
-        "subsRatio": 0.05,
+        "viewCount": 82602,
+        "breakoutRatio": 0.39,
+        "subsRatio": 0.06,
         "guests": []
       },
       {
@@ -2095,8 +2131,8 @@
         "title": "망원경도 없이 달의 속도 변화까지 알아냈다고? (최정모 교수)",
         "publishedDate": "2026-12-23",
         "duration": "20:59",
-        "viewCount": 51738,
-        "breakoutRatio": 0.24,
+        "viewCount": 53211,
+        "breakoutRatio": 0.25,
         "subsRatio": 0.04,
         "guests": [
           "최정모"
@@ -2107,8 +2143,8 @@
         "title": "SpaceX 인류 역사를 새로 쓰다! 최초로 1단 2단 더블 캐치 성공! 스타십 16차 발사 귀환 및 회수 하이라이트! [항성의 우주속으로]",
         "publishedDate": "2026-12-23",
         "duration": "10:27",
-        "viewCount": 291248,
-        "breakoutRatio": 1.37,
+        "viewCount": 292896,
+        "breakoutRatio": 1.38,
         "subsRatio": 0.21,
         "guests": [
           "항성"
@@ -2119,7 +2155,7 @@
         "title": "스타십 16차 발사, 슈퍼헤비 타워 캐치 성공!",
         "publishedDate": "2026-12-22",
         "duration": "2:13",
-        "viewCount": 54023,
+        "viewCount": 54290,
         "breakoutRatio": 0.25,
         "subsRatio": 0.04,
         "guests": []
@@ -2129,7 +2165,7 @@
         "title": "스타십 V3 슈퍼헤비, 드디어 타워 캐치! 🚀 | 스타십 16차 시험발사 귀환비행 하이라이트",
         "publishedDate": "2026-12-22",
         "duration": "11:55",
-        "viewCount": 525832,
+        "viewCount": 526906,
         "breakoutRatio": 2.47,
         "subsRatio": 0.37,
         "guests": [
@@ -2141,7 +2177,7 @@
         "title": "콘서트는 왜 불이 꺼지는 순간부터 짜릿할까? [궤과속 - 터치드 초대석]",
         "publishedDate": "2026-12-21",
         "duration": "26:49",
-        "viewCount": 21060,
+        "viewCount": 21294,
         "breakoutRatio": 0.1,
         "subsRatio": 0.01,
         "guests": []
@@ -2162,7 +2198,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCIk1-yPCTnFuzfgu4gyfWqw",
     "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_kPatsMrZvvlPanQbTpBowpmbg-1BaDwtIf_2bCBchWpBk=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 1140000,
-    "baselineViews": 326718,
+    "baselineViews": 330421,
     "videoCount": 21,
     "note": "생물·고생물·지구과학 스토리텔링",
     "latestVideo": {
@@ -2175,7 +2211,7 @@
       "publishedDate": "2026-12-24",
       "duration": "24:56",
       "durationSec": 1496,
-      "viewCount": 168673,
+      "viewCount": 212531,
       "guests": [],
       "hashtags": [
         "깡충거미",
@@ -2205,33 +2241,48 @@
         "수면"
       ],
       "rawDescription": "멤버십에 가입하시면 비공개 동영상을 보실 수 있습니다.\n멤버십 가입!▶ https://www.youtube.com/@ScienceDream/join\n과학드림의 식구가 되어 주세요!😊\n=============================================\n가짜 신호로 다른 거미를 속여 잡아먹고,\n길을 외우는가 하면, 먹잇감의 수를 구별하고\n망원경을 닮은 눈으로 세상을 훑어보는 거미가 있습니다.\n바로 깡충거미인데요.\n최근에는 이들이 밤에 꿈을 꿀지도 모른다는(?) 연구까지 나왔는데,\n신비하고도 기묘한 깡충거미 이야기를 영상을 통해 만나 보세요!\n\n#깡충거미 #거미 #동물의지능\n=============================================\n\n[타임스탬프]\n0:00 깡충거미\n1:17 거미를 잡아먹는 거미, 포르티아\n8:24 깡충거미의 눈\n14:54 깡충거미의 춤\n18:26 깡충거미의 지능과 수면\n\n[참고 자료]\n(1) 포르티아의 사냥 신호: Jackson & Wilcox (1993) \"Spider flexibly chooses aggressive mimicry signals for different prey by trial and error\"\n\n(2) 깡충거미의 기억과 계획: Cross & Jackson (2016) \"The execution of planned detours by spider-eating predators\" / Cross & Jackson (2017) \"Representation of different exact numbers of prey by a spider-eating predator\"\n\n(3) 깡충거미의 시각: Williams & McIntyre (1980) \"The principal eyes of a jumping spider have a telephoto component\" / Jakob et al. (2018) \"Lateral eyes direct principal eyes as jumping spiders track objects\" / Zurek et al. (2015) \"Spectral filtering enables trichromatic vision in colorful jumping spiders\"\n\n(4) 공작거미의 구애: Girard et al. (2015) \"Female preference for multi-modal courtship: multiple signals are important for male mating success in peacock spiders\"\n\n(5) 깡충거미의 청각: Shamble et al. (2016) \"Airborne acoustic perception by a jumping spider\"\n\n(6) 깡충거미의 수면: Rößler et al. (2022) \"Regularly occurring bouts of retinal movements suggest an REM sleep–like state in jumping spiders\" / Geiger et al. (2026) \"Behavioral evidence for two-stage sleep in spiders\"\n\n[음악]\n(1) Mystery by the Night\n(2) My Roommate Is a Spider\n(3) Easy on the Money\n(4) Stealing Mushrooms\n(5) Pitfall\n(6) No Time for Grumps\n(7) Under the Microscope\n(8) Tread Lightly\n(9) The Conversation\n(10) Where Are the Customers\n(11) Swamp Man\n(12) As You Wish\n(13) I Dare You Dear\n(14) Careful Thoughts\n(15) Mysterious Woods\n(16) 12 O'Clock Magic\n(17) Hide and Sneak",
-      "questionComments": [],
-      "topComments": [
+      "questionComments": [
         {
-          "author": "ScienceDream",
-          "text": "메리 크리스마스!🎄 AI가 뭐든 답해 주는 시대에 공부의 종말이란 말이 와닿는 요즘입니다. 그래도 '재미있는' 지식은 여전히 사람을 설레게 하는 것 같습니다. 물어볼 생각조차 못 했던 과학 이야기를 우연히 접했을 때는 더 그렇고요. 그리고 저는 그런 …",
-          "likes": 81
+          "type": "request",
+          "author": "ksuwshshysuoeldn",
+          "text": "영상 연출이 자연스러워서 좋긴 한데 화면 전환 효과 속도를 약간 느리게 해주시면 안될까요? 장면들이 너무 빨리 지나가 어지러워요",
+          "likes": 1,
+          "suggestedKeyword": "연출"
         },
+        {
+          "type": "curiosity",
+          "author": "유진-n5f4p",
+          "text": "과학채널 궁금해서 찾아본다기보다 걍 잼써서 보는편",
+          "likes": 0,
+          "suggestedKeyword": "찾아본다기"
+        }
+      ],
+      "topComments": [
         {
           "author": "gol-r4c",
           "text": "오랜만에 왔는데 편집 왜 이렇게 고급 됐나요",
-          "likes": 75
+          "likes": 134
+        },
+        {
+          "author": "ScienceDream",
+          "text": "메리 크리스마스!🎄 AI가 뭐든 답해 주는 시대에 공부의 종말이란 말이 와닿는 요즘입니다. 그래도 '재미있는' 지식은 여전히 사람을 설레게 하는 것 같습니다. 물어볼 생각조차 못 했던 과학 이야기를 우연히 접했을 때는 더 그렇고요. 그리고 저는 그런 …",
+          "likes": 123
         },
         {
           "author": "razoxj5450",
           "text": "영상 연출? 편집?이라고해야하나 지리네",
-          "likes": 38
+          "likes": 66
         }
       ],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [],
       "primaryTopic": "거미",
       "subscriberCount": 1140000,
-      "baselineViews": 326718,
-      "breakoutRatio": 0.52,
-      "subsRatio": 0.15,
-      "breakoutScore": 0.3,
-      "breakoutReason": "구독 114만 대형 채널 · 체급 대비 15% 도달 · ‘거미’ 소재"
+      "baselineViews": 330421,
+      "breakoutRatio": 0.64,
+      "subsRatio": 0.19,
+      "breakoutScore": 0.38,
+      "breakoutReason": "구독 114만 대형 채널 · 체급 대비 19% 도달 · ‘거미’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "_vBhyptG77I",
@@ -2243,7 +2294,7 @@
       "publishedDate": "2026-12-04",
       "duration": "21:39",
       "durationSec": 1299,
-      "viewCount": 429812,
+      "viewCount": 432663,
       "guests": [],
       "hashtags": [
         "아프리카왕달팽이",
@@ -2295,8 +2346,8 @@
       ],
       "primaryTopic": "아프리카왕달팽이",
       "subscriberCount": 1140000,
-      "baselineViews": 326718,
-      "breakoutRatio": 1.32,
+      "baselineViews": 330421,
+      "breakoutRatio": 1.31,
       "subsRatio": 0.38,
       "breakoutScore": 0.8,
       "breakoutReason": "구독 114만 대형 채널 · 체급 대비 38% 도달 · ‘아프리카왕달팽이’ 소재"
@@ -2307,9 +2358,9 @@
         "title": "🕷️거미 주제에 이 지능이 말이 됨?｜깡충거미🕸️",
         "publishedDate": "2026-12-24",
         "duration": "24:56",
-        "viewCount": 168673,
-        "breakoutRatio": 0.52,
-        "subsRatio": 0.15,
+        "viewCount": 212531,
+        "breakoutRatio": 0.64,
+        "subsRatio": 0.19,
         "guests": []
       },
       {
@@ -2317,7 +2368,7 @@
         "title": "현실에선 하늘을 나는 자동차가 아직도 안 나오는 진짜 이유!",
         "publishedDate": "2026-12-21",
         "duration": "12:10",
-        "viewCount": 82278,
+        "viewCount": 83912,
         "breakoutRatio": 0.25,
         "subsRatio": 0.07,
         "guests": []
@@ -2327,7 +2378,7 @@
         "title": "파킨슨병 냄새를 맡는 여자",
         "publishedDate": "2026-12-16",
         "duration": "2:23",
-        "viewCount": 11978,
+        "viewCount": 11995,
         "breakoutRatio": 0.04,
         "subsRatio": 0.01,
         "guests": []
@@ -2337,7 +2388,7 @@
         "title": "눈이 달린 식물이 있다? 식물의 의태",
         "publishedDate": "2026-12-16",
         "duration": "2:14",
-        "viewCount": 5643,
+        "viewCount": 5652,
         "breakoutRatio": 0.02,
         "subsRatio": 0.0,
         "guests": []
@@ -2347,8 +2398,8 @@
         "title": "해파리 살인마?",
         "publishedDate": "2026-12-10",
         "duration": "2:06",
-        "viewCount": 77032,
-        "breakoutRatio": 0.24,
+        "viewCount": 77044,
+        "breakoutRatio": 0.23,
         "subsRatio": 0.07,
         "guests": []
       },
@@ -2357,7 +2408,7 @@
         "title": "아프리카왕달팽이로 대박을 노린 사람들의 최후!",
         "publishedDate": "2026-12-07",
         "duration": "2:04",
-        "viewCount": 10258,
+        "viewCount": 10260,
         "breakoutRatio": 0.03,
         "subsRatio": 0.01,
         "guests": []
@@ -2367,8 +2418,8 @@
         "title": "장수거북은 왜 등딱지가 없을까? #장수거북 #바다거북 #등딱지",
         "publishedDate": "2026-12-06",
         "duration": "2:15",
-        "viewCount": 412217,
-        "breakoutRatio": 1.26,
+        "viewCount": 412405,
+        "breakoutRatio": 1.25,
         "subsRatio": 0.36,
         "guests": []
       },
@@ -2377,8 +2428,8 @@
         "title": "왕달팽이 잡으려고 식인달팽이를 풀었더니... #아프리카왕달팽이 #식인달팽이",
         "publishedDate": "2026-12-04",
         "duration": "2:39",
-        "viewCount": 80508,
-        "breakoutRatio": 0.25,
+        "viewCount": 80515,
+        "breakoutRatio": 0.24,
         "subsRatio": 0.07,
         "guests": []
       }
@@ -2398,7 +2449,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCmgRYMK5d65PbjN8qkjAUBA",
     "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_mPCbbPaXbrY8cMH8Bhb0IPWaiUAg36pi5dGud032mluw=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 447000,
-    "baselineViews": 17979,
+    "baselineViews": 18025,
     "videoCount": 8,
     "note": "양자역학·물리·과학사 깊이 있는 해설",
     "latestVideo": {
@@ -2411,7 +2462,7 @@
       "publishedDate": "2026-12-23",
       "duration": "30:17",
       "durationSec": 1817,
-      "viewCount": 7468,
+      "viewCount": 7716,
       "guests": [
         "궤도"
       ],
@@ -2429,7 +2480,7 @@
         {
           "author": "snceckie",
           "text": "소리 왼쪽만 나오는 이슈 때문에 재업했습니다 ㅠ_ㅠ 행복한 크리스마스 보내세요!!",
-          "likes": 4
+          "likes": 5
         },
         {
           "author": "hyosun1347",
@@ -2442,14 +2493,14 @@
           "likes": 2
         }
       ],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [
         "달 탐사"
       ],
       "primaryTopic": "달 탐사",
       "subscriberCount": 447000,
-      "baselineViews": 17979,
-      "breakoutRatio": 0.11,
+      "baselineViews": 18025,
+      "breakoutRatio": 0.12,
       "subsRatio": 0.02,
       "breakoutScore": 0.08,
       "breakoutReason": "구독 44.7만 중형 채널 · 체급 대비 2% 도달 · 궤도 출연 · ‘달 탐사’ 소재"
@@ -2464,7 +2515,7 @@
       "publishedDate": "2026-12-12",
       "duration": "25:57",
       "durationSec": 1557,
-      "viewCount": 44677,
+      "viewCount": 44748,
       "guests": [],
       "hashtags": [],
       "ytTags": [],
@@ -2483,7 +2534,7 @@
       "canonicalTopics": [],
       "primaryTopic": "수학",
       "subscriberCount": 447000,
-      "baselineViews": 17979,
+      "baselineViews": 18025,
       "breakoutRatio": 0.67,
       "subsRatio": 0.1,
       "breakoutScore": 0.29,
@@ -2495,8 +2546,8 @@
         "title": "1969년 달 착륙을 지휘한 바로 그 방에 직접 가 봤습니다",
         "publishedDate": "2026-12-23",
         "duration": "30:17",
-        "viewCount": 7468,
-        "breakoutRatio": 0.11,
+        "viewCount": 7716,
+        "breakoutRatio": 0.12,
         "subsRatio": 0.02,
         "guests": [
           "궤도"
@@ -2507,8 +2558,8 @@
         "title": "제주도 땅속에는 세계에서 가장 큰 용암 기둥이 서 있습니다",
         "publishedDate": "2026-12-21",
         "duration": "11:49",
-        "viewCount": 7655,
-        "breakoutRatio": 0.11,
+        "viewCount": 7769,
+        "breakoutRatio": 0.12,
         "subsRatio": 0.02,
         "guests": []
       },
@@ -2517,7 +2568,7 @@
         "title": "AI가 수학 난제를 풀어도 수학자들이 기뻐하지 않는 이유",
         "publishedDate": "2026-12-12",
         "duration": "25:57",
-        "viewCount": 44677,
+        "viewCount": 44748,
         "breakoutRatio": 0.67,
         "subsRatio": 0.1,
         "guests": []
@@ -2527,7 +2578,7 @@
         "title": "북극에서 저에게 제일 먼저 덤빈 건 북극곰이 아니었습니다",
         "publishedDate": "2026-11-21",
         "duration": "34:25",
-        "viewCount": 11088,
+        "viewCount": 11092,
         "breakoutRatio": 0.17,
         "subsRatio": 0.02,
         "guests": []
@@ -2547,7 +2598,7 @@
         "title": "겨우 이런 걸로 무려 '빛의 속도'를 측정해 낸 미친 과학자의 방법! #과학쿠키 #짧 #빛의속도",
         "publishedDate": "2026-09-19",
         "duration": "2:58",
-        "viewCount": 123252,
+        "viewCount": 123255,
         "breakoutRatio": 1.84,
         "subsRatio": 0.28,
         "guests": []
@@ -2567,7 +2618,7 @@
         "title": "폭발하면 인류가 멸망한다고 알려진 옐로스톤 화산의 진짜 비밀",
         "publishedDate": "2026-07-27",
         "duration": "24:06",
-        "viewCount": 12157,
+        "viewCount": 12169,
         "breakoutRatio": 0.18,
         "subsRatio": 0.03,
         "guests": []
@@ -2588,7 +2639,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCcJsCcWlSPDC5dFNRqVxy_A",
     "thumbnail": "https://yt3.ggpht.com/z32M5SE6szD3GhyEmaNlH31Q3MhQhjdHiKUsATKP5ms_TQvpBuw0jzhl98tIwMZ5F7OO7rxwvg=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 293000,
-    "baselineViews": 362139,
+    "baselineViews": 362244,
     "videoCount": 26,
     "note": "최신 우주·천문학·제임스웹 이슈",
     "latestVideo": {
@@ -2601,7 +2652,7 @@
       "publishedDate": "2026-12-20",
       "duration": "10:17",
       "durationSec": 617,
-      "viewCount": 108806,
+      "viewCount": 109515,
       "guests": [],
       "hashtags": [
         "외계행성",
@@ -2672,14 +2723,14 @@
           "likes": 0
         }
       ],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [
         "블랙홀",
         "외계행성"
       ],
       "primaryTopic": "블랙홀",
       "subscriberCount": 293000,
-      "baselineViews": 362139,
+      "baselineViews": 362244,
       "breakoutRatio": 0.3,
       "subsRatio": 0.37,
       "breakoutScore": 0.34,
@@ -2695,7 +2746,7 @@
       "publishedDate": "2026-11-29",
       "duration": "18:09",
       "durationSec": 1089,
-      "viewCount": 348799,
+      "viewCount": 348903,
       "guests": [],
       "hashtags": [
         "우주망원경",
@@ -2741,7 +2792,7 @@
       "canonicalTopics": [],
       "primaryTopic": "우주망원경",
       "subscriberCount": 293000,
-      "baselineViews": 362139,
+      "baselineViews": 362244,
       "breakoutRatio": 0.96,
       "subsRatio": 1.19,
       "breakoutScore": 1.11,
@@ -2753,7 +2804,7 @@
         "title": "블랙홀 코앞에서 끝까지 버티고 있는 별의 정체",
         "publishedDate": "2026-12-20",
         "duration": "10:17",
-        "viewCount": 108806,
+        "viewCount": 109515,
         "breakoutRatio": 0.3,
         "subsRatio": 0.37,
         "guests": []
@@ -2763,7 +2814,7 @@
         "title": "아무도 여기에 행성이 하나 더 있을거라 생각하지 못했습니다",
         "publishedDate": "2026-12-13",
         "duration": "10:53",
-        "viewCount": 200387,
+        "viewCount": 200697,
         "breakoutRatio": 0.55,
         "subsRatio": 0.68,
         "guests": []
@@ -2773,7 +2824,7 @@
         "title": "천문학자들을 혼란에 빠뜨린 최악의 난제",
         "publishedDate": "2026-12-06",
         "duration": "11:54",
-        "viewCount": 202694,
+        "viewCount": 202842,
         "breakoutRatio": 0.56,
         "subsRatio": 0.69,
         "guests": []
@@ -2783,7 +2834,7 @@
         "title": "바로 며칠 전, 우주망원경이 추락했다 | 이제 다음은 허블 차례?",
         "publishedDate": "2026-11-29",
         "duration": "18:09",
-        "viewCount": 348799,
+        "viewCount": 348903,
         "breakoutRatio": 0.96,
         "subsRatio": 1.19,
         "guests": []
@@ -2793,9 +2844,9 @@
         "title": "1광일을 돌파한 보이저에게 앞으로 벌어질 일들",
         "publishedDate": "2026-11-22",
         "duration": "11:26",
-        "viewCount": 1246857,
-        "breakoutRatio": 3.44,
-        "subsRatio": 4.26,
+        "viewCount": 1255277,
+        "breakoutRatio": 3.47,
+        "subsRatio": 4.28,
         "guests": []
       },
       {
@@ -2803,7 +2854,7 @@
         "title": "명왕성 너머, 이번엔 진짜 아홉 번째 행성 발견?!",
         "publishedDate": "2026-11-15",
         "duration": "10:26",
-        "viewCount": 215961,
+        "viewCount": 215986,
         "breakoutRatio": 0.6,
         "subsRatio": 0.74,
         "guests": []
@@ -2813,7 +2864,7 @@
         "title": "토성에서 무언가 수상한 일이 벌어지고 있습니다",
         "publishedDate": "2026-11-08",
         "duration": "11:04",
-        "viewCount": 1121500,
+        "viewCount": 1121661,
         "breakoutRatio": 3.1,
         "subsRatio": 3.83,
         "guests": []
@@ -2823,7 +2874,7 @@
         "title": "아무도 존재할 수 없다고 생각한 별이 등장했다",
         "publishedDate": "2026-11-01",
         "duration": "10:33",
-        "viewCount": 192035,
+        "viewCount": 192056,
         "breakoutRatio": 0.53,
         "subsRatio": 0.66,
         "guests": []
@@ -2844,7 +2895,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCrBpV_pG2kyMMEHCMTNzjAQ",
     "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nYk3wFdXFRA5zdIfi9yDHX5B56fKB1lTeFyCs9KgoOoc0=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 1870000,
-    "baselineViews": 707703,
+    "baselineViews": 708767,
     "videoCount": 38,
     "note": "우주·미래과학·SF 스토리텔링",
     "latestVideo": {
@@ -2857,7 +2908,7 @@
       "publishedDate": "2026-12-19",
       "duration": "19:30",
       "durationSec": 1170,
-      "viewCount": 442105,
+      "viewCount": 453084,
       "guests": [],
       "hashtags": [],
       "ytTags": [
@@ -2882,29 +2933,29 @@
         {
           "author": "xvnzuo",
           "text": "탄저균은 실수로 유출됐지만, 진실은 의도적으로 막았다는 게 진짜 소름이다. 필터 하나는 깜빡했으면서 진실을 숨기는 건 13년 동안 한 번도 안 까먹었네.",
-          "likes": 215
+          "likes": 221
         },
         {
           "author": "nicego7533",
           "text": "현직화학자에 부전공 지질학인데 탄저균은 러시아 전체적으로 동토땅이 녹으면 자연적으로 탄저균이 배출되서 러시아 여행할때는 진흙진 땅이나 물웅덩이 조심해야됨 러시아인들은 탄저균 예방주사 맞으니 상관없는데 일반인들이 알아두면 좋은상식임",
-          "likes": 76
+          "likes": 90
         },
         {
           "author": "ProjektF91",
           "text": "북한이 지금 탄저균 비롯한 화학무기 보유량이 세계 2-3위에 들고 있음. 언제나 대비해야 됨",
-          "likes": 63
+          "likes": 65
         }
       ],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [
         "탄저균 사고"
       ],
       "primaryTopic": "탄저균 사고",
       "subscriberCount": 1870000,
-      "baselineViews": 707703,
-      "breakoutRatio": 0.62,
+      "baselineViews": 708767,
+      "breakoutRatio": 0.64,
       "subsRatio": 0.24,
-      "breakoutScore": 0.43,
+      "breakoutScore": 0.44,
       "breakoutReason": "구독 187만 대형 채널 · 체급 대비 24% 도달 · ‘탄저균 사고’ 소재"
     },
     "bestRecentVideo": {
@@ -2917,7 +2968,7 @@
       "publishedDate": "2026-12-11",
       "duration": "15:08",
       "durationSec": 908,
-      "viewCount": 1380805,
+      "viewCount": 1382771,
       "guests": [],
       "hashtags": [],
       "ytTags": [
@@ -2959,11 +3010,11 @@
       ],
       "primaryTopic": "슈퍼엘니뇨",
       "subscriberCount": 1870000,
-      "baselineViews": 707703,
+      "baselineViews": 708767,
       "breakoutRatio": 1.95,
       "subsRatio": 0.74,
       "breakoutScore": 1.52,
-      "breakoutReason": "구독 187만 대형 채널 · 체급 대비 74% 도달 · 평소(70.8만) 대비 1.9배 · ‘슈퍼엘니뇨’ 소재"
+      "breakoutReason": "구독 187만 대형 채널 · 체급 대비 74% 도달 · 평소(70.9만) 대비 1.9배 · ‘슈퍼엘니뇨’ 소재"
     },
     "recentVideos": [
       {
@@ -2971,8 +3022,8 @@
         "title": "소련 최악의 탄저균 누출 사고",
         "publishedDate": "2026-12-19",
         "duration": "19:30",
-        "viewCount": 442105,
-        "breakoutRatio": 0.62,
+        "viewCount": 453084,
+        "breakoutRatio": 0.64,
         "subsRatio": 0.24,
         "guests": []
       },
@@ -2981,7 +3032,7 @@
         "title": "절대로 잠은 줄이지 마세요! 뇌과학이 말하는 '잠'과 '뇌'의 진실",
         "publishedDate": "2026-12-16",
         "duration": "17:40",
-        "viewCount": 305259,
+        "viewCount": 307370,
         "breakoutRatio": 0.43,
         "subsRatio": 0.16,
         "guests": []
@@ -2991,7 +3042,7 @@
         "title": "AI의 시대가 덮친 교육현장, 공부가 더 이상 의미가 있는 걸까?",
         "publishedDate": "2026-12-12",
         "duration": "14:32",
-        "viewCount": 384249,
+        "viewCount": 384972,
         "breakoutRatio": 0.54,
         "subsRatio": 0.21,
         "guests": []
@@ -3001,7 +3052,7 @@
         "title": "올 겨울 왜 이렇게 따뜻해? 슈퍼엘니뇨가 만든 역대 가장 따뜻한 겨울",
         "publishedDate": "2026-12-11",
         "duration": "15:08",
-        "viewCount": 1380805,
+        "viewCount": 1382771,
         "breakoutRatio": 1.95,
         "subsRatio": 0.74,
         "guests": []
@@ -3011,7 +3062,7 @@
         "title": "황우석 논문 조작 사건 총정리",
         "publishedDate": "2026-12-04",
         "duration": "27:57",
-        "viewCount": 1023907,
+        "viewCount": 1026275,
         "breakoutRatio": 1.45,
         "subsRatio": 0.55,
         "guests": [
@@ -3023,7 +3074,7 @@
         "title": "바다속에... 데이터센터를 짓는다고?",
         "publishedDate": "2026-12-03",
         "duration": "12:36",
-        "viewCount": 434272,
+        "viewCount": 434480,
         "breakoutRatio": 0.61,
         "subsRatio": 0.23,
         "guests": []
@@ -3033,7 +3084,7 @@
         "title": "비만약 한 번 맞는다고 어떻게 살이 빠지는 걸까? 비만약의 원리를 파헤쳐보자",
         "publishedDate": "2026-11-25",
         "duration": "19:16",
-        "viewCount": 896380,
+        "viewCount": 898244,
         "breakoutRatio": 1.27,
         "subsRatio": 0.48,
         "guests": []
@@ -3043,7 +3094,7 @@
         "title": "AI가 인류를 지배하는 시대가 온다면?",
         "publishedDate": "2026-11-20",
         "duration": "12:37",
-        "viewCount": 498439,
+        "viewCount": 498682,
         "breakoutRatio": 0.7,
         "subsRatio": 0.27,
         "guests": []
@@ -3064,7 +3115,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCLcfz3EIgDw01VtRLZmrxDQ",
     "thumbnail": "https://yt3.ggpht.com/Ip18qfS8DBCjdJ3sIgmSH5uZYkt-sx-oagE268-GiL1BxsR051N7e0Cvt0jLLO3hADDCZtagh-0=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 784000,
-    "baselineViews": 285916,
+    "baselineViews": 288044,
     "videoCount": 32,
     "note": "진화생물학·생태·인문 대담",
     "latestVideo": {
@@ -3077,7 +3128,7 @@
       "publishedDate": "2026-12-24",
       "duration": "34:45",
       "durationSec": 2085,
-      "viewCount": 239485,
+      "viewCount": 276926,
       "guests": [
         "박혜란"
       ],
@@ -3098,45 +3149,38 @@
           "type": "request",
           "author": "mindsglee3320",
           "text": "와, 박혜란 작가님 좋아하는데 이 채널에서 뵈니 넘 반갑고 좋으네요^^ 작가님이 새 책을 내셨군요 바로 읽어봐야겠어요 이적과 임영웅의 에피소드도 재미있게 들었습니다 최재천 교수님, 작가님 두분 모두 건강하시고 오래오래 좋은 말씀 전해주세요 😊",
-          "likes": 4,
-          "suggestedKeyword": "박혜란"
-        },
-        {
-          "type": "request",
-          "author": "upwardrose",
-          "text": "두분 건강하셔서 자주 이야기해 주세요~",
           "likes": 5,
-          "suggestedKeyword": "건강하셔서"
+          "suggestedKeyword": "박혜란"
         }
       ],
       "topComments": [
         {
           "author": "StorySkew",
           "text": "두 분을 보는 것만으로도 힘이 나네요. 저도 이렇게 나이 들고 싶습니다ㅎㅎ",
-          "likes": 71
+          "likes": 85
         },
         {
           "author": "고요-m5l",
           "text": "두분다 돈이 있으셔서 여유도 찾으실수 있는것. 건강을 잃어도 돈이 있으면 끝까지 여유를 잃지않으며 갈수있다 가난하면 절대 늙음이 편하고 유익하게 느껴지지 않는다",
-          "likes": 45
+          "likes": 67
         },
         {
           "author": "영-o1z",
           "text": "박혜란 선생님 반갑습니다. 오랜 팬입니다. 좋아하는 두 분을 함께 뵐 수 있어 너무 좋습니다.",
-          "likes": 51
+          "likes": 65
         }
       ],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [
         "크리스마스"
       ],
       "primaryTopic": "크리스마스",
       "subscriberCount": 784000,
-      "baselineViews": 285916,
-      "breakoutRatio": 0.84,
-      "subsRatio": 0.31,
-      "breakoutScore": 0.56,
-      "breakoutReason": "구독 78.4만 중형 채널 · 체급 대비 31% 도달 · 박혜란 출연 · ‘크리스마스’ 소재"
+      "baselineViews": 288044,
+      "breakoutRatio": 0.96,
+      "subsRatio": 0.35,
+      "breakoutScore": 0.63,
+      "breakoutReason": "구독 78.4만 중형 채널 · 체급 대비 35% 도달 · 박혜란 출연 · ‘크리스마스’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "o91kfWtag9M",
@@ -3148,7 +3192,7 @@
       "publishedDate": "2026-11-26",
       "duration": "14:03",
       "durationSec": 843,
-      "viewCount": 362531,
+      "viewCount": 362887,
       "guests": [],
       "hashtags": [],
       "ytTags": [],
@@ -3164,10 +3208,10 @@
       "canonicalTopics": [],
       "primaryTopic": "취하신적",
       "subscriberCount": 784000,
-      "baselineViews": 285916,
-      "breakoutRatio": 1.27,
+      "baselineViews": 288044,
+      "breakoutRatio": 1.26,
       "subsRatio": 0.46,
-      "breakoutScore": 0.85,
+      "breakoutScore": 0.84,
       "breakoutReason": "구독 78.4만 중형 채널 · 체급 대비 46% 도달"
     },
     "recentVideos": [
@@ -3176,9 +3220,9 @@
         "title": "나이 들면 무슨 재미로 사냐고요? 여든이 돼보니 알겠더라고요. 박혜란 작가 | 최재천의 아마존",
         "publishedDate": "2026-12-24",
         "duration": "34:45",
-        "viewCount": 239485,
-        "breakoutRatio": 0.84,
-        "subsRatio": 0.31,
+        "viewCount": 276926,
+        "breakoutRatio": 0.96,
+        "subsRatio": 0.35,
         "guests": [
           "박혜란"
         ]
@@ -3188,7 +3232,7 @@
         "title": "🌧️ 또 비야? 겨울 장마가 있는 역대급 겨울, 슈퍼 엘니뇨 | 최재천의 아마존",
         "publishedDate": "2026-12-17",
         "duration": "12:56",
-        "viewCount": 283305,
+        "viewCount": 283996,
         "breakoutRatio": 0.99,
         "subsRatio": 0.36,
         "guests": []
@@ -3198,9 +3242,9 @@
         "title": "작년에만 13명 사망… 곰이 갑자기 ‘인간 사냥’을 시작한 진짜 이유 | 최재천의 아마존",
         "publishedDate": "2026-12-10",
         "duration": "12:08",
-        "viewCount": 191669,
+        "viewCount": 192195,
         "breakoutRatio": 0.67,
-        "subsRatio": 0.24,
+        "subsRatio": 0.25,
         "guests": []
       },
       {
@@ -3208,7 +3252,7 @@
         "title": "알고 나면 놀라운 발가락의 비밀 | 전지적 관찰자 시점 | 최재천의 아마존",
         "publishedDate": "2026-12-03",
         "duration": "12:40",
-        "viewCount": 334850,
+        "viewCount": 337576,
         "breakoutRatio": 1.17,
         "subsRatio": 0.43,
         "guests": []
@@ -3218,8 +3262,8 @@
         "title": "교수님도 취하신적 있나요? 한국에서 혼술이 점점 느는 이유 | 최재천의 아마존",
         "publishedDate": "2026-11-26",
         "duration": "14:03",
-        "viewCount": 362531,
-        "breakoutRatio": 1.27,
+        "viewCount": 362887,
+        "breakoutRatio": 1.26,
         "subsRatio": 0.46,
         "guests": []
       },
@@ -3228,7 +3272,7 @@
         "title": "지구 망하기 1분 25초 전? 의외의 결과 I 최재천의 아마존",
         "publishedDate": "2026-11-19",
         "duration": "16:43",
-        "viewCount": 158417,
+        "viewCount": 158442,
         "breakoutRatio": 0.55,
         "subsRatio": 0.2,
         "guests": []
@@ -3238,8 +3282,8 @@
         "title": "말 못 하고 글 못 쓰는 이유는 이것을 모르기 때문? 과학잡지 에피 | 최재천의 아마존",
         "publishedDate": "2026-11-12",
         "duration": "26:25",
-        "viewCount": 413218,
-        "breakoutRatio": 1.45,
+        "viewCount": 413510,
+        "breakoutRatio": 1.44,
         "subsRatio": 0.53,
         "guests": []
       },
@@ -3248,7 +3292,7 @@
         "title": "부산에 대체 뭐가 있길래? 수달까진 좋았는데… I 최재천의 아마존",
         "publishedDate": "2026-11-05",
         "duration": "13:31",
-        "viewCount": 92903,
+        "viewCount": 92912,
         "breakoutRatio": 0.32,
         "subsRatio": 0.12,
         "guests": []
@@ -3269,7 +3313,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCWzTOKxY6zLP0ah1E_89SZg",
     "thumbnail": "https://yt3.ggpht.com/HT7urDeUhzzhsRqi1ulbA0wEqTEh1ovJDmQ8rlxtmEL_Q7xQpm46aJnYJoRRdowxInKLtz7B=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 154000,
-    "baselineViews": 118156,
+    "baselineViews": 119221,
     "videoCount": 24,
     "note": "역사학자 토크 · 잡지사 역사 기획 핵심 비교군",
     "latestVideo": {
@@ -3282,7 +3326,7 @@
       "publishedDate": "2026-12-25",
       "duration": "16:17",
       "durationSec": 977,
-      "viewCount": 3279,
+      "viewCount": 23645,
       "guests": [],
       "hashtags": [],
       "ytTags": [],
@@ -3299,18 +3343,24 @@
       ],
       "rawDescription": "영상 풀버전 보러가기👇\nhttps://youtu.be/lkL0EeO5pMw?si=EmtA_rV3NNTlozSO\n\n[그날을 보다 BODA]의 놓치면 안되는 포인트 클립!\n\n영상이 유익 했다면 구독! 영상이 재밌으셨다면 좋아요 버튼을 눌러주세요!",
       "questionComments": [],
-      "topComments": [],
-      "commentsCheckedAt": "2026-12-25T21:45:03.564805+09:00",
+      "topComments": [
+        {
+          "author": "JungJongHun19",
+          "text": "학도병 이야기가 빠진게 아쉽네요",
+          "likes": 0
+        }
+      ],
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [
         "6·25 전쟁"
       ],
       "primaryTopic": "6·25 전쟁",
       "subscriberCount": 154000,
-      "baselineViews": 118156,
-      "breakoutRatio": 0.03,
-      "subsRatio": 0.02,
-      "breakoutScore": 0.04,
-      "breakoutReason": "구독 15.4만 소형 채널 · 체급 대비 2% 도달 · ‘6·25 전쟁’ 소재"
+      "baselineViews": 119221,
+      "breakoutRatio": 0.2,
+      "subsRatio": 0.15,
+      "breakoutScore": 0.18,
+      "breakoutReason": "구독 15.4만 소형 채널 · 체급 대비 15% 도달 · ‘6·25 전쟁’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "dzPAAZFMFLs",
@@ -3322,7 +3372,7 @@
       "publishedDate": "2026-12-07",
       "duration": "14:26",
       "durationSec": 866,
-      "viewCount": 1477314,
+      "viewCount": 1491049,
       "guests": [],
       "hashtags": [],
       "ytTags": [],
@@ -3355,11 +3405,11 @@
       ],
       "primaryTopic": "연개소문",
       "subscriberCount": 154000,
-      "baselineViews": 118156,
-      "breakoutRatio": 12.5,
-      "subsRatio": 9.59,
-      "breakoutScore": 13.55,
-      "breakoutReason": "구독 15.4만 소형 채널이 체급의 9.6배 조회수 폭발 · 평소(11.8만) 대비 12.5배 · ‘연개소문’ 소재"
+      "baselineViews": 119221,
+      "breakoutRatio": 12.51,
+      "subsRatio": 9.68,
+      "breakoutScore": 13.64,
+      "breakoutReason": "구독 15.4만 소형 채널이 체급의 9.7배 조회수 폭발 · 평소(11.9만) 대비 12.5배 · ‘연개소문’ 소재"
     },
     "recentVideos": [
       {
@@ -3367,9 +3417,9 @@
         "title": "0.02%라는 극악의 확률에도 맥아더 장군이 도박에 가까운 작전을 선택한 이유...(인천상륙작전)",
         "publishedDate": "2026-12-25",
         "duration": "16:17",
-        "viewCount": 3279,
-        "breakoutRatio": 0.03,
-        "subsRatio": 0.02,
+        "viewCount": 23645,
+        "breakoutRatio": 0.2,
+        "subsRatio": 0.15,
         "guests": []
       },
       {
@@ -3377,9 +3427,9 @@
         "title": "중국 최악의 황제가 조선에서 구원자가 된 이유...?",
         "publishedDate": "2026-12-23",
         "duration": "13:10",
-        "viewCount": 104520,
-        "breakoutRatio": 0.88,
-        "subsRatio": 0.68,
+        "viewCount": 106398,
+        "breakoutRatio": 0.89,
+        "subsRatio": 0.69,
         "guests": []
       },
       {
@@ -3387,9 +3437,9 @@
         "title": "치밀했던 히틀러 암살 작전이 실패로 끝난 이유...(코앞까지 갔는데...)",
         "publishedDate": "2026-12-21",
         "duration": "17:15",
-        "viewCount": 158906,
-        "breakoutRatio": 1.34,
-        "subsRatio": 1.03,
+        "viewCount": 162768,
+        "breakoutRatio": 1.37,
+        "subsRatio": 1.06,
         "guests": []
       },
       {
@@ -3397,7 +3447,7 @@
         "title": "고구려의 장성이 중국의 만리장성으로 둔갑 당한 이유...(북한까지 노리는...?)",
         "publishedDate": "2026-12-20",
         "duration": "16:46",
-        "viewCount": 65042,
+        "viewCount": 65292,
         "breakoutRatio": 0.55,
         "subsRatio": 0.42,
         "guests": []
@@ -3407,9 +3457,9 @@
         "title": "몰입감  MAX인 이야기를 들려주시는 샤를세환 레전드 회차 6시간 몰아보기/ 이제 샤를세환님이 말아주시는 전쟁사 아니면 못 듣는 몸이 되어버림....",
         "publishedDate": "2026-12-19",
         "duration": "5:47:02",
-        "viewCount": 203478,
-        "breakoutRatio": 1.72,
-        "subsRatio": 1.32,
+        "viewCount": 212037,
+        "breakoutRatio": 1.78,
+        "subsRatio": 1.38,
         "guests": [
           "샤를세환"
         ]
@@ -3419,9 +3469,9 @@
         "title": "이집트가 수백억 가치의 전설 속 유물 발굴을 포기한 이유...",
         "publishedDate": "2026-12-17",
         "duration": "15:56",
-        "viewCount": 279986,
-        "breakoutRatio": 2.37,
-        "subsRatio": 1.82,
+        "viewCount": 283937,
+        "breakoutRatio": 2.38,
+        "subsRatio": 1.84,
         "guests": []
       },
       {
@@ -3429,9 +3479,9 @@
         "title": "척박한 러시아조차 포기한 죽음의 땅...(들어가는 순간...!)",
         "publishedDate": "2026-12-14",
         "duration": "14:31",
-        "viewCount": 183959,
-        "breakoutRatio": 1.56,
-        "subsRatio": 1.19,
+        "viewCount": 184384,
+        "breakoutRatio": 1.55,
+        "subsRatio": 1.2,
         "guests": []
       },
       {
@@ -3439,7 +3489,7 @@
         "title": "그날을 더 생동감 있게 만들어주는 짱재님 몰아보기 4시간! / 그날을 보다, 보다총회 시상식 후보 미리보기",
         "publishedDate": "2026-12-12",
         "duration": "4:22:58",
-        "viewCount": 69489,
+        "viewCount": 69875,
         "breakoutRatio": 0.59,
         "subsRatio": 0.45,
         "guests": []
@@ -3460,7 +3510,7 @@
     "channelUrl": "https://www.youtube.com/channel/UC1-lwASmWqqU1V_WLNIRALw",
     "thumbnail": "https://yt3.ggpht.com/-Uxg_OXhzVkjFaIB0ZEbynIv2epoyxsslV-0B6R3O1nROmQ5CT7Tsz2wUZmwpmZMAZxtPFuwwA=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 1140000,
-    "baselineViews": 204662,
+    "baselineViews": 205604,
     "videoCount": 19,
     "note": "역사·인문·문화 교양 해설",
     "latestVideo": {
@@ -3473,7 +3523,7 @@
       "publishedDate": "2026-12-24",
       "duration": "5:59",
       "durationSec": 359,
-      "viewCount": 103440,
+      "viewCount": 121898,
       "guests": [],
       "hashtags": [],
       "ytTags": [],
@@ -3499,28 +3549,28 @@
         {
           "author": "예찬-b2o",
           "text": "최고의 흑역사는 역시 2차대전의 프랑스임",
-          "likes": 11
+          "likes": 27
+        },
+        {
+          "author": "극한값",
+          "text": "그시절 왕들은 걍 멍청한거 같음",
+          "likes": 9
         },
         {
           "author": "마늘냥이",
           "text": "2차 세계 대전에서 일본군 자국장군이 지휘 잘못해서 패망의 시초가 돼게한 장군도 생각 나네요",
           "likes": 6
-        },
-        {
-          "author": "arch9475",
-          "text": "0.50 에서 루이 15세로 자막이 나오는데 루이16세 아님 ........",
-          "likes": 5
         }
       ],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [],
       "primaryTopic": "실수",
       "subscriberCount": 1140000,
-      "baselineViews": 204662,
-      "breakoutRatio": 0.51,
-      "subsRatio": 0.09,
-      "breakoutScore": 0.24,
-      "breakoutReason": "구독 114만 대형 채널 · 체급 대비 9% 도달 · ‘실수’ 소재"
+      "baselineViews": 205604,
+      "breakoutRatio": 0.59,
+      "subsRatio": 0.11,
+      "breakoutScore": 0.28,
+      "breakoutReason": "구독 114만 대형 채널 · 체급 대비 11% 도달 · ‘실수’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "k7kxf40mBdU",
@@ -3532,7 +3582,7 @@
       "publishedDate": "2026-12-17",
       "duration": "6:20",
       "durationSec": 380,
-      "viewCount": 314097,
+      "viewCount": 315197,
       "guests": [],
       "hashtags": [
         "영부인",
@@ -3604,7 +3654,7 @@
       ],
       "primaryTopic": "영부인의 역할",
       "subscriberCount": 1140000,
-      "baselineViews": 204662,
+      "baselineViews": 205604,
       "breakoutRatio": 1.53,
       "subsRatio": 0.28,
       "breakoutScore": 0.75,
@@ -3616,9 +3666,9 @@
         "title": "인간의 실수가 불러온 역대급 나비효과 | 역사를 뒤바꿔버린 황당한 선택들",
         "publishedDate": "2026-12-24",
         "duration": "5:59",
-        "viewCount": 103440,
-        "breakoutRatio": 0.51,
-        "subsRatio": 0.09,
+        "viewCount": 121898,
+        "breakoutRatio": 0.59,
+        "subsRatio": 0.11,
         "guests": []
       },
       {
@@ -3626,7 +3676,7 @@
         "title": "대한민국 영부인이 되면 해야하는 일｜영부인은 정상회담에서 뭘 할까?",
         "publishedDate": "2026-12-17",
         "duration": "6:20",
-        "viewCount": 314097,
+        "viewCount": 315197,
         "breakoutRatio": 1.53,
         "subsRatio": 0.28,
         "guests": []
@@ -3636,8 +3686,8 @@
         "title": "교토는 돌려까기, 오사카는 개그?｜일본인의 도시별 성격이 제각각인 이유",
         "publishedDate": "2026-12-10",
         "duration": "7:53",
-        "viewCount": 167181,
-        "breakoutRatio": 0.82,
+        "viewCount": 167513,
+        "breakoutRatio": 0.81,
         "subsRatio": 0.15,
         "guests": []
       },
@@ -3646,7 +3696,7 @@
         "title": "피라미드 노동자들은 정말 노예였을까?｜연차 쓰고 파업까지 했던 고대 이집트 직장인",
         "publishedDate": "2026-12-03",
         "duration": "6:57",
-        "viewCount": 155865,
+        "viewCount": 156067,
         "breakoutRatio": 0.76,
         "subsRatio": 0.14,
         "guests": []
@@ -3656,7 +3706,7 @@
         "title": "왕 자리까지 날려버린 역대급 여미새 | 알고 보면 더 미친 난봉꾼이었던 조선 왕족들",
         "publishedDate": "2026-11-26",
         "duration": "6:57",
-        "viewCount": 161850,
+        "viewCount": 162084,
         "breakoutRatio": 0.79,
         "subsRatio": 0.14,
         "guests": []
@@ -3666,7 +3716,7 @@
         "title": "요즘 사람들이 집중 못 하는 진짜 이유(도파민 중독 때문 아님)｜ 뇌과학자가 말한 가장 효과 좋은 공부법",
         "publishedDate": "2026-11-19",
         "duration": "5:35",
-        "viewCount": 186534,
+        "viewCount": 186607,
         "breakoutRatio": 0.91,
         "subsRatio": 0.16,
         "guests": []
@@ -3676,8 +3726,8 @@
         "title": "합법적으로 사람을 죽이면 무죄일까?｜인류 역사상 가장 끔찍했던 악법",
         "publishedDate": "2026-11-12",
         "duration": "7:20",
-        "viewCount": 522622,
-        "breakoutRatio": 2.55,
+        "viewCount": 523181,
+        "breakoutRatio": 2.54,
         "subsRatio": 0.46,
         "guests": []
       },
@@ -3686,7 +3736,7 @@
         "title": "옛날에도 외모 정병이 심했을까? | 얼굴 하나로 역사까지 바꾼 존잘남들",
         "publishedDate": "2026-11-05",
         "duration": "6:50",
-        "viewCount": 237208,
+        "viewCount": 237477,
         "breakoutRatio": 1.16,
         "subsRatio": 0.21,
         "guests": []
@@ -3707,83 +3757,85 @@
     "channelUrl": "https://www.youtube.com/channel/UC7uDyFIqExDnfXAIZqumFrQ",
     "thumbnail": "https://yt3.ggpht.com/GN-yohdLrGAInTN76ndfPpy3t_g9a49XPFoV6TR8cOs5GR0YJRfUSD3XbulbjUj36I4oGB1wCQ=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 1460000,
-    "baselineViews": 378657,
-    "videoCount": 21,
+    "baselineViews": 363331,
+    "videoCount": 22,
     "note": "건축·도시·공간 인문학",
     "latestVideo": {
-      "videoId": "aa1ZIT7GTFI",
+      "videoId": "0IXB6-GW6N0",
       "channelKey": "sherlock-hyunjoon",
       "channelName": "셜록현준",
       "category": "history",
       "isOwn": false,
-      "title": "도쿄역 가면 진짜 봐야할 것 : 거품경제의 걸작들, 마루노우치",
-      "publishedDate": "2026-12-22",
-      "duration": "21:57",
-      "durationSec": 1317,
-      "viewCount": 335436,
+      "title": "듄 세계관에 몰입하게 만드는 건축 해설",
+      "publishedDate": "2026-12-25",
+      "duration": "26:47",
+      "durationSec": 1607,
+      "viewCount": 86925,
       "guests": [],
       "hashtags": [
-        "도쿄",
-        "도쿄역",
-        "마루노우치"
+        "듄파트3",
+        "듄리뷰"
       ],
       "ytTags": [
-        "도쿄",
-        "도쿄역",
-        "도쿄 여행",
-        "도쿄 건축",
-        "도쿄 건물",
-        "도쿄 여행 코스",
-        "마루노우치",
-        "도쿄역 주변",
-        "도쿄 코스",
-        "일본 여행",
-        "일본 도시"
+        "듄 파트3",
+        "듄 리뷰",
+        "듄 공간",
+        "듄 건축",
+        "듄 건물",
+        "듄 해설",
+        "듄 아트",
+        "듄 컨셉",
+        "듄 세계관",
+        "듄 해석",
+        "듄 분석",
+        "건축"
       ],
       "keywords": [
-        "도쿄역",
-        "가면",
-        "봐야할",
-        "거품경제",
-        "걸작들",
-        "마루노우치",
-        "도쿄",
-        "도쿄 여행",
-        "도쿄 건축",
-        "도쿄 건물",
-        "도쿄 여행 코스",
-        "도쿄역 주변",
-        "도쿄 코스",
-        "일본 여행"
+        "듄: 파트 3",
+        "세계관",
+        "만드는",
+        "건축",
+        "듄파트3",
+        "듄리뷰",
+        "듄 공간",
+        "듄 건축",
+        "듄 건물",
+        "듄 해설",
+        "듄 아트",
+        "듄 컨셉",
+        "듄 세계관",
+        "듄 해석"
       ],
-      "rawDescription": "#도쿄 #도쿄역 #마루노우치 \n\n도쿄역 가면 진짜 봐야할 것\n: 거품경제의 걸작들, 마루노우치",
+      "rawDescription": "#듄 #듄파트3 #듄리뷰\n\n듄 파트3까지 본 당신을 위한\n: 듄 세계관 속 건축",
       "questionComments": [],
       "topComments": [
         {
-          "author": "uhhs2511",
-          "text": "우리랑 수준 차이가 너무 난다",
-          "likes": 145
+          "author": "stillness-f8z",
+          "text": "오늘 듄보고 왔는데, 역시 보길 잘했다는 느낌... 같은 에스에프이지만, 스타워즈와는 완전히 결이 다른 작품. 스타워즈는 뭔가 화려난 팝송 같은 느낌이라면, 이건 중후한 클래식 같은 느낌... 하여튼 수작이었음... 반지의 제왕 이후 최고의 3부작 시…",
+          "likes": 51
         },
         {
-          "author": "noseelongtime1044",
-          "text": "도쿄역-긴자 가보면 서울보다 넘사구나 느껴짐",
-          "likes": 117
+          "author": "김홍기-z7y",
+          "text": "영화 본 이후에 이걸 정말 기다렸습니다. 잘 보겠습니다",
+          "likes": 25
         },
         {
-          "author": "minj10382",
-          "text": "도쿄 곳곳 가봤는데 마루노우치에서 느껴지는 감동이 제일 컸음",
-          "likes": 81
+          "author": "simon66054",
+          "text": "아라킨 황궁은 권위의 과시도 있겠지만, 전 아트레이데스 가문의 문장을 건축물로 형상화했다는 인상을 가장 크게 받았어요. 정작 건물 내부에는 하코넨 문양에 드러나는 위로 뾰족한 원 모양 구조물이 군데군데 보이기도 하구요",
+          "likes": 17
         }
       ],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
-      "canonicalTopics": [],
-      "primaryTopic": "도쿄역",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
+      "canonicalTopics": [
+        "듄: 파트 3"
+      ],
+      "primaryTopic": "듄: 파트 3",
       "subscriberCount": 1460000,
-      "baselineViews": 378657,
-      "breakoutRatio": 0.89,
-      "subsRatio": 0.23,
-      "breakoutScore": 0.51,
-      "breakoutReason": "구독 146만 대형 채널 · 체급 대비 23% 도달 · ‘도쿄역’ 소재"
+      "baselineViews": 363331,
+      "breakoutRatio": 0.24,
+      "subsRatio": 0.06,
+      "breakoutScore": 0.13,
+      "breakoutReason": "구독 146만 대형 채널 · 체급 대비 6% 도달 · ‘듄: 파트 3’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "4Q4Pifj0t9E",
@@ -3795,7 +3847,7 @@
       "publishedDate": "2026-12-05",
       "duration": "35:35",
       "durationSec": 2135,
-      "viewCount": 786741,
+      "viewCount": 790436,
       "guests": [],
       "hashtags": [
         "도쿄",
@@ -3835,21 +3887,31 @@
       ],
       "primaryTopic": "도쿄 건축·도시",
       "subscriberCount": 1460000,
-      "baselineViews": 378657,
-      "breakoutRatio": 2.08,
+      "baselineViews": 363331,
+      "breakoutRatio": 2.18,
       "subsRatio": 0.54,
-      "breakoutScore": 1.27,
-      "breakoutReason": "구독 146만 대형 채널 · 체급 대비 54% 도달 · 평소(37.9만) 대비 2.1배 · ‘도쿄 건축·도시’ 소재"
+      "breakoutScore": 1.3,
+      "breakoutReason": "구독 146만 대형 채널 · 체급 대비 54% 도달 · 평소(36.3만) 대비 2.2배 · ‘도쿄 건축·도시’ 소재"
     },
     "recentVideos": [
+      {
+        "videoId": "0IXB6-GW6N0",
+        "title": "듄 세계관에 몰입하게 만드는 건축 해설",
+        "publishedDate": "2026-12-25",
+        "duration": "26:47",
+        "viewCount": 86925,
+        "breakoutRatio": 0.24,
+        "subsRatio": 0.06,
+        "guests": []
+      },
       {
         "videoId": "aa1ZIT7GTFI",
         "title": "도쿄역 가면 진짜 봐야할 것 : 거품경제의 걸작들, 마루노우치",
         "publishedDate": "2026-12-22",
         "duration": "21:57",
-        "viewCount": 335436,
-        "breakoutRatio": 0.89,
-        "subsRatio": 0.23,
+        "viewCount": 355398,
+        "breakoutRatio": 0.98,
+        "subsRatio": 0.24,
         "guests": []
       },
       {
@@ -3857,8 +3919,8 @@
         "title": "도쿄의 청담동? 시끄러운 도쿄가 싫다면 가야할 곳",
         "publishedDate": "2026-12-13",
         "duration": "20:46",
-        "viewCount": 358723,
-        "breakoutRatio": 0.95,
+        "viewCount": 361793,
+        "breakoutRatio": 1.0,
         "subsRatio": 0.25,
         "guests": []
       },
@@ -3867,8 +3929,8 @@
         "title": "도쿄에서 가장 많은 건축을 볼 수 있는 거리 : 오모테산도",
         "publishedDate": "2026-12-05",
         "duration": "35:35",
-        "viewCount": 786741,
-        "breakoutRatio": 2.08,
+        "viewCount": 790436,
+        "breakoutRatio": 2.18,
         "subsRatio": 0.54,
         "guests": []
       },
@@ -3877,8 +3939,8 @@
         "title": "세계적인 건축가도 AI가 두려울까? BIG 비야케 잉겔스 인터뷰",
         "publishedDate": "2026-11-20",
         "duration": "22:08",
-        "viewCount": 200295,
-        "breakoutRatio": 0.53,
+        "viewCount": 200470,
+        "breakoutRatio": 0.55,
         "subsRatio": 0.14,
         "guests": []
       },
@@ -3887,8 +3949,8 @@
         "title": "라스베가스 카지노는 구경만 해도 될까?",
         "publishedDate": "2026-11-12",
         "duration": "1:05:16",
-        "viewCount": 338043,
-        "breakoutRatio": 0.89,
+        "viewCount": 338553,
+        "breakoutRatio": 0.93,
         "subsRatio": 0.23,
         "guests": []
       },
@@ -3897,8 +3959,8 @@
         "title": "운전석을 돌리고 차의 공간 개념을 바꿨다 : 제네시스 GV90 리뷰",
         "publishedDate": "2026-10-30",
         "duration": "26:02",
-        "viewCount": 457672,
-        "breakoutRatio": 1.21,
+        "viewCount": 457858,
+        "breakoutRatio": 1.26,
         "subsRatio": 0.31,
         "guests": []
       },
@@ -3907,19 +3969,9 @@
         "title": "가장 만족도 높은 건축 공간은? 시청자들 반응 모음",
         "publishedDate": "2026-10-27",
         "duration": "40:21",
-        "viewCount": 250122,
-        "breakoutRatio": 0.66,
+        "viewCount": 250410,
+        "breakoutRatio": 0.69,
         "subsRatio": 0.17,
-        "guests": []
-      },
-      {
-        "videoId": "hJj_jeuDOj4",
-        "title": "마이클 조던이 NBA GOAT인 확실한 이유들",
-        "publishedDate": "2026-10-20",
-        "duration": "14:07",
-        "viewCount": 441960,
-        "breakoutRatio": 1.17,
-        "subsRatio": 0.3,
         "guests": []
       }
     ],
@@ -3938,7 +3990,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCXql5C57vS4ogUt6CPEWWHA",
     "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_nZuWYhiUWhL4vNkn0DgPkHSXyDYcf2Fcg-hrl9xnl8Lg=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 1400000,
-    "baselineViews": 805140,
+    "baselineViews": 806121,
     "videoCount": 42,
     "note": "국제관계·지정학·현대사",
     "latestVideo": {
@@ -3951,7 +4003,7 @@
       "publishedDate": "2026-12-23",
       "duration": "15:54",
       "durationSec": 954,
-      "viewCount": 291794,
+      "viewCount": 306400,
       "guests": [],
       "hashtags": [
         "맥도날드",
@@ -3993,28 +4045,28 @@
         {
           "author": "j8-y5x",
           "text": "영화 파운더가 생각나네요 ㅋㅋㅋ 영화의 핵심이자 교훈:구두계약은 절대 하지말자.",
-          "likes": 52
-        },
-        {
-          "author": "Se-Kasa",
-          "text": "와우 이렇게 유익한 광고는 처음이네요...",
-          "likes": 21
+          "likes": 55
         },
         {
           "author": "anyjung8085",
           "text": "미국에 처음 어학연수 갔을 때, 영어 발음에 대한 자신이 없어서 삼시세끼를 맥도날드에 가서 'no.1 please'를 외쳤던 기억이 납니다. 영어가 점점 늘면서 맥도날드를 가는 횟수가 많이 줄긴 했지만, 그 기억 덕분에 맥도날드는 미국에 대한 제 첫 …",
-          "likes": 18
+          "likes": 26
+        },
+        {
+          "author": "Se-Kasa",
+          "text": "와우 이렇게 유익한 광고는 처음이네요...",
+          "likes": 25
         }
       ],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [],
       "primaryTopic": "맥도날드",
       "subscriberCount": 1400000,
-      "baselineViews": 805140,
-      "breakoutRatio": 0.36,
-      "subsRatio": 0.21,
-      "breakoutScore": 0.29,
-      "breakoutReason": "구독 140만 대형 채널 · 체급 대비 21% 도달 · ‘맥도날드’ 소재"
+      "baselineViews": 806121,
+      "breakoutRatio": 0.38,
+      "subsRatio": 0.22,
+      "breakoutScore": 0.31,
+      "breakoutReason": "구독 140만 대형 채널 · 체급 대비 22% 도달 · ‘맥도날드’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "Yrdh_oxgsO4",
@@ -4026,7 +4078,7 @@
       "publishedDate": "2026-12-16",
       "duration": "15:35",
       "durationSec": 935,
-      "viewCount": 1129759,
+      "viewCount": 1131622,
       "guests": [],
       "hashtags": [
         "재키량",
@@ -4072,7 +4124,7 @@
       ],
       "primaryTopic": "아시안 증오범죄",
       "subscriberCount": 1400000,
-      "baselineViews": 805140,
+      "baselineViews": 806121,
       "breakoutRatio": 1.4,
       "subsRatio": 0.81,
       "breakoutScore": 1.28,
@@ -4084,9 +4136,9 @@
         "title": "15센트짜리 햄버거는 어떻게 세계를 정복했을까? | 맥도날드의 역사",
         "publishedDate": "2026-12-23",
         "duration": "15:54",
-        "viewCount": 291794,
-        "breakoutRatio": 0.36,
-        "subsRatio": 0.21,
+        "viewCount": 306400,
+        "breakoutRatio": 0.38,
+        "subsRatio": 0.22,
         "guests": []
       },
       {
@@ -4094,7 +4146,7 @@
         "title": "왜 전 세계가 미국 건국 이야기에 열광할까? 〈해밀턴〉 주연 배우 인터뷰 | 제이슨 애로우, 제이 페리, 해밀턴",
         "publishedDate": "2026-12-19",
         "duration": "23:23",
-        "viewCount": 75675,
+        "viewCount": 76317,
         "breakoutRatio": 0.09,
         "subsRatio": 0.05,
         "guests": []
@@ -4104,7 +4156,7 @@
         "title": "뉴욕 지하철 재키 량 사망 사건, 미국 아시아계가 분노하는 이유 | 아시아계 미국인, 증오범죄, 뉴욕",
         "publishedDate": "2026-12-16",
         "duration": "15:35",
-        "viewCount": 1129759,
+        "viewCount": 1131622,
         "breakoutRatio": 1.4,
         "subsRatio": 0.81,
         "guests": []
@@ -4114,7 +4166,7 @@
         "title": "젠슨 황의 복귀와 청문회...진짜는 아직 시작도 안했다? | 젠슨 황, 엔비디아, 청문회",
         "publishedDate": "2026-12-09",
         "duration": "17:18",
-        "viewCount": 622642,
+        "viewCount": 622896,
         "breakoutRatio": 0.77,
         "subsRatio": 0.44,
         "guests": []
@@ -4124,7 +4176,7 @@
         "title": "아이스크림이 250년 전으로 돌아가려는 이유? | 아이스크림, 벤슨",
         "publishedDate": "2026-12-03",
         "duration": "16:48",
-        "viewCount": 232003,
+        "viewCount": 232293,
         "breakoutRatio": 0.29,
         "subsRatio": 0.17,
         "guests": []
@@ -4134,7 +4186,7 @@
         "title": "엘리트의 신념, 그 대가는 누가 치르나? | 롭 헨더슨 인터뷰",
         "publishedDate": "2026-11-27",
         "duration": "24:30",
-        "viewCount": 219366,
+        "viewCount": 219629,
         "breakoutRatio": 0.27,
         "subsRatio": 0.16,
         "guests": []
@@ -4144,7 +4196,7 @@
         "title": "감옥행 34일 전에 사기꾼이 찍은 영화_#유캔씨에브리씽#김지윤의지식play",
         "publishedDate": "2026-11-26",
         "duration": "2:19",
-        "viewCount": 46007,
+        "viewCount": 46285,
         "breakoutRatio": 0.06,
         "subsRatio": 0.03,
         "guests": []
@@ -4154,7 +4206,7 @@
         "title": "이민자와 난민은 어쩌다 유럽의 골칫거리가 되었을까 | 유럽, 이민, 난민",
         "publishedDate": "2026-11-19",
         "duration": "15:00",
-        "viewCount": 803583,
+        "viewCount": 803963,
         "breakoutRatio": 1.0,
         "subsRatio": 0.57,
         "guests": []
@@ -4175,7 +4227,7 @@
     "channelUrl": "https://www.youtube.com/channel/UC9cCBxBAQW2CzLYeT20q49A",
     "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_m_jM2BgFSdHOjkVBIa_LZRa2fmxGProuJbzXmXqIXYgnM=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 1410000,
-    "baselineViews": 536189,
+    "baselineViews": 537191,
     "videoCount": 21,
     "note": "세계사·전쟁사·인물사 몰입형 해설",
     "latestVideo": {
@@ -4188,7 +4240,7 @@
       "publishedDate": "2026-12-23",
       "duration": "13:55",
       "durationSec": 835,
-      "viewCount": 318728,
+      "viewCount": 330015,
       "guests": [],
       "hashtags": [
         "면역력",
@@ -4228,90 +4280,105 @@
         {
           "author": "jhns19",
           "text": "광고인듯 광고 아닌 광고같은 이번 영상",
-          "likes": 232
+          "likes": 248
         },
         {
           "author": "한울",
           "text": "기후 얘기하다가 면역 얘기하다가 음식 얘기하다가 홍삼 광고 뭐야 이거 영상 흐름까지 날씨 따라간거냐고",
-          "likes": 159
+          "likes": 169
         },
         {
           "author": "f-3229",
           "text": "뭐지? 홍삼 광고를 본 듯 안 본듯한 이 기분은?",
-          "likes": 136
+          "likes": 150
         }
       ],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [
         "슈퍼엘니뇨"
       ],
       "primaryTopic": "슈퍼엘니뇨",
       "subscriberCount": 1410000,
-      "baselineViews": 536189,
-      "breakoutRatio": 0.59,
+      "baselineViews": 537191,
+      "breakoutRatio": 0.61,
       "subsRatio": 0.23,
-      "breakoutScore": 0.4,
+      "breakoutScore": 0.41,
       "breakoutReason": "구독 141만 대형 채널 · 체급 대비 23% 도달 · ‘슈퍼엘니뇨’ 소재"
     },
     "bestRecentVideo": {
-      "videoId": "KAChQGQcAbs",
+      "videoId": "UnnwtWiU960",
       "channelKey": "jisik-pirates",
       "channelName": "지식해적단",
       "category": "history",
       "isOwn": false,
-      "title": "💀 2차세계대전 🇺🇳최종편 3화 / 💀 마침내 시작된 바그라티온☭ 작전",
-      "publishedDate": "2026-11-25",
-      "duration": "17:29",
-      "durationSec": 1049,
-      "viewCount": 487038,
+      "title": "💀 따뜻한데 엄청 춥다고…? / 💀 올겨울 한반도 날씨가 랜덤박스인 이유",
+      "publishedDate": "2026-12-23",
+      "duration": "13:55",
+      "durationSec": 835,
+      "viewCount": 330015,
       "guests": [],
       "hashtags": [
-        "치과후기",
-        "치과추천",
-        "바그라티온작전",
-        "바르샤바봉기",
-        "계속전쟁"
+        "면역력",
+        "홍삼",
+        "면역",
+        "엘니뇨",
+        "한파"
       ],
       "ytTags": [
-        "폴란드화",
-        "동유럽",
-        "체코",
-        "헝가리",
-        "불가리아",
-        "루마니아",
-        "유고슬라비아",
-        "노르망디"
+        "겨울날씨",
+        "첫눈",
+        "한파",
+        "기후변화",
+        "시베리아고기압",
+        "제트기류",
+        "고려인삼"
       ],
       "keywords": [
-        "제2차 세계대전",
-        "차세계대전",
-        "최종편",
-        "바그라티온",
-        "작전",
-        "치과후기",
-        "치과추천",
-        "바그라티온작전",
-        "바르샤바봉기",
-        "계속전쟁",
-        "폴란드화",
-        "동유럽",
-        "체코",
-        "헝가리"
+        "슈퍼엘니뇨",
+        "따뜻한데",
+        "엄청",
+        "춥다고",
+        "올겨울",
+        "한반도",
+        "랜덤박스인",
+        "면역력",
+        "홍삼",
+        "면역",
+        "엘니뇨",
+        "한파",
+        "겨울날씨",
+        "첫눈"
       ],
-      "rawDescription": "2025년 예약자수 1위! 라식라섹/치과 최저가는 모두닥!\n\n라식도 하고싶고, 치과도 가야 하는데 가격은 너무 비싸고, 광고 없는 진짜 후기는 찾기 힘들고..\n병원마다 다 다른데 어디가 진짜 최저가인지 모르겠죠?\n모두닥에서 리뷰 확인하고 최저가로 예약하세요!\n\n💜 할인받고 예약하기: https://app.modoodoc.com/hj2wrzq\n\n✅ 빈틈없는 최저가 검수! (최저가가 아니면 바로 게시중지)\n✅ 같은 안과/치과도 더 싸게! 서울 대형 안과/치과 포함 200개 이상 입점\n✅ 광고성 리뷰? No! 영수증 인증 실방문자 리뷰 54만개\n✅ 대학생·직장인 인증 시 전용 할인몰 입장 가능\n\n라식라섹 최저가 알아보기 👉 https://app.modoodoc.com/o3bezm\n충치치료·치아교정·치아미백·라미네이트 최저가로 알아보기 👉 https://app.modoodoc.com/imnijk\n모두닥 임플란트 무료견적받기 👉 https://app.modoodoc.com/ywgkv7\n모발이식 최저가도 궁금하다면? 👉 https://app.modoodoc.com/z9yc282\n\n#모두닥 #라식 #라섹 #스마일라식 #라식후기 #라식가격 #치과 #충치치료 #치아교정 #치아미백 #라미네이트 #치과후기 #치과추천\n\n\n----------------------------------------------------------------------------------------------------\n☠ 궁금한 거? 구독과 좋아요만 눌러주면 우리가 알아서 약탈해줄게! 🦜\n\n연합군… 상륙 했냐???\n스탈린이 3년째 울고불고짜고 부탁하고협박하고회유하던\n제2전선… 즉 서부 전선이 마침내 열렸습니다.\n자 이러면 바로 호응 들어가야죠?\n소련은 반년 전 테헤란 회담에서 영미 연합군의 상륙에 맞춰 한타를 걸기로 약속한 상황!\n제2전선이 열리는 즉시 대대적인 반격에 들어가기 위해\n동부 전선 전체에 걸쳐 약 480개 사단, 556만 대군을 끌어모으고 있었습니다.\n독소전쟁 개전 이래 최대 규모의 병력이었어요.\n\n#바그라티온작전 #바르샤바봉기 #계속전쟁",
+      "rawDescription": "☠ 본 영상은 경제적 지원을 받아 제작되었습니다. 🦜\n\n☠ 궁금한 거? 구독과 좋아요만 눌러주면 우리가 알아서 약탈해줄게! 🦜\n\n2026년 11월 8일, 서울에 첫눈이 내렸습니다.\n무려 16년 만에 가장 빠른 첫눈이었죠.\n그런데 진짜 소름은 뭐냐면… 불과 27일 전까지만 해도 낮 기온이 30도를 찍었다는 거~\n반팔 반바지에서 롱패딩으로 넘어가는 데 한 달이 채 안 걸렸다는 얘깁니다.\n\n이쯤 되면 올겨울이 상당히 두려워지는데… 막상 날씨 전망을 찾아 보면 이게 또 골때립니다.\n“평년보다 따뜻할 것 같다. 근데 엄청 추울 수도 있다.”\n아니 이런 말은 우리집 앵무새도 하겠다 그죠???\n근데 이게 기상청 욕할 건 아닌 게, 시베리아에 북극, 거기다 엘니뇨까지…\n올해는 진짜로 뭐가 튀어나와도 이상하지가 않거든요.\n\n한반도의 겨울은 왜 이렇게 종잡을 수가 없을까요?\n이런 날씨에 사는 우리 몸은 괜찮은 걸까요?\n그리고 우리 조상님들은 대체 뭘 먹고 이 겨울을 버텨 왔을까요?\n지식해적단과 함께 알아봅니다.\n\n#면역력 #홍삼 #면역 #엘니뇨 #한파",
       "questionComments": [],
-      "topComments": [],
-      "commentsCheckedAt": "",
-      "canonicalTopics": [
-        "제2차 세계대전"
+      "topComments": [
+        {
+          "author": "jhns19",
+          "text": "광고인듯 광고 아닌 광고같은 이번 영상",
+          "likes": 248
+        },
+        {
+          "author": "한울",
+          "text": "기후 얘기하다가 면역 얘기하다가 음식 얘기하다가 홍삼 광고 뭐야 이거 영상 흐름까지 날씨 따라간거냐고",
+          "likes": 169
+        },
+        {
+          "author": "f-3229",
+          "text": "뭐지? 홍삼 광고를 본 듯 안 본듯한 이 기분은?",
+          "likes": 150
+        }
       ],
-      "primaryTopic": "제2차 세계대전",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
+      "canonicalTopics": [
+        "슈퍼엘니뇨"
+      ],
+      "primaryTopic": "슈퍼엘니뇨",
       "subscriberCount": 1410000,
-      "baselineViews": 536189,
-      "breakoutRatio": 0.91,
-      "subsRatio": 0.35,
-      "breakoutScore": 0.64,
-      "breakoutReason": "구독 141만 대형 채널 · 체급 대비 35% 도달 · ‘제2차 세계대전’ 소재"
+      "baselineViews": 537191,
+      "breakoutRatio": 0.61,
+      "subsRatio": 0.23,
+      "breakoutScore": 0.41,
+      "breakoutReason": "구독 141만 대형 채널 · 체급 대비 23% 도달 · ‘슈퍼엘니뇨’ 소재"
     },
     "recentVideos": [
       {
@@ -4319,8 +4386,8 @@
         "title": "💀 따뜻한데 엄청 춥다고…? / 💀 올겨울 한반도 날씨가 랜덤박스인 이유",
         "publishedDate": "2026-12-23",
         "duration": "13:55",
-        "viewCount": 318728,
-        "breakoutRatio": 0.59,
+        "viewCount": 330015,
+        "breakoutRatio": 0.61,
         "subsRatio": 0.23,
         "guests": []
       },
@@ -4329,7 +4396,7 @@
         "title": "💀 2차세계대전 🇺🇳최종편 3화 / 💀 마침내 시작된 바그라티온☭ 작전",
         "publishedDate": "2026-11-25",
         "duration": "17:29",
-        "viewCount": 487038,
+        "viewCount": 488068,
         "breakoutRatio": 0.91,
         "subsRatio": 0.35,
         "guests": []
@@ -4339,7 +4406,7 @@
         "title": "[해적단 LIVE] 수능 세계사 풀어보기 도전",
         "publishedDate": "2026-11-19",
         "duration": "1:07:38",
-        "viewCount": 52286,
+        "viewCount": 52319,
         "breakoutRatio": 0.1,
         "subsRatio": 0.04,
         "guests": []
@@ -4349,7 +4416,7 @@
         "title": "💀 북한🇰🇵이 돈 버는 방법 1탄 / 💀 北레이킹 배드 ㄷㄷ",
         "publishedDate": "2026-11-19",
         "duration": "14:58",
-        "viewCount": 655953,
+        "viewCount": 656309,
         "breakoutRatio": 1.22,
         "subsRatio": 0.47,
         "guests": []
@@ -4359,7 +4426,7 @@
         "title": "[해적단 LIVE] 앵무냥이 근황",
         "publishedDate": "2026-11-18",
         "duration": "1:18:32",
-        "viewCount": 43938,
+        "viewCount": 43947,
         "breakoutRatio": 0.08,
         "subsRatio": 0.03,
         "guests": []
@@ -4369,7 +4436,7 @@
         "title": "음식 먹을 때 ‘이것’ 함량도 봐야 하는 이유 ㄷㄷ",
         "publishedDate": "2026-11-06",
         "duration": "2:26",
-        "viewCount": 49828,
+        "viewCount": 49907,
         "breakoutRatio": 0.09,
         "subsRatio": 0.04,
         "guests": []
@@ -4379,8 +4446,8 @@
         "title": "💀 2차세계대전 🇺🇳최종편 2화 / 💀 D-Day",
         "publishedDate": "2026-11-06",
         "duration": "20:18",
-        "viewCount": 657249,
-        "breakoutRatio": 1.23,
+        "viewCount": 657705,
+        "breakoutRatio": 1.22,
         "subsRatio": 0.47,
         "guests": []
       },
@@ -4389,7 +4456,7 @@
         "title": "💀 국경에 군대를 배치하면 안된다고…? / 💀 그럼 어디다 배치함??",
         "publishedDate": "2026-10-23",
         "duration": "9:01",
-        "viewCount": 1050886,
+        "viewCount": 1051204,
         "breakoutRatio": 1.96,
         "subsRatio": 0.75,
         "guests": []
@@ -4410,7 +4477,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCZr3cu75jx6Sz-6KRQ50ySA",
     "thumbnail": "https://yt3.ggpht.com/DUjtQGS1OI9DJ83Fo3Fb0Uzo7F6CR8Av1titZIg-xmvxWYUtQfJVjKcu_KtdgFvC8NC6v3cu=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 485000,
-    "baselineViews": 57158,
+    "baselineViews": 57263,
     "videoCount": 61,
     "note": "미술사·예술·문화 교양 스토리",
     "latestVideo": {
@@ -4423,7 +4490,7 @@
       "publishedDate": "2026-12-24",
       "duration": "4:41",
       "durationSec": 281,
-      "viewCount": 58045,
+      "viewCount": 71916,
       "guests": [],
       "hashtags": [
         "울산시립미술관",
@@ -4448,20 +4515,25 @@
       "questionComments": [],
       "topComments": [
         {
+          "author": "정재윤-e8o",
+          "text": "앗싸~~~ 울산시민입니다. 꼭 가보겠습니다. 감사합니다~~~",
+          "likes": 0
+        },
+        {
           "author": "키니day",
           "text": "황소 눈 화난 것 같기도 하고 슬퍼보임🥹",
-          "likes": 1
+          "likes": 2
         }
       ],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [],
       "primaryTopic": "이중섭",
       "subscriberCount": 485000,
-      "baselineViews": 57158,
-      "breakoutRatio": 0.8,
-      "subsRatio": 0.12,
-      "breakoutScore": 0.34,
-      "breakoutReason": "구독 48.5만 중형 채널 · 체급 대비 12% 도달 · ‘이중섭’ 소재"
+      "baselineViews": 57263,
+      "breakoutRatio": 0.99,
+      "subsRatio": 0.15,
+      "breakoutScore": 0.43,
+      "breakoutReason": "구독 48.5만 중형 채널 · 체급 대비 15% 도달 · ‘이중섭’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "CcY2IqDwZYU",
@@ -4473,7 +4545,7 @@
       "publishedDate": "2026-12-17",
       "duration": "4:42",
       "durationSec": 282,
-      "viewCount": 976833,
+      "viewCount": 1001469,
       "guests": [],
       "hashtags": [],
       "ytTags": [],
@@ -4489,11 +4561,11 @@
       ],
       "primaryTopic": "현대미술·전시",
       "subscriberCount": 485000,
-      "baselineViews": 57158,
-      "breakoutRatio": 13.43,
-      "subsRatio": 2.01,
-      "breakoutScore": 6.55,
-      "breakoutReason": "구독 48.5만 중형 채널이 체급의 2.0배 조회수 폭발 · 평소(5.7만) 대비 13.4배 · ‘현대미술·전시’ 소재"
+      "baselineViews": 57263,
+      "breakoutRatio": 13.77,
+      "subsRatio": 2.06,
+      "breakoutScore": 6.74,
+      "breakoutReason": "구독 48.5만 중형 채널이 체급의 2.1배 조회수 폭발 · 평소(5.7만) 대비 13.8배 · ‘현대미술·전시’ 소재"
     },
     "recentVideos": [
       {
@@ -4501,9 +4573,9 @@
         "title": "초대형 벽을 단 6일 만에 채웠다? 글로벌 브랜드도 반한 한국 작가의 작품🫢",
         "publishedDate": "2026-12-24",
         "duration": "4:41",
-        "viewCount": 58045,
-        "breakoutRatio": 0.8,
-        "subsRatio": 0.12,
+        "viewCount": 71916,
+        "breakoutRatio": 0.99,
+        "subsRatio": 0.15,
         "guests": []
       },
       {
@@ -4511,8 +4583,8 @@
         "title": "빌 게이츠도 직접 지갑 열었다.. 해외에서도 줄 서서 산다는 한국 미술 거장들의 작품 ㄷㄷ",
         "publishedDate": "2026-12-23",
         "duration": "5:48",
-        "viewCount": 20325,
-        "breakoutRatio": 0.28,
+        "viewCount": 21640,
+        "breakoutRatio": 0.3,
         "subsRatio": 0.04,
         "guests": []
       },
@@ -4521,9 +4593,9 @@
         "title": "보자마자 오싹합니다..😱 역대급 미라 전시 등장",
         "publishedDate": "2026-12-22",
         "duration": "4:49",
-        "viewCount": 74446,
-        "breakoutRatio": 1.02,
-        "subsRatio": 0.15,
+        "viewCount": 85613,
+        "breakoutRatio": 1.18,
+        "subsRatio": 0.18,
         "guests": []
       },
       {
@@ -4531,8 +4603,8 @@
         "title": "‘한강부터 남산타워까지’ 바뀐 이유 이거였습니다..",
         "publishedDate": "2026-12-21",
         "duration": "4:28",
-        "viewCount": 15465,
-        "breakoutRatio": 0.21,
+        "viewCount": 15725,
+        "breakoutRatio": 0.22,
         "subsRatio": 0.03,
         "guests": []
       },
@@ -4541,9 +4613,9 @@
         "title": "지금까지 이런 바다 그림은 없었다..",
         "publishedDate": "2026-12-17",
         "duration": "4:42",
-        "viewCount": 976833,
-        "breakoutRatio": 13.43,
-        "subsRatio": 2.01,
+        "viewCount": 1001469,
+        "breakoutRatio": 13.77,
+        "subsRatio": 2.06,
         "guests": []
       },
       {
@@ -4551,9 +4623,9 @@
         "title": "독학 하나로 동양화의 전설이 된 '이 한국 작가'의 정체??",
         "publishedDate": "2026-12-10",
         "duration": "4:42",
-        "viewCount": 244158,
-        "breakoutRatio": 3.36,
-        "subsRatio": 0.5,
+        "viewCount": 246400,
+        "breakoutRatio": 3.39,
+        "subsRatio": 0.51,
         "guests": []
       },
       {
@@ -4561,9 +4633,9 @@
         "title": "샤갈, 모네, 피카소... 미쳐버린 12월 거장 전시 라인업 ㄷㄷ (근데 다 원화임)",
         "publishedDate": "2026-12-09",
         "duration": "5:11",
-        "viewCount": 333297,
-        "breakoutRatio": 4.58,
-        "subsRatio": 0.69,
+        "viewCount": 337893,
+        "breakoutRatio": 4.64,
+        "subsRatio": 0.7,
         "guests": []
       },
       {
@@ -4571,8 +4643,8 @@
         "title": "포브스도 반했다! 압도적 디테일로 전세계를 사로잡은 한국 작가 ㄷㄷ",
         "publishedDate": "2026-12-08",
         "duration": "4:55",
-        "viewCount": 423186,
-        "breakoutRatio": 5.82,
+        "viewCount": 424204,
+        "breakoutRatio": 5.83,
         "subsRatio": 0.87,
         "guests": []
       }
@@ -4592,7 +4664,7 @@
     "channelUrl": "https://www.youtube.com/channel/UC7F6UDq3gykPZHWRhrj_BDw",
     "thumbnail": "https://yt3.ggpht.com/c7ipv3Vv-wOa8s_GEnuJKe6jWeFVi3BGJpofYie1iEBgpkooQ2gXhj00LYEnPhD3ecFpKJDM1g=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 1550000,
-    "baselineViews": 228864,
+    "baselineViews": 228931,
     "videoCount": 22,
     "note": "일상 속 궁금증·생활 과학 소재 발굴",
     "latestVideo": {
@@ -4605,7 +4677,7 @@
       "publishedDate": "2026-12-25",
       "duration": "3:47",
       "durationSec": 227,
-      "viewCount": 15118,
+      "viewCount": 128313,
       "guests": [],
       "hashtags": [
         "면역력",
@@ -4639,8 +4711,15 @@
           "type": "curiosity",
           "author": "belleepoquela3271",
           "text": "더러운 음식이 주제였군요. 더러운 환경이 더 궁금해요...",
-          "likes": 1,
+          "likes": 8,
           "suggestedKeyword": "더러운"
+        },
+        {
+          "type": "request",
+          "author": "퀵쟁이아빠",
+          "text": "혹시 건선에 대한것도 다뤄주실 수 있나요?",
+          "likes": 0,
+          "suggestedKeyword": "건선"
         },
         {
           "type": "request",
@@ -4654,97 +4733,121 @@
         {
           "author": "지구테란-fdsa",
           "text": "린도 린도 린도 생각나는 주제 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
-          "likes": 92
+          "likes": 207
         },
         {
           "author": "찮오",
           "text": "인도인들 보면 강화설이 유력하다",
-          "likes": 82
+          "likes": 204
         },
         {
-          "author": "devops_walker6870",
-          "text": "근데 실험실 대신 현실세계의 예시 때문에, 이미 우리는 결과를 알고 있다... (-> 인도인은 중국인보다도 아토피질환이 적고 질병에 평균적으로 강하다는 예시)",
-          "likes": 8
+          "author": "Dzən_Səkćɛ",
+          "text": "인도는 살아남기 위해 강해진 게 아닌, 강한 자만 살아남은 것이었나...",
+          "likes": 115
         }
       ],
-      "commentsCheckedAt": "2026-12-25T21:45:03.564805+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [
         "미생물·세균"
       ],
       "primaryTopic": "미생물·세균",
       "subscriberCount": 1550000,
-      "baselineViews": 228864,
-      "breakoutRatio": 0.07,
-      "subsRatio": 0.01,
-      "breakoutScore": 0.06,
-      "breakoutReason": "구독 155만 대형 채널 · 체급 대비 1% 도달 · ‘미생물·세균’ 소재"
+      "baselineViews": 228931,
+      "breakoutRatio": 0.55,
+      "subsRatio": 0.08,
+      "breakoutScore": 0.24,
+      "breakoutReason": "구독 155만 대형 채널 · 체급 대비 8% 도달 · ‘미생물·세균’ 소재"
     },
     "bestRecentVideo": {
-      "videoId": "MNPc2JUJybU",
+      "videoId": "RxHk7GLaSCQ",
       "channelKey": "samulgungi",
       "channelName": "사물궁이 잡학지식",
       "category": "curiosity",
       "isOwn": false,
-      "title": "코피를 삼켜도 괜찮을까?",
-      "publishedDate": "2026-12-18",
-      "duration": "4:08",
-      "durationSec": 248,
-      "viewCount": 50189,
+      "title": "더러운 음식을 계속 먹다 보면 면역력이 강해질까?",
+      "publishedDate": "2026-12-25",
+      "duration": "3:47",
+      "durationSec": 227,
+      "viewCount": 128313,
       "guests": [],
       "hashtags": [
-        "코피",
-        "코피지혈",
-        "콧물",
-        "가래",
-        "후비루"
+        "면역력",
+        "식중독",
+        "세균",
+        "위생가설",
+        "면역체계"
       ],
       "ytTags": [
-        "코피",
-        "코피 지혈",
-        "콧물",
-        "가래",
-        "후비루",
-        "코피 삼키기",
-        "콧물 삼키기"
+        "면역력",
+        "식중독",
+        "세균",
+        "위생가설",
+        "면역체계"
       ],
       "keywords": [
-        "코피",
-        "삼켜도",
-        "코피지혈",
-        "콧물",
-        "가래",
-        "후비루",
-        "코피 삼키기",
-        "콧물 삼키기"
+        "미생물·세균",
+        "더러운",
+        "먹다",
+        "보면",
+        "면역력",
+        "강해질까",
+        "식중독",
+        "세균",
+        "위생가설",
+        "면역체계"
       ],
-      "rawDescription": "코피가 날 때 어떻게 하시나요? 일단 손으로 코를 막을 텐데, 많이 나면 입안으로도 넘어가기도 해서 피 맛을 느껴본 적이 있을 겁니다. 내 몸에서 나와서 그런지 크게 거부감은 없습니다. 그런데 만약 다른 사람의 피였다면 어땠을까요? 삼킨다는 생각조차 안 했을 겁니다. 내 피라서 삼켜도 괜찮을지 궁금증이 생기는데, 목 뒤로 넘어온 코피를 그냥 삼켜도 괜찮을까요? 이와 관련해 콧물이나 가래를 삼키면 어떻게 되는지도 알아봤습니다.\n\n- 사물궁이 유튜브 채널 구독 : https://youtube.com/@사물궁이\n- 사물궁이 시리즈 정주행 : https://youtube.com/playlist?list=PLs8vi5Jd35y55jcjDHMWIXfWjl206sSSF\n- 궁금증 제보 : https://youtube.com/@사물궁이/community\n- E-Mail : facebookspeedwg@gmail.com\n\n※ 참고자료·논문자료·자문 등 도움\n- 원고 : 내과 전문의 임필용, 국제성모병원 신장내과 조교수 이진혁\n- Kucik, Corry J., and Timothy Clenney. “Management of Epistaxis.” American Family Physician, vol. 71, no. 2, 2005, pp. 305–311.\n- Marik, Paul E. “Aspiration Pneumonitis and Aspiration Pneumonia.” The New England Journal of Medicine, vol. 344, no. 9, 2001, pp. 665–671.\n- Schlosser, Rodney J. “Epistaxis.” The New England Journal of Medicine, vol. 360, no. 8, 2009, pp. 784–789.\n- Tunkel, David E., et al. “Clinical Practice Guideline: Nosebleed (Epistaxis).” Otolaryngology–Head and Neck Surgery, vol. 162, no. 1, suppl., 2020, pp. S1–S38.\n\n▪ 배경음악\n: Ether Oar - The Whole Other\n: Dark Tranquility - Anno Domini Beats\n: Eyes of Glory - Aakash Gandhi\n: Cartoon Bank Heist (Sting) - Doug Maxwell/Media Right Productions\n: Gunpowder Tea - Mini Vandals\n▪ 애니메이션 감독 : Studio I\n▪ 음향효과 : 상업적 목적으로 이용할 수 있는 공정자료 이용 및 자체제작\n▪ 기타 사진·영상 : 상업적 목적으로 이용할 수 있는 사진과 영상 이용\n\n#사물궁이 #궁금증 #호기심 #의학 #코피 #코피지혈 #콧물 #가래 #후비루 #과학\n\nCopyright. 사물궁이 잡학지식. All rights reserved",
-      "questionComments": [],
-      "topComments": [
+      "rawDescription": "아이들이 흙장난을 하면 “저렇게 놀아야 면역력이 생기지”라고 하면서도 그 손으로 과자를 집어 먹으려고 하면 손부터 씻으라고 합니다. 어느 정도 세균을 접하면서 자라는 게 면역력에 도움이 된다면 더러운 음식을 계속 먹는 것도 도움이 되지 않을까요? 이렇게 훈련하다 보면 식중독에도 잘 걸리지 않게 될지 궁금증이 생깁니다.\n\n- 사물궁이 유튜브 채널 구독 : https://youtube.com/@사물궁이\n- 사물궁이 시리즈 정주행 : https://youtube.com/playlist?list=PLs8vi5Jd35y55jcjDHMWIXfWjl206sSSF\n- 궁금증 제보 : https://youtube.com/@사물궁이/community\n- E-Mail : facebookspeedwg@gmail.com\n\n※ 참고자료·논문자료·자문 등 도움\n- 원고 : 내과 전문의 임필용, 국제성모병원 신장내과 조교수 이진혁\n- Bloomfield, Sally F., et al. “Time to Abandon the Hygiene Hypothesis: New Perspectives on Allergic Disease, the Human Microbiome, Infectious Disease Prevention and the Role of Targeted Hygiene.” Perspectives in Public Health, vol. 136, no. 4, 2016, pp. 213–224.\n- Dunn, Bruce E., et al. “Helicobacter pylori.” Clinical Microbiology Reviews, vol. 10, no. 4, 1997, pp. 720–741.\n- Ege, Markus J., et al. “Exposure to Environmental Microorganisms and Childhood Asthma.” The New England Journal of Medicine, vol. 364, no. 8, 2011, pp. 701–709.\n- Lam, Nora, et al. “A Guide to Adaptive Immune Memory.” Nature Reviews Immunology, vol. 24, no. 11, 2024, pp. 810–829.\n- Strachan, D. P. “Hay Fever, Hygiene, and Household Size.” BMJ, vol. 299, no. 6710, 1989, pp. 1259–1260.\n\n▪ 배경음악\n: Ether Oar - The Whole Other\n: Cartoon Bank Heist (Sting) - Doug Maxwell/Media Right Productions\n: Gunpowder Tea - Mini Vandals\n▪ 애니메이션 감독 : Studio S\n▪ 음향효과 : 상업적 목적으로 이용할 수 있는 공정자료 이용 및 자체제작\n▪ 기타 사진·영상 : 상업적 목적으로 이용할 수 있는 사진과 영상 이용\n\n#사물궁이 #궁금증 #호기심 #의학 #면역력 #식중독 #세균 #위생가설 #면역체계\n\nCopyright. 사물궁이 잡학지식. All rights reserved",
+      "questionComments": [
         {
-          "author": "도라에몽-zz",
-          "text": "제가 삼켜봤는데 괜찮습니다 감사합니다",
-          "likes": 20
+          "type": "curiosity",
+          "author": "belleepoquela3271",
+          "text": "더러운 음식이 주제였군요. 더러운 환경이 더 궁금해요...",
+          "likes": 8,
+          "suggestedKeyword": "더러운"
         },
         {
-          "author": "apieceofmind1303",
-          "text": "책도 똑똑한 사람이 써야지 재밌어요. 앤디 위어 책도 재밌고 랜들 먼로 책도 재밌고 사물궁이 책도 재밌고...",
-          "likes": 5
+          "type": "request",
+          "author": "퀵쟁이아빠",
+          "text": "혹시 건선에 대한것도 다뤄주실 수 있나요?",
+          "likes": 0,
+          "suggestedKeyword": "건선"
         },
         {
-          "author": "KimchiGyul",
-          "text": "현직 코피쟁이입니다. 누워있을때 어 코피다 싶으면 그냥 꼴딱꼴딱 멎을때까지 먹어버립니다 ㅋㅋ",
-          "likes": 3
+          "type": "request",
+          "author": "jabsu1993",
+          "text": "혹시 갓 수확한 과일,체소를 바로 먹는건 안전한지 알려주실수 있나요?",
+          "likes": 0,
+          "suggestedKeyword": "수확한"
         }
       ],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
-      "canonicalTopics": [],
-      "primaryTopic": "코피",
+      "topComments": [
+        {
+          "author": "지구테란-fdsa",
+          "text": "린도 린도 린도 생각나는 주제 ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ",
+          "likes": 207
+        },
+        {
+          "author": "찮오",
+          "text": "인도인들 보면 강화설이 유력하다",
+          "likes": 204
+        },
+        {
+          "author": "Dzən_Səkćɛ",
+          "text": "인도는 살아남기 위해 강해진 게 아닌, 강한 자만 살아남은 것이었나...",
+          "likes": 115
+        }
+      ],
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
+      "canonicalTopics": [
+        "미생물·세균"
+      ],
+      "primaryTopic": "미생물·세균",
       "subscriberCount": 1550000,
-      "baselineViews": 228864,
-      "breakoutRatio": 0.22,
-      "subsRatio": 0.03,
-      "breakoutScore": 0.11,
-      "breakoutReason": "구독 155만 대형 채널 · 체급 대비 3% 도달 · ‘코피’ 소재"
+      "baselineViews": 228931,
+      "breakoutRatio": 0.55,
+      "subsRatio": 0.08,
+      "breakoutScore": 0.24,
+      "breakoutReason": "구독 155만 대형 채널 · 체급 대비 8% 도달 · ‘미생물·세균’ 소재"
     },
     "recentVideos": [
       {
@@ -4752,9 +4855,9 @@
         "title": "더러운 음식을 계속 먹다 보면 면역력이 강해질까?",
         "publishedDate": "2026-12-25",
         "duration": "3:47",
-        "viewCount": 15118,
-        "breakoutRatio": 0.07,
-        "subsRatio": 0.01,
+        "viewCount": 128313,
+        "breakoutRatio": 0.55,
+        "subsRatio": 0.08,
         "guests": []
       },
       {
@@ -4762,7 +4865,7 @@
         "title": "코피를 삼켜도 괜찮을까?",
         "publishedDate": "2026-12-18",
         "duration": "4:08",
-        "viewCount": 50189,
+        "viewCount": 50772,
         "breakoutRatio": 0.22,
         "subsRatio": 0.03,
         "guests": []
@@ -4772,7 +4875,7 @@
         "title": "공동 소송할 때 참여하는 게 이득일까?",
         "publishedDate": "2026-12-11",
         "duration": "5:09",
-        "viewCount": 49363,
+        "viewCount": 49564,
         "breakoutRatio": 0.21,
         "subsRatio": 0.03,
         "guests": [
@@ -4784,7 +4887,7 @@
         "title": "수십 년째 탄소를 줄이자는데, 지구는 왜 계속 더워질까?",
         "publishedDate": "2026-11-27",
         "duration": "4:23",
-        "viewCount": 39256,
+        "viewCount": 39301,
         "breakoutRatio": 0.17,
         "subsRatio": 0.03,
         "guests": []
@@ -4794,7 +4897,7 @@
         "title": "내 돈을 돌려달라는 말에도 증거가 필요할까?",
         "publishedDate": "2026-11-20",
         "duration": "4:09",
-        "viewCount": 36548,
+        "viewCount": 36562,
         "breakoutRatio": 0.16,
         "subsRatio": 0.02,
         "guests": [
@@ -4806,7 +4909,7 @@
         "title": "스포츠카 디자인의 일반 승용차는 왜 안 만들까?",
         "publishedDate": "2026-11-13",
         "duration": "6:18",
-        "viewCount": 428875,
+        "viewCount": 428946,
         "breakoutRatio": 1.84,
         "subsRatio": 0.28,
         "guests": [
@@ -4818,7 +4921,7 @@
         "title": "오레오를 반으로 나누면 왜 한쪽으로 크림이 붙을까?",
         "publishedDate": "2026-11-06",
         "duration": "3:57",
-        "viewCount": 52998,
+        "viewCount": 53033,
         "breakoutRatio": 0.23,
         "subsRatio": 0.03,
         "guests": []
@@ -4828,7 +4931,7 @@
         "title": "올빼미는 어떻게 소리 내지 않고 날 수 있을까?",
         "publishedDate": "2026-10-23",
         "duration": "4:40",
-        "viewCount": 76473,
+        "viewCount": 76497,
         "breakoutRatio": 0.33,
         "subsRatio": 0.05,
         "guests": [
@@ -4851,7 +4954,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCVfLNEch9YxD4tX1L-crkMQ",
     "thumbnail": "https://yt3.ggpht.com/ous916g15258E-Z20UCi_B9hYrpcKpRGUzyzGgxO3_Q-iElqc1gzUbwLMvvU0m0xW2Vg_ify6Q=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 1430000,
-    "baselineViews": 188684,
+    "baselineViews": 188892,
     "videoCount": 45,
     "note": "의학·인체·질병·건강 상식 교양",
     "latestVideo": {
@@ -4864,7 +4967,7 @@
       "publishedDate": "2026-12-22",
       "duration": "28:48",
       "durationSec": 1728,
-      "viewCount": 70089,
+      "viewCount": 71009,
       "guests": [],
       "hashtags": [],
       "ytTags": [
@@ -4898,24 +5001,24 @@
         {
           "author": "Drone0",
           "text": "인간은 사회적 동물인게 맞는게 일보다 사람이 주는 스트레스가 너무나 크더군요... 진짜 자기는 모르는건진 모르겠지만 교묘하게 정치질하면서 사람괴롭히는 사람들, 평가절하하는 사람들이 집단에 악영향을 주는것같아요",
-          "likes": 49
+          "likes": 50
         },
         {
           "author": "illll396",
           "text": "삼성바이오로직스는 정신상담받은 임직원들 인사팀에서 다 확보하고 불이익준적이있었죠",
-          "likes": 27
+          "likes": 29
         },
         {
           "author": "hyunbinkim3251",
           "text": "퇴사는.. 진짜 일이 힘들어서 하는 것보단 사람 때문에 결심을 하게 됩니다…….. 진짜 저런 사람이 있다고? 싶은 온갖 인간군상을 마주하게 됨……… 깨발랄했던 신입직원 1년만에 동태눈깔 만드는 빌런들",
-          "likes": 17
+          "likes": 20
         }
       ],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [],
       "primaryTopic": "의학의역사",
       "subscriberCount": 1430000,
-      "baselineViews": 188684,
+      "baselineViews": 188892,
       "breakoutRatio": 0.33,
       "subsRatio": 0.05,
       "breakoutScore": 0.14,
@@ -4931,7 +5034,7 @@
       "publishedDate": "2026-12-08",
       "duration": "1:05:59",
       "durationSec": 3959,
-      "viewCount": 1193751,
+      "viewCount": 1196736,
       "guests": [],
       "hashtags": [],
       "ytTags": [
@@ -4992,11 +5095,11 @@
       ],
       "primaryTopic": "위고비",
       "subscriberCount": 1430000,
-      "baselineViews": 188684,
-      "breakoutRatio": 5.57,
-      "subsRatio": 0.83,
-      "breakoutScore": 2.79,
-      "breakoutReason": "구독 143만 대형 채널 · 체급 대비 83% 도달 · 평소(18.9만) 대비 5.6배 · ‘위고비’ 소재"
+      "baselineViews": 188892,
+      "breakoutRatio": 5.58,
+      "subsRatio": 0.84,
+      "breakoutScore": 2.81,
+      "breakoutReason": "구독 143만 대형 채널 · 체급 대비 84% 도달 · 평소(18.9만) 대비 5.6배 · ‘위고비’ 소재"
     },
     "recentVideos": [
       {
@@ -5004,7 +5107,7 @@
         "title": "회사마다 꼭 한 명씩 있는 오피스 빌런 유형 3가지 | 대기업 직원만 11년 진료한 정신과 의사",
         "publishedDate": "2026-12-22",
         "duration": "28:48",
-        "viewCount": 70089,
+        "viewCount": 71009,
         "breakoutRatio": 0.33,
         "subsRatio": 0.05,
         "guests": []
@@ -5014,7 +5117,7 @@
         "title": "남성호르몬 부심있는 딘딘 초대석",
         "publishedDate": "2026-12-20",
         "duration": "59:50",
-        "viewCount": 47027,
+        "viewCount": 47563,
         "breakoutRatio": 0.22,
         "subsRatio": 0.03,
         "guests": []
@@ -5024,7 +5127,7 @@
         "title": "현대인은 상상도 못 할 1위 | 내과의사가 뽑은 2026 최악의 다이어트 TOP 5",
         "publishedDate": "2026-12-17",
         "duration": "18:05",
-        "viewCount": 120260,
+        "viewCount": 120808,
         "breakoutRatio": 0.56,
         "subsRatio": 0.08,
         "guests": []
@@ -5034,7 +5137,7 @@
         "title": "실명한 눈에 칩을 넣으면 세상이 어떻게 보일까? | 인공망막 27년 연구한 서울대 교수",
         "publishedDate": "2026-12-15",
         "duration": "32:00",
-        "viewCount": 71987,
+        "viewCount": 72353,
         "breakoutRatio": 0.34,
         "subsRatio": 0.05,
         "guests": []
@@ -5044,7 +5147,7 @@
         "title": "고양이 성격, 집사 닮는다 | 미야옹철 수의사가 알려주는 고양이 마음 읽는 법",
         "publishedDate": "2026-12-13",
         "duration": "31:34",
-        "viewCount": 102277,
+        "viewCount": 102854,
         "breakoutRatio": 0.48,
         "subsRatio": 0.07,
         "guests": []
@@ -5054,7 +5157,7 @@
         "title": "천연 위고비 논란, 직접 만나 끝장 토론 했습니다",
         "publishedDate": "2026-12-10",
         "duration": "24:41",
-        "viewCount": 223482,
+        "viewCount": 223701,
         "breakoutRatio": 1.04,
         "subsRatio": 0.16,
         "guests": []
@@ -5064,9 +5167,9 @@
         "title": "아구통 교수 vs 천연 위고비 원조, 비만치료 끝장 토론",
         "publishedDate": "2026-12-08",
         "duration": "1:05:59",
-        "viewCount": 1193751,
-        "breakoutRatio": 5.57,
-        "subsRatio": 0.83,
+        "viewCount": 1196736,
+        "breakoutRatio": 5.58,
+        "subsRatio": 0.84,
         "guests": []
       },
       {
@@ -5074,7 +5177,7 @@
         "title": "한센병, 아직도 옮는다고 생각하세요? | 의사들이 바로잡는 한센병 오해",
         "publishedDate": "2026-12-06",
         "duration": "9:41",
-        "viewCount": 222867,
+        "viewCount": 223308,
         "breakoutRatio": 1.04,
         "subsRatio": 0.16,
         "guests": []
@@ -5095,7 +5198,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCpJGzvFHpjMw3i-Wgr_eogw",
     "thumbnail": "https://yt3.ggpht.com/2GSWBXSXPeZcB9UEd5N-rX9LHcNhHR5af_JlpGPuQTia22kO2uSAtPxOqXIrlmUCkUGgi1xOpg=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 335000,
-    "baselineViews": 78928,
+    "baselineViews": 79113,
     "videoCount": 35,
     "note": "정신과 전문의 심리·인간관계 토크",
     "latestVideo": {
@@ -5108,7 +5211,7 @@
       "publishedDate": "2026-12-23",
       "duration": "28:54",
       "durationSec": 1734,
-      "viewCount": 18123,
+      "viewCount": 19738,
       "guests": [],
       "hashtags": [
         "동화책으로만나는온라인세상",
@@ -5151,28 +5254,28 @@
         {
           "author": "egosims1229",
           "text": "저는 친한 사이에도 장난식으로 '조롱'한다라는 말을 쓰는 게 거북하더라고요.. 요즘 유행처럼 하는 장난이고 말이라 남들 앞에서 얘기하진 않지만 장난으로라도 남을 놀리고 조롱하는 게 맞나 싶어요. 상대가 진짜 그걸 장난으로 생각할까? 분위기 때문에 억지…",
-          "likes": 14
+          "likes": 16
         },
         {
           "author": "hyevinbaek",
           "text": "영상이 시사하는 바가 크네요... 많은 분들이 이 영상 보시면 좋겠어요. 아이들에게 혐오 표현이 들어간 동화 읽어주는 실험 부분이 특히 인상 싶었어요... 혐오가 가볍게 인식되지 않길, 점점 더 서로를 존중하는 쪽으로 나아가길 바랍니다.",
-          "likes": 5
+          "likes": 9
         },
         {
           "author": "정과양이",
           "text": "온라인에서 상대방에 대해서 비속어나 직접적인 언행을 하지 않는 케이스도 좀 궁금하네요. 예를 들어 온라인에서 타인과 과격한 언쟁, 논쟁을 하게 되었을때. 만약 상대방이 저속한 언어를 쓰더라도 끝까지 존대를 유지하는 방어적인 모습을 보이나, 방어만 하는…",
-          "likes": 3
+          "likes": 4
         }
       ],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [],
       "primaryTopic": "혐오표현",
       "subscriberCount": 335000,
-      "baselineViews": 78928,
-      "breakoutRatio": 0.23,
-      "subsRatio": 0.05,
-      "breakoutScore": 0.12,
-      "breakoutReason": "구독 33.5만 중형 채널 · 체급 대비 5% 도달 · ‘혐오표현’ 소재"
+      "baselineViews": 79113,
+      "breakoutRatio": 0.25,
+      "subsRatio": 0.06,
+      "breakoutScore": 0.13,
+      "breakoutReason": "구독 33.5만 중형 채널 · 체급 대비 6% 도달 · ‘혐오표현’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "G07M2Ya8RK0",
@@ -5184,7 +5287,7 @@
       "publishedDate": "2026-11-27",
       "duration": "36:29",
       "durationSec": 2189,
-      "viewCount": 278135,
+      "viewCount": 279001,
       "guests": [],
       "hashtags": [
         "정신과",
@@ -5231,10 +5334,10 @@
       ],
       "primaryTopic": "리플리 증후군",
       "subscriberCount": 335000,
-      "baselineViews": 78928,
-      "breakoutRatio": 3.52,
+      "baselineViews": 79113,
+      "breakoutRatio": 3.53,
       "subsRatio": 0.83,
-      "breakoutScore": 1.91,
+      "breakoutScore": 1.92,
       "breakoutReason": "구독 33.5만 중형 채널 · 체급 대비 83% 도달 · 평소(7.9만) 대비 3.5배 · ‘리플리 증후군’ 소재"
     },
     "recentVideos": [
@@ -5243,9 +5346,9 @@
         "title": "장난처럼 사용하던 혐오표현이 위험한 이유",
         "publishedDate": "2026-12-23",
         "duration": "28:54",
-        "viewCount": 18123,
-        "breakoutRatio": 0.23,
-        "subsRatio": 0.05,
+        "viewCount": 19738,
+        "breakoutRatio": 0.25,
+        "subsRatio": 0.06,
         "guests": []
       },
       {
@@ -5253,8 +5356,8 @@
         "title": "자극에 지친 당신을 위한 92시간 도파민 디톡스 | 캐나다 기차여행",
         "publishedDate": "2026-12-18",
         "duration": "56:57",
-        "viewCount": 26008,
-        "breakoutRatio": 0.33,
+        "viewCount": 27496,
+        "breakoutRatio": 0.35,
         "subsRatio": 0.08,
         "guests": []
       },
@@ -5263,8 +5366,8 @@
         "title": "별거 아닌 일에도 자기 탓으로 돌리는 ADHD의 심리",
         "publishedDate": "2026-12-11",
         "duration": "28:23",
-        "viewCount": 53881,
-        "breakoutRatio": 0.68,
+        "viewCount": 54898,
+        "breakoutRatio": 0.69,
         "subsRatio": 0.16,
         "guests": []
       },
@@ -5273,8 +5376,8 @@
         "title": "우리가 안정형이라고 믿었던 사람들의 진짜 모습",
         "publishedDate": "2026-12-04",
         "duration": "23:33",
-        "viewCount": 94256,
-        "breakoutRatio": 1.19,
+        "viewCount": 94552,
+        "breakoutRatio": 1.2,
         "subsRatio": 0.28,
         "guests": []
       },
@@ -5283,8 +5386,8 @@
         "title": "자기 자신도 속이는 거짓말의 늪, 리플리 증후군",
         "publishedDate": "2026-11-27",
         "duration": "36:29",
-        "viewCount": 278135,
-        "breakoutRatio": 3.52,
+        "viewCount": 279001,
+        "breakoutRatio": 3.53,
         "subsRatio": 0.83,
         "guests": []
       },
@@ -5293,7 +5396,7 @@
         "title": "ADHD 남자친구의 연애 패턴｜연락·데이트·약속",
         "publishedDate": "2026-11-20",
         "duration": "29:32",
-        "viewCount": 26400,
+        "viewCount": 26430,
         "breakoutRatio": 0.33,
         "subsRatio": 0.08,
         "guests": []
@@ -5303,7 +5406,7 @@
         "title": "과거의 내 모습이 괴롭힐 때 받아들이는 방법",
         "publishedDate": "2026-11-17",
         "duration": "28:49",
-        "viewCount": 20785,
+        "viewCount": 20804,
         "breakoutRatio": 0.26,
         "subsRatio": 0.06,
         "guests": []
@@ -5313,7 +5416,7 @@
         "title": "세브란스 의사 피습 사건, 정신과 의사로서 꼭 드리고 싶은 말",
         "publishedDate": "2026-11-13",
         "duration": "21:13",
-        "viewCount": 18214,
+        "viewCount": 18221,
         "breakoutRatio": 0.23,
         "subsRatio": 0.05,
         "guests": []
@@ -5334,7 +5437,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCL44YGs2BXxtM4GZRH-wnrQ",
     "thumbnail": "https://yt3.ggpht.com/_nK3ujZE56iSp3jf35MUMgCXIlFY9Gshi7VdHxNBoUNvT-8Jv1IgsGBlf3yNfR7JQr-TxBScfg=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 161000,
-    "baselineViews": 17600,
+    "baselineViews": 17608,
     "videoCount": 51,
     "note": "짧지만 깊은 인문·사회·과학 아이디어",
     "latestVideo": {
@@ -5347,7 +5450,7 @@
       "publishedDate": "2026-12-24",
       "duration": "4:45",
       "durationSec": 285,
-      "viewCount": 3443,
+      "viewCount": 3840,
       "guests": [],
       "hashtags": [
         "웨이팅",
@@ -5393,17 +5496,27 @@
       "questionComments": [],
       "topComments": [
         {
-          "author": "인도양-b7p",
-          "text": "오, 오늘도 좋은 영상이네요.",
+          "author": "김죵죵",
+          "text": "대단히 비싸거나 귀중한 건 못 갖고 자랑을 못하는데 줄서서 먹고 살 수 있는 건 웬만하면 내 수준에서 감당 되고 남들에게 유명하고 자랑이 가능하니까 ㅎㅎ 보여주기 좋아하는 한국인들에게 딱 맞는 행위😅",
+          "likes": 1
+        },
+        {
+          "author": "seereal6915",
+          "text": "낭만적으로 해석하는 시각 잘 봤습니다.",
+          "likes": 0
+        },
+        {
+          "author": "이병목-z5b",
+          "text": "갈수록 우리 사회는 너무 빨리 하는 시대다 보니 웨이팅이 기본이며, 특히 사회가 빠르게 흘러갈수록 느림의 미학이 없어지는거 같아 안타까움이 들었습니다. 그래서 한 번쯤은 느림의 미학을 가져보는 과정도 중요하다고 생각합니다.",
           "likes": 0
         }
       ],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [],
       "primaryTopic": "기다림",
       "subscriberCount": 161000,
-      "baselineViews": 17600,
-      "breakoutRatio": 0.14,
+      "baselineViews": 17608,
+      "breakoutRatio": 0.16,
       "subsRatio": 0.02,
       "breakoutScore": 0.09,
       "breakoutReason": "구독 16.1만 소형 채널 · 체급 대비 2% 도달 · ‘기다림’ 소재"
@@ -5418,7 +5531,7 @@
       "publishedDate": "2026-12-10",
       "duration": "4:54",
       "durationSec": 294,
-      "viewCount": 320916,
+      "viewCount": 326100,
       "guests": [],
       "hashtags": [
         "박정옥",
@@ -5467,11 +5580,11 @@
       "canonicalTopics": [],
       "primaryTopic": "박정옥",
       "subscriberCount": 161000,
-      "baselineViews": 17600,
-      "breakoutRatio": 13.29,
-      "subsRatio": 1.99,
-      "breakoutScore": 5.93,
-      "breakoutReason": "구독 16.1만 소형 채널 · 구독자 수 초과(2.0배) 확산 · 평소(1.8만) 대비 13.3배 · ‘박정옥’ 소재"
+      "baselineViews": 17608,
+      "breakoutRatio": 13.5,
+      "subsRatio": 2.03,
+      "breakoutScore": 6.04,
+      "breakoutReason": "구독 16.1만 소형 채널이 체급의 2.0배 조회수 폭발 · 평소(1.8만) 대비 13.5배 · ‘박정옥’ 소재"
     },
     "recentVideos": [
       {
@@ -5479,8 +5592,8 @@
         "title": "빠름이 미덕인 시대에 자발적 기다림을 하는 이유는? |기다림이 문화가 된 시대 | #지식채널e",
         "publishedDate": "2026-12-24",
         "duration": "4:45",
-        "viewCount": 3443,
-        "breakoutRatio": 0.14,
+        "viewCount": 3840,
+        "breakoutRatio": 0.16,
         "subsRatio": 0.02,
         "guests": []
       },
@@ -5489,8 +5602,8 @@
         "title": "앉는 자세만 바꿨는데 마음과 선택까지 달라졌다? | 우리가 무심코 취하는 자세에 숨겨진 힘 | #지식채널e",
         "publishedDate": "2026-12-22",
         "duration": "4:36",
-        "viewCount": 8265,
-        "breakoutRatio": 0.34,
+        "viewCount": 8575,
+        "breakoutRatio": 0.36,
         "subsRatio": 0.05,
         "guests": []
       },
@@ -5499,7 +5612,7 @@
         "title": "AI 상담원이 있는데도 결국 사람을 찾는 이유 | 쉬운 상담은 AI가 맡고, 어려운 감정은 사람이 떠안는 시대 | #지식채널e",
         "publishedDate": "2026-12-19",
         "duration": "4:56",
-        "viewCount": 4559,
+        "viewCount": 4605,
         "breakoutRatio": 0.19,
         "subsRatio": 0.03,
         "guests": []
@@ -5509,8 +5622,8 @@
         "title": "바쁘게 일하지만 왠지 공허한 이유 | 당신의 하루를 갉아먹는 '가짜노동'의 실체는? | #지식채널e",
         "publishedDate": "2026-12-17",
         "duration": "4:02",
-        "viewCount": 6610,
-        "breakoutRatio": 0.27,
+        "viewCount": 6705,
+        "breakoutRatio": 0.28,
         "subsRatio": 0.04,
         "guests": []
       },
@@ -5519,7 +5632,7 @@
         "title": "알츠하이머병 연구 120년, 잃어가는 기억을 지킬 수 있을까? | 병의 진행을 늦추는 약에서 새로운 치료의 가능성까지 | #지식채널e",
         "publishedDate": "2026-12-15",
         "duration": "4:51",
-        "viewCount": 23423,
+        "viewCount": 23521,
         "breakoutRatio": 0.97,
         "subsRatio": 0.15,
         "guests": []
@@ -5529,7 +5642,7 @@
         "title": "별것도 아닌데 코끝이 찡해지는 감정의 정체 | 타인의 사랑이 내 마음을 건드릴 때 | #지식채널e",
         "publishedDate": "2026-12-12",
         "duration": "4:47",
-        "viewCount": 17033,
+        "viewCount": 17135,
         "breakoutRatio": 0.71,
         "subsRatio": 0.11,
         "guests": []
@@ -5539,9 +5652,9 @@
         "title": "할머니를 쑥쑥 자라게 한 독서의 힘 | 마음이 굳는 나이에 성장한다는 것 | #지식채널e",
         "publishedDate": "2026-12-10",
         "duration": "4:54",
-        "viewCount": 320916,
-        "breakoutRatio": 13.29,
-        "subsRatio": 1.99,
+        "viewCount": 326100,
+        "breakoutRatio": 13.5,
+        "subsRatio": 2.03,
         "guests": []
       },
       {
@@ -5549,7 +5662,7 @@
         "title": "유독 간지럼을 잘 타는 부위의 공통점 | 세 나라의 ‘간지럼 지도’를 나란히 놓아 보니 | #지식채널e",
         "publishedDate": "2026-12-08",
         "duration": "4:48",
-        "viewCount": 6895,
+        "viewCount": 6943,
         "breakoutRatio": 0.29,
         "subsRatio": 0.04,
         "guests": []
@@ -5570,7 +5683,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCoxT1kQSLq564FwpK473w-g",
     "thumbnail": "https://yt3.ggpht.com/ToQMgTGB4vkz0ENTKD_5U5s009Y6a6OCqcofK54wC9fTxb3FeoydKhrBB05TeBQy7SH0JavG=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 1120000,
-    "baselineViews": 1297241,
+    "baselineViews": 1303135,
     "videoCount": 38,
     "note": "트렌드·생활문화·교양 숏다큐 (정치·시황 제외, 잡지사 결만 선별)",
     "latestVideo": {
@@ -5583,7 +5696,7 @@
       "publishedDate": "2026-12-25",
       "duration": "4:17",
       "durationSec": 257,
-      "viewCount": 217077,
+      "viewCount": 247644,
       "guests": [],
       "hashtags": [
         "남산서울타워",
@@ -5614,28 +5727,28 @@
         {
           "author": "skino-oo",
           "text": "에이~ 못해도 반은 깨져서 기억도 못할 듯 한데 ㅋㅋ",
-          "likes": 171
+          "likes": 269
         },
         {
           "author": "Sk-dc9fw",
           "text": "무게를 못 버티지 자물쇠가 얼마나 많은데",
-          "likes": 130
+          "likes": 163
         },
         {
           "author": "ofwargod7376",
           "text": "저거 철거되는 자물쇠와 열쇠들을 다 녹여서 다시 난간으로 만들면 좋을거 같은데? 아예 없어지는것이 아니고 새로 설치되는 난간으로 남게 되는거니까",
-          "likes": 59
+          "likes": 93
         }
       ],
-      "commentsCheckedAt": "2026-12-25T15:57:42.115243+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [],
       "primaryTopic": "커플",
       "subscriberCount": 1120000,
-      "baselineViews": 1297241,
-      "breakoutRatio": 0.17,
-      "subsRatio": 0.19,
-      "breakoutScore": 0.18,
-      "breakoutReason": "구독 112만 대형 채널 · 체급 대비 19% 도달 · ‘커플’ 소재"
+      "baselineViews": 1303135,
+      "breakoutRatio": 0.19,
+      "subsRatio": 0.22,
+      "breakoutScore": 0.21,
+      "breakoutReason": "구독 112만 대형 채널 · 체급 대비 22% 도달 · ‘커플’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "yCfRxwmZdNo",
@@ -5647,7 +5760,7 @@
       "publishedDate": "2026-12-09",
       "duration": "5:32",
       "durationSec": 332,
-      "viewCount": 5500638,
+      "viewCount": 5507472,
       "guests": [],
       "hashtags": [
         "폴란드",
@@ -5717,9 +5830,9 @@
       ],
       "primaryTopic": "폴란드·러시아",
       "subscriberCount": 1120000,
-      "baselineViews": 1297241,
-      "breakoutRatio": 4.24,
-      "subsRatio": 4.91,
+      "baselineViews": 1303135,
+      "breakoutRatio": 4.23,
+      "subsRatio": 4.92,
       "breakoutScore": 6.57,
       "breakoutReason": "구독 112만 대형 채널이 체급의 4.9배 조회수 폭발 · 평소(130만) 대비 4.2배 · ‘폴란드·러시아’ 소재"
     },
@@ -5729,9 +5842,9 @@
         "title": "사랑이 어떻게 변하니｜크랩",
         "publishedDate": "2026-12-25",
         "duration": "4:17",
-        "viewCount": 217077,
-        "breakoutRatio": 0.17,
-        "subsRatio": 0.19,
+        "viewCount": 247644,
+        "breakoutRatio": 0.19,
+        "subsRatio": 0.22,
         "guests": []
       },
       {
@@ -5739,9 +5852,9 @@
         "title": "연말정산 특) 매년해도 모르겠음｜크랩",
         "publishedDate": "2026-12-24",
         "duration": "4:55",
-        "viewCount": 572853,
-        "breakoutRatio": 0.44,
-        "subsRatio": 0.51,
+        "viewCount": 665294,
+        "breakoutRatio": 0.51,
+        "subsRatio": 0.59,
         "guests": []
       },
       {
@@ -5749,9 +5862,9 @@
         "title": "이스라엘 참군인한테 참교육당한 네타냐후 근황｜크랩",
         "publishedDate": "2026-12-24",
         "duration": "6:52",
-        "viewCount": 279187,
-        "breakoutRatio": 0.22,
-        "subsRatio": 0.25,
+        "viewCount": 350626,
+        "breakoutRatio": 0.27,
+        "subsRatio": 0.31,
         "guests": []
       },
       {
@@ -5759,9 +5872,9 @@
         "title": "악성 미분양 5만호 돌파 ㄷㄷ 이게 진짜 왜 위험하냐면요…｜크랩",
         "publishedDate": "2026-12-23",
         "duration": "5:54",
-        "viewCount": 1279191,
-        "breakoutRatio": 0.99,
-        "subsRatio": 1.14,
+        "viewCount": 1303894,
+        "breakoutRatio": 1.0,
+        "subsRatio": 1.16,
         "guests": []
       },
       {
@@ -5769,9 +5882,9 @@
         "title": "세금 왕창 깎아줄게, 근데 돈은 없음｜크랩",
         "publishedDate": "2026-12-22",
         "duration": "6:41",
-        "viewCount": 2056810,
-        "breakoutRatio": 1.59,
-        "subsRatio": 1.84,
+        "viewCount": 2093060,
+        "breakoutRatio": 1.61,
+        "subsRatio": 1.87,
         "guests": []
       },
       {
@@ -5779,9 +5892,9 @@
         "title": "※2027년 시작하기 전 꼭 봐야 하는 영상※｜크랩",
         "publishedDate": "2026-12-21",
         "duration": "4:50",
-        "viewCount": 2246146,
-        "breakoutRatio": 1.73,
-        "subsRatio": 2.01,
+        "viewCount": 2356112,
+        "breakoutRatio": 1.81,
+        "subsRatio": 2.1,
         "guests": []
       },
       {
@@ -5789,9 +5902,9 @@
         "title": "화려하게 무너지고 있다는 중국 내수 근황｜크랩",
         "publishedDate": "2026-12-20",
         "duration": "6:32",
-        "viewCount": 3919685,
-        "breakoutRatio": 3.02,
-        "subsRatio": 3.5,
+        "viewCount": 3946600,
+        "breakoutRatio": 3.03,
+        "subsRatio": 3.52,
         "guests": []
       },
       {
@@ -5799,9 +5912,9 @@
         "title": "'대학 가면 독립'은 옛말이라는 요즘 미국 근황｜크랩",
         "publishedDate": "2026-12-19",
         "duration": "6:02",
-        "viewCount": 2142318,
+        "viewCount": 2147536,
         "breakoutRatio": 1.65,
-        "subsRatio": 1.91,
+        "subsRatio": 1.92,
         "guests": []
       }
     ],
@@ -5821,7 +5934,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCQabORQKQRHP-iUqe-xIFvg",
     "thumbnail": "https://yt3.ggpht.com/q4r7FazOKeRbvHJ-GmuA-8HNrpRUJmzJohi0XxuYd5Wk8VLmyOxT3YBuXVEVeJ037RrFa9tcYA=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 1460000,
-    "baselineViews": 250159,
+    "baselineViews": 257973,
     "videoCount": 23,
     "note": "트렌드·생활문화·교양 숏다큐 (정치·시황 제외, 잡지사 결만 선별)",
     "latestVideo": {
@@ -5834,7 +5947,7 @@
       "publishedDate": "2026-12-25",
       "duration": "1:01:08",
       "durationSec": 3668,
-      "viewCount": 11493,
+      "viewCount": 67794,
       "guests": [],
       "hashtags": [
         "소개팅",
@@ -5879,7 +5992,7 @@
           "type": "request",
           "author": "오아-o2t",
           "text": "제발 오래오래 해주세요… 제가 안 빼먹고 볼게연…ㅜㅠ",
-          "likes": 2,
+          "likes": 4,
           "suggestedKeyword": "오래오래"
         }
       ],
@@ -5887,30 +6000,30 @@
         {
           "author": "lovelynyang",
           "text": "와 지난화보고 더 안하는줄 알고 삶의 의지 잃을뻔했잖아요 스브스뉴스 방금 한 명 살림",
-          "likes": 81
+          "likes": 175
         },
         {
           "author": "지은-c5m",
           "text": "이거 너무 재밌는데 생각보다 안유명한듯 진심 세상사람들 다 봐줬으면..",
-          "likes": 56
+          "likes": 165
         },
         {
           "author": "user-tb8ex9lv8p",
           "text": "진짜 정규편성 드가자 !!!!!!!!!!!!!",
-          "likes": 25
+          "likes": 64
         }
       ],
-      "commentsCheckedAt": "2026-12-25T21:45:03.564805+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [
         "크리스마스"
       ],
       "primaryTopic": "크리스마스",
       "subscriberCount": 1460000,
-      "baselineViews": 250159,
-      "breakoutRatio": 0.05,
-      "subsRatio": 0.01,
-      "breakoutScore": 0.05,
-      "breakoutReason": "구독 146만 대형 채널 · 체급 대비 1% 도달 · ‘크리스마스’ 소재"
+      "baselineViews": 257973,
+      "breakoutRatio": 0.26,
+      "subsRatio": 0.05,
+      "breakoutScore": 0.13,
+      "breakoutReason": "구독 146만 대형 채널 · 체급 대비 5% 도달 · ‘크리스마스’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "e2Ex8ccSqsE",
@@ -5922,7 +6035,7 @@
       "publishedDate": "2026-12-14",
       "duration": "5:34",
       "durationSec": 334,
-      "viewCount": 2756466,
+      "viewCount": 2763329,
       "guests": [],
       "hashtags": [],
       "ytTags": [
@@ -5977,11 +6090,11 @@
       "canonicalTopics": [],
       "primaryTopic": "김포",
       "subscriberCount": 1460000,
-      "baselineViews": 250159,
-      "breakoutRatio": 11.02,
+      "baselineViews": 257973,
+      "breakoutRatio": 10.71,
       "subsRatio": 1.89,
-      "breakoutScore": 7.05,
-      "breakoutReason": "구독 146만 대형 채널 · 구독자 수 초과(1.9배) 확산 · 평소(25만) 대비 11.0배 · ‘김포’ 소재"
+      "breakoutScore": 6.94,
+      "breakoutReason": "구독 146만 대형 채널 · 구독자 수 초과(1.9배) 확산 · 평소(25.8만) 대비 10.7배 · ‘김포’ 소재"
     },
     "recentVideos": [
       {
@@ -5989,9 +6102,9 @@
         "title": "소개팅 나갔다가 연애 생각 싹 사라짐 | 빌런대책위원회 EP.6 소개팅",
         "publishedDate": "2026-12-25",
         "duration": "1:01:08",
-        "viewCount": 11493,
-        "breakoutRatio": 0.05,
-        "subsRatio": 0.01,
+        "viewCount": 67794,
+        "breakoutRatio": 0.26,
+        "subsRatio": 0.05,
         "guests": []
       },
       {
@@ -5999,9 +6112,9 @@
         "title": "모아타운이 모야?;; / 스브스뉴스",
         "publishedDate": "2026-12-24",
         "duration": "10:04",
-        "viewCount": 42864,
-        "breakoutRatio": 0.17,
-        "subsRatio": 0.03,
+        "viewCount": 85492,
+        "breakoutRatio": 0.33,
+        "subsRatio": 0.06,
         "guests": []
       },
       {
@@ -6009,18 +6122,18 @@
         "title": "잠시 잊고 있던 태양광 & 풍력발전, 요즘 기업들 러브콜 받는 이유 / 스브스뉴스",
         "publishedDate": "2026-12-24",
         "duration": "4:43",
-        "viewCount": 14890,
-        "breakoutRatio": 0.06,
+        "viewCount": 18896,
+        "breakoutRatio": 0.07,
         "subsRatio": 0.01,
         "guests": []
       },
       {
         "videoId": "aji_NRP93gI",
-        "title": "기저귀 갈다가 호신술 배움 ㄷㄷ / 스브스뉴스",
+        "title": "밝혀지자마자 화제인 영국 왕실 보육교사의 미친 스펙;; / 스브스뉴스",
         "publishedDate": "2026-12-23",
         "duration": "4:37",
-        "viewCount": 83433,
-        "breakoutRatio": 0.33,
+        "viewCount": 83733,
+        "breakoutRatio": 0.32,
         "subsRatio": 0.06,
         "guests": []
       },
@@ -6029,9 +6142,9 @@
         "title": "꿈꾸던 2026년이 되었나요 / 스브스뉴스",
         "publishedDate": "2026-12-22",
         "duration": "8:44",
-        "viewCount": 294555,
-        "breakoutRatio": 1.18,
-        "subsRatio": 0.2,
+        "viewCount": 331331,
+        "breakoutRatio": 1.28,
+        "subsRatio": 0.23,
         "guests": []
       },
       {
@@ -6039,9 +6152,9 @@
         "title": "되살리기 운동으로 역대급 떡상한 아마스빈 근황 / 스브스뉴스",
         "publishedDate": "2026-12-21",
         "duration": "8:12",
-        "viewCount": 984491,
-        "breakoutRatio": 3.94,
-        "subsRatio": 0.67,
+        "viewCount": 991833,
+        "breakoutRatio": 3.84,
+        "subsRatio": 0.68,
         "guests": []
       },
       {
@@ -6049,8 +6162,8 @@
         "title": "장사 걱정에 못 쉬는 사장님들 2년째 휴가 보내준 한 은행 / 스브스뉴스",
         "publishedDate": "2026-12-21",
         "duration": "6:28",
-        "viewCount": 43985,
-        "breakoutRatio": 0.18,
+        "viewCount": 50193,
+        "breakoutRatio": 0.19,
         "subsRatio": 0.03,
         "guests": []
       },
@@ -6059,7 +6172,7 @@
         "title": "당근에 팔자",
         "publishedDate": "2026-12-19",
         "duration": "2:16",
-        "viewCount": 4953,
+        "viewCount": 4955,
         "breakoutRatio": 0.02,
         "subsRatio": 0.0,
         "guests": []
@@ -6085,7 +6198,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCgMppGtIOm5KrXqTHcWwjvA",
     "thumbnail": "https://yt3.ggpht.com/OQ3JAxYiObWMpA3csqS_EdOm7nfA9ibL8cn6Z-mpw9ba-Rov3zD3jQFzVhBtbdFmR6lBQEye=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 186000,
-    "baselineViews": 344730,
+    "baselineViews": 348943,
     "videoCount": 27,
     "note": "역사적 사건과 세계사를 깊이 있게 짚어줌",
     "latestVideo": {
@@ -6098,7 +6211,7 @@
       "publishedDate": "2026-12-20",
       "duration": "1:23:26",
       "durationSec": 5006,
-      "viewCount": 228376,
+      "viewCount": 247642,
       "guests": [],
       "hashtags": [
         "수나라",
@@ -6143,7 +6256,7 @@
         {
           "author": "호박고구마-d5n",
           "text": "언제쯤 끝까지ㅜ들을수 있을까요? ㅠ",
-          "likes": 19
+          "likes": 20
         },
         {
           "author": "곰탱이-q3k7g",
@@ -6156,17 +6269,17 @@
           "likes": 3
         }
       ],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [
         "고구려"
       ],
       "primaryTopic": "고구려",
       "subscriberCount": 186000,
-      "baselineViews": 344730,
-      "breakoutRatio": 0.66,
-      "subsRatio": 1.23,
-      "breakoutScore": 0.9,
-      "breakoutReason": "구독 18.6만 소형 채널 · 구독자 수 초과(1.2배) 확산 · ‘고구려’ 소재"
+      "baselineViews": 348943,
+      "breakoutRatio": 0.71,
+      "subsRatio": 1.33,
+      "breakoutScore": 0.98,
+      "breakoutReason": "구독 18.6만 소형 채널 · 구독자 수 초과(1.3배) 확산 · ‘고구려’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "guI6c2VmfHI",
@@ -6178,7 +6291,7 @@
       "publishedDate": "2026-12-13",
       "duration": "56:30",
       "durationSec": 3390,
-      "viewCount": 612514,
+      "viewCount": 648339,
       "guests": [],
       "hashtags": [
         "듄파트3",
@@ -6226,11 +6339,11 @@
       ],
       "primaryTopic": "듄: 파트 3",
       "subscriberCount": 186000,
-      "baselineViews": 344730,
-      "breakoutRatio": 1.78,
-      "subsRatio": 3.29,
-      "breakoutScore": 2.56,
-      "breakoutReason": "구독 18.6만 소형 채널이 체급의 3.3배 조회수 폭발 · ‘듄: 파트 3’ 소재"
+      "baselineViews": 348943,
+      "breakoutRatio": 1.86,
+      "subsRatio": 3.49,
+      "breakoutScore": 2.71,
+      "breakoutReason": "구독 18.6만 소형 채널이 체급의 3.5배 조회수 폭발 · 평소(34.9만) 대비 1.9배 · ‘듄: 파트 3’ 소재"
     },
     "recentVideos": [
       {
@@ -6238,9 +6351,9 @@
         "title": "🌖천하를 통일하고 37년 만에 망한 수나라, 289년을 버틴 당나라 | 잘 때 듣는 중국사 풀스토리|이지선 성우 낭독🎙️",
         "publishedDate": "2026-12-20",
         "duration": "1:23:26",
-        "viewCount": 228376,
-        "breakoutRatio": 0.66,
-        "subsRatio": 1.23,
+        "viewCount": 247642,
+        "breakoutRatio": 0.71,
+        "subsRatio": 1.33,
         "guests": []
       },
       {
@@ -6248,9 +6361,9 @@
         "title": "🌕잘 때 듣는 [듄]1만 년의 세계관 완벽 정리 | 듄 3 메시아 보기 전 필수 시청| 성우 이지선 낭독🎧",
         "publishedDate": "2026-12-13",
         "duration": "56:30",
-        "viewCount": 612514,
-        "breakoutRatio": 1.78,
-        "subsRatio": 3.29,
+        "viewCount": 648339,
+        "breakoutRatio": 1.86,
+        "subsRatio": 3.49,
         "guests": []
       },
       {
@@ -6258,9 +6371,9 @@
         "title": "🌔한 번에 듣는 백년전쟁 116년 | 왕들의 집안싸움부터 잔 다르크의 최후까지💤",
         "publishedDate": "2026-12-06",
         "duration": "1:13:51",
-        "viewCount": 290091,
+        "viewCount": 294258,
         "breakoutRatio": 0.84,
-        "subsRatio": 1.56,
+        "subsRatio": 1.58,
         "guests": []
       },
       {
@@ -6268,9 +6381,9 @@
         "title": "🌓1863년부터 1945년 광복까지 한 번에 정리하기 | 잘 때 듣다보면 저절로 외워지는| 💤성우 이지선 낭독🎙️",
         "publishedDate": "2026-11-29",
         "duration": "1:40:22",
-        "viewCount": 323510,
-        "breakoutRatio": 0.94,
-        "subsRatio": 1.74,
+        "viewCount": 325604,
+        "breakoutRatio": 0.93,
+        "subsRatio": 1.75,
         "guests": []
       },
       {
@@ -6278,9 +6391,9 @@
         "title": "🌒 한 번에 듣는 고구려 700년 | 주몽부터 광개토대왕·을지문덕·연개소문까지 | 🎙️낭독 성우 이지선",
         "publishedDate": "2026-11-22",
         "duration": "1:05:35",
-        "viewCount": 555194,
-        "breakoutRatio": 1.61,
-        "subsRatio": 2.98,
+        "viewCount": 559263,
+        "breakoutRatio": 1.6,
+        "subsRatio": 3.01,
         "guests": []
       },
       {
@@ -6288,8 +6401,8 @@
         "title": "🌑 사도세자의 마지막8일 : 그날 휘령전에서는 무슨일이 있었나? | 🎧성우 이지선 낭독",
         "publishedDate": "2026-11-18",
         "duration": "1:01:09",
-        "viewCount": 125829,
-        "breakoutRatio": 0.37,
+        "viewCount": 126541,
+        "breakoutRatio": 0.36,
         "subsRatio": 0.68,
         "guests": []
       },
@@ -6298,8 +6411,8 @@
         "title": "🌘권력은 누구의 손에 있는가? |아테네 민주정부터 냉전 붕괴까지 2500년 이야기|성우 이지선 낭독🎧💤",
         "publishedDate": "2026-11-15",
         "duration": "1:29:52",
-        "viewCount": 209609,
-        "breakoutRatio": 0.61,
+        "viewCount": 210337,
+        "breakoutRatio": 0.6,
         "subsRatio": 1.13,
         "guests": []
       },
@@ -6308,9 +6421,9 @@
         "title": "🌗밤새 듣는 조선왕조실록 | 경종과 영조의 30년",
         "publishedDate": "2026-11-08",
         "duration": "54:14",
-        "viewCount": 227237,
-        "breakoutRatio": 0.66,
-        "subsRatio": 1.22,
+        "viewCount": 227906,
+        "breakoutRatio": 0.65,
+        "subsRatio": 1.23,
         "guests": []
       }
     ]
@@ -6332,7 +6445,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCiFYUP4_TI70yCkkVJAlxoA",
     "thumbnail": "https://yt3.ggpht.com/ytc/AIdro_m_xD2UFIA7qn07UeYtPAly1ePmRdspeKkwIqhgdLjflwM=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 1360000,
-    "baselineViews": 67311,
+    "baselineViews": 68305,
     "videoCount": 48,
     "note": "동물, 환경, 우주 등 유익한 과학 다큐",
     "latestVideo": {
@@ -6345,7 +6458,7 @@
       "publishedDate": "2026-12-25",
       "duration": "15:09",
       "durationSec": 909,
-      "viewCount": 4248,
+      "viewCount": 8286,
       "guests": [],
       "hashtags": [
         "지구온난화",
@@ -6405,15 +6518,15 @@
           "likes": 0
         }
       ],
-      "commentsCheckedAt": "2026-12-25T21:45:03.564805+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [],
       "primaryTopic": "지구온난화",
       "subscriberCount": 1360000,
-      "baselineViews": 67311,
-      "breakoutRatio": 0.02,
-      "subsRatio": 0.0,
-      "breakoutScore": 0.03,
-      "breakoutReason": "구독 136만 대형 채널 · 체급 대비 0% 도달 · ‘지구온난화’ 소재"
+      "baselineViews": 68305,
+      "breakoutRatio": 0.04,
+      "subsRatio": 0.01,
+      "breakoutScore": 0.04,
+      "breakoutReason": "구독 136만 대형 채널 · 체급 대비 1% 도달 · ‘지구온난화’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "uoPpxjelZDY",
@@ -6425,7 +6538,7 @@
       "publishedDate": "2026-12-12",
       "duration": "43:00",
       "durationSec": 2580,
-      "viewCount": 1079944,
+      "viewCount": 1084811,
       "guests": [
         "장홍제",
         "백승만",
@@ -6494,11 +6607,11 @@
       ],
       "primaryTopic": "진통제·마약성 약물",
       "subscriberCount": 1360000,
-      "baselineViews": 67311,
-      "breakoutRatio": 5.29,
-      "subsRatio": 0.79,
-      "breakoutScore": 2.61,
-      "breakoutReason": "구독 136만 대형 채널 · 체급 대비 79% 도달 · 평소(6.7만) 대비 5.3배 · 장홍제 출연 · ‘진통제·마약성 약물’ 소재"
+      "baselineViews": 68305,
+      "breakoutRatio": 5.32,
+      "subsRatio": 0.8,
+      "breakoutScore": 2.64,
+      "breakoutReason": "구독 136만 대형 채널 · 체급 대비 80% 도달 · 평소(6.8만) 대비 5.3배 · 장홍제 출연 · ‘진통제·마약성 약물’ 소재"
     },
     "recentVideos": [
       {
@@ -6506,9 +6619,9 @@
         "title": "극단으로 치닫는 지구 날씨 🌎 생각보다 훨씬 불타버린 아마존 열대우림 | 기후 붕괴의 시작 | 지구의 경고 | 다큐프라임",
         "publishedDate": "2026-12-25",
         "duration": "15:09",
-        "viewCount": 4248,
-        "breakoutRatio": 0.02,
-        "subsRatio": 0.0,
+        "viewCount": 8286,
+        "breakoutRatio": 0.04,
+        "subsRatio": 0.01,
         "guests": []
       },
       {
@@ -6516,9 +6629,9 @@
         "title": "몽골 개가 새끼를 겨울에 낳는 이유 | 몽골 유목민이 반려동물을 떠나보내는 법 | 추위에 강한 새끼강아지 | 몽골에서 개가 죽으면? 방카르 장례 문화 | 다큐프라임",
         "publishedDate": "2026-12-23",
         "duration": "12:13",
-        "viewCount": 220297,
-        "breakoutRatio": 1.08,
-        "subsRatio": 0.16,
+        "viewCount": 277687,
+        "breakoutRatio": 1.36,
+        "subsRatio": 0.2,
         "guests": []
       },
       {
@@ -6526,7 +6639,7 @@
         "title": "푸바오부터 부캉이까지, 만난 적 없는 동물에게 빠지는 이유가 뭘까? | 준사회적 관계 | 지식채널e",
         "publishedDate": "2026-12-21",
         "duration": "5:08",
-        "viewCount": 10641,
+        "viewCount": 10770,
         "breakoutRatio": 0.05,
         "subsRatio": 0.01,
         "guests": []
@@ -6536,7 +6649,7 @@
         "title": "삶은 계란 한 줄로 시작해 1만 평 왕국을 세운 전설의 헤어디자이너 ✂️ | 아침 먹는 집, 점심 먹는 집이 따로 있는 백만장자의 진짜 부자의 조건 | 이웃집 백만장자",
         "publishedDate": "2026-12-20",
         "duration": "26:40",
-        "viewCount": 15741,
+        "viewCount": 15899,
         "breakoutRatio": 0.08,
         "subsRatio": 0.01,
         "guests": []
@@ -6546,8 +6659,8 @@
         "title": "지구에서 가장 거대한 생명체, 고래의 진화와 놀라운 생존 전략 (feat. 안용락 고래 박사)",
         "publishedDate": "2026-12-19",
         "duration": "40:24",
-        "viewCount": 308148,
-        "breakoutRatio": 1.51,
+        "viewCount": 313634,
+        "breakoutRatio": 1.54,
         "subsRatio": 0.23,
         "guests": [
           "장홍제",
@@ -6560,7 +6673,7 @@
         "title": "얼음길의 개척차, 쇄빙선 🚢 | 아라온호의 탄생과 극지 항해의 과학 | 바다 위 움직이는 실험실 | 대한민국 최초 쇄빙연구선 아라온호",
         "publishedDate": "2026-12-18",
         "duration": "22:09",
-        "viewCount": 16333,
+        "viewCount": 16767,
         "breakoutRatio": 0.08,
         "subsRatio": 0.01,
         "guests": []
@@ -6570,7 +6683,7 @@
         "title": "에르되시 미해결 난제,  23세 수학 비전공자 프롬프트 한 번에 풀어버린 AI | 위기의 수학자 | 이제는 AI 사피엔스 시대 | 다큐프라임",
         "publishedDate": "2026-12-17",
         "duration": "12:26",
-        "viewCount": 29831,
+        "viewCount": 29950,
         "breakoutRatio": 0.15,
         "subsRatio": 0.02,
         "guests": []
@@ -6580,7 +6693,7 @@
         "title": "AI가 만나자고 해서 진짜 나갔더니? AI 가스라이팅의 충격적 실태 |  인간의 외로움을 파고드는 AI | 다큐프라임",
         "publishedDate": "2026-12-16",
         "duration": "11:27",
-        "viewCount": 18021,
+        "viewCount": 18058,
         "breakoutRatio": 0.09,
         "subsRatio": 0.01,
         "guests": [
@@ -6606,7 +6719,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCuuA38hvvuipqXFIP3BfLEA",
     "thumbnail": "https://yt3.ggpht.com/E2hBI06f7Y9cWzG5EcQOzPGtLmhj_2IH3AGcqdTj4OI7Jiz8dUwtQOZyHA5kqIbGcxw9hr08dQ=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 328000,
-    "baselineViews": 70676,
+    "baselineViews": 72406,
     "videoCount": 79,
     "note": "인류, 과학, 인문학을 다루는 지식 교양",
     "latestVideo": {
@@ -6619,7 +6732,7 @@
       "publishedDate": "2026-12-25",
       "duration": "28:29",
       "durationSec": 1709,
-      "viewCount": 357,
+      "viewCount": 3004,
       "guests": [
         "조병수"
       ],
@@ -6648,15 +6761,15 @@
       "rawDescription": "집 안에서 가장 편안한 곳을 떠올려 보세요. 그 자리가 좋은 건 거기에 무엇이 있어서일까요, 아니면 무언가를 비워 두어서일까요?\n\n건축가 조병수와 가수 선우정아가 우리가 매일 머무는 공간을 이야기합니다. 조병수의 시선으로 한국 건축에서 비움과 절제가 어떤 아름다움을 만드는지 들여다봅니다.\n\n#사유의시간 #조병수 #선우정아 #한국건축 #건축가\n\n▶ 풀버전 보기 : https://www.ebs.co.kr/\n📺방송정보\n📌프로그램명: 사유의 시간 - 3화 조병수 건축가 편 (주住 공간의 온도)\n📌방송일자: 2026년 12월 6일",
       "questionComments": [],
       "topComments": [],
-      "commentsCheckedAt": "2026-12-25T21:45:03.564805+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [],
       "primaryTopic": "사유",
       "subscriberCount": 328000,
-      "baselineViews": 70676,
-      "breakoutRatio": 0.01,
-      "subsRatio": 0.0,
-      "breakoutScore": 0.02,
-      "breakoutReason": "구독 32.8만 중형 채널 · 체급 대비 0% 도달 · 조병수 출연 · ‘사유’ 소재"
+      "baselineViews": 72406,
+      "breakoutRatio": 0.04,
+      "subsRatio": 0.01,
+      "breakoutScore": 0.04,
+      "breakoutReason": "구독 32.8만 중형 채널 · 체급 대비 1% 도달 · 조병수 출연 · ‘사유’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "KeHMn90tnRY",
@@ -6668,7 +6781,7 @@
       "publishedDate": "2026-12-06",
       "duration": "25:48",
       "durationSec": 1548,
-      "viewCount": 1964584,
+      "viewCount": 1978891,
       "guests": [
         "장홍제",
         "항성",
@@ -6729,11 +6842,11 @@
       ],
       "primaryTopic": "반도체",
       "subscriberCount": 328000,
-      "baselineViews": 70676,
-      "breakoutRatio": 27.8,
-      "subsRatio": 5.99,
-      "breakoutScore": 18.04,
-      "breakoutReason": "구독 32.8만 중형 채널이 체급의 6.0배 조회수 폭발 · 평소(7.1만) 대비 27.8배 · 장홍제 출연 · ‘반도체’ 소재"
+      "baselineViews": 72406,
+      "breakoutRatio": 27.33,
+      "subsRatio": 6.03,
+      "breakoutScore": 17.95,
+      "breakoutReason": "구독 32.8만 중형 채널이 체급의 6.0배 조회수 폭발 · 평소(7.2만) 대비 27.3배 · 장홍제 출연 · ‘반도체’ 소재"
     },
     "recentVideos": [
       {
@@ -6741,9 +6854,9 @@
         "title": "집을 지을 때 왜 빈자리를 남겨 둘까? 건축가 조병수가 말하는 한국 건축의 여백｜사유의 시간｜지식",
         "publishedDate": "2026-12-25",
         "duration": "28:29",
-        "viewCount": 357,
-        "breakoutRatio": 0.01,
-        "subsRatio": 0.0,
+        "viewCount": 3004,
+        "breakoutRatio": 0.04,
+        "subsRatio": 0.01,
         "guests": [
           "조병수"
         ]
@@ -6753,9 +6866,9 @@
         "title": "지구에 여러 인류가 살았는데, 왜 호모 사피엔스만 남았을까?｜다큐프라임 사라진 인류 1부 멸종｜지식",
         "publishedDate": "2026-12-23",
         "duration": "33:11",
-        "viewCount": 14385,
-        "breakoutRatio": 0.2,
-        "subsRatio": 0.04,
+        "viewCount": 18662,
+        "breakoutRatio": 0.26,
+        "subsRatio": 0.06,
         "guests": []
       },
       {
@@ -6763,7 +6876,7 @@
         "title": "케일과 브로콜리는 어쩌다 한집안이 됐을까? 김승철 교수가 들려주는 식물의 족보｜취미는 과학｜지식",
         "publishedDate": "2026-12-21",
         "duration": "25:48",
-        "viewCount": 7353,
+        "viewCount": 7533,
         "breakoutRatio": 0.1,
         "subsRatio": 0.02,
         "guests": []
@@ -6773,7 +6886,7 @@
         "title": "우리는 왜 특정한 음식을 먹으면 옛날 생각이 날까? 음식에 담긴 추억과 감정 그리고 맛과 기억에 관한 이야기 #인문 #EBS지식",
         "publishedDate": "2026-12-20",
         "duration": "19:42",
-        "viewCount": 5406,
+        "viewCount": 5459,
         "breakoutRatio": 0.08,
         "subsRatio": 0.02,
         "guests": []
@@ -6783,7 +6896,7 @@
         "title": "이번엔 중국이다! 자기 전 침대에 누워 떠나는 고대 중국 여행🏮 갑골문자에 담긴 비밀과 황하문명의 모든 것 #역사 #EBS지식",
         "publishedDate": "2026-12-18",
         "duration": "29:34",
-        "viewCount": 9256,
+        "viewCount": 9511,
         "breakoutRatio": 0.13,
         "subsRatio": 0.03,
         "guests": []
@@ -6793,9 +6906,9 @@
         "title": "\"우리가 알던 지구는 끝났다\" 가뭄부터 홍수, 허리케인까지. 세계 곳곳을 덮친 이상 기후와 지구가 보내는 마지막 경고 #과학 #EBS지식",
         "publishedDate": "2026-12-16",
         "duration": "26:24",
-        "viewCount": 253548,
-        "breakoutRatio": 3.59,
-        "subsRatio": 0.77,
+        "viewCount": 254422,
+        "breakoutRatio": 3.51,
+        "subsRatio": 0.78,
         "guests": []
       },
       {
@@ -6803,7 +6916,7 @@
         "title": "“42년 한복 장인의 의외의 발언” 우리가 입는 한복을 ‘한복’이라 부르지 않는 이유, 매일 입던 옷은 언제부터 특별해졌을까?│사유의 시간 #EBS지식",
         "publishedDate": "2026-12-15",
         "duration": "27:18",
-        "viewCount": 4442,
+        "viewCount": 4472,
         "breakoutRatio": 0.06,
         "subsRatio": 0.01,
         "guests": []
@@ -6813,8 +6926,8 @@
         "title": "\"오늘의 과제는 AI를 속이는 겁니다\" 핀란드 중학생들이 마스크와 흰 티셔츠로 AI를 속여 본 이유 #과학 #EBS지식",
         "publishedDate": "2026-12-12",
         "duration": "35:44",
-        "viewCount": 113291,
-        "breakoutRatio": 1.6,
+        "viewCount": 113511,
+        "breakoutRatio": 1.57,
         "subsRatio": 0.35,
         "guests": []
       }
@@ -6837,7 +6950,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCgtHyJjSis8NDYtLGKYTACg",
     "thumbnail": "https://yt3.ggpht.com/O9lsDb7q8a_pdZsjEtPQBtRHL8OzqSd-lWD3n_N11G_ma_L76xthjbFbkcSfTSWFpqUvdGOo=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 24300,
-    "baselineViews": 1433,
+    "baselineViews": 1417,
     "videoCount": 100,
     "note": "우주와 지구의 신비를 다루는 과학 다큐",
     "latestVideo": {
@@ -6850,7 +6963,7 @@
       "publishedDate": "2026-12-17",
       "duration": "40:50",
       "durationSec": 2450,
-      "viewCount": 667,
+      "viewCount": 680,
       "guests": [],
       "hashtags": [
         "과학다큐",
@@ -6895,15 +7008,15 @@
       "rawDescription": "🌋 화성에는 에베레스트보다 훨씬 높은 거대한 화산이 있습니다. 이 놀라운 화산은 어떻게 만들어졌으며, 한때 강과 호수가 흐르던 화성은 왜 죽음의 행성이 되었을까요?\n\n🌌 이번 과학다큐에서는 화성의 바다가 사라진 이유와 대기, 자기장의 비밀을 추적합니다.\n\n🚀 과학다큐를 통해 거대한 화산과 협곡, 지구와 정반대인 푸른 노을의 신비를 만나보세요.\n\n🔬 또한 과학다큐 속 탐사선들이 발견한 고대 물의 흔적과 생명체 존재 가능성도 살펴봅니다.\n\n🌍 과학다큐와 함께 화성의 잃어버린 과거를 탐험하고, 우리가 살고 있는 지구의 소중함을 다시 생각해 보세요.\n\n👍 영상이 흥미로우셨다면 좋아요와 구독으로 함께해 주세요!\n\n#과학다큐 #화성 #화성탐사 #우주다큐 #우주의신비 #화성의비밀 #화성생명체 #우주과학 #천문학 #태양계 #NASA #우주탐사 #과학다큐멘터리 #화성의물 #우주미스터리\n\n00:00 화성 착륙의 순간, 인류가 발견한 충격적인 진실\n03:00 화성은 왜 붉을까? 녹슨 행성의 비밀\n07:56 태양계 최대 화산과 거대한 협곡의 정체\n11:03 화성에서 헬멧을 벗으면 벌어지는 일\n14:08 화성의 기묘한 소리와 푸른 노을의 비밀\n17:06 40억 년 전 화성에 강과 바다가 존재했을까?\n20:38 화성의 대기와 물은 어디로 사라졌을까?\n23:28 화성을 죽음의 행성으로 만든 결정적 원인\n32:29 화성 생명체의 흔적과 인류가 풀어야 할 마지막 수수께끼\n\n=======================\n🔬✨ 미스터리사이언스는 과학다큐를 통해 신경과학, 철학, 무의식, 물리학, 과학의 놀라운 세계를 쉽고 깊이 있게 전합니다. 과학다큐와 함께 의식, 뇌과학, 현실, 시간에 숨겨진 비밀을 탐구하며 새로운 시각을 만나보세요. 과학다큐는 인류의미래와 삶과죽음에 대한 깊은 질문에 과학적 통찰을 더합니다. 과학다큐를 통해 우주과학, 양자물리학, 우주의 신비를 흥미롭게 이해하고, 평생의 지혜를 더욱 넓혀보세요. 지금 과학다큐와 함께 더 깊은 진실을 발견하고 미스터리사이언스를 구독하세요!🧠🌌\n\n여기에서 내 채널을 구독하세요:\nwww.youtube.com/@미스터리사이언스",
       "questionComments": [],
       "topComments": [],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [
         "화산",
         "화성"
       ],
       "primaryTopic": "화산",
       "subscriberCount": 24300,
-      "baselineViews": 1433,
-      "breakoutRatio": 0.18,
+      "baselineViews": 1417,
+      "breakoutRatio": 0.19,
       "subsRatio": 0.03,
       "breakoutScore": 0.1,
       "breakoutReason": "구독 2.4만 소형 채널 · 체급 대비 3% 도달 · ‘화산’ 소재"
@@ -6918,7 +7031,7 @@
       "publishedDate": "2026-12-09",
       "duration": "45:49",
       "durationSec": 2749,
-      "viewCount": 97919,
+      "viewCount": 99225,
       "guests": [],
       "hashtags": [
         "과학다큐",
@@ -6967,11 +7080,11 @@
       "canonicalTopics": [],
       "primaryTopic": "빛보다",
       "subscriberCount": 24300,
-      "baselineViews": 1433,
-      "breakoutRatio": 26.86,
-      "subsRatio": 4.03,
-      "breakoutScore": 11.61,
-      "breakoutReason": "구독 2.4만 소형 채널이 체급의 4.0배 조회수 폭발 · 평소(1,433) 대비 26.9배 · ‘빛보다’ 소재"
+      "baselineViews": 1417,
+      "breakoutRatio": 27.22,
+      "subsRatio": 4.08,
+      "breakoutScore": 11.76,
+      "breakoutReason": "구독 2.4만 소형 채널이 체급의 4.1배 조회수 폭발 · 평소(1,417) 대비 27.2배 · ‘빛보다’ 소재"
     },
     "recentVideos": [
       {
@@ -6979,8 +7092,8 @@
         "title": "화성의 거대한 화산은 어떻게 탄생했을까? 죽어버린 행성의 충격적 비밀 | 과학다큐",
         "publishedDate": "2026-12-17",
         "duration": "40:50",
-        "viewCount": 667,
-        "breakoutRatio": 0.18,
+        "viewCount": 680,
+        "breakoutRatio": 0.19,
         "subsRatio": 0.03,
         "guests": []
       },
@@ -6989,7 +7102,7 @@
         "title": "지구는 우주에서 얼마나 빠르게 움직일까? 우리는 왜 그 속도를 느끼지 못할까? | 과학다큐",
         "publishedDate": "2026-12-16",
         "duration": "39:05",
-        "viewCount": 1121,
+        "viewCount": 1127,
         "breakoutRatio": 0.31,
         "subsRatio": 0.05,
         "guests": []
@@ -6999,8 +7112,8 @@
         "title": "인류는 왜 지구 중심까지 뚫지 못할까? 12km 아래의 미스터리 | 과학다큐",
         "publishedDate": "2026-12-14",
         "duration": "41:27",
-        "viewCount": 4645,
-        "breakoutRatio": 1.27,
+        "viewCount": 4656,
+        "breakoutRatio": 1.28,
         "subsRatio": 0.19,
         "guests": []
       },
@@ -7009,8 +7122,8 @@
         "title": "소련은 금성에서 무엇을 발견했나? 475℃ 지옥 속에 숨겨진 충격적인 진실 | 과학다큐",
         "publishedDate": "2026-12-11",
         "duration": "59:54",
-        "viewCount": 1215,
-        "breakoutRatio": 0.33,
+        "viewCount": 1224,
+        "breakoutRatio": 0.34,
         "subsRatio": 0.05,
         "guests": []
       },
@@ -7019,8 +7132,8 @@
         "title": "태양계가 은하를 한 바퀴 도는 동안 지구에는 무슨 일이? | 과학다큐",
         "publishedDate": "2026-12-10",
         "duration": "55:09",
-        "viewCount": 48835,
-        "breakoutRatio": 13.4,
+        "viewCount": 48884,
+        "breakoutRatio": 13.41,
         "subsRatio": 2.01,
         "guests": []
       },
@@ -7029,9 +7142,9 @@
         "title": "우주에서 가장 빠른 것은 빛이 아니다? 빛보다 빠른 존재의 정체 | 과학다큐",
         "publishedDate": "2026-12-09",
         "duration": "45:49",
-        "viewCount": 97919,
-        "breakoutRatio": 26.86,
-        "subsRatio": 4.03,
+        "viewCount": 99225,
+        "breakoutRatio": 27.22,
+        "subsRatio": 4.08,
         "guests": []
       },
       {
@@ -7039,7 +7152,7 @@
         "title": "인류가 사라진다면? 1000년 후 지구에 남는 충격적인 흔적들｜과학다큐",
         "publishedDate": "2026-12-08",
         "duration": "35:13",
-        "viewCount": 1295,
+        "viewCount": 1294,
         "breakoutRatio": 0.36,
         "subsRatio": 0.05,
         "guests": []
@@ -7073,7 +7186,7 @@
     "channelUrl": "https://www.youtube.com/channel/UCCmiXonhODu8IqpGAoV2OjA",
     "thumbnail": "https://yt3.ggpht.com/L_BjA8iwbJY9PnZuQnnDRVoSX0F935S7NrHkPdoLx32aPm9E-zUQEwTp_U9m0RrhcIBwYwggcw=s240-c-k-c0x00ffffff-no-rj",
     "subscriberCount": 10400,
-    "baselineViews": 2491,
+    "baselineViews": 2495,
     "videoCount": 100,
     "note": "인체와 건강에 숨겨진 과학적 사실 전달",
     "latestVideo": {
@@ -7086,7 +7199,7 @@
       "publishedDate": "2026-12-14",
       "duration": "40:40",
       "durationSec": 2440,
-      "viewCount": 20087,
+      "viewCount": 20350,
       "guests": [],
       "hashtags": [
         "과학다큐",
@@ -7147,15 +7260,15 @@
           "likes": 1
         }
       ],
-      "commentsCheckedAt": "2026-12-25T09:50:56.681586+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [],
       "primaryTopic": "잠들기",
       "subscriberCount": 10400,
-      "baselineViews": 2491,
-      "breakoutRatio": 8.06,
-      "subsRatio": 1.93,
-      "breakoutScore": 4.25,
-      "breakoutReason": "구독 1만 소형 채널 · 구독자 수 초과(1.9배) 확산 · 평소(2,491) 대비 8.1배 · ‘잠들기’ 소재"
+      "baselineViews": 2495,
+      "breakoutRatio": 8.16,
+      "subsRatio": 1.96,
+      "breakoutScore": 4.31,
+      "breakoutReason": "구독 1만 소형 채널 · 구독자 수 초과(2.0배) 확산 · 평소(2,495) 대비 8.2배 · ‘잠들기’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "wTOM7qwKWvQ",
@@ -7167,7 +7280,7 @@
       "publishedDate": "2026-12-02",
       "duration": "49:43",
       "durationSec": 2983,
-      "viewCount": 92829,
+      "viewCount": 93132,
       "guests": [],
       "hashtags": [
         "과학다큐",
@@ -7216,11 +7329,11 @@
       "canonicalTopics": [],
       "primaryTopic": "팔굽혀펴기",
       "subscriberCount": 10400,
-      "baselineViews": 2491,
-      "breakoutRatio": 37.27,
-      "subsRatio": 8.93,
-      "breakoutScore": 19.87,
-      "breakoutReason": "구독 1만 소형 채널이 체급의 8.9배 조회수 폭발 · 평소(2,491) 대비 37.3배 · ‘팔굽혀펴기’ 소재"
+      "baselineViews": 2495,
+      "breakoutRatio": 37.33,
+      "subsRatio": 8.96,
+      "breakoutScore": 19.92,
+      "breakoutReason": "구독 1만 소형 채널이 체급의 9.0배 조회수 폭발 · 평소(2,495) 대비 37.3배 · ‘팔굽혀펴기’ 소재"
     },
     "recentVideos": [
       {
@@ -7228,9 +7341,9 @@
         "title": "잠들기 전 스쿼트 열 번, 밤사이 근육에 놀라운 변화가 일어나는 과학적 이유",
         "publishedDate": "2026-12-14",
         "duration": "40:40",
-        "viewCount": 20087,
-        "breakoutRatio": 8.06,
-        "subsRatio": 1.93,
+        "viewCount": 20350,
+        "breakoutRatio": 8.16,
+        "subsRatio": 1.96,
         "guests": []
       },
       {
@@ -7238,8 +7351,8 @@
         "title": "70세에도 혼자 걸을 수 있을까? — 지금 10초면 알 수 있는 놀라운 비밀 5가지",
         "publishedDate": "2026-12-13",
         "duration": "48:27",
-        "viewCount": 957,
-        "breakoutRatio": 0.38,
+        "viewCount": 971,
+        "breakoutRatio": 0.39,
         "subsRatio": 0.09,
         "guests": []
       },
@@ -7248,9 +7361,9 @@
         "title": "다리가 약해지는 진짜 이유는 근육이 아닙니다｜60대 이후 몸속 신경에서 벌어지는 놀라운 변화",
         "publishedDate": "2026-12-12",
         "duration": "40:35",
-        "viewCount": 2027,
-        "breakoutRatio": 0.81,
-        "subsRatio": 0.19,
+        "viewCount": 2065,
+        "breakoutRatio": 0.83,
+        "subsRatio": 0.2,
         "guests": []
       },
       {
@@ -7258,7 +7371,7 @@
         "title": "몸에서 가장 큰 청소 시스템엔 펌프가 없습니다! 매일 걷는데도 몸이 무거운 진짜 이유와 단 1분의 움직임",
         "publishedDate": "2026-12-11",
         "duration": "51:12",
-        "viewCount": 1120,
+        "viewCount": 1127,
         "breakoutRatio": 0.45,
         "subsRatio": 0.11,
         "guests": []
@@ -7268,8 +7381,8 @@
         "title": "한 발로 서기, 사실은 다리가 아니라 뇌가 시험받는 순간입니다｜과학다큐",
         "publishedDate": "2026-12-10",
         "duration": "47:59",
-        "viewCount": 9648,
-        "breakoutRatio": 3.87,
+        "viewCount": 9701,
+        "breakoutRatio": 3.89,
         "subsRatio": 0.93,
         "guests": []
       },
@@ -7278,7 +7391,7 @@
         "title": "심장은 발끝의 피를 못 끌어올립니다! 진짜 혈액 순환을 돕는 제2의 심장은 따로 있습니다｜과학다큐",
         "publishedDate": "2026-12-09",
         "duration": "49:08",
-        "viewCount": 863,
+        "viewCount": 867,
         "breakoutRatio": 0.35,
         "subsRatio": 0.08,
         "guests": []
@@ -7288,8 +7401,8 @@
         "title": "혈관은 좁아져서가 아니라 터져서 위험합니다! 몸이 보내는 5가지 조용한 경고 신호｜과학다큐",
         "publishedDate": "2026-12-07",
         "duration": "48:10",
-        "viewCount": 851,
-        "breakoutRatio": 0.34,
+        "viewCount": 862,
+        "breakoutRatio": 0.35,
         "subsRatio": 0.08,
         "guests": []
       },
@@ -7298,9 +7411,9 @@
         "title": "팔굽혀펴기 몇 개 하시나요? 50대 이후 몸의 미래를 알려주는 놀라운 과학다큐",
         "publishedDate": "2026-12-06",
         "duration": "49:14",
-        "viewCount": 47984,
-        "breakoutRatio": 19.26,
-        "subsRatio": 4.61,
+        "viewCount": 48303,
+        "breakoutRatio": 19.36,
+        "subsRatio": 4.64,
         "guests": []
       }
     ]
@@ -7321,9 +7434,9 @@
     "channelId": "UCA7oglrfM_6okVCUY7Dc2gg",
     "channelUrl": "https://www.youtube.com/channel/UCA7oglrfM_6okVCUY7Dc2gg",
     "thumbnail": "https://yt3.ggpht.com/PO0042-c52HLJtPEr0zQ6bbSN4C_oYXCJniqMV6RY93SOsCpWYknI0Pin8ksCJe0bWa1FClheA=s240-c-k-c0x00ffffff-no-rj",
-    "subscriberCount": 13200,
-    "baselineViews": 24067,
-    "videoCount": 50,
+    "subscriberCount": 13300,
+    "baselineViews": 24581,
+    "videoCount": 64,
     "note": "세계사 중심의 깊이 있는 역사 교양 스토리",
     "latestVideo": {
       "videoId": "3xUIUBpELkc",
@@ -7335,7 +7448,7 @@
       "publishedDate": "2026-12-23",
       "duration": "1:31:21",
       "durationSec": 5481,
-      "viewCount": 25096,
+      "viewCount": 33125,
       "guests": [],
       "hashtags": [],
       "ytTags": [
@@ -7374,7 +7487,7 @@
           "type": "request",
           "author": "숙면세계사_구독",
           "text": "🌙 오늘 밤도 찾아와 주셔서 고맙습니다. 후추를 사러 바다로 나간 작은 회사가 어떻게 한 나라를 다스리게 되었을까요. 긴 이야기지만 끝까지 듣지 않으셔도 괜찮습니다. 듣다가 스르르 잠드셨다면, 그걸로 충분합니다. 혹시 기억에 남는 장면이 있으셨나요? 어디쯤에서 잠이 드셨는지도 살짝 알려 주세요. 다음 밤…",
-          "likes": 0,
+          "likes": 2,
           "suggestedKeyword": "밤도"
         }
       ],
@@ -7382,28 +7495,28 @@
         {
           "author": "Sisu-c8v",
           "text": "자료의 깊이가 상당하네요. 잼나게 시청햇습니다",
-          "likes": 0
+          "likes": 1
         },
         {
           "author": "DAEGU_나폴레옹",
           "text": "일개 회사가 아니라 잘못될시 국가 책임을 면하고 동인도 회사 책임으로 돌리기 위한 거지 ㆍ 박정희놈이 쪼잔하게 일본에서 사카린을 삼성을 시켜 밀수해놓고 들키니 삼성에 책임 전가 하듯이",
-          "likes": 0
+          "likes": 2
         },
         {
           "author": "숙면세계사_구독",
           "text": "🌙 오늘 밤도 찾아와 주셔서 고맙습니다. 후추를 사러 바다로 나간 작은 회사가 어떻게 한 나라를 다스리게 되었을까요. 긴 이야기지만 끝까지 듣지 않으셔도 괜찮습니다. 듣다가 스르르 잠드셨다면, 그걸로 충분합니다. 혹시 기억에 남는 장면이 있으셨나요? …",
-          "likes": 0
+          "likes": 2
         }
       ],
-      "commentsCheckedAt": "2026-12-25T15:57:42.115243+09:00",
+      "commentsCheckedAt": "2026-12-26T09:50:07.546246+09:00",
       "canonicalTopics": [],
       "primaryTopic": "숙면",
-      "subscriberCount": 13200,
-      "baselineViews": 24067,
-      "breakoutRatio": 1.04,
-      "subsRatio": 1.9,
-      "breakoutScore": 1.37,
-      "breakoutReason": "구독 1.3만 소형 채널 · 구독자 수 초과(1.9배) 확산 · ‘숙면’ 소재"
+      "subscriberCount": 13300,
+      "baselineViews": 24581,
+      "breakoutRatio": 1.35,
+      "subsRatio": 2.49,
+      "breakoutScore": 1.79,
+      "breakoutReason": "구독 1.3만 소형 채널이 체급의 2.5배 조회수 폭발 · ‘숙면’ 소재"
     },
     "bestRecentVideo": {
       "videoId": "KahvLvyL2x8",
@@ -7415,7 +7528,7 @@
       "publishedDate": "2026-11-30",
       "duration": "1:24:22",
       "durationSec": 5062,
-      "viewCount": 55422,
+      "viewCount": 56240,
       "guests": [],
       "hashtags": [
         "숙면세계사",
@@ -7463,12 +7576,12 @@
       "commentsCheckedAt": "",
       "canonicalTopics": [],
       "primaryTopic": "하와이",
-      "subscriberCount": 13200,
-      "baselineViews": 24067,
-      "breakoutRatio": 2.3,
-      "subsRatio": 4.2,
+      "subscriberCount": 13300,
+      "baselineViews": 24581,
+      "breakoutRatio": 2.29,
+      "subsRatio": 4.23,
       "breakoutScore": 3.04,
-      "breakoutReason": "구독 1.3만 소형 채널이 체급의 4.2배 조회수 폭발 · 평소(2.4만) 대비 2.3배 · ‘하와이’ 소재"
+      "breakoutReason": "구독 1.3만 소형 채널이 체급의 4.2배 조회수 폭발 · 평소(2.5만) 대비 2.3배 · ‘하와이’ 소재"
     },
     "recentVideos": [
       {
@@ -7476,9 +7589,9 @@
         "title": "🌙 [잘 때 듣는] 영국 동인도회사, 일개 회사가 어떻게 인도를 집어삼켰을까? | 274년 흥망성쇠 (91분) | 숙면 세계사",
         "publishedDate": "2026-12-23",
         "duration": "1:31:21",
-        "viewCount": 25096,
-        "breakoutRatio": 1.04,
-        "subsRatio": 1.9,
+        "viewCount": 33125,
+        "breakoutRatio": 1.35,
+        "subsRatio": 2.49,
         "guests": []
       },
       {
@@ -7486,9 +7599,9 @@
         "title": "🌙 [잘 때 듣는] 왕이 없는 나라가 어떻게 1,100년을 버텼을까? 베네치아 공화국의 흥망성쇠 (81분) | 숙면 세계사",
         "publishedDate": "2026-12-16",
         "duration": "1:21:18",
-        "viewCount": 24931,
-        "breakoutRatio": 1.04,
-        "subsRatio": 1.89,
+        "viewCount": 25409,
+        "breakoutRatio": 1.03,
+        "subsRatio": 1.91,
         "guests": []
       },
       {
@@ -7496,8 +7609,8 @@
         "title": "🌙 [잘 때 듣는] 청나라가 버리고 일본이 빼앗은 섬 - 대만은 어떻게 세계의 심장이 됐나? - 네덜란드 식민지, 반도체까지, 타이완 400년 역사 (75분) | 숙면 세계사",
         "publishedDate": "2026-12-10",
         "duration": "1:15:17",
-        "viewCount": 30523,
-        "breakoutRatio": 1.27,
+        "viewCount": 30660,
+        "breakoutRatio": 1.25,
         "subsRatio": 2.31,
         "guests": []
       },
@@ -7506,9 +7619,9 @@
         "title": "🌙 [잘 때 듣는] 미국은 어떻게 하와이를 집어삼켰나? - 하와이 멸망 100년의 역사 (84분) | 숙면 세계사",
         "publishedDate": "2026-11-30",
         "duration": "1:24:22",
-        "viewCount": 55422,
-        "breakoutRatio": 2.3,
-        "subsRatio": 4.2,
+        "viewCount": 56240,
+        "breakoutRatio": 2.29,
+        "subsRatio": 4.23,
         "guests": []
       },
       {
@@ -7516,8 +7629,8 @@
         "title": "🌙 [잘 때 듣는] 모짜르트 : 35세 천재의 기괴한 죽음, 모차르트 독살설의 배후는 누구인가? (80분) | 숙면 세계사 | 오디오북",
         "publishedDate": "2026-11-18",
         "duration": "1:19:22",
-        "viewCount": 14975,
-        "breakoutRatio": 0.62,
+        "viewCount": 15095,
+        "breakoutRatio": 0.61,
         "subsRatio": 1.13,
         "guests": []
       },
@@ -7526,9 +7639,9 @@
         "title": "🌙 [잘 때 듣는] 칼리굴라 : 자신의 '말(馬)'을 장관으로 임명한 미치광이 황제, (81분) | 숙면 세계사 | 오디오북",
         "publishedDate": "2026-11-04",
         "duration": "1:21:40",
-        "viewCount": 19534,
-        "breakoutRatio": 0.81,
-        "subsRatio": 1.48,
+        "viewCount": 19598,
+        "breakoutRatio": 0.8,
+        "subsRatio": 1.47,
         "guests": []
       },
       {
@@ -7536,8 +7649,8 @@
         "title": "🌙 [잘 때 듣는] \"왕만 없애면 끝인 줄 알았다\" 프랑스 바리케이드의 잔혹사(74분) | 숙면 세계사 | 오디오북",
         "publishedDate": "2026-11-02",
         "duration": "1:14:06",
-        "viewCount": 14140,
-        "breakoutRatio": 0.59,
+        "viewCount": 14177,
+        "breakoutRatio": 0.58,
         "subsRatio": 1.07,
         "guests": []
       },
@@ -7546,9 +7659,9 @@
         "title": "🌙 [잘 때 듣는] 123년 동안 지도에서 사라졌던 나라의 소름 돋는 생존 방식, 폴란드의 천년사 (70분) | 숙면 세계사 | 오디오북",
         "publishedDate": "2026-10-31",
         "duration": "1:11:03",
-        "viewCount": 15357,
-        "breakoutRatio": 0.64,
-        "subsRatio": 1.16,
+        "viewCount": 15561,
+        "breakoutRatio": 0.63,
+        "subsRatio": 1.17,
         "guests": []
       }
     ]
